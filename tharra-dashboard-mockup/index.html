@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tharra Dashboard — Meja Kerja OSIS (Mockup)</title>
+<meta name="description" content="Mockup halaman dashboard Tharra berdasarkan gaya halaman login — kertas, stempel, lipatan, sidebar, dan stat card.">
+<style>
+  /* ============================================================
+     Tharra Dashboard Mockup — berdasarkan gaya dashboard login
+     Kertas, stempel, lipatan, warna coklat tua & merah segel
+     ============================================================ */
+  :root{
+    --paper:#F6F0DF;
+    --card:#FFFCF3;
+    --ink:#211B13;
+    --ink-soft:#574B39;
+    --ink-faint:#6E5F45;
+    --line:#D5C4A2;
+    --rule:#211B13;
+    --seal:#B4311F;
+    --seal-deep:#8C2F1D;
+    --green:#3E5A3A;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    background-image:
+      radial-gradient(rgba(60,44,18,0.06) 1px, transparent 1px);
+    background-size:6px 6px;
+    overflow-x:hidden;
+  }
+
+  /* Lipatan kertas di sudut kanan atas */
+  .paper-fold{
+    position:absolute;
+    top:0; right:0;
+    width:120px; height:120px;
+    background:linear-gradient(135deg, rgba(252,249,242,0) 45%, rgba(252,249,242,0.9) 45%);
+    box-shadow:-1px 1px 2px rgba(0,0,0,0.08);
+    pointer-events:none;
+    z-index:2;
+  }
+
+  .paper-stitch{
+    position:relative;
+    border:1.5px solid var(--line);
+    border-radius:3px;
+    box-shadow:
+      0 1px 0 rgba(43,38,32,0.05),
+      0 18px 40px -26px rgba(43,38,32,0.5);
+    background:var(--card);
+  }
+
+  /* ================= Layout ================= */
+  .app{
+    display:flex;
+    min-height:100vh;
+  }
+
+  /* Sidebar desktop */
+  .sidebar{
+    width:280px;
+    flex-shrink:0;
+    border-right:1.5px solid var(--line);
+    background:var(--card);
+    position:sticky;
+    top:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .sidebar-brand{
+    padding:16px 20px;
+    border-bottom:1.5px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+
+  .brand-mark{
+    width:40px; height:40px;
+    border-radius:50%;
+    background:var(--seal);
+    color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:Georgia, serif;
+    font-weight:700;
+    font-size:20px;
+    box-shadow:0 3px 0 var(--seal-deep);
+    flex-shrink:0;
+  }
+
+  .brand-text h2{
+    font-family:Georgia, serif;
+    font-weight:600;
+    font-size:18px;
+    line-height:1.1;
+    margin:0;
+    color:var(--ink);
+  }
+
+  .brand-text p{
+    font-size:10px;
+    letter-spacing:0.4px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:2px 0 0;
+  }
+
+  .sidebar-nav{
+    flex:1;
+    padding:20px 16px;
+    overflow-y:auto;
+  }
+
+  .nav-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    padding:10px 14px;
+    border-radius:3px;
+    border:1.5px solid transparent;
+    background:transparent;
+    color:var(--ink-soft);
+    font-family:Georgia, serif;
+    font-size:14px;
+    font-weight:500;
+    text-align:left;
+    cursor:pointer;
+    transition:all 0.2s ease;
+    margin-bottom:6px;
+  }
+
+  .nav-item:hover{
+    background:rgba(242,236,222,0.6);
+    color:var(--ink);
+    border-color:transparent;
+  }
+
+  .nav-item.active{
+    background:rgba(180,49,31,0.1);
+    color:var(--seal-deep);
+    border:1.5px solid rgba(180,49,31,0.2);
+  }
+
+  .nav-item svg{width:18px;height:18px;flex-shrink:0;}
+
+  /* Main content */
+  .main{
+    flex:1;
+    padding:28px 32px 40px;
+    overflow-y:auto;
+  }
+
+  /* ================= Header ================= */
+  .dashboard-header{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:24px;
+  }
+
+  .header-row{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  .welcome{
+    max-width:560px;
+  }
+
+  .welcome h1{
+    font-family:Georgia, serif;
+    font-weight:600;
+    font-size:26px;
+    letter-spacing:-0.3px;
+    margin:0 0 4px;
+    color:var(--ink);
+  }
+
+  .welcome p{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:0;
+    line-height:1.6;
+    max-width:440px;
+  }
+
+  .search-box{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:99px;
+    padding:6px 14px;
+    min-width:230px;
+  }
+
+  .search-box i{
+    color:var(--ink-faint);
+    font-size:14px;
+    flex-shrink:0;
+  }
+
+  .search-box input{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    font-size:12.5px;
+    color:var(--ink);
+    min-width:0;
+  }
+
+  .search-box input::placeholder{color:var(--ink-faint);}
+
+  /* ================= Stat Cards ================= */
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+    margin-bottom:24px;
+  }
+
+  @media (min-width:768px){
+    .stats-grid{grid-template-columns:repeat(4,1fr);}
+  }
+
+  .stat-card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+
+  .stat-inner{
+    position:relative;
+    border:1.5px solid var(--line);
+    border-radius:3px;
+    padding:18px 20px 14px;
+    box-shadow:
+      0 1px 0 rgba(43,38,32,0.05),
+      0 18px 40px -26px rgba(43,38,32,0.5);
+    background:var(--card);
+    transition:transform 0.2s ease,box-shadow 0.2s ease;
+    cursor:pointer;
+  }
+
+  .stat-inner:hover{
+    transform:translateY(-4px);
+    box-shadow:
+      0 1px 0 rgba(43,38,32,0.06),
+      0 28px 60px -24px rgba(43,38,32,0.45);
+  }
+
+  .stat-head{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:2px;
+  }
+
+  .stat-icon{
+    color:var(--seal-deep);
+    font-size:16px;
+    flex-shrink:0;
+  }
+
+  .stat-label{
+    font-family:Georgia, serif;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.6px;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+
+  .stat-value{
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    font-size:30px;
+    font-weight:700;
+    line-height:1.1;
+    color:var(--ink);
+    margin:2px 0 0;
+  }
+
+  .stat-badge{
+    position:absolute;
+    bottom:12px; right:14px;
+    font-family:Georgia, serif;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    opacity:0.55;
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:1px 6px;
+    background:rgba(242,236,222,0.8);
+    transform:rotate(-6deg);
+    pointer-events:none;
+  }
+
+  /* ================= Filter Tabs ================= */
+  .filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:24px;
+  }
+
+  .filter-tab{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:7px 14px;
+    border-radius:99px;
+    border:1.5px solid;
+    font-family:Georgia, serif;
+    font-size:11px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all 0.2s ease;
+    white-space:nowrap;
+  }
+
+  .filter-tab.status{
+    border-color:var(--line);
+    color:var(--ink-soft);
+    background:var(--card);
+  }
+
+  .filter-tab.status.active{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
+  }
+
+  .filter-tab.kategori{
+    border-color:var(--line);
+    color:var(--ink-soft);
+    background:var(--card);
+  }
+
+  .filter-tab.kategori.active{
+    background:var(--seal-deep);
+    border-color:var(--seal-deep);
+    color:var(--paper);
+  }
+
+  .filter-tab:hover{border-color:var(--ink);color:var(--ink);}
+
+  .filter-tab i{font-size:10px;}
+
+  /* ================= Content Grid ================= */
+  .content-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+
+  @media (min-width:1024px){
+    .content-grid{grid-template-columns:1.45fr 1fr;}
+  }
+
+  /* ================= Surat List ================= */
+  .surat-card{
+    border:1.5px solid var(--line);
+    border-radius:3px;
+    background:var(--card);
+    box-shadow:
+      0 1px 0 rgba(43,38,32,0.05),
+      0 18px 40px -26px rgba(43,38,32,0.5);
+    overflow:hidden;
+    transition:box-shadow 0.2s ease;
+  }
+
+  .surat-card:hover{
+    box-shadow:
+      0 1px 0 rgba(43,38,32,0.06),
+      0 28px 60px -30px rgba(43,38,32,0.55);
+  }
+
+  .surat-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 22px;
+    border-bottom:1px solid rgba(34,29,21,0.12);
+    font-size:11px;
+    color:var(--ink-faint);
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  .surat-count{font-weight:700;color:var(--ink);}
+
+  .surat-sort{font-size:10px;opacity:0.8;}
+
+  .surat-body{padding:0;}
+
+  .surat-item{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 22px;
+    border-bottom:1px solid var(--line);
+    cursor:pointer;
+    transition:background 0.2s ease;
+  }
+
+  .surat-item:last-child{border-bottom:none;}
+
+  .surat-item:hover{background:rgba(242,236,222,0.6);}
+
+  .surat-code{
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    font-size:12px;
+    font-weight:700;
+    color:var(--ink);
+    min-width:78px;
+  }
+
+  .surat-category{
+    font-size:11px;
+    color:var(--ink-soft);
+    flex:1;
+  }
+
+  .surat-date{
+    font-size:11px;
+    color:var(--ink-faint);
+    white-space:nowrap;
+  }
+
+  .status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:4px 10px;
+    border-radius:99px;
+    font-size:10px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  .status-baru{
+    background:rgba(180,49,31,0.1);
+    color:var(--seal-deep);
+    border:1px solid rgba(180,49,31,0.25);
+  }
+
+  .status-diproses{
+    background:rgba(140,47,29,0.1);
+    color:var(--seal-deep);
+    border:1px solid rgba(140,47,29,0.25);
+  }
+
+  .status-selesai{
+    background:rgba(62,90,58,0.1);
+    color:var(--green);
+    border:1px solid rgba(62,90,58,0.25);
+  }
+
+  .status-diteruskan{
+    background:rgba(62,90,58,0.1);
+    color:var(--green);
+    border:1px solid rgba(62,90,58,0.25);
+  }
+
+  .status-dot{
+    width:7px; height:7px;
+    border-radius:50%;
+    background:currentColor;
+    opacity:0.9;
+  }
+
+  /* ================= Empty Panel ================= */
+  .empty-panel{
+    border:1.5px dashed var(--line);
+    border-radius:3px;
+    background:var(--card);
+    padding:40px 24px;
+    text-align:center;
+    color:var(--ink-faint);
+  }
+
+  .empty-icon{
+    font-size:32px;
+    color:var(--ink-faint);
+    margin-bottom:10px;
+    display:block;
+  }
+
+  .empty-panel p{
+    font-size:12.5px;
+    line-height:1.7;
+    margin:0;
+    max-width:220px;
+    margin:0 auto;
+  }
+
+  /* ================= Footer ================= */
+  .foot{
+    margin-top:40px;
+    padding-bottom:20px;
+    font-size:10px;
+    letter-spacing:0.1em;
+    color:var(--ink-faint);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  /* ================= Mobile ================= */
+  @media (max-width:767px){
+    .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:10;transform:translateX(-100%);transition:transform 0.3s ease;}
+    .sidebar.open{transform:translateX(0);}
+    .main{padding:20px 16px 40px;}
+    .header-row{flex-direction:column;align-items:flex-start;}
+    .search-box{min-width:auto;width:100%;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="paper-fold" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">O</div>
+        <div class="brand-text">
+          <h2>OSIS Humas</h2>
+          <p>Meja Kerja</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Anggota</span>
+        </button>
+        <button class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12c0-4.71-3.55-8.53-8-8.94V3c0 1.88 0 5.63 0 9 0 3.37 0 7.12 0 10.71 0 3.37 0 7.12 0 10.71V12c0 1.88 0 5.63 0 9 0 3.37 0 7.12 0 10.71V12c0-4.71-3.55-8.53-8-8.94z"></path></svg>
+          <span>Aspirasi</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="dashboard-header">
+        <div class="header-row">
+          <div class="welcome">
+            <h1>Selamat bertugas, Budi</h1>
+            <p>Ini meja arsip suratmu hari ini — buka amplopnya satu-satu, tentukan tindak lanjutnya.</p>
+          </div>
+          <div class="search-box">
+            <i>🔍</i>
+            <input type="text" placeholder="Cari kode tiket atau isi surat...">
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-inner">
+            <div class="stat-head">
+              <i class="stat-icon">📬</i>
+              <span class="stat-label">Total surat</span>
+            </div>
+            <div class="stat-value">24</div>
+            <span class="stat-badge">Arsip</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-inner">
+            <div class="stat-head">
+              <i class="stat-icon">📭</i>
+              <span class="stat-label">Belum dibuka</span>
+            </div>
+            <div class="stat-value">6</div>
+            <span class="stat-badge">Antre</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-inner">
+            <div class="stat-head">
+              <i class="stat-icon">⏳</i>
+              <span class="stat-label">Sedang diproses</span>
+            </div>
+            <div class="stat-value">10</div>
+            <span class="stat-badge">Proses</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-inner">
+            <div class="stat-head">
+              <i class="stat-icon">✓</i>
+              <span class="stat-label">Selesai</span>
+            </div>
+            <div class="stat-value">8</div>
+            <span class="stat-badge">Tuntas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <button class="filter-tab status active"><i>📬</i> Semua</button>
+        <button class="filter-tab status"><i>📭</i> Belum dibuka</button>
+        <button class="filter-tab status"><i>⏳</i> Sedang diproses</button>
+        <button class="filter-tab status"><i>✓</i> Selesai</button>
+        <button class="filter-tab kategori active"><i>🗂️</i> Semua map</button>
+        <button class="filter-tab kategori"><i>📚</i> Akademik</button>
+        <button class="filter-tab kategori"><i>🏫</i> Fasilitas</button>
+        <button class="filter-tab kategori"><i>🎯</i> Kegiatan</button>
+        <button class="filter-tab kategori"><i>…</i> Lainnya</button>
+      </div>
+
+      <div class="content-grid">
+        <div class="surat-card">
+          <div class="surat-header">
+            <span class="surat-count">10 surat dalam map ini</span>
+            <span class="surat-sort">Diurutkan: terbaru dulu</span>
+          </div>
+          <div class="surat-body">
+            <div class="surat-item">
+              <span class="surat-code">TK-2026-001</span>
+              <span class="surat-category">Perbaikan toilet lantai 2</span>
+              <span class="surat-date">29 Nov, 08:12</span>
+              <span class="status-badge status-baru"><span class="status-dot"></span>Baru</span>
+            </div>
+            <div class="surat-item">
+              <span class="surat-code">TK-2026-002</span>
+              <span class="surat-category">Jadwal ujian akhir semester</span>
+              <span class="surat-date">28 Nov, 14:30</span>
+              <span class="status-badge status-diproses"><span class="status-dot"></span>Diproses</span>
+            </div>
+            <div class="surat-item">
+              <span class="surat-code">TK-2026-003</span>
+              <span class="surat-category">Permintaan buku perpustakaan</span>
+              <span class="surat-date">27 Nov, 10:05</span>
+              <span class="status-badge status-selesai"><span class="status-dot"></span>Selesai</span>
+            </div>
+            <div class="surat-item">
+              <span class="surat-code">TK-2026-004</span>
+              <span class="surat-category">Keramas kandang sekolah</span>
+              <span class="surat-date">26 Nov, 16:45</span>
+              <span class="status-badge status-diteruskan"><span class="status-dot"></span>Diteruskan</span>
+            </div>
+            <div class="surat-item">
+              <span class="surat-code">TK-2026-005</span>
+              <span class="surat-category">Sarana olahraga ruang kelas</span>
+              <span class="surat-date">25 Nov, 09:20</span>
+              <span class="status-badge status-baru"><span class="status-dot"></span>Baru</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-panel">
+          <span class="empty-icon">📭</span>
+          <p>Klik salah satu amplop di map sebelah kiri untuk membukanya di sini.</p>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span>Tharra Dashboard — mockup preferensi tampilan</span>
+        <span>Berdasarkan gaya halaman login</span>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
