@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tharra — Preferensi Tampilan (Referensi Dashboard)</title>
+<meta name="description" content="Mockup preferensi tampilan Tharra berdasarkan gaya halaman dashboard login — kertas, stempel, lipatan, dan aksen coklat tua.">
+<style>
+  /* ============================================================
+     Tharra Preferensi Tampilan — berdasarkan gaya dashboard login
+     Kertas, stempel, lipatan, warna coklat tua & merah segel
+     ============================================================ */
+  :root{
+    --paper:#F6F0DF;
+    --card:#FFFCF3;
+    --ink:#211B13;
+    --soft:#574B39;
+    --faint:#6E5F45;
+    --line:#D5C4A2;
+    --rule:#211B13;
+    --seal:#B4311F;
+    --seal-deep:#8C2F1D;
+    --green:#3E5A3A;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    background-image:
+      radial-gradient(rgba(60,44,18,0.06) 1px, transparent 1px);
+    background-size:6px 6px;
+  }
+
+  /* Lipatan kertas di sudut kanan atas */
+  .paper-fold{
+    position:absolute;
+    top:0; right:0;
+    width:120px; height:120px;
+    background:linear-gradient(135deg, rgba(252,249,242,0) 45%, rgba(252,249,242,0.9) 45%);
+    box-shadow:-1px 1px 2px rgba(0,0,0,0.08);
+    pointer-events:none;
+    z-index:2;
+  }
+
+  .paper-stitch{
+    position:relative;
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    box-shadow:
+      0 1px 0 rgba(43,38,32,0.05),
+      0 18px 40px -26px rgba(43,38,32,0.5);
+    background:var(--card);
+  }
+
+  /* ================= Header ================= */
+  .shell{
+    max-width:980px;
+    margin:0 auto;
+    padding:28px 22px 0;
+    position:relative;
+    z-index:1;
+  }
+
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(34,29,21,0.22);
+    font-size:10px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--faint);
+  }
+
+  .topbar b{color:var(--ink);font-weight:700;}
+
+  /* ================= Hero ================= */
+  .hero{
+    padding:42px 0 26px;
+    max-width:620px;
+  }
+
+  .eyebrow{
+    font-size:10.5px;
+    letter-spacing:0.26em;
+    text-transform:uppercase;
+    color:var(--seal-deep);
+    margin:0 0 14px;
+  }
+
+  .hero h1{
+    font-family:Georgia, serif;
+    font-weight:800;
+    font-size:clamp(30px, 6vw, 52px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    margin:0 0 16px;
+  }
+
+  .hero h1 i{font-style:normal;color:var(--seal);}
+
+  .hero p{
+    margin:0;
+    font-size:15px;
+    line-height:1.65;
+    color:var(--soft);
+    max-width:460px;
+  }
+
+  /* ================= Kartu Ruang ================= */
+  .rooms{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px;
+    margin:30px 0 40px;
+  }
+
+  .room{
+    display:block;
+    text-decoration:none;
+    color:inherit;
+    position:relative;
+  }
+
+  .room-inner{
+    position:relative;
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    padding:20px 20px 18px;
+    box-shadow:
+      0 1px 0 rgba(43,38,32,0.05),
+      0 18px 40px -26px rgba(43,38,32,0.5);
+    transition:transform 0.35s ease,box-shadow 0.35s ease;
+  }
+
+  .room:hover .room-inner{
+    transform:translateY(-4px);
+    box-shadow:
+      0 1px 0 rgba(43,38,32,0.06),
+      0 30px 60px -30px rgba(43,38,32,0.55);
+  }
+
+  .room-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+  }
+
+  .room-index{
+    font-size:10px;
+    letter-spacing:0.2em;
+    color:var(--faint);
+    padding-top:6px;
+  }
+
+  .room-tag{
+    font-size:9.5px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--faint);
+    margin:0 0 8px;
+  }
+
+  .room-title{
+    font-family:Georgia, serif;
+    font-weight:800;
+    font-size:28px;
+    letter-spacing:-0.01em;
+    margin:0 0 6px;
+    line-height:1.15;
+  }
+
+  .room-title i{font-style:normal;color:var(--seal);}
+
+  .room-body{
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--soft);
+    margin:10px 0 0;
+    max-width:34ch;
+  }
+
+  .room-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:16px;
+    font-size:10.5px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--seal);
+    border-bottom:1px solid rgba(180,49,31,0.5);
+    padding-bottom:2px;
+  }
+
+  .room-cta span{transition:transform 0.3s ease;}
+  .room:hover .room-cta span{transform:translateX(4px);}
+
+  /* ================= Ilustrasi: Amplop (Katakan) ================= */
+  .art{
+    position:relative;
+    width:100%;
+    height:96px;
+    margin-top:16px;
+  }
+
+  .envelope{
+    position:absolute;
+    left:0; bottom:4px;
+    width:132px; height:84px;
+    background:linear-gradient(160deg,#F7F1E3 0%, #EFE6D3 100%);
+    border:1px solid #CBB894;
+    border-radius:4px;
+    transform:rotate(-4deg);
+    box-shadow:0 10px 18px -12px rgba(43,38,32,0.55);
+  }
+
+  .envelope::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(to bottom right, transparent 49.4%, #D9C8A8 49.4%, #D9C8A8 50.6%, transparent 50.6%),
+      linear-gradient(to bottom left, transparent 49.4%, #D9C8A8 49.4%, #D9C8A8 50.6%, transparent 50.6%);
+    border-radius:4px;
+  }
+
+  .seal{
+    position:absolute;
+    right:-10px; top:26px;
+    width:34px; height:34px;
+    border-radius:50%;
+    background:radial-gradient(circle at 34% 30%, #C03B21 0%, #8C2F1D 68%, #5E1D11 100%);
+    box-shadow:0 4px 10px -4px rgba(94,29,17,0.8), inset 0 -2px 3px rgba(0,0,0,0.25);
+    display:grid; place-items:center;
+    color:#F7E7C6;
+    font-family:Georgia, serif;
+    font-size:15px;
+    font-weight:700;
+    transform:rotate(6deg);
+  }
+
+  /* ================= Ilustrasi: Kertas Mading (Aksara) ================= */
+  .sheet{
+    position:absolute;
+    left:6px; bottom:2px;
+    width:108px; height:86px;
+    background:#FCFAF3;
+    border:1px solid #D9C8A8;
+    border-radius:3px;
+    transform:rotate(3deg);
+    box-shadow:0 10px 18px -12px rgba(43,38,32,0.5);
+    padding:12px 10px;
+  }
+
+  .sheet::before{
+    content:""; position:absolute;
+    left:10px; right:10px; top:12px; height:5px;
+    background:repeating-linear-gradient(to bottom,#C9B78F 0 1px, transparent 1px 8px);
+    opacity:0.85;
+  }
+
+  .sheet::after{
+    content:""; position:absolute;
+    left:10px; right:26px; top:36px; height:34px;
+    background:repeating-linear-gradient(to bottom,rgba(34,29,21,0.18) 0 1px, transparent 1px 9px);
+  }
+
+  .tape{
+    position:absolute;
+    width:46px; height:16px;
+    background:rgba(224,165,38,0.38);
+    border-left:1px dashed rgba(181,129,14,0.5);
+    border-right:1px dashed rgba(181,129,14,0.5);
+    transform:rotate(-24deg);
+  }
+
+  .tape-a{left:2px; top:2px;}
+
+  .pin{
+    position:absolute;
+    right:30px; top:8px;
+    width:12px; height:12px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #D8573B 0%, #8C2F1D 75%);
+    box-shadow:0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .art-note{
+    position:absolute;
+    right:4px; bottom:10px;
+    font-size:9px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:#A08D6E;
+    transform:rotate(-2deg);
+  }
+
+  /* ================= Pita Berjalan ================= */
+  .strip{
+    margin-top:34px;
+    border-top:1px solid rgba(34,29,21,0.2);
+    border-bottom:1px solid rgba(34,29,21,0.2);
+    background:rgba(252,249,242,0.55);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:9px 0;
+  }
+
+  .strip-track{
+    display:inline-block;
+    animation:marquee 26s linear infinite;
+    font-size:10px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--faint);
+  }
+
+  .strip-track span{margin:0 14px;}
+
+  @keyframes marquee{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ================= Footer ================= */
+  .foot{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding:16px 0 40px;
+    font-size:10px;
+    letter-spacing:0.1em;
+    color:var(--faint);
+  }
+
+  /* ================= Animasi Masuk ================= */
+  .rise{
+    opacity:0;
+    transform:translateY(14px);
+    animation:rise 0.7s cubic-bezier(0.19,1,0.22,1) forwards;
+  }
+  .rise-1{animation-delay:0.05s;}
+  .rise-2{animation-delay:0.14s;}
+  .rise-3{animation-delay:0.23s;}
+  .rise-4{animation-delay:0.32s;}
+
+  @keyframes rise{to{opacity:1;transform:translateY(0);}}
+
+  @media (prefers-reduced-motion:reduce){
+    .rise{opacity:1;transform:none;animation:none;}
+    .strip-track{animation:none;}
+    .room-inner{transition:none;}
+  }
+
+  @media (max-width:520px){
+    .hero{padding:30px 0 18px;}
+    .room-title{font-size:26px;}
+    .art{height:88px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="paper-fold" aria-hidden="true"></div>
+
+  <div class="shell">
+    <div class="topbar rise rise-1">
+      <span><b>THARRA</b> · OSIS HUMAS</span>
+      <span>MMXXV · SEKOLAH KITA</span>
+    </div>
+
+    <section class="hero">
+      <p class="eyebrow rise rise-1">Dua ruang · satu sekolah</p>
+      <h1 class="rise rise-2">
+        Mau ke ruang <em>yang mana?</em>
+      </h1>
+      <p class="rise rise-2">
+        Katakan menampung yang belum sempat kamu ucapkan. Aksara menempel yang ingin kamu bagikan.
+        Pindah ruang kapan saja.
+      </p>
+    </section>
+
+    <div class="rooms">
+      <a href="#" class="room rise rise-3">
+        <div class="room-inner paper-stitch">
+          <div class="room-head">
+            <div>
+              <p class="room-tag">Kotak aspirasi</p>
+              <h2 class="room-title">Katakan<i>.</i></h2>
+            </div>
+            <span class="room-index">01</span>
+          </div>
+
+          <p class="room-body">
+            Tulis yang selama ini kamu simpan. Anonim, dibaca langsung pengurus OSIS,
+            dan bisa kamu pantau lewat kode tiket.
+          </p>
+
+          <span class="room-cta">
+            Masuk <span>→</span>
+          </span>
+
+          <div class="art" aria-hidden="true">
+            <div class="envelope"><div class="seal">K</div></div>
+            <span class="art-note">amplop tersegel</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="room rise rise-4">
+        <div class="room-inner paper-stitch">
+          <div class="room-head">
+            <div>
+              <p class="room-tag">Mading digital</p>
+              <h2 class="room-title">Aksara<i>.</i></h2>
+            </div>
+            <span class="room-index">02</span>
+          </div>
+
+          <p class="room-body">
+            Papan mading sekolah dan surat untuk teman sekelas — tempel, baca, dan kirim seperti amplop sungguhan.
+          </p>
+
+          <span class="room-cta">
+            Masuk <span>→</span>
+          </span>
+
+          <div class="art" aria-hidden="true">
+            <div class="sheet">
+              <span class="tape tape-a" />
+            </div>
+            <span class="pin" />
+            <span class="art-note">ditempel di papan</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <span>KATAKAN · SUARA SISWA ·</span>
+        <span>AKSARA · MADING &amp; SURAT ·</span>
+        <span>DIBACA PENGURUS · ANONIM BILA PERLU ·</span>
+        <span>KATAKAN · SUARA SISWA ·</span>
+        <span>AKSARA · MADING &amp; SURAT ·</span>
+        <span>DIBACA PENGURUS · ANONIM BILA PERLU ·</span>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span>Tharra — Preferensi Tampilan (mockup)</span>
+      <span>Berdasarkan gaya halaman dashboard login</span>
+    </footer>
+  </div>
+
+</body>
+</html>
