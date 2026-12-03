@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2ECDE">
+<title>KATAKAN. — Opsi Halaman Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2ECDE; --desk:#E6D7B8; --sheet:#FCF8ED; --ink:#221D15; --soft:#5C5042; --faint:#7A6B54;
+  --red:#C03B21; --red-deep:#8E2A16; --green:#3C6B33; --line:rgba(34,29,21,.2);
+  --display:'Fraunces',Georgia,serif; --serif:'Spectral',Georgia,serif; --mono:'IBM Plex Mono',monospace; --hand:'Caveat',cursive;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--paper);color:var(--ink);font-family:var(--serif);background-image:var(--grain),radial-gradient(ellipse at 70% -10%,#fff8e6,transparent 55%);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+::selection{background:var(--red);color:var(--paper)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:22px clamp(16px,4vw,40px) 0}
+.brand{font:800 1.35rem/1 var(--display);letter-spacing:-.03em;text-decoration:none}
+.brand span{color:var(--red)}
+.brand small{display:block;font:500 6.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.top-links{display:flex;gap:12px;font:500 6.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.top-links a{text-decoration:underline;text-underline-offset:3px}
+.top-links a:hover{color:var(--red)}
+main{max-width:1180px;margin:0 auto;padding:clamp(22px,4vw,42px) clamp(16px,4vw,40px) 70px}
+.intro{max-width:760px}
+.kicker{font:500 7.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+h1{font:800 clamp(2rem,5vw,3.2rem)/.98 var(--display);letter-spacing:-.035em;margin-top:6px}
+h1 span{color:var(--red)}
+.intro p{font:italic .95rem/1.65 var(--serif);color:var(--soft);max-width:60ch;margin-top:9px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,24px);margin-top:26px;align-items:start}
+.option{display:flex;flex-direction:column;min-width:0}
+.option-head{display:flex;align-items:baseline;gap:7px;margin-bottom:8px}
+.option-head .num{font:700 7px var(--mono);letter-spacing:.06em;color:var(--red)}
+.option-head h2{font:800 1.1rem/1 var(--display);letter-spacing:-.02em}
+.option-head p{font:italic .7rem/1.4 var(--serif);color:var(--soft);margin-top:3px}
+.frame{position:relative;min-height:560px;background:var(--desk);background-image:var(--grain),repeating-linear-gradient(180deg,rgba(34,29,21,0) 0 30px,rgba(34,29,21,.035) 30px 31px);border:1px solid rgba(34,29,21,.28);padding:18px 16px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(255,248,230,.35),transparent 60%)}
+.frame>*{position:relative;z-index:1}
+.option-note{margin-top:9px;font:.72rem/1.5 var(--serif);color:var(--soft);border-top:1px solid var(--line);padding-top:7px}
+.option-note b{font:600 .72rem var(--display);color:var(--ink)}
+.use{margin-top:9px;align-self:flex-start;font:600 .75rem var(--display);border-bottom:1px solid var(--ink);padding:2px 0}
+.use:hover{color:var(--red);border-color:var(--red)}
+
+/* ---------- 01 kartu petugas ---------- */
+.badge-scene{position:relative;width:100%;max-width:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:32px;gap:9px}
+.lanyard{position:absolute;top:-44px;left:50%;width:42px;height:78px;margin-left:-21px;border:2px solid rgba(34,29,21,.35);border-bottom:0;border-radius:22px 22px 0 0;z-index:0}
+.lanyard::after{content:"";position:absolute;left:50%;top:37px;width:16px;height:24px;margin-left:-8px;border:1px solid rgba(34,29,21,.4);background:#C9A35F;border-radius:2px}
+.badge{position:relative;width:100%;max-width:300px;background:#FCF8ED;border:1px solid rgba(34,29,21,.32);box-shadow:0 22px 38px -26px rgba(24,20,16,.8);transform:rotate(-1deg)}
+.badge-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--red);color:var(--sheet);padding:8px 12px;font:700 6px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.badge-top span:last-child{opacity:.7;letter-spacing:.08em}
+.badge-body{display:flex;gap:11px;padding:14px 12px 10px;align-items:center}
+.badge-photo{width:66px;height:80px;flex:none;background:linear-gradient(145deg,#D7E4EF,#A9C2D6);border:3px solid #FCF8ED;box-shadow:0 2px 5px rgba(24,20,16,.28);display:grid;place-items:center;font:700 1.8rem var(--hand);color:rgba(34,29,21,.6);transform:rotate(-2deg)}
+.badge-name b{display:block;font:800 1.1rem/1.05 var(--display);letter-spacing:-.02em}
+.badge-name span{display:block;font:500 6px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+.badge-active{display:inline-block;margin-top:6px;font:700 5.2px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green);border:1px solid rgba(60,107,51,.4);padding:2px 5px;transform:rotate(-2deg)}
+.badge-code{display:flex;gap:2px;align-items:flex-end;height:22px;padding:0 12px 8px}
+.badge-code i{display:block;width:2px;background:rgba(34,29,21,.65);height:var(--h,14px)}
+.badge-code i:nth-child(3n){width:4px;height:18px}
+.badge-code i:nth-child(4n){height:10px}
+.badge-form{border-top:1px dashed rgba(34,29,21,.24);padding:10px 12px 13px;display:grid;gap:6px}
+.badge-form label{font:600 5.3px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(34,29,21,.48)}
+.badge-form input{border:0;border-bottom:1.5px solid rgba(34,29,21,.3);background:transparent;padding:5px 1px;outline:none;font:400 .67rem var(--mono);color:var(--ink)}
+.badge-form input:focus{border-color:var(--red)}
+.badge-form .go{margin-top:4px;background:var(--red);color:var(--sheet);padding:8px;font:700 .76rem var(--display);border-bottom:2px solid var(--red-deep)}
+.badge-form .google{border:1px dashed rgba(34,29,21,.3);padding:6px;font:600 .68rem var(--display);display:flex;align-items:center;justify-content:center;gap:5px}
+.badge-scene .pin-note{position:relative;right:auto;bottom:auto;align-self:flex-end;background:#FFF3B0;padding:7px 8px;font:600 .72rem/1.1 var(--hand);transform:rotate(3deg);box-shadow:0 6px 10px -8px rgba(24,20,16,.6);max-width:130px}
+
+/* ---------- 02 surat tugas ---------- */
+.letter-wrap{position:relative;width:100%;max-width:330px;background:#FCF8ED;border:1px solid rgba(34,29,21,.3);box-shadow:0 22px 38px -28px rgba(24,20,16,.8);padding:17px 16px 15px;transform:rotate(.4deg)}
+.letter-wrap::before{content:"";position:absolute;top:-7px;left:50%;width:60px;height:13px;margin-left:-30px;background:rgba(240,226,170,.9);transform:rotate(-2deg)}
+.letter-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.letter-head b{font:800 .82rem var(--display);letter-spacing:.04em}
+.letter-head span{font:500 5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.letter-no{font:500 5.5px var(--mono);letter-spacing:.06em;color:var(--faint);margin-top:5px}
+.letter-wrap h3{font:800 1.35rem/.98 var(--display);letter-spacing:-.025em;margin-top:10px}
+.letter-wrap h3 span{color:var(--red)}
+.letter-copy{font:.68rem/1.55 var(--serif);color:var(--soft);margin-top:6px}
+.letter-field{margin-top:8px}
+.letter-field label{display:block;font:600 5.2px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(34,29,21,.46);margin-bottom:2px}
+.letter-field input{width:100%;border:0;border-bottom:1px dotted rgba(34,29,21,.45);background:transparent;padding:3px 1px;outline:none;font:600 .78rem var(--hand);color:var(--ink)}
+.letter-field input:focus{border-color:var(--red)}
+.letter-sign{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:11px}
+.letter-sign .ttd{font:italic .62rem var(--serif);color:var(--soft)}
+.letter-sign .ttd b{display:block;font:700 .68rem var(--display);color:var(--ink);border-top:1px solid var(--line);padding-top:3px;margin-top:12px}
+.letter-stamp{position:absolute;right:13px;bottom:48px;border:2px solid var(--red);color:var(--red);font:800 .58rem var(--display);letter-spacing:.1em;padding:4px 6px;transform:rotate(-10deg);opacity:.8}
+.letter-form .go{margin-top:11px;width:100%;background:var(--red);color:var(--sheet);padding:8px;font:700 .75rem var(--display);border-bottom:2px solid var(--red-deep)}
+.letter-form .google{margin-top:5px;width:100%;border:1px dashed rgba(34,29,21,.3);padding:6px;font:600 .66rem var(--display);display:flex;align-items:center;justify-content:center;gap:5px}
+.letter-form .note{font:italic .58rem/1.4 var(--serif);color:var(--faint);margin-top:6px;text-align:center}
+
+/* ---------- 03 papan absensi ---------- */
+.board-scene{position:relative;width:100%;max-width:330px}
+.clipboard{position:relative;background:#6E4B2F;padding:12px 11px 13px;box-shadow:0 22px 38px -28px rgba(24,16,10,.85);transform:rotate(-.5deg)}
+.clipboard::before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,232,190,.12)}
+.clipboard .clip{position:absolute;top:-13px;left:50%;width:58px;height:22px;margin-left:-29px;background:linear-gradient(180deg,#C9A35F,#7B5A2D);border:1px solid #4F3A1A;border-radius:3px;box-shadow:0 2px 0 rgba(24,16,10,.35);z-index:2}
+.clipboard .clip::after{content:"";position:absolute;left:50%;top:6px;width:24px;height:7px;margin-left:-12px;border:1px solid rgba(24,16,10,.45);border-radius:2px;background:rgba(24,16,10,.15)}
+.attendance{background:#FCF8ED;padding:14px 12px 13px;background-image:repeating-linear-gradient(180deg,transparent 0 28px,rgba(34,29,21,.06) 28px 29px)}
+.att-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1.5px solid var(--ink);padding-bottom:5px}
+.att-head b{font:800 .86rem var(--display)}
+.att-head span{font:500 5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.att-sub{font:italic .6rem/1.4 var(--serif);color:var(--faint);margin-top:4px}
+.att-row{display:grid;grid-template-columns:1fr 42px 30px;gap:6px;align-items:center;padding:6px 0 5px;border-bottom:1px dotted rgba(34,29,21,.22);font:500 6px var(--mono);letter-spacing:.04em;color:var(--soft)}
+.att-row.head{font-weight:700;text-transform:uppercase;color:var(--faint);border-bottom:1px solid rgba(34,29,21,.25)}
+.att-row .nm b{display:block;font:700 .68rem var(--display);color:var(--ink)}
+.att-row .nm span{display:block;font:500 5px var(--mono);color:var(--faint);margin-top:1px}
+.att-row .time{text-align:right;font-size:5.6px}
+.att-row .check{text-align:center;color:var(--green);font-size:10px}
+.att-form{border-top:1.5px solid rgba(34,29,21,.35);margin-top:10px;padding-top:8px;display:grid;gap:5px}
+.att-form .line{display:grid;grid-template-columns:1fr 74px;gap:6px;align-items:end}
+.att-form label{display:block;font:600 5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(34,29,21,.45)}
+.att-form input{border:0;border-bottom:1px solid rgba(34,29,21,.35);background:transparent;padding:4px 1px;outline:none;font:400 .62rem var(--mono);width:100%}
+.att-form input:focus{border-color:var(--red)}
+.att-form .go{margin-top:4px;background:var(--red);color:var(--sheet);padding:7px;font:700 .7rem var(--display);border-bottom:2px solid var(--red-deep)}
+.att-form .note{font:italic .56rem/1.4 var(--serif);color:var(--faint);text-align:center;margin-top:2px}
+.pen{position:absolute;right:-12px;bottom:-8px;width:9px;height:120px;background:linear-gradient(180deg,#2A2119,#4A3825);transform:rotate(18deg);box-shadow:0 4px 8px rgba(24,16,10,.3);border-radius:2px}
+.pen::before{content:"";position:absolute;top:-7px;left:1px;width:7px;height:10px;background:#C9A35F;clip-path:polygon(50% 0,100% 100%,0 100%)}
+
+.note-strip{max-width:1180px;margin:28px auto 0;border-top:1px solid var(--line);padding-top:10px;font:500 6.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer{max-width:1180px;margin:24px auto 0;padding:0 clamp(16px,4vw,40px) 50px;font:500 6.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{text-decoration:underline;text-underline-offset:3px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);font:500 9px var(--mono);letter-spacing:.06em;padding:9px 12px;border-radius:3px;opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 8px 20px rgba(0,0,0,.24)}
+
+@media(max-width:980px){
+  .options{grid-template-columns:1fr 1fr}
+  .option:last-child{grid-column:1/-1;max-width:520px;margin:0 auto;width:100%}
+}
+@media(max-width:680px){
+  .options{grid-template-columns:1fr}
+  .option:last-child{grid-column:auto;max-width:none}
+  .frame{min-height:0;padding:18px 14px 20px}
+  .top{padding-top:16px}
+  .top-links{font-size:5.8px;gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="../katakan-ruang-surat/">KATAKAN<span>.</span><small>opsi halaman login</small></a>
+  <div class="top-links"><a href="../katakan-ruang-surat/">ruang surat</a><a href="../katakan-halaman/">versi lama</a><a href="https://tharra.vercel.app/katakan" target="_blank" rel="noopener">live ↗</a></div>
+</div>
+<main>
+  <section class="intro">
+    <p class="kicker">Eksperimen halaman login · 3 pendekatan</p>
+    <h1>Tiga cara masuk.<br>Nggak ada pintu<span>.</span></h1>
+    <p>Gw salah baca “pintu masuk” sebagai pintu literal. Ini tiga pendekatan lain buat halaman login yang tetap satu bahasa dengan Ruang Surat, tanpa card admin dan tanpa ilustrasi pintu.</p>
+  </section>
+
+  <div class="options">
+    <!-- 01 KARTU PETUGAS -->
+    <article class="option">
+      <div class="option-head"><span class="num">01</span><div><h2>Kartu Petugas</h2><p>Login seperti mengaktifkan kartu akses.</p></div></div>
+      <div class="frame">
+        <div class="badge-scene">
+          <div class="lanyard" aria-hidden="true"></div>
+          <div class="badge">
+            <div class="badge-top"><span>Kartu Petugas</span><span>OSIS · 231</span></div>
+            <div class="badge-body"><div class="badge-photo">N</div><div class="badge-name"><b>Nadia Putri</b><span>Humas OSIS · XI IPS 2</span><span class="badge-active">Aktif</span></div></div>
+            <div class="badge-code" aria-hidden="true"><i style="--h:12px"></i><i style="--h:18px"></i><i style="--h:9px"></i><i style="--h:15px"></i><i style="--h:20px"></i><i style="--h:8px"></i><i style="--h:14px"></i><i style="--h:18px"></i><i style="--h:11px"></i><i style="--h:16px"></i><i style="--h:9px"></i><i style="--h:19px"></i></div>
+            <div class="badge-form">
+              <label for="bEmail">Email</label><input id="bEmail" value="humas@sekolah.sch.id">
+              <label for="bPass">Sandi</label><input id="bPass" type="password" value="password">
+              <button class="go" data-toast="Preview statis: kartu tidak diaktifkan.">Aktifkan kartu →</button>
+              <button class="google" data-toast="Preview statis: login Google tidak dijalankan."><b>G</b> Masuk dengan Google</button>
+            </div>
+          </div>
+          <div class="pin-note">kartu bisa dicabut admin</div>
+        </div>
+      </div>
+      <p class="option-note"><b>Kenapa beda:</b> objeknya kartu identitas, bukan form. Login terasa seperti mengaktifkan akses petugas, bukan mengisi admin panel.</p>
+      <button class="use" data-toast="Oke, arah Kartu Petugas dicatat.">pakai pendekatan ini →</button>
+    </article>
+
+    <!-- 02 SURAT TUGAS -->
+    <article class="option">
+      <div class="option-head"><span class="num">02</span><div><h2>Surat Tugas</h2><p>Login seperti menandatangani surat izin masuk.</p></div></div>
+      <div class="frame">
+        <div class="letter-wrap">
+          <div class="letter-head"><b>OSIS HUMAS</b><span>Ruang Surat · 231</span></div>
+          <p class="letter-no">No. 231/OSIS/XII/2026</p>
+          <h3>Surat Tugas<br>Masuk<span>.</span></h3>
+          <p class="letter-copy">Yang bertanda tangan di bawah ini bertugas membuka ruang surat hari ini. Isi identitas petugas untuk melanjutkan.</p>
+          <div class="letter-field"><label for="sEmail">Email petugas</label><input id="sEmail" value="humas@sekolah.sch.id"></div>
+          <div class="letter-field"><label for="sPass">Kata sandi</label><input id="sPass" type="password" value="password"></div>
+          <div class="letter-form"><button class="go" data-toast="Preview statis: surat tidak ditandatangani.">Tandatangani & masuk →</button><button class="google" data-toast="Preview statis: login Google tidak dijalankan."><b>G</b> Masuk dengan Google</button><p class="note">hanya petugas yang disetujui admin</p></div>
+          <div class="letter-sign"><div class="ttd">Hormat kami,<b>Humas OSIS</b></div><div class="ttd">Mengetahui,<b>Pembina</b></div></div>
+          <div class="letter-stamp">SAH</div>
+        </div>
+      </div>
+      <p class="option-note"><b>Kenapa beda:</b> form jadi isi surat resmi. Ada nomor surat, tanda tangan, dan cap, tapi tetap jelas field mana yang harus diisi.</p>
+      <button class="use" data-toast="Oke, arah Surat Tugas dicatat.">pakai pendekatan ini →</button>
+    </article>
+
+    <!-- 03 PAPAN ABSENSI -->
+    <article class="option">
+      <div class="option-head"><span class="num">03</span><div><h2>Papan Absensi</h2><p>Login seperti absen masuk petugas.</p></div></div>
+      <div class="frame">
+        <div class="board-scene">
+          <div class="clipboard">
+            <div class="clip" aria-hidden="true"></div>
+            <div class="attendance">
+              <div class="att-head"><b>Absensi Petugas</b><span>03 Des 2026</span></div>
+              <p class="att-sub">Ruang surat · OSIS Humas</p>
+              <div class="att-row head"><span>Nama</span><span class="time">Jam</span><span class="check">✓</span></div>
+              <div class="att-row"><div class="nm"><b>Nadia Putri</b><span>Humas · admin</span></div><span class="time">07.58</span><span class="check">✓</span></div>
+              <div class="att-row"><div class="nm"><b>Bagas W.</b><span>Humas · member</span></div><span class="time">08.04</span><span class="check">✓</span></div>
+              <div class="att-form">
+                <div class="line"><div><label for="aEmail">Email</label><input id="aEmail" value="humas@sekolah.sch.id"></div></div>
+                <div class="line"><div><label for="aPass">Sandi</label><input id="aPass" type="password" value="password"></div></div>
+                <button class="go" data-toast="Preview statis: absensi tidak disimpan.">Absen & masuk →</button>
+                <p class="note">hanya anggota yang disetujui admin</p>
+              </div>
+            </div>
+            <div class="pen" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <p class="option-note"><b>Kenapa beda:</b> login jadi satu baris di papan absensi. Ada nama, jam, dan tanda centang, bukan form abstrak.</p>
+      <button class="use" data-toast="Oke, arah Papan Absensi dicatat.">pakai pendekatan ini →</button>
+    </article>
+  </div>
+
+  <div class="note-strip"><span>Semua data contoh · login tidak menyentuh database</span><span>pilih satu, nanti gw rapihin jadi halaman utuh</span></div>
+</main>
+<footer><span>KATAKAN. · opsi login · bukan produksi</span><span><a href="../katakan-ruang-surat/">kembali ke Ruang Surat</a></span></footer>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  const t=document.getElementById('toast'); let timer;
+  document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',()=>{
+    t.textContent=b.dataset.toast; t.style.opacity='1'; t.style.transform='translate(-50%,0)'; clearTimeout(timer);
+    timer=setTimeout(()=>{t.style.opacity='0'; t.style.transform='translate(-50%,12px)'},2400);
+  }));
+})();
+</script>
+</body>
+</html>
