@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9DDC4">
+<title>AKSARA. — Preview semua halaman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=IBM+Plex+Mono:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2ECDE; --board:#E9DDC4; --cream:#FDFBF4; --ink:#221D15; --red:#C03B21;
+  --muted:rgba(34,29,21,.58); --line:rgba(34,29,21,.18); --line-soft:rgba(34,29,21,.1);
+  --yellow:#FFF3B0; --mint:#DCE8D2; --blue:#D7E4EF; --pink:#F3D9D2; --green:#3C6B33;
+  --display:'Fraunces',Georgia,serif; --serif:'Spectral',Georgia,serif;
+  --mono:'IBM Plex Mono',monospace; --hand:'Caveat',cursive;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;color:var(--ink);background:var(--board);
+  background-image:var(--grain),radial-gradient(ellipse at 78% -8%,#fff8e6 0%,transparent 55%);
+  font-family:var(--serif);-webkit-font-smoothing:antialiased;
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+::selection{background:var(--red);color:var(--paper)}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.side{
+  position:sticky;top:0;height:100vh;overflow:auto;padding:22px 16px 26px;
+  border-right:1px solid var(--line);background:rgba(242,236,222,.78);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);z-index:30;
+}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;padding:2px 6px 0}
+.brand b{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.03em;line-height:1}
+.brand b span{color:var(--red)}
+.brand small{font:500 7.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.side-sub{margin:12px 6px 18px;font:italic 0.82rem/1.5 var(--serif);color:var(--muted);max-width:28ch}
+.side-sub b{font-style:normal;font-weight:600;color:var(--ink)}
+.side-label{font:500 7.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:0 6px;margin-bottom:7px}
+.page-list{list-style:none;display:grid;gap:3px}
+.page-link{
+  width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:7px;
+  text-align:left;padding:8px 8px;border-radius:8px;color:var(--ink);transition:background .18s,color .18s;
+}
+.page-link:hover{background:rgba(34,29,21,.06)}
+.page-link.active{background:var(--ink);color:var(--paper)}
+.page-link .num{font:500 8px var(--mono);letter-spacing:.06em;opacity:.45}
+.page-link .name{font:600 .82rem/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page-link .tag{font:500 6.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:3px 5px;border-radius:99px;border:1px solid currentColor;opacity:.55;white-space:nowrap}
+.page-link.active .tag{opacity:.7}
+.side-foot{margin:20px 6px 0;padding-top:12px;border-top:1px solid var(--line);font:400 7.5px/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.side-foot a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- stage ---------- */
+.stage{padding:24px clamp(16px,3.6vw,46px) 70px;min-width:0}
+.toolbar{max-width:1040px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.toolbar .kicker{font:500 7.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.toolbar h1{font:800 clamp(1.35rem,2.8vw,2rem)/1 var(--display);letter-spacing:-.025em;margin-top:4px}
+.toolbar h1 span{color:var(--red)}
+.toolbar .route{font:400 8px var(--mono);letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.toolbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;font:500 7.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:5px 9px;background:rgba(253,251,244,.55)}
+.pill.live{border-color:rgba(60,107,51,.4);color:var(--green)}
+.pill.live i{width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block}
+.viewport{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(20px,4vw,46px);align-items:start}
+.device{
+  width:100%;max-width:430px;background:var(--paper);border:1px solid rgba(34,29,21,.26);
+  box-shadow:0 26px 50px -30px rgba(24,20,16,.75),0 2px 0 rgba(255,255,255,.55) inset;
+  position:relative;overflow:hidden;
+}
+.device::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.28;z-index:40}
+.screen{display:none}
+.screen.active{display:block;animation:turn .32s ease both}
+@keyframes turn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* ---------- notes panel ---------- */
+.notes{position:sticky;top:24px;padding-top:2px}
+.notes .route-badge{display:inline-block;font:500 8px var(--mono);letter-spacing:.08em;background:var(--ink);color:var(--paper);padding:5px 8px;border-radius:3px}
+.notes h2{font:800 1.5rem/1.05 var(--display);letter-spacing:-.02em;margin-top:12px}
+.notes .desc{font:italic .9rem/1.65 var(--serif);color:var(--muted);margin-top:7px;max-width:34ch}
+.notes .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.notes .meta span{font:500 7px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:4px 7px;border-radius:99px;color:var(--muted)}
+.notes ul{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
+.notes li{padding:8px 0;border-bottom:1px solid var(--line-soft);font:.83rem/1.5 var(--serif);display:grid;grid-template-columns:14px 1fr;gap:6px}
+.notes li b{font-family:var(--mono);font-size:7.5px;letter-spacing:.06em;color:var(--red);padding-top:3px}
+.notes .live-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font:600 .8rem var(--display);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.notes .live-link:hover{color:var(--red);border-color:var(--red)}
+.notes .disclaimer{margin-top:14px;font:400 7px/1.7 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);max-width:30ch}
+
+/* ---------- Aksara nav inside device ---------- */
+.aks-nav{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 12px;
+  background:rgba(242,236,222,.96);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  border-bottom:1px solid rgba(34,29,21,.24);position:sticky;top:0;z-index:20;
+}
+.aks-left{display:flex;align-items:center;gap:7px;flex:none}
+.aks-back{font:500 9px var(--mono);text-decoration:none;color:#5C5042;padding:2px}
+.aks-logo{font:800 1.05rem/1 var(--display);letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.aks-logo span{color:var(--red)}
+.aks-nav nav{display:flex;align-items:center;justify-content:flex-end;gap:1px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.aks-nav nav::-webkit-scrollbar{display:none}
+.aks-nav nav a,.aks-nav nav button{
+  font:500 7.2px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  padding:6px 6px;border-radius:99px;white-space:nowrap;color:var(--ink);
+}
+.aks-nav nav a.on{background:var(--ink);color:var(--paper)}
+.aks-nav nav .login{background:var(--red);color:var(--paper);padding:6px 9px}
+.aks-nav nav .out{border:1px solid rgba(34,29,21,.25);padding:5px 7px}
+
+/* ---------- common page bits ---------- */
+.page{padding:20px 18px 30px;min-height:620px}
+.kicker{font:500 7.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.page h1.title{font:800 clamp(1.9rem,8vw,2.35rem)/.98 var(--display);letter-spacing:-.025em;margin-top:4px}
+.page h1.title span{color:var(--red)}
+.page .sub{font:italic .9rem/1.55 var(--serif);color:var(--muted);margin-top:5px}
+.page-foot{display:flex;justify-content:space-between;margin-top:18px;font:500 7px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(34,29,21,.45)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:var(--cream);font:700 .9rem var(--display);padding:12px 14px;border-radius:3px;box-shadow:0 3px 0 #8E2A16;text-decoration:none}
+.btn:active{transform:translateY(1px);box-shadow:0 2px 0 #8E2A16}
+.btn.dark{background:var(--ink);box-shadow:0 3px 0 rgba(34,29,21,.25);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(34,29,21,.25);box-shadow:none}
+.btn.wide{width:100%}
+.tape{position:absolute;top:-8px;left:50%;width:58px;height:13px;margin-left:-29px;background:rgba(240,226,170,.95);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(24,20,16,.2)}
+.pin{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E3664A,#9E2A15);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+
+/* ---------- 01 beranda ---------- */
+.home{position:relative;min-height:690px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.scatter{position:absolute;inset:0;pointer-events:none}
+.scatter .sticky{position:absolute;width:112px;padding:11px 9px 9px;border-radius:1px;box-shadow:0 12px 20px -10px rgba(24,20,16,.5);font:600 14px/1.08 var(--hand)}
+.scatter .sticky::before{content:"";position:absolute;top:-5px;left:50%;width:28px;height:8px;margin-left:-14px;background:rgba(240,226,170,.92);transform:rotate(-2deg)}
+.scatter .sticky small{display:block;font:500 5.5px var(--mono);letter-spacing:.08em;margin-top:5px;opacity:.5}
+.home-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(242,236,222,.42) 0%,rgba(242,236,222,.55) 30%,rgba(242,236,222,.88) 62%,var(--paper) 92%)}
+.home-content{position:relative;z-index:2}
+.home .kicker{font-size:7.5px}
+.home h1{font:800 clamp(3.2rem,17vw,5rem)/.92 var(--display);letter-spacing:-.04em;margin-top:6px}
+.home h1 span{color:var(--red)}
+.home .tagline{font:italic .95rem/1.55 var(--serif);color:rgba(34,29,21,.7);max-width:31ch;margin-top:5px}
+.rules{display:grid;gap:5px;margin-top:14px}
+.rules div{display:grid;grid-template-columns:18px 1fr;gap:5px;font:.83rem/1.4 var(--serif)}
+.rules b{font:700 .8rem var(--display)}
+.home-cta{display:grid;gap:7px;margin-top:15px}
+.home-cta a{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:9px;text-decoration:none;border:1px solid transparent}
+.home-cta .primary{background:var(--ink);color:var(--paper)}
+.home-cta .secondary{background:rgba(253,251,244,.92);border-color:rgba(34,29,21,.22)}
+.home-cta b{display:block;font:800 1rem var(--display)}
+.home-cta small{display:block;font:.75rem/1.35 var(--serif);opacity:.6}
+.home-cta .count{margin-left:auto;font:500 6.5px var(--mono);letter-spacing:.06em;opacity:.6;text-align:right;flex:none}
+
+/* ---------- 02 masuk ---------- */
+.board-bg{background:var(--board);background-image:repeating-linear-gradient(180deg,rgba(34,29,21,0) 0 25px,rgba(34,29,21,.055) 25px 26px);min-height:690px;padding:20px 18px 30px;position:relative}
+.board-top{display:flex;justify-content:space-between;gap:8px;font:500 7px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(34,29,21,.55)}
+.board-top .red{color:var(--red)}
+.login-stage{position:relative;margin-top:58px;max-width:390px;margin-left:auto;margin-right:auto}
+.mini-note{position:absolute;padding:10px 9px 9px;box-shadow:0 10px 16px -12px rgba(0,0,0,.65);font:600 12px/1.05 var(--hand)}
+.mini-note.a{right:-2px;top:-38px;width:98px;background:var(--yellow);transform:rotate(4deg)}
+.mini-note.b{left:-4px;top:-12px;width:86px;background:var(--mint);transform:rotate(-5deg)}
+.login-card{position:relative;background:var(--cream);padding:18px 16px 15px;transform:rotate(-1.1deg);box-shadow:0 22px 34px -24px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.7) inset}
+.login-card .row-top{display:flex;gap:12px;align-items:flex-start}
+.photo-box{width:56px;height:68px;flex:none;border:1.5px dashed rgba(34,29,21,.35);border-radius:2px;display:grid;place-items:center;background:rgba(34,29,21,.03);font:500 6px var(--mono);letter-spacing:.12em;color:rgba(34,29,21,.4)}
+.login-card .card-kicker{font:500 7px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.login-card h2{font:800 1.55rem/.98 var(--display);letter-spacing:-.03em;margin-top:3px}
+.login-card h2 span{color:var(--red)}
+.login-card .lead{font:italic .82rem/1.55 var(--serif);color:rgba(34,29,21,.68);margin-top:9px}
+.form-lines{display:grid;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(34,29,21,.14);font:500 7px var(--mono);letter-spacing:.08em;color:rgba(34,29,21,.5)}
+.form-lines div{display:flex;align-items:baseline;gap:7px}
+.form-lines span:first-child{width:42px;text-transform:uppercase}
+.form-lines .line{flex:1;border-bottom:1px dotted rgba(34,29,21,.4);height:9px}
+.form-lines .hint{font-size:6px;opacity:.7}
+.login-card .btn{margin-top:16px}
+.login-note{text-align:center;font:italic .7rem/1.4 var(--serif);color:rgba(34,29,21,.45);margin-top:8px}
+.login-alt{text-align:center;font:600 1.05rem var(--hand);color:rgba(34,29,21,.72);margin-top:22px}
+.login-alt a{color:var(--red);text-decoration:underline;text-decoration-style:wavy;text-decoration-color:rgba(192,59,33,.4);text-underline-offset:4px}
+
+/* ---------- 03 kenalan ---------- */
+.kenalan-card{background:var(--cream);padding:20px 17px 16px;box-shadow:0 18px 30px -24px rgba(0,0,0,.7);position:relative;margin-top:22px}
+.kenalan-card .who{display:flex;gap:12px;align-items:center}
+.avatar{width:54px;height:62px;border-radius:2px;background:linear-gradient(135deg,var(--blue),#B9CFE2);border:2px solid var(--cream);box-shadow:0 2px 4px rgba(24,20,16,.25);display:grid;place-items:center;font:700 1.4rem var(--hand);transform:rotate(-2deg);flex:none}
+.kenalan-card h2{font:800 1.5rem/.98 var(--display);letter-spacing:-.025em}
+.kenalan-card h2 span{color:var(--red)}
+.field{margin-top:15px}
+.field label{display:block;font:500 7px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(34,29,21,.5);margin-bottom:4px}
+.field input,.field textarea{width:100%;background:transparent;border:0;border-bottom:1.5px solid rgba(34,29,21,.28);padding:5px 1px;outline:none;font:700 1.25rem var(--hand);color:#2b241c;border-radius:0}
+.field input::placeholder{color:rgba(34,29,21,.32)}
+.field small{display:block;font:italic .7rem/1.4 var(--serif);color:rgba(34,29,21,.45);margin-top:4px}
+.email-box{margin-top:16px;padding-top:11px;border-top:1px solid rgba(34,29,21,.14);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.email-box span{display:block;font:500 6.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(34,29,21,.42)}
+.email-box b{display:block;font:400 .72rem var(--serif);color:rgba(34,29,21,.7);margin-top:2px}
+.email-box button{font:500 6.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);border:0;background:none}
+
+/* ---------- 04 mading ---------- */
+.mading-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mading-head h1{font:800 2rem/.95 var(--display);letter-spacing:-.03em;margin-top:3px}
+.mading-head h1 span{color:var(--red)}
+.mading-head .count{font:500 7px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;padding-top:4px}
+.seg{display:flex;gap:2px;background:rgba(34,29,21,.06);padding:2px;border-radius:99px;margin-top:12px;width:max-content}
+.seg button{font:500 7px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:99px;color:var(--muted)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.chips{display:flex;gap:5px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:500 7px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border:1px solid rgba(34,29,21,.2);border-radius:99px;background:rgba(253,251,244,.55);color:var(--muted)}
+.chip.on{background:var(--red);border-color:var(--red);color:var(--cream)}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;padding:2px 1px 44px}
+.item{position:relative;box-shadow:0 9px 15px -9px rgba(24,20,16,.55);min-width:0}
+.item .cap{font:500 5.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.5;margin-top:6px}
+.item.note{background:var(--yellow);padding:13px 10px 9px;font:600 15px/1.08 var(--hand);min-height:96px}
+.item.note::before{content:"";position:absolute;top:-5px;left:50%;width:30px;height:9px;margin-left:-15px;background:rgba(240,226,170,.95);transform:rotate(-3deg)}
+.item.note.mint{background:var(--mint)}
+.item.note.pink{background:var(--pink)}
+.item.note.blue{background:var(--blue)}
+.item.polaroid{background:var(--cream);padding:7px 7px 9px;transform:rotate(1.4deg)}
+.item.polaroid .photo{height:88px;background:linear-gradient(145deg,#BFD5C6,#7FA58E 55%,#4F7560);position:relative;overflow:hidden}
+.item.polaroid .photo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,rgba(255,255,255,.55),transparent 32%),linear-gradient(180deg,transparent 55%,rgba(24,20,16,.25))}
+.item.polaroid .cap{font:600 12px var(--hand);text-transform:none;letter-spacing:0;opacity:.8;margin-top:5px}
+.item.tiket{background:#F7E8C8;padding:11px 9px;border:1px dashed rgba(34,29,21,.35);font:600 12px/1.15 var(--hand)}
+.item.tiket::before,.item.tiket::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--paper);border:1px solid rgba(34,29,21,.18)}
+.item.tiket::before{left:-5px}.item.tiket::after{right:-5px}
+.item.klip{background:var(--cream);padding:10px 9px;font:.58rem/1.45 var(--serif);border-top:3px solid var(--ink)}
+.item.klip b{display:block;font:800 .7rem/1.1 var(--display);margin-bottom:3px}
+.item.badge{background:transparent;display:grid;place-items:center;min-height:96px}
+.item.badge .disc{width:76px;height:76px;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;text-align:center;font:700 8px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 3px 0 #8E2A16;transform:rotate(-7deg);border:2px dashed rgba(253,251,244,.5);padding:8px}
+.item.umbul{min-height:96px;display:flex;flex-direction:column;justify-content:flex-end}
+.item.umbul .flag{height:62px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);display:grid;place-items:center;color:var(--cream);font:700 7px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 10px 14px;text-align:center}
+.item.umbul .pole{width:2px;height:20px;background:var(--ink);margin-left:10px}
+.item.struk{background:#FBF7EA;padding:10px 8px;border:1px dashed rgba(34,29,21,.3);font:400 5.8px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.item.struk b{display:block;font-size:7px;letter-spacing:.12em;margin-bottom:4px}
+.item.struk .tot{border-top:1px dashed rgba(34,29,21,.3);margin-top:5px;padding-top:4px;display:flex;justify-content:space-between;font-weight:700}
+.item.lampion{min-height:96px;display:grid;place-items:center;background:transparent}
+.item.lampion .lantern{width:58px;height:68px;border-radius:46% 46% 38% 38%;background:radial-gradient(circle at 38% 30%,#F27A5E,#C03B21 70%);box-shadow:0 0 24px rgba(192,59,33,.45),0 8px 14px -8px rgba(0,0,0,.5);display:grid;place-items:center;color:#FFE9C9;font:700 7px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:6px;transform:rotate(2deg)}
+.item.lampion .lantern::before{content:"";position:absolute;top:-6px;width:18px;height:3px;background:var(--ink);border-radius:2px}
+.fab{position:absolute;right:16px;bottom:18px;z-index:10;width:46px;height:46px;border-radius:50%;background:var(--red);color:var(--cream);font:300 1.5rem/1 var(--display);box-shadow:0 5px 12px rgba(24,20,16,.35),0 3px 0 #8E2A16;display:grid;place-items:center}
+.private-empty{margin:18px 0 50px;border:1px dashed rgba(34,29,21,.28);background:rgba(253,251,244,.5);padding:24px 18px;text-align:center}
+.private-empty .lock{font-size:1.5rem;color:var(--red)}
+.private-empty h3{font:800 1.2rem var(--display);margin-top:6px}
+.private-empty p{font:italic .8rem/1.5 var(--serif);color:var(--muted);margin-top:4px}
+
+/* ---------- 05 kirim surat ---------- */
+.letter-page{background:linear-gradient(180deg,#EFE6CF,#E4D7B9);min-height:690px;padding:18px 16px 28px;position:relative;overflow:hidden}
+.letter-page .bgword{position:absolute;right:-24px;top:24px;font:800 5.5rem/1 var(--display);color:rgba(34,29,21,.045);transform:rotate(-90deg);transform-origin:right top;pointer-events:none;letter-spacing:-.04em}
+.letter-head h1{font:800 2rem/.98 var(--display);letter-spacing:-.03em;margin-top:3px}
+.letter-head .sub{font:italic .82rem var(--serif);color:var(--muted);margin-top:4px}
+.letter-paper{margin-top:14px;background:#F3E8CD;position:relative;padding:14px 14px 12px;box-shadow:0 16px 28px -22px rgba(24,20,16,.8);background-image:repeating-linear-gradient(to bottom,transparent 0 25px,rgba(120,95,50,.16) 25px 26px);clip-path:polygon(0 1%,4% 0,12% 1%,22% 0,35% 1%,48% 0,62% 1%,76% 0,88% 1%,100% 0,99.4% 15%,100% 32%,99.3% 50%,100% 68%,99.4% 84%,100% 100%,86% 99%,70% 100%,55% 99%,40% 100%,25% 99%,10% 100%,0 99%,.6% 82%,0 66%,.7% 50%,0 34%,.5% 16%)}
+.letter-paper .post-head{display:flex;justify-content:space-between;font:500 5.8px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(34,29,21,.55);padding-bottom:6px}
+.letter-paper .stamp{position:absolute;right:12px;top:10px;width:36px;height:42px;border:1px dashed rgba(34,29,21,.35);display:grid;place-items:center;transform:rotate(3deg);color:var(--red);font:700 5px/1.4 var(--mono);letter-spacing:.06em;text-align:center}
+.letter-field{margin-top:8px}
+.letter-field label{display:block;font:600 16px var(--hand);color:#27334d}
+.letter-field input{width:100%;border:0;border-bottom:1px dotted rgba(34,29,21,.35);background:transparent;outline:none;font:600 14px var(--hand);color:#27334d;padding:2px 0 3px}
+.letter-field input::placeholder{color:rgba(39,51,77,.4)}
+.letter-field textarea{width:100%;min-height:108px;border:0;background:transparent;outline:none;resize:none;font:500 .78rem/26px var(--serif);color:#2a2119;padding:0}
+.letter-field textarea::placeholder{color:rgba(42,33,25,.38)}
+.sal{font:600 16px var(--hand);color:#27334d;margin-top:2px}
+.sign{display:flex;align-items:baseline;gap:4px;font:600 15px var(--hand);color:#27334d}
+.sign input{flex:1;border:0;border-bottom:1px dotted rgba(34,29,21,.3);background:transparent;outline:none;font:600 15px var(--hand);color:#27334d;padding:0 2px}
+.envelope-mini{margin-top:12px;background:var(--cream);border:1px solid rgba(34,29,21,.2);padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 8px 14px -12px rgba(0,0,0,.6)}
+.envelope-mini .to{font:500 6px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.envelope-mini b{display:block;font:700 1rem var(--hand);margin-top:1px}
+.envelope-mini .stamp2{width:30px;height:36px;border:1px solid var(--red);display:grid;place-items:center;color:var(--red);font:700 5px var(--mono);text-align:center;transform:rotate(3deg);flex:none}
+.switch-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font:italic .76rem var(--serif);color:var(--muted)}
+.switch{width:38px;height:21px;border-radius:99px;background:rgba(34,29,21,.2);position:relative;flex:none;transition:background .2s}
+.switch::after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:var(--cream);top:3px;left:3px;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch.on{background:var(--red)}
+.switch.on::after{transform:translateX(17px)}
+.letter-actions{display:flex;gap:7px;margin-top:12px}
+.letter-actions .btn{flex:1;font-size:.8rem;padding:10px}
+
+/* ---------- 06 surat ---------- */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:14px}
+.tabs button{font:500 7.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 4px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-color:var(--red)}
+.letters{margin-top:6px}
+.letter-row{display:grid;grid-template-columns:7px minmax(0,1fr) auto;gap:8px;padding:11px 2px;border-bottom:1px solid var(--line-soft);align-items:start}
+.letter-row .dot{width:6px;height:6px;border-radius:50%;background:transparent;margin-top:4px}
+.letter-row.unread .dot{background:var(--red)}
+.letter-row .from{font:500 7px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.letter-row .from b{color:var(--ink);font-weight:700}
+.letter-row .snippet{font:.83rem/1.4 var(--serif);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.letter-row .when{font:400 6.5px var(--mono);color:var(--muted);white-space:nowrap;padding-top:1px}
+.letter-open{margin-top:16px;background:var(--cream);border:1px solid rgba(34,29,21,.18);padding:13px 12px;position:relative}
+.letter-open .meta{display:flex;justify-content:space-between;font:500 6.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.letter-open p{font:.85rem/1.65 var(--serif);margin-top:8px;white-space:pre-line}
+.letter-open .sign2{font:italic .78rem var(--serif);color:var(--muted);margin-top:10px}
+.empty-note{text-align:center;padding:34px 16px}
+.empty-note .hand{font:600 1.6rem var(--hand)}
+.empty-note p{font:italic .8rem/1.5 var(--serif);color:var(--muted);margin-top:4px}
+
+/* ---------- 07 profil ---------- */
+.id-card{background:var(--cream);border:1px solid rgba(34,29,21,.2);padding:14px 13px;box-shadow:0 16px 26px -22px rgba(0,0,0,.6);position:relative;margin-top:14px}
+.id-card::before{content:"KARTU PELAJAR · AKSARA";position:absolute;top:7px;right:9px;font:500 5px var(--mono);letter-spacing:.14em;color:rgba(34,29,21,.3)}
+.id-top{display:flex;gap:11px;align-items:center}
+.id-photo{width:64px;height:76px;flex:none;background:linear-gradient(145deg,var(--blue),#B9CFE2);border:3px solid var(--cream);box-shadow:0 2px 5px rgba(24,20,16,.3);display:grid;place-items:center;font:700 1.7rem var(--hand);transform:rotate(-2deg)}
+.id-top h2{font:800 1.2rem/1.05 var(--display);letter-spacing:-.02em}
+.id-top .meta{font:500 7px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.badges{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.badges span{font:500 6px var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:3px 6px;border-radius:99px;background:var(--ink);color:var(--paper)}
+.badges .role{background:var(--green)}
+.badges .soft{background:rgba(34,29,21,.08);color:rgba(34,29,21,.6)}
+.id-quote{font:italic .78rem/1.5 var(--serif);color:var(--muted);margin-top:10px;border-top:1px dashed rgba(34,29,21,.18);padding-top:8px}
+.edit-block{margin-top:18px}
+.edit-block h3{font:800 1rem var(--display);margin-bottom:2px}
+.edit-block .hint{font:italic .72rem var(--serif);color:var(--muted);margin-bottom:8px}
+.edit-block .field{margin-top:9px}
+.edit-block .field input{font-size:1.05rem;padding:3px 1px}
+.save-btn{margin-top:12px;background:var(--ink);color:var(--paper);border-radius:7px;padding:9px 16px;font:700 .82rem var(--display)}
+
+/* ---------- 08 urusan ---------- */
+.search{width:100%;margin-top:12px;background:var(--cream);border:1px solid rgba(34,29,21,.2);border-radius:99px;padding:8px 12px;outline:none;font:.82rem var(--serif)}
+.member{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:9px 0;border-bottom:1px solid var(--line-soft);align-items:center}
+.member .who b{font:700 .9rem var(--display);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.member .who b span{font:400 .72rem var(--serif);opacity:.45}
+.member .who small{display:block;font:500 6.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.member .actions{display:flex;align-items:center;gap:4px}
+.member select{background:var(--paper);border:1px solid rgba(34,29,21,.2);border-radius:99px;padding:4px 5px;font:700 .62rem var(--display);outline:none}
+.member .del{color:var(--red);border:1px solid rgba(192,59,33,.3);border-radius:99px;padding:3px 5px;font:700 .58rem var(--display);background:transparent}
+.role-legend{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.role-legend .label{font:500 6.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.role-legend p{font:.72rem/1.5 var(--serif);margin-top:4px}
+.role-legend b{font-family:var(--display)}
+
+/* ---------- 09 status / redirect ---------- */
+.status-card{background:var(--cream);border:1px solid rgba(34,29,21,.18);padding:14px 13px;margin-top:12px;position:relative}
+.status-card .code{font:500 7px var(--mono);letter-spacing:.1em;background:var(--ink);color:var(--paper);padding:4px 6px;border-radius:2px;display:inline-block}
+.status-card h3{font:800 1.15rem var(--display);margin-top:7px}
+.status-card p{font:.8rem/1.55 var(--serif);color:var(--muted);margin-top:3px}
+.status-card .arrow{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font:600 .76rem var(--display);color:var(--red)}
+.status-card .arrow span{font-family:var(--mono);font-size:.8rem}
+.opsi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opsi{border:1px solid rgba(34,29,21,.18);background:rgba(253,251,244,.6);padding:10px 9px;min-height:120px;position:relative}
+.opsi .num{font:500 6px var(--mono);letter-spacing:.1em;color:var(--red)}
+.opsi h4{font:800 .82rem/1.1 var(--display);margin-top:4px}
+.opsi p{font:italic .66rem/1.4 var(--serif);color:var(--muted);margin-top:4px}
+.opsi .mock{height:38px;margin-top:6px;border:1px dashed rgba(34,29,21,.22);background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(34,29,21,.08) 7px 8px)}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);font:500 9px var(--mono);letter-spacing:.06em;padding:9px 12px;border-radius:4px;opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:920px){
+  .app{grid-template-columns:1fr}
+  .side{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 14px 10px}
+  .brand{display:none}
+  .side-sub{display:none}
+  .side-label{display:none}
+  .page-list{display:flex;gap:4px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+  .page-list::-webkit-scrollbar{display:none}
+  .page-link{flex:none;display:flex;gap:5px;padding:7px 9px;border:1px solid var(--line);background:rgba(253,251,244,.45)}
+  .page-link .num{display:none}
+  .page-link .name{font-size:.76rem}
+  .page-link .tag{display:none}
+  .side-foot{display:none}
+  .stage{padding:18px 12px 50px}
+  .toolbar{margin-bottom:12px}
+  .toolbar .route{font-size:7px}
+  .viewport{grid-template-columns:1fr;gap:18px}
+  .device{max-width:430px;margin:0 auto}
+  .notes{position:relative;top:auto;max-width:430px;margin:0 auto;padding:14px 4px 0;border-top:1px solid var(--line)}
+  .notes .desc{max-width:none}
+  .notes ul{display:none}
+}
+@media(max-width:380px){
+  .page{padding-left:14px;padding-right:14px}
+  .aks-nav nav a,.aks-nav nav button{font-size:6.5px;padding:5px 4px}
+  .home h1{font-size:3rem}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="https://tharra.vercel.app/aksara" target="_blank" rel="noopener"><b>AKSARA<span>.</span></b><small>preview</small></a>
+    <p class="side-sub">Semua halaman <b>Aksara</b> dalam satu tempat. Data contoh, tanpa login, tanpa Firebase.</p>
+    <p class="side-label">Halaman</p>
+    <ul class="page-list" id="pageList">
+      <li><button class="page-link active" data-go="beranda"><span class="num">01</span><span class="name">Beranda</span><span class="tag">publik</span></button></li>
+      <li><button class="page-link" data-go="masuk"><span class="num">02</span><span class="name">Masuk</span><span class="tag">publik</span></button></li>
+      <li><button class="page-link" data-go="kenalan"><span class="num">03</span><span class="name">Kenalan</span><span class="tag">login</span></button></li>
+      <li><button class="page-link" data-go="mading"><span class="num">04</span><span class="name">Mading</span><span class="tag">publik</span></button></li>
+      <li><button class="page-link" data-go="kirim"><span class="num">05</span><span class="name">Kirim Surat</span><span class="tag">login</span></button></li>
+      <li><button class="page-link" data-go="surat"><span class="num">06</span><span class="name">Kotak Surat</span><span class="tag">login</span></button></li>
+      <li><button class="page-link" data-go="profil"><span class="num">07</span><span class="name">Kartu Pelajar</span><span class="tag">login</span></button></li>
+      <li><button class="page-link" data-go="urusan"><span class="num">08</span><span class="name">Urusan</span><span class="tag">pengurus</span></button></li>
+      <li><button class="page-link" data-go="status"><span class="num">09</span><span class="name">Redirect &amp; status</span><span class="tag">3 route</span></button></li>
+      <li><button class="page-link" data-go="opsi"><span class="num">10</span><span class="name">Opsi masuk</span><span class="tag">dev</span></button></li>
+    </ul>
+    <p class="side-foot">Preview statis · bukan salinan produksi<br><a href="https://tharra.vercel.app/aksara" target="_blank" rel="noopener">buka Aksara live →</a></p>
+  </aside>
+
+  <main class="stage">
+    <div class="toolbar">
+      <div>
+        <p class="kicker" id="tbKicker">Halaman 01 · publik</p>
+        <h1 id="tbTitle">Beranda<span>.</span></h1>
+        <p class="route" id="tbRoute">/aksara</p>
+      </div>
+      <div class="toolbar-right">
+        <span class="pill">data contoh</span>
+        <span class="pill live"><i></i>live: tharra.vercel.app</span>
+      </div>
+    </div>
+
+    <div class="viewport">
+      <div class="device" id="device">
+
+        <!-- ============ 01 BERANDA ============ -->
+        <section class="screen active" data-screen="beranda">
+          <header class="aks-nav">
+            <div class="aks-left"><a class="aks-back" href="#beranda">←</a><a class="aks-logo" href="#beranda">AKSARA<span>.</span></a></div>
+            <nav><a href="#mading">Mading</a><a class="login" href="#masuk">Masuk</a></nav>
+          </header>
+          <div class="home">
+            <div class="scatter" aria-hidden="true">
+              <div class="sticky" style="left:6%;top:7%;background:var(--yellow);transform:rotate(-6deg)">les mat<br>jam 3<small>nadia</small></div>
+              <div class="sticky" style="right:8%;top:5%;background:var(--mint);transform:rotate(5deg);width:98px">ada yang<br>mau ikut?<small>tim lomba</small></div>
+              <div class="sticky" style="left:34%;top:4%;background:var(--pink);transform:rotate(-2deg);width:92px">kunci<br>hilang :(<small>lost & found</small></div>
+              <div class="sticky" style="right:4%;top:28%;background:var(--cream);transform:rotate(7deg);width:104px;padding:6px 6px 8px"><div style="height:54px;background:linear-gradient(145deg,#BFD5C6,#4F7560)"></div><small style="font-family:var(--hand);font-size:10px;opacity:.8">foto kelas</small></div>
+              <div class="sticky" style="left:4%;top:34%;background:var(--blue);transform:rotate(3deg);width:100px">mading<br>baru!<small>edisi 231</small></div>
+              <div class="sticky" style="left:38%;top:37%;background:var(--yellow);transform:rotate(-4deg);width:86px">jangan<br>telat<small>osis</small></div>
+            </div>
+            <div class="home-shade"></div>
+            <div class="home-content">
+              <p class="kicker">Mading hidup · mading umum</p>
+              <h1>AKSARA<span>.</span></h1>
+              <p class="tagline">Papan tulis bebas anak sekolah, ditempel tangan, dibaca semua orang.</p>
+              <div class="rules">
+                <div><b>01.</b><span>Intip mading umum, tanpa akun.</span></div>
+                <div><b>02.</b><span>Masuk pakai Google, isi nama sekali, baru boleh menempel.</span></div>
+                <div><b>03.</b><span>Tempelan orang lain hanya bisa dibaca. Yang bisa kamu atur cuma milikmu.</span></div>
+                <div><b>04.</b><span>Surat hanya sampai ke pengirim dan penerimanya.</span></div>
+              </div>
+              <div class="home-cta">
+                <a class="primary" href="#mading"><span><b>Intip Mading →</b><small>Lihat-lihat dulu, gratis</small></span><span class="count">14<br>tempelan</span></a>
+                <a class="secondary" href="#masuk"><span><b>Masuk dengan Google →</b><small>30 detik, cukup akun Google</small></span></a>
+              </div>
+              <div class="page-foot"><span>Edisi 231</span><span>3 Des 2026</span><span>1 senyum</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 02 MASUK ============ -->
+        <section class="screen" data-screen="masuk">
+          <header class="aks-nav">
+            <div class="aks-left"><a class="aks-back" href="#beranda">←</a><a class="aks-logo" href="#beranda">AKSARA<span>.</span></a></div>
+            <nav><a href="#mading">Mading</a><a class="login" href="#masuk">Masuk</a></nav>
+          </header>
+          <div class="board-bg">
+            <div class="board-top"><span>papan pengumuman</span><span class="red">masuk · edisi 231</span></div>
+            <div class="login-stage">
+              <div class="mini-note a"><span class="pin" style="left:50%;top:-4px;margin-left:-4px"></span>yang nempel,<br>dia yang atur</div>
+              <div class="mini-note b"><span class="pin" style="left:50%;top:-4px;margin-left:-4px"></span>anonim boleh,<br>sopan wajib</div>
+              <div class="login-card">
+                <div class="tape"></div>
+                <div class="row-top">
+                  <div class="photo-box">FOTO</div>
+                  <div><p class="card-kicker">kartu anggota</p><h2>Isi dulu,<br>baru nempel<span>.</span></h2></div>
+                </div>
+                <p class="lead">Cukup akun Google. Kami isi namamu sekali, sisanya kamu yang atur.</p>
+                <div class="form-lines">
+                  <div><span>nama</span><span class="line"></span><span class="hint">panggilan</span></div>
+                  <div><span>kelas</span><span class="line"></span><span class="hint">boleh kosong</span></div>
+                  <div><span>peran</span><span class="line"></span><span class="hint" style="font-weight:700;color:var(--ink)">SISWA</span></div>
+                </div>
+                <button class="btn wide" data-toast="Preview statis: login Google dinonaktifkan.">G Isi kartu dengan Google</button>
+                <p class="login-note">sekali isi · bisa diubah kapan saja · tanpa NISN</p>
+              </div>
+              <p class="login-alt">atau <a href="#mading">lihat papan dulu</a> tanpa kartu</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 03 KENALAN ============ -->
+        <section class="screen" data-screen="kenalan">
+          <header class="aks-nav">
+            <div class="aks-left"><a class="aks-back" href="#beranda">←</a><a class="aks-logo" href="#beranda">AKSARA<span>.</span></a></div>
+            <nav><a href="#mading">Mading</a><a href="#surat">Surat</a><a href="#kirim">Kirim</a><a href="#profil">Profil</a><button class="out" data-toast="Preview statis: keluar akun dinonaktifkan.">Keluar</button></nav>
+          </header>
+          <div class="page">
+            <p class="kicker">Kartu anggota · sekali isi</p>
+            <h1 class="title">Namamu<br>siapa<span>?</span></h1>
+            <p class="sub">Cukup nama panggilan. Bisa diubah kapan saja di Kartu Pelajar.</p>
+            <div class="kenalan-card">
+              <div class="tape"></div>
+              <div class="who">
+                <div class="avatar">N</div>
+                <div><h2>Kenalan<br>dulu<span>.</span></h2><p class="sub" style="font-size:.75rem;margin-top:2px">foto boleh kosong</p></div>
+              </div>
+              <div class="field">
+                <label for="nama">Nama panggilan</label>
+                <input id="nama" value="Nadia" placeholder="mis. Nadia" autocomplete="off">
+                <small>Nama ini yang muncul di tempelan dan surat.</small>
+              </div>
+              <div class="field">
+                <label for="kelas">Kelas <span style="text-transform:none;letter-spacing:0">(boleh kosong)</span></label>
+                <input id="kelas" value="XI IPS 2" placeholder="mis. XI IPS 2" autocomplete="off">
+              </div>
+              <button class="btn wide" style="margin-top:16px" data-toast="Preview statis: nama tersimpan di contoh ini.">Simpan nama →</button>
+              <p class="login-note">tanpa NISN · tanpa nomor telepon · tanpa verifikasi sekolah</p>
+              <div class="email-box">
+                <div><span>akun Google</span><b>nadia.putri@sekolah.sch.id</b></div>
+                <button data-toast="Preview statis: keluar akun dinonaktifkan.">keluar</button>
+              </div>
+            </div>
+            <p class="page-foot"><span>AKSARA · edisi 231</span><span>langkah 1 dari 1</span></p>
+          </div>
+        </section>
+
+        <!-- ============ 04 MADING ============ -->
+        <section class="screen" data-screen="mading">
+          <header class="aks-nav">
+            <div class="aks-left"><a class="aks-back" href="#beranda">←</a><a class="aks-logo" href="#beranda">AKSARA<span>.</span></a></div>
+            <nav><a class="on" href="#mading">Mading</a><a href="#surat">Surat</a><a href="#kirim">Kirim</a><a href="#profil">Profil</a><button class="out" data-toast="Preview statis: keluar akun dinonaktifkan.">Keluar</button></nav>
+          </header>
+          <div class="page" style="position:relative">
+            <div class="mading-head">
+              <div><p class="kicker" id="boardKicker">papan publik</p><h1 id="boardTitle">Mading Umum<span>.</span></h1></div>
+              <div class="count" id="boardCount">14<br>tempelan</div>
+            </div>
+            <div class="seg"><button class="on" data-board="umum">Umum</button><button data-board="pribadi">Kamarku</button></div>
+            <div id="boardUmum">
+              <div class="chips"><button class="chip on">Semua</button><button class="chip">Catatan</button><button class="chip">Foto</button><button class="chip">Kliping</button><button class="chip">Lainnya</button></div>
+              <div class="board">
+                <div class="item note">Les matematika<br>jam 3 sore<small class="cap">nadia · 2j</small></div>
+                <div class="item polaroid"><div class="photo"></div><div class="cap">foto kelas XI IPS 2</div></div>
+                <div class="item tiket">NONTON BARENG<br>JUMAT 16.00<br>LAB 2<small class="cap">osis · 5j</small></div>
+                <div class="item klip"><b>Mading edisi 231</b>Tempelan baru dibuka. Baca aturan main sebelum menempel, ya.<small class="cap">redaksi</small></div>
+                <div class="item badge"><div class="disc">anak<br>mading<br>✦</div></div>
+                <div class="item note mint">ada yang mau<br>ikut lomba<br>debat?<small class="cap">rangga · 1h</small></div>
+                <div class="item umbul"><div class="flag">wajib<br>datang</div><div class="pole"></div><small class="cap">rapat osis · besok</small></div>
+                <div class="item struk"><b>AKSARA STORE</b>1x tempelan ..... 0<br>1x senyum ....... 0<br>----------------<div class="tot"><span>total</span><span>gratis</span></div></div>
+                <div class="item note pink">kunci hilang<br>di kantin<small class="cap">salsa · 3j</small></div>
+                <div class="item lampion"><div class="lantern">edisi<br>231</div><small class="cap">pojok panggung</small></div>
+                <div class="item note blue">pinjam buku<br>fisika dong<small class="cap">bagas · 6j</small></div>
+                <div class="item klip"><b>Info beasiswa</b>Pendaftaran dibuka sampai akhir bulan. Detail di ruang BK.<small class="cap">humas</small></div>
+              </div>
+            </div>
+            <div id="boardPribadi" style="display:none">
+              <div class="private-empty">
+                <div class="lock">▣</div>
+                <h3>Kamarku masih kosong.</h3>
+                <p>Hanya kamu yang bisa membuka dan membaca isi kamar ini. Pengurus tidak bisa masuk.</p>
+                <button class="btn" style="margin-top:12px;font-size:.78rem" data-toast="Preview statis: tombol tempel tidak aktif.">+ Tempel di kamar</button>
+              </div>
+            </div>
+            <button class="fab" data-toast="Preview statis: form tempel ada di halaman Kirim.">+</button>
+          </div>
+        </section>
+
+        <!-- ============ 05 KIRIM SURAT ============ -->
+        <section class="screen" data-screen="kirim">
+          <header class="aks-nav">
+            <div class="aks-left"><a class="aks-back" href="#beranda">←</a><a class="aks-logo" href="#beranda">AKSARA<span>.</span></a></div>
+            <nav><a href="#mading">Mading</a><a href="#surat">Surat</a><a class="on" href="#kirim">Kirim</a><a href="#profil">Profil</a><button class="out" data-toast="Preview statis: keluar akun dinonaktifkan.">Keluar</button></nav>
+          </header>
+          <div class="letter-page">
+            <div class="bgword" aria-hidden="true">Aksara</div>
+            <div class="letter-head"><p class="kicker">Kantor pos redaksi</p><h1>Tulis suratmu<span>.</span></h1><p class="sub">Pos kilat redaksi · sampai hari ini juga</p></div>
+            <div class="letter-paper">
+              <div class="post-head"><span>❦ AKSARA POST</span><span>3 DES 2026</span></div>
+              <div class="stamp">AKSARA<br>231</div>
+              <div class="letter-field" style="margin-top:18px"><label for="to">Teruntuk</label><input id="to" placeholder="ketik nama anggota..." value="Rangga"></div>
+              <div class="letter-field"><textarea placeholder="Tulis suratmu di sini..." maxlength="600">Rang, besok ikut rapat mading jam 3? Aku bawa printilan buat pojok panggung.</textarea></div>
+              <p class="sal">Salam hangat,</p>
+              <div class="sign"><span>— </span><input value="Nadia" maxlength="40" aria-label="Nama pengirim"></div>
+            </div>
+            <div class="envelope-mini"><div><span class="to">kepada yth.</span><b>Rangga</b></div><div class="stamp2">AKSARA<br>231</div></div>
+            <div class="switch-row"><span>Kirim sebagai anonim</span><button class="switch" id="anonSwitch" aria-label="Kirim anonim"></button></div>
+            <div class="letter-actions"><a class="btn ghost" href="#mading">Papan</a><button class="btn" data-toast="Preview statis: surat tidak benar-benar terkirim.">Kirim surat →</button></div>
+            <p class="page-foot"><span>AKSARA · KANTOR POS REDAKSI</span><span>maks. 600 huruf</span></p>
+          </div>
+        </section>
+
+        <!-- ============ 06 KOTAK SURAT ============ -->
+        <section class="screen" data-screen="surat">
+          <header class="aks-nav">
+            <div class="aks-left"><a class="aks-back" href="#beranda">←</a><a class="aks-logo" href="#beranda">AKSARA<span>.</span></a></div>
+            <nav><a href="#mading">Mading</a><a class="on" href="#surat">Surat</a><a href="#kirim">Kirim</a><a href="#profil">Profil</a><button class="out" data-toast="Preview statis: keluar akun dinonaktifkan.">Keluar</button></nav>
+          </header>
+          <div class="page">
+            <p class="kicker">Surat masuk &amp; terkirim</p>
+            <h1 class="title">Kotak Surat<span>.</span></h1>
+            <p class="sub">Hanya kamu dan penerimanya yang bisa membaca.</p>
+            <div style="display:flex;justify-content:flex-end;margin-top:-28px"><a class="btn dark" href="#kirim" style="font-size:.72rem;padding:8px 12px">+ Tulis</a></div>
+            <div class="tabs"><button class="on" data-tab="masuk">Masuk · 3</button><button data-tab="terkirim">Terkirim · 2</button></div>
+            <div class="letters" id="lettersMasuk">
+              <div class="letter-row unread"><span class="dot"></span><div><div class="from">dari <b>Rangga</b> · XI IPA 1</div><div class="snippet">Nad, printilan pojok panggung udah aku siapin. Tinggal bawa lem tembak.</div></div><span class="when">2j</span></div>
+              <div class="letter-row unread"><span class="dot"></span><div><div class="from">dari <b>Salsabila</b> · X-3</div><div class="snippet">Makasih ya udah bantuin nempel mading kemarin. Besok aku bawa kertas warna lagi.</div></div><span class="when">5j</span></div>
+              <div class="letter-row"><span class="dot"></span><div><div class="from">dari <b>Redaksi AKSARA</b></div><div class="snippet">Tempelanmu sudah tayang di mading umum. Jangan lupa cek etika menempel.</div></div><span class="when">1h</span></div>
+            </div>
+            <div class="letters" id="lettersTerkirim" style="display:none">
+              <div class="letter-row"><span class="dot"></span><div><div class="from">untuk <b>Rangga</b></div><div class="snippet">Besok ikut rapat mading jam 3? Aku bawa printilan buat pojok panggung.</div></div><span class="when">2j</span></div>
+              <div class="letter-row"><span class="dot"></span><div><div class="from">untuk <b>Bu Ratna</b></div><div class="snippet">Izin bertanya soal jadwal penggunaan lab untuk kegiatan mading.</div></div><span class="when">1h</span></div>
+            </div>
+            <div class="letter-open">
+              <div class="meta"><span>dari Rangga · XI IPA 1</span><span>2 jam lalu</span></div>
+              <p>Nad, printilan pojok panggung udah aku siapin. Tinggal bawa lem tembak sama gunting. Ketemu di lab 2 jam 3 ya.</p>
+              <div class="sign2">— Rangga</div>
+              <button class="btn dark wide" style="margin-top:10px;font-size:.78rem" data-toast="Preview statis: balasan tidak dikirim.">Balas surat</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 07 PROFIL ============ -->
+        <section class="screen" data-screen="profil">
+          <header class="aks-nav">
+            <div class="aks-left"><a class="aks-back" href="#beranda">←</a><a class="aks-logo" href="#beranda">AKSARA<span>.</span></a></div>
+            <nav><a href="#mading">Mading</a><a href="#surat">Surat</a><a href="#kirim">Kirim</a><a class="on" href="#profil">Profil</a><button class="out" data-toast="Preview statis: keluar akun dinonaktifkan.">Keluar</button></nav>
+          </header>
+          <div class="page">
+            <p class="kicker">Identitas &amp; peran</p>
+            <h1 class="title">Kartu Pelajar<span>.</span></h1>
+            <div class="id-card">
+              <div class="id-top">
+                <div class="id-photo">N</div>
+                <div><h2>Nadia Putri</h2><p class="meta">XI IPS 2 · anggota AKSARA</p><div class="badges"><span>Siswa</span><span class="soft">aktif</span><span class="soft">sejak 2025</span></div></div>
+              </div>
+              <p class="id-quote">"Yang nempel, dia yang atur. Yang lain cukup baca."</p>
+            </div>
+            <div class="edit-block">
+              <h3>Ubah kartu</h3>
+              <p class="hint">Nama dan kelas bisa diubah kapan saja. Peran hanya bisa diubah pengurus.</p>
+              <div class="field"><label for="pNama">Nama panggilan</label><input id="pNama" value="Nadia"></div>
+              <div class="field"><label for="pKelas">Kelas</label><input id="pKelas" value="XI IPS 2"></div>
+              <button class="save-btn" data-toast="Preview statis: perubahan tidak disimpan.">Simpan perubahan</button>
+            </div>
+            <div class="email-box" style="margin-top:18px"><div><span>akun Google</span><b>nadia.putri@sekolah.sch.id</b></div><button data-toast="Preview statis: keluar akun dinonaktifkan.">keluar</button></div>
+            <p class="page-foot"><span>AKSARA · kartu pelajar</span><span>edisi 231</span></p>
+          </div>
+        </section>
+
+        <!-- ============ 08 URUSAN ============ -->
+        <section class="screen" data-screen="urusan">
+          <header class="aks-nav">
+            <div class="aks-left"><a class="aks-back" href="#beranda">←</a><a class="aks-logo" href="#beranda">AKSARA<span>.</span></a></div>
+            <nav><a href="#mading">Mading</a><a href="#surat">Surat</a><a href="#kirim">Kirim</a><a href="#profil">Profil</a><button class="out" data-toast="Preview statis: keluar akun dinonaktifkan.">Keluar</button></nav>
+          </header>
+          <div class="page">
+            <p class="kicker">Khusus pengurus</p>
+            <h1 class="title">Anggota<span>.</span></h1>
+            <p class="sub">Atur peran dan cabut akses anggota. Kamar pribadi tetap tertutup untuk pengurus.</p>
+            <input class="search" placeholder="cari nama..." aria-label="Cari nama">
+            <div style="margin-top:6px">
+              <div class="member"><div class="who"><b>Nadia Putri <span>· kamu</span></b><small>XI IPS 2 · admin</small></div><div class="actions"><select aria-label="Peran Nadia"><option>Admin</option><option>Pengurus</option><option>Siswa</option></select></div></div>
+              <div class="member"><div class="who"><b>Rangga Pratama</b><small>XI IPA 1 · pengurus</small></div><div class="actions"><select aria-label="Peran Rangga"><option>Pengurus</option><option>Siswa</option></select><button class="del" data-toast="Preview statis: hapus anggota dinonaktifkan.">hapus</button></div></div>
+              <div class="member"><div class="who"><b>Salsabila A.</b><small>X-3 · siswa</small></div><div class="actions"><select aria-label="Peran Salsabila"><option>Siswa</option><option>Pengurus</option></select><button class="del" data-toast="Preview statis: hapus anggota dinonaktifkan.">hapus</button></div></div>
+              <div class="member"><div class="who"><b>Bagas Wicaksono</b><small>XI IPS 1 · siswa</small></div><div class="actions"><select aria-label="Peran Bagas"><option>Siswa</option><option>Pengurus</option></select><button class="del" data-toast="Preview statis: hapus anggota dinonaktifkan.">hapus</button></div></div>
+              <div class="member"><div class="who"><b>Bu Ratna</b><small>guru pembina · guru</small></div><div class="actions"><span style="font:500 6.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 7px;border-radius:99px">Guru</span></div></div>
+            </div>
+            <div class="role-legend">
+              <p class="label">Peran &amp; kuasa</p>
+              <p><b>Siswa</b> · menempel &amp; menulis surat</p>
+              <p><b>Pengurus</b> · + mencabut tempelan di papan umum</p>
+              <p><b>Guru</b> · + mencabut tempelan di papan umum</p>
+              <p><b>Admin</b> · + mengurus anggota</p>
+            </div>
+            <p class="page-foot"><span>5 anggota</span><span>2 pengurus · 1 guru</span></p>
+          </div>
+        </section>
+
+        <!-- ============ 09 STATUS / REDIRECT ============ -->
+        <section class="screen" data-screen="status">
+          <header class="aks-nav">
+            <div class="aks-left"><a class="aks-back" href="#beranda">←</a><a class="aks-logo" href="#beranda">AKSARA<span>.</span></a></div>
+            <nav><a href="#mading">Mading</a><a class="login" href="#masuk">Masuk</a></nav>
+          </header>
+          <div class="page">
+            <p class="kicker">Peta route · 3 redirect</p>
+            <h1 class="title">Status Halaman<span>.</span></h1>
+            <p class="sub">Tiga route ini tidak punya tampilan sendiri. Semua dialihkan ke halaman utama yang relevan.</p>
+            <div class="status-card"><span class="code">/aksara/mading</span><h3>Mading</h3><p>Daftar papan. Dialihkan ke papan umum karena belum ada halaman indeks papan.</p><div class="arrow"><span>→</span> /aksara/mading/umum</div></div>
+            <div class="status-card"><span class="code">/aksara/verifikasi</span><h3>Verifikasi NISN</h3><p>Ditunda sampai data sekolah tersedia. Untuk sekarang yang ditanya cuma nama panggilan.</p><div class="arrow"><span>→</span> /aksara/kenalan</div></div>
+            <div class="status-card"><span class="code">/aksara/daftar</span><h3>Daftar</h3><p>Tidak ada pendaftaran terpisah. Akun dibuat lewat Google, lalu isi kartu anggota.</p><div class="arrow"><span>→</span> /aksara/masuk</div></div>
+            <p class="page-foot"><span>3 route</span><span>tanpa UI sendiri</span></p>
+          </div>
+        </section>
+
+        <!-- ============ 10 OPSI MASUK ============ -->
+        <section class="screen" data-screen="opsi">
+          <header class="aks-nav">
+            <div class="aks-left"><a class="aks-back" href="#beranda">←</a><a class="aks-logo" href="#beranda">AKSARA<span>.</span></a></div>
+            <nav><a href="#mading">Mading</a><a class="login" href="#masuk">Masuk</a></nav>
+          </header>
+          <div class="page">
+            <p class="kicker">Eksplorasi desain · bukan produksi</p>
+            <h1 class="title">Opsi Masuk<span>.</span></h1>
+            <p class="sub">Galeri arah desain halaman masuk. Yang dipakai produksi adalah halaman Masuk dengan kartu anggota.</p>
+            <div class="opsi-grid">
+              <div class="opsi"><span class="num">01</span><h4>Surat &amp; perangko</h4><p>Amplop, perangko, kesan kantor pos.</p><div class="mock"></div></div>
+              <div class="opsi"><span class="num">02</span><h4>Koran satu kolom</h4><p>Tipografi koran, dua kolom, tebal.</p><div class="mock"></div></div>
+              <div class="opsi"><span class="num">03</span><h4>Papan mading mini</h4><p>Tempelan kecil, papan kayu, pin.</p><div class="mock"></div></div>
+              <div class="opsi"><span class="num">04</span><h4>Kartu anggota</h4><p>Kartu pelajar, foto, pita merah. Dipakai.</p><div class="mock" style="border-style:solid;border-color:rgba(192,59,33,.35)"></div></div>
+            </div>
+            <div class="status-card" style="margin-top:14px"><span class="code">/aksara/masuk/opsi</span><h3>Hanya untuk memilih arah</h3><p>Halaman ini tidak dipakai di alur produksi. Jangan tambahkan link ke navigasi utama.</p><div class="arrow"><span>→</span> kembali ke /aksara/masuk</div></div>
+            <p class="page-foot"><span>4 opsi</span><span>1 dipakai</span></p>
+          </div>
+        </section>
+
+      </div>
+
+      <aside class="notes">
+        <span class="route-badge" id="noteRoute">GET /aksara</span>
+        <h2 id="noteTitle">Beranda publik</h2>
+        <p class="desc" id="noteDesc">Halaman pertama sebelum masuk. Menampilkan cuplikan mading umum dan dua jalur: intip papan atau masuk dengan Google.</p>
+        <div class="meta" id="noteMeta"><span>publik</span><span>tanpa login</span><span>mobile-first</span></div>
+        <ul id="noteList">
+          <li><b>01</b><span>Tempelan di belakang dirender dari 14 item mading umum, bukan gambar statis.</span></li>
+          <li><b>02</b><span>Gradient menutup bagian bawah supaya teks tetap terbaca.</span></li>
+          <li><b>03</b><span>Dua CTA: intip mading (gelap) dan masuk Google (terang).</span></li>
+        </ul>
+        <a class="live-link" id="noteLive" href="https://tharra.vercel.app/aksara" target="_blank" rel="noopener">Buka halaman live <span>↗</span></a>
+        <p class="disclaimer">Preview statis untuk review desain. Data nama, surat, dan tempelan adalah contoh. Tidak terhubung ke Firebase.</p>
+      </aside>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const screens = [...document.querySelectorAll('[data-screen]')];
+  const links = [...document.querySelectorAll('[data-go]')];
+  const meta = {
+    beranda:{n:'01',tag:'publik',title:'Beranda publik',route:'GET /aksara',desc:'Halaman pertama sebelum masuk. Menampilkan cuplikan mading umum dan dua jalur: intip papan atau masuk dengan Google.',tags:['publik','tanpa login','mobile-first'],notes:['Tempelan di belakang dirender dari 14 item mading umum, bukan gambar statis.','Gradient menutup bagian bawah supaya teks tetap terbaca.','Dua CTA: intip mading (gelap) dan masuk Google (terang).'],live:'https://tharra.vercel.app/aksara'},
+    masuk:{n:'02',tag:'publik',title:'Masuk dengan Google',route:'GET /aksara/masuk',desc:'Kartu anggota sebagai metafora login. Satu tombol Google, tanpa form panjang, tanpa NISN.',tags:['publik','Google OAuth','kartu anggota'],notes:['Dua catatan kecil di belakang kartu memberi aturan main: yang nempel dia yang atur, anonim boleh sopan wajib.','Baris nama/kelas/peran hanya hiasan; data asli diisi setelah login.','Tombol merah dengan bayangan keras, bukan gradient.'],
+    live:'https://tharra.vercel.app/aksara/masuk'},
+    kenalan:{n:'03',tag:'login',title:'Isi nama panggilan',route:'GET /aksara/kenalan',desc:'Onboarding sekali lewat. Nama panggilan wajib, kelas opsional, tidak ada verifikasi NISN.',tags:['login','onboarding','sekali isi'],notes:['Hanya satu field wajib: nama panggilan.','Email Google ditampilkan sebagai konteks akun, bukan field yang bisa diedit.','Tombol simpan memakai gaya kartu pelajar, bukan tombol dashboard.'],
+    live:'https://tharra.vercel.app/aksara/kenalan'},
+    mading:{n:'04',tag:'publik',title:'Mading umum & kamar pribadi',route:'GET /aksara/mading/[boardId]',desc:'Papan tempel dengan 18 jenis item. Umum bisa dibaca siapa pun; kamar pribadi hanya pemiliknya.',tags:['publik','18 jenis','papan'],notes:['Grid dua kolom dengan tinggi item bervariasi, bukan card grid seragam.','Setiap item punya bentuk berbeda: note, polaroid, tiket, klip, badge, umbul, struk, lampion.','Toggle Umum/Kamarku memperlihatkan perbedaan akses. Kamar kosong tetap bisa dibuka.'],
+    live:'https://tharra.vercel.app/aksara/mading/umum'},
+    kirim:{n:'05',tag:'login',title:'Tulis surat',route:'GET /aksara/kirim',desc:'Surat kertas dengan garis, perangko, dan amplop. Bukan chat bubble.',tags:['login','surat','form'],notes:['Textarea mengikuti garis kertas 26px supaya tulisan terasa di atas kertas.','Pratinjau amplop di bawah memperlihatkan penerima dan perangko.','Toggle anonim mengubah tanda tangan menjadi tanpa nama.'],
+    live:'https://tharra.vercel.app/aksara/kirim'},
+    surat:{n:'06',tag:'login',title:'Kotak surat',route:'GET /aksara/surat',desc:'Dua tab: masuk dan terkirim. Surat dibuka sebagai kertas, bukan modal chat.',tags:['login','inbox','surat'],notes:['Baris surat memakai titik merah untuk belum dibaca.','Surat yang dibuka tampil sebagai kertas penuh di bawah daftar.','Hanya pengirim, penerima, dan admin yang bisa membaca.'],
+    live:'https://tharra.vercel.app/aksara/surat'},
+    profil:{n:'07',tag:'login',title:'Kartu pelajar',route:'GET /aksara/profil',desc:'Identitas siswa: nama, kelas, peran, dan pintu keluar akun.',tags:['login','identitas','peran'],notes:['Kartu pelajar miring dengan foto kotak dan pita peran.','Nama dan kelas bisa diubah sendiri; peran hanya bisa diubah pengurus.','Email Google ditampilkan di bawah sebagai konteks akun.'],
+    live:'https://tharra.vercel.app/aksara/profil'},
+    urusan:{n:'08',tag:'pengurus',title:'Urusan anggota',route:'GET /aksara/urusan',desc:'Halaman pengurus untuk mengubah peran dan mencabut akses anggota.',tags:['pengurus','admin','anggota'],notes:['Daftar anggota dengan pencarian dan select peran.','Admin bisa mengubah peran; pengurus biasa hanya melihat.','Kamar pribadi tidak bisa dibuka pengurus, hanya pemiliknya.'],
+    live:'https://tharra.vercel.app/aksara/urusan'},
+    status:{n:'09',tag:'3 route',title:'Redirect & status',route:'GET /aksara/mading · /verifikasi · /daftar',desc:'Tiga route tanpa UI sendiri. Semua dialihkan ke halaman yang relevan.',tags:['redirect','tanpa UI','status'],notes:['/aksara/mading ke /aksara/mading/umum.','/aksara/verifikasi ke /aksara/kenalan karena NISN ditunda.','/aksara/daftar ke /aksara/masuk karena tidak ada pendaftaran terpisah.'],
+    live:'https://tharra.vercel.app/aksara'},
+    opsi:{n:'10',tag:'dev',title:'Galeri opsi masuk',route:'GET /aksara/masuk/opsi',desc:'Halaman eksplorasi arah desain login. Tidak dipakai di alur produksi.',tags:['dev','eksplorasi','tidak dipakai'],notes:['Empat arah: surat/perangko, koran, papan mini, kartu anggota.','Kartu anggota yang dipakai produksi.','Jangan tautkan ke navigasi utama.'],
+    live:'https://tharra.vercel.app/aksara/masuk/opsi'}
+  };
+
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toast.classList.remove('show'), 2400);
+  }
+
+  function go(id, push){
+    const screen = screens.find(s=>s.dataset.screen===id);
+    if(!screen) return;
+    screens.forEach(s=>s.classList.toggle('active', s===screen));
+    links.forEach(l=>l.classList.toggle('active', l.dataset.go===id));
+    const m = meta[id] || meta.beranda;
+    document.getElementById('tbKicker').textContent = `Halaman ${m.n} · ${m.tag}`;
+    document.getElementById('tbTitle').innerHTML = `${m.title.replace(/\.$/,'')}<span>.</span>`;
+    document.getElementById('tbRoute').textContent = m.route;
+    document.getElementById('noteRoute').textContent = m.route;
+    document.getElementById('noteTitle').textContent = m.title;
+    document.getElementById('noteDesc').textContent = m.desc;
+    document.getElementById('noteMeta').innerHTML = m.tags.map(t=>`<span>${t}</span>`).join('');
+    document.getElementById('noteList').innerHTML = m.notes.map((n,i)=>`<li><b>0${i+1}</b><span>${n}</span></li>`).join('');
+    document.getElementById('noteLive').href = m.live;
+    if(push !== false) history.replaceState(null,'','#'+id);
+    window.scrollTo({top:0,behavior:'smooth'});
+    document.getElementById('device').scrollTop = 0;
+  }
+
+  links.forEach(l=>l.addEventListener('click',()=>go(l.dataset.go)));
+  document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showToast(b.dataset.toast)}));
+
+  // tabs kotak surat
+  const tabMasuk = document.getElementById('lettersMasuk');
+  const tabTerkirim = document.getElementById('lettersTerkirim');
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));
+    const masuk = b.dataset.tab==='masuk';
+    tabMasuk.style.display = masuk ? '' : 'none';
+    tabTerkirim.style.display = masuk ? 'none' : '';
+  }));
+
+  // board toggle
+  const boardUmum = document.getElementById('boardUmum');
+  const boardPribadi = document.getElementById('boardPribadi');
+  document.querySelectorAll('[data-board]').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-board]').forEach(x=>x.classList.toggle('on',x===b));
+    const umum = b.dataset.board==='umum';
+    boardUmum.style.display = umum ? '' : 'none';
+    boardPribadi.style.display = umum ? 'none' : '';
+    document.getElementById('boardKicker').textContent = umum ? 'papan publik' : 'kamar pribadi';
+    document.getElementById('boardTitle').innerHTML = umum ? 'Mading Umum<span>.</span>' : 'Kamarku<span>.</span>';
+    document.getElementById('boardCount').innerHTML = umum ? '14<br>tempelan' : '0<br>tempelan';
+  }));
+
+  // chips
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+  }));
+
+  // anon switch
+  const sw = document.getElementById('anonSwitch');
+  if(sw) sw.addEventListener('click',()=>sw.classList.toggle('on'));
+
+  // initial
+  const start = (location.hash||'#beranda').slice(1);
+  go(meta[start]?start:'beranda', false);
+})();
+</script>
+</body>
+</html>
