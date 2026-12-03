@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2ECDE">
+<title>KATAKAN. — Implementasi Halaman Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2ECDE; --desk:#E6D7B8; --sheet:#FCF8ED; --ink:#221D15; --soft:#5C5042; --faint:#7A6B54;
+  --red:#C03B21; --red-deep:#8E2A16; --green:#3C6B33; --line:rgba(34,29,21,.2);
+  --display:'Fraunces',Georgia,serif; --serif:'Spectral',Georgia,serif; --mono:'IBM Plex Mono',monospace; --hand:'Caveat',cursive;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--desk);background-image:var(--grain),repeating-linear-gradient(180deg,rgba(34,29,21,0) 0 30px,rgba(34,29,21,.035) 30px 31px);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+::selection{background:var(--red);color:var(--paper)}
+
+/* app chrome */
+.appbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:11px clamp(16px,4vw,38px);background:rgba(242,236,222,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.appbar .brand{font:800 1.3rem/1 var(--display);letter-spacing:-.03em;text-decoration:none}
+.appbar .brand span{color:var(--red)}
+.appbar .crumb{font:500 6.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--soft);padding-left:14px;border-left:1px solid var(--line)}
+.appbar nav{display:flex;gap:12px;margin-left:auto;font:500 6.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.appbar nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.appbar nav a:hover{color:var(--red);border-color:var(--red)}
+.stage{max-width:1160px;margin:0 auto;padding:clamp(18px,4vw,46px) clamp(16px,4vw,38px) 90px;min-height:calc(100vh - 50px)}
+.state{display:none}
+.state.active{display:block;animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.split{display:grid;grid-template-columns:minmax(0,.95fr) minmax(380px,.85fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:calc(100vh - 150px)}
+.context .kicker{font:500 7px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.context h1{font:800 clamp(3.2rem,9vw,6rem)/.88 var(--display);letter-spacing:-.05em;margin-top:8px}
+.context h1 span{color:var(--red)}
+.context .lead{font:italic .98rem/1.65 var(--serif);color:var(--soft);max-width:34ch;margin-top:13px}
+.context .desk-fact{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font:500 6px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.context .desk-fact b{display:block;font:700 1.1rem var(--mono);color:var(--ink);margin-bottom:2px}
+.context .ghost{position:relative;height:90px;margin-top:24px;max-width:330px}
+.context .ghost .g-env{position:absolute;width:150px;padding:18px 8px 7px;background:#FCF8ED;border:1px solid rgba(34,29,21,.2);box-shadow:0 8px 14px -10px rgba(24,20,16,.5);font:600 6px var(--mono);letter-spacing:.06em;color:var(--red)}
+.context .ghost .g-env::before{content:"";position:absolute;top:0;left:0;right:0;height:15px;background:#EDE4CF;clip-path:polygon(0 0,100% 0,50% 100%)}
+.context .ghost .g-env.a{left:0;top:10px;transform:rotate(-4deg)}
+.context .ghost .g-env.b{left:100px;top:0;transform:rotate(4deg);background:#FFF9EA}
+.context .ghost .g-env.c{left:200px;top:16px;transform:rotate(-2deg);background:#FCF8ED}
+.context .ghost .g-env span{display:block;font:700 .72rem var(--display);color:var(--ink);margin-top:2px;letter-spacing:0}
+.context .hand{font:600 .9rem/1.2 var(--hand);color:rgba(34,29,21,.55);margin-top:14px;transform:rotate(-1deg)}
+.context .hand::before{content:"↖ ";color:var(--red)}
+
+.login-slot{position:relative;width:100%;max-width:430px;justify-self:center}
+.variant{display:none}
+.variant.active{display:block;animation:rise .35s ease both}
+
+/* shared forms */
+.form-line{display:grid;gap:3px;margin-top:8px}
+.form-line label{font:600 5.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(34,29,21,.48)}
+.form-line input{border:0;border-bottom:1.5px solid rgba(34,29,21,.35);background:transparent;padding:6px 1px;outline:none;font:400 .72rem var(--mono);color:var(--ink);width:100%}
+.form-line input:focus{border-color:var(--red)}
+.main-btn{margin-top:10px;width:100%;background:var(--red);color:var(--sheet);padding:10px;font:700 .84rem var(--display);border-bottom:2px solid var(--red-deep)}
+.ghost-btn{margin-top:5px;width:100%;border:1px dashed rgba(34,29,21,.32);padding:7px;font:600 .72rem var(--display);display:flex;align-items:center;justify-content:center;gap:6px;background:transparent}
+.mini-note{font:italic .62rem/1.45 var(--serif);color:var(--faint);margin-top:8px;text-align:center}
+.mini-note a{text-decoration:underline;text-underline-offset:3px}
+
+/* 01 surat tugas */
+.surat{position:relative;background:#FCF8ED;border:1px solid rgba(34,29,21,.3);box-shadow:0 28px 50px -36px rgba(24,20,16,.85);padding:22px 20px 17px;transform:rotate(.35deg)}
+.surat::before{content:"";position:absolute;top:-7px;left:50%;width:66px;height:13px;margin-left:-33px;background:rgba(240,226,170,.9);transform:rotate(-2deg)}
+.surat .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:7px}
+.surat .head b{font:800 .86rem var(--display);letter-spacing:.03em}
+.surat .head span{font:500 5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.surat .no{font:500 5.5px var(--mono);letter-spacing:.06em;color:var(--faint);margin-top:5px}
+.surat h2{font:800 clamp(1.5rem,4vw,2rem)/.98 var(--display);letter-spacing:-.03em;margin-top:11px}
+.surat h2 span{color:var(--red)}
+.surat .copy{font:.74rem/1.6 var(--serif);color:var(--soft);margin-top:6px}
+.surat .sign{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:13px}
+.surat .sign .ttd{font:italic .62rem var(--serif);color:var(--soft)}
+.surat .sign .ttd b{display:block;font:700 .68rem var(--display);color:var(--ink);border-top:1px solid var(--line);padding-top:3px;margin-top:13px}
+.surat .stamp{position:absolute;right:16px;bottom:52px;border:2px solid var(--red);color:var(--red);font:800 .58rem var(--display);letter-spacing:.1em;padding:4px 6px;transform:rotate(-10deg);opacity:.8}
+
+/* 02 kartu petugas */
+.kartu-wrap{display:flex;flex-direction:column;align-items:center;padding-top:30px}
+.lanyard{position:relative;width:44px;height:52px;border:2px solid rgba(34,29,21,.35);border-bottom:0;border-radius:22px 22px 0 0;margin-bottom:-1px}
+.lanyard::after{content:"";position:absolute;left:50%;bottom:-5px;width:16px;height:22px;margin-left:-8px;border:1px solid rgba(34,29,21,.4);background:#C9A35F;border-radius:2px}
+.kartu{width:100%;max-width:360px;background:#FCF8ED;border:1px solid rgba(34,29,21,.32);box-shadow:0 28px 50px -36px rgba(24,20,16,.85);transform:rotate(-.8deg)}
+.kartu .top{display:flex;justify-content:space-between;background:var(--red);color:var(--sheet);padding:9px 13px;font:700 6px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.kartu .body{display:flex;gap:12px;padding:15px 13px 11px;align-items:center}
+.kartu .photo{width:72px;height:88px;background:linear-gradient(145deg,#D7E4EF,#A9C2D6);border:3px solid #FCF8ED;box-shadow:0 2px 5px rgba(24,20,16,.28);display:grid;place-items:center;font:700 1.9rem var(--hand);color:rgba(34,29,21,.6);transform:rotate(-2deg)}
+.kartu .who b{display:block;font:800 1.15rem/1.05 var(--display);letter-spacing:-.02em}
+.kartu .who span{display:block;font:500 6px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+.kartu .active{display:inline-block;margin-top:6px;font:700 5.2px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green);border:1px solid rgba(60,107,51,.4);padding:2px 5px;transform:rotate(-2deg)}
+.kartu .code{display:flex;gap:2px;align-items:flex-end;height:20px;padding:0 13px 7px}
+.kartu .code i{display:block;width:2px;background:rgba(34,29,21,.65);height:var(--h,14px)}
+.kartu .form{border-top:1px dashed rgba(34,29,21,.24);padding:10px 13px 14px}
+
+/* 03 papan absensi */
+.absensi-wrap{width:100%;max-width:370px}
+.clipboard{position:relative;background:#6E4B2F;padding:13px 12px 14px;box-shadow:0 28px 50px -36px rgba(24,16,10,.9);transform:rotate(-.4deg)}
+.clipboard::before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,232,190,.12)}
+.clipboard .clip{position:absolute;top:-13px;left:50%;width:58px;height:22px;margin-left:-29px;background:linear-gradient(180deg,#C9A35F,#7B5A2D);border:1px solid #4F3A1A;border-radius:3px;box-shadow:0 2px 0 rgba(24,16,10,.35);z-index:2}
+.clipboard .clip::after{content:"";position:absolute;left:50%;top:6px;width:24px;height:7px;margin-left:-12px;border:1px solid rgba(24,16,10,.45);border-radius:2px;background:rgba(24,16,10,.15)}
+.attendance{background:#FCF8ED;padding:15px 13px 14px;background-image:repeating-linear-gradient(180deg,transparent 0 28px,rgba(34,29,21,.06) 28px 29px)}
+.att-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1.5px solid var(--ink);padding-bottom:5px}
+.att-head b{font:800 .88rem var(--display)}
+.att-head span{font:500 5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.att-sub{font:italic .6rem/1.4 var(--serif);color:var(--faint);margin-top:4px}
+.att-row{display:grid;grid-template-columns:1fr 42px 30px;gap:6px;align-items:center;padding:6px 0 5px;border-bottom:1px dotted rgba(34,29,21,.22);font:500 6px var(--mono);letter-spacing:.04em;color:var(--soft)}
+.att-row.head{font-weight:700;text-transform:uppercase;color:var(--faint);border-bottom:1px solid rgba(34,29,21,.25)}
+.att-row .nm b{display:block;font:700 .7rem var(--display);color:var(--ink)}
+.att-row .nm span{display:block;font:500 5px var(--mono);color:var(--faint);margin-top:1px}
+.att-row .time{text-align:right;font-size:5.6px}
+.att-row .check{text-align:center;color:var(--green);font-size:10px}
+.att-form{border-top:1.5px solid rgba(34,29,21,.35);margin-top:10px;padding-top:8px;display:grid;gap:5px}
+.att-form .note{font:italic .56rem/1.4 var(--serif);color:var(--faint);text-align:center;margin-top:2px}
+
+/* setelah login */
+.welcome{max-width:980px;margin:0 auto;padding-top:10px}
+.welcome .kicker{font:500 7px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.welcome h2{font:800 clamp(2rem,5vw,3.4rem)/.95 var(--display);letter-spacing:-.04em;margin-top:6px}
+.welcome h2 span{color:var(--red)}
+.welcome .lead{font:italic .9rem/1.6 var(--serif);color:var(--soft);max-width:50ch;margin-top:7px}
+.mini-desk{display:grid;grid-template-columns:210px minmax(0,1fr) 190px;gap:12px;margin-top:20px;background:var(--sheet);border:1px solid rgba(34,29,21,.25);padding:14px;box-shadow:0 20px 36px -30px rgba(24,20,16,.6)}
+.mini-col .lab{font:600 5.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:7px}
+.mini-env{background:#FCF8ED;border:1px solid rgba(34,29,21,.2);padding:8px;margin-top:-4px;font:600 5.5px var(--mono);color:var(--red);box-shadow:0 4px 8px -7px rgba(24,20,16,.5)}
+.mini-env b{display:block;font:700 .66rem var(--display);color:var(--ink);margin-top:2px}
+.mini-env:nth-child(3){transform:rotate(.5deg)}
+.mini-letter{background:#FCF8ED;border:1px solid rgba(34,29,21,.2);padding:11px 12px}
+.mini-letter h3{font:800 1.25rem/1 var(--display)}
+.mini-letter p{font:.68rem/1.5 var(--serif);color:var(--soft);margin-top:5px}
+.mini-letter .st{display:inline-block;margin-top:7px;font:700 5.2px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(192,59,33,.35);color:var(--red);padding:3px 5px;transform:rotate(-2deg)}
+.mini-ledger .tally{display:grid;gap:4px;font:500 6px var(--mono);color:var(--soft)}
+.mini-ledger .tally div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding-bottom:2px}
+.mini-ledger .tally b{color:var(--ink)}
+.mini-acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px;padding-top:7px;border-top:1px dashed var(--line)}
+.mini-acts button{font:600 6px var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(34,29,21,.28);padding:4px 6px;color:var(--soft);background:transparent}
+.mini-acts button:first-child{background:var(--red);border-color:var(--red);color:var(--sheet)}
+.welcome .to-full{display:inline-block;margin-top:16px;font:600 .8rem var(--display);border-bottom:1px solid var(--ink);padding-bottom:2px;text-decoration:none}
+.welcome .to-full:hover{color:var(--red);border-color:var(--red)}
+.welcome .back-login{display:block;margin-top:10px;font:500 6px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-decoration:underline;text-underline-offset:3px}
+
+/* preview control */
+.preview-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:5px;background:var(--ink);color:var(--paper);padding:5px 6px;box-shadow:0 10px 24px rgba(0,0,0,.28);border-radius:3px;max-width:calc(100vw - 24px);overflow:auto;scrollbar-width:none}
+.preview-bar::-webkit-scrollbar{display:none}
+.preview-bar .tag{font:500 5.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.55;padding:0 6px;white-space:nowrap}
+.preview-bar button{font:500 6px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--paper);padding:5px 7px;border:1px solid rgba(242,236,222,.2);white-space:nowrap;background:transparent}
+.preview-bar button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.preview-bar .reset{margin-left:3px;border-color:transparent;opacity:.65;text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);font:500 9px var(--mono);letter-spacing:.06em;padding:9px 12px;border-radius:3px;opacity:0;pointer-events:none;transition:.25s;z-index:90;box-shadow:0 8px 20px rgba(0,0,0,.24)}
+
+@media(max-width:900px){
+  .split{grid-template-columns:1fr;gap:26px;min-height:0;padding-top:4px}
+  .context h1{font-size:clamp(3rem,13vw,5rem)}
+  .context .ghost{display:none}
+  .context .lead{max-width:42ch}
+  .login-slot{justify-self:start;max-width:430px}
+  .mini-desk{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:620px){
+  .appbar{padding:9px 13px;gap:8px}
+  .appbar .crumb{display:none}
+  .appbar nav{font-size:5.8px;gap:8px}
+  .stage{padding:16px 12px 90px}
+  .split{gap:20px}
+  .context h1{font-size:2.6rem}
+  .context .lead{font-size:.82rem;margin-top:8px}
+  .context .desk-fact{display:none}
+  .context .hand{display:none}
+  .surat,.kartu{transform:none}
+  .preview-bar{bottom:10px;left:10px;right:10px;transform:none;max-width:none}
+  .welcome h2{font-size:2rem}
+}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <a class="brand" href="../katakan-ruang-surat/">KATAKAN<span>.</span></a>
+  <span class="crumb">Ruang Surat · OSIS Humas</span>
+  <nav><a href="#tiket">cek tiket</a><a href="../katakan-ruang-surat/">ruang surat</a><a href="../katakan-login-opsi/">opsi desain</a></nav>
+</header>
+
+<main class="stage">
+  <section class="state active" id="loginState">
+    <div class="split">
+      <div class="context">
+        <p class="kicker">Meja kerja surat · 03 Des 2026</p>
+        <h1>Ruang<br>Surat<span>.</span></h1>
+        <p class="lead">Surat siswa masuk ke meja ini. Sebelum membuka, isi buku tamu petugas dulu.</p>
+        <div class="desk-fact"><div><b>17</b>surat hari ini</div><div><b>6</b>belum dibaca</div><div><b>4</b>diproses</div></div>
+        <div class="ghost" aria-hidden="true"><div class="g-env a">ASP-7K2M<span>Lampu kelas</span></div><div class="g-env b">ASP-3N8Q<span>Kantin</span></div><div class="g-env c">ASP-9V1C<span>Konsultasi</span></div></div>
+        <p class="hand">meja ini cuma buat petugas</p>
+      </div>
+
+      <div class="login-slot">
+        <!-- SURAT TUGAS -->
+        <div class="variant active" data-variant="surat">
+          <div class="surat">
+            <div class="head"><b>OSIS HUMAS</b><span>Ruang Surat · 231</span></div>
+            <p class="no">No. 231/OSIS/XII/2026</p>
+            <h2>Surat Tugas<br>Masuk<span>.</span></h2>
+            <p class="copy">Yang bertanda tangan di bawah ini bertugas membuka ruang surat hari ini. Isi identitas petugas untuk melanjutkan.</p>
+            <div class="form-line"><label for="sEmail">Email petugas</label><input id="sEmail" value="humas@sekolah.sch.id"></div>
+            <div class="form-line"><label for="sPass">Kata sandi</label><input id="sPass" type="password" value="password"></div>
+            <button class="main-btn do-login">Tandatangani & masuk →</button>
+            <button class="ghost-btn do-login"><b>G</b> Masuk dengan Google</button>
+            <p class="mini-note">hanya petugas yang disetujui admin · <a href="#tiket">cek tiket tanpa login</a></p>
+            <div class="sign"><div class="ttd">Hormat kami,<b>Humas OSIS</b></div><div class="ttd">Mengetahui,<b>Pembina</b></div></div>
+            <div class="stamp">SAH</div>
+          </div>
+        </div>
+
+        <!-- KARTU PETUGAS -->
+        <div class="variant" data-variant="kartu">
+          <div class="kartu-wrap">
+            <div class="lanyard" aria-hidden="true"></div>
+            <div class="kartu">
+              <div class="top"><span>Kartu Petugas</span><span>OSIS · 231</span></div>
+              <div class="body"><div class="photo">N</div><div class="who"><b>Nadia Putri</b><span>Humas OSIS · XI IPS 2</span><span class="active">Aktif</span></div></div>
+              <div class="code" aria-hidden="true"><i style="--h:12px"></i><i style="--h:18px"></i><i style="--h:9px"></i><i style="--h:15px"></i><i style="--h:20px"></i><i style="--h:8px"></i><i style="--h:14px"></i><i style="--h:18px"></i><i style="--h:11px"></i><i style="--h:16px"></i><i style="--h:9px"></i><i style="--h:19px"></i></div>
+              <div class="form"><div class="form-line"><label for="kEmail">Email</label><input id="kEmail" value="humas@sekolah.sch.id"></div><div class="form-line"><label for="kPass">Sandi</label><input id="kPass" type="password" value="password"></div><button class="main-btn do-login">Aktifkan kartu →</button><button class="ghost-btn do-login"><b>G</b> Masuk dengan Google</button><p class="mini-note">kartu bisa dicabut admin kapan saja</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAPAN ABSENSI -->
+        <div class="variant" data-variant="absensi">
+          <div class="absensi-wrap">
+            <div class="clipboard">
+              <div class="clip" aria-hidden="true"></div>
+              <div class="attendance">
+                <div class="att-head"><b>Absensi Petugas</b><span>03 Des 2026</span></div>
+                <p class="att-sub">Ruang surat · OSIS Humas</p>
+                <div class="att-row head"><span>Nama</span><span class="time">Jam</span><span class="check">✓</span></div>
+                <div class="att-row"><div class="nm"><b>Nadia Putri</b><span>Humas · admin</span></div><span class="time">07.58</span><span class="check">✓</span></div>
+                <div class="att-row"><div class="nm"><b>Bagas W.</b><span>Humas · member</span></div><span class="time">08.04</span><span class="check">✓</span></div>
+                <div class="att-form"><div class="form-line"><label for="aEmail">Email</label><input id="aEmail" value="humas@sekolah.sch.id"></div><div class="form-line"><label for="aPass">Sandi</label><input id="aPass" type="password" value="password"></div><button class="main-btn do-login">Absen & masuk →</button><p class="note">hanya anggota yang disetujui admin</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="state" id="deskState">
+    <div class="welcome">
+      <p class="kicker">Buku tamu tercatat · meja ruang surat terbuka</p>
+      <h2>Selamat bertugas,<br>Nadia<span>.</span></h2>
+      <p class="lead">Kamu masuk sebagai Humas OSIS. Meja hari ini sudah menunggu: 6 surat belum dibaca, 4 sedang diproses.</p>
+      <div class="mini-desk">
+        <div class="mini-col"><div class="lab">Baki masuk</div><div class="mini-env">ASP-7K2M<b>Lampu kelas 11 IPA 2</b></div><div class="mini-env">ASP-3N8Q<b>Kantin buka siang</b></div><div class="mini-env">ASP-9V1C<b>Jam konsultasi mapel</b></div></div>
+        <div class="mini-letter"><h3>Lampu kelas 11 IPA 2.</h3><p>Lampu mati sejak Senin. Ada tiga titik yang mati; ruangan jadi panas dan gelap saat siang.</p><span class="st">Baru · fasilitas</span><div class="mini-acts"><button data-toast="Preview statis: balasan tidak dikirim.">Balas surat</button><button data-toast="Preview statis: disposisi tidak diterbitkan.">Teruskan</button><button data-toast="Preview statis: status tidak disimpan.">Tandai dibaca</button></div></div>
+        <div class="mini-col mini-ledger"><div class="lab">Buku hitung</div><div class="tally"><div><span>Masuk</span><b>17</b></div><div><span>Belum dibaca</span><b>6</b></div><div><span>Diproses</span><b>4</b></div><div><span>Selesai</span><b>7</b></div></div></div>
+      </div>
+      <a class="to-full" href="../katakan-ruang-surat/#ruang">Buka ruang surat lengkap →</a>
+      <a class="back-login" href="#" id="backLogin">← kembali ke halaman login</a>
+    </div>
+  </section>
+</main>
+
+<div class="preview-bar"><span class="tag">preview implementasi</span><button class="on" data-variant-btn="surat">Surat Tugas</button><button data-variant-btn="kartu">Kartu Petugas</button><button data-variant-btn="absensi">Papan Absensi</button><button class="reset" id="resetBtn">ulang</button></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  const variants=[...document.querySelectorAll('.variant')];
+  const vbtns=[...document.querySelectorAll('[data-variant-btn]')];
+  const loginState=document.getElementById('loginState');
+  const deskState=document.getElementById('deskState');
+  const toast=document.getElementById('toast'); let timer;
+  function showToast(msg){toast.textContent=msg;toast.style.opacity='1';toast.style.transform='translate(-50%,0)';clearTimeout(timer);timer=setTimeout(()=>{toast.style.opacity='0';toast.style.transform='translate(-50%,12px)'},2200)}
+  function setVariant(id){
+    variants.forEach(v=>v.classList.toggle('active',v.dataset.variant===id));
+    vbtns.forEach(b=>b.classList.toggle('on',b.dataset.variantBtn===id));
+  }
+  function showLogin(){deskState.classList.remove('active');loginState.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+  function showDesk(){loginState.classList.remove('active');deskState.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+  vbtns.forEach(b=>b.addEventListener('click',()=>setVariant(b.dataset.variantBtn)));
+  document.querySelectorAll('.do-login').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showDesk()}));
+  document.getElementById('backLogin').addEventListener('click',e=>{e.preventDefault();showLogin()});
+  document.getElementById('resetBtn').addEventListener('click',()=>{setVariant('surat');showLogin()});
+  document.querySelectorAll('a[href="#tiket"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showToast('Preview statis: halaman cek tiket ada di preview Ruang Surat.')}));
+  document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showToast(b.dataset.toast)}));
+})();
+</script>
+</body>
+</html>
