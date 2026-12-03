@@ -92,6 +92,10 @@ a{color:inherit}
 .notes .live-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font:600 .8rem var(--display);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
 .notes .live-link:hover{color:var(--red);border-color:var(--red)}
 .notes .disclaimer{margin-top:14px;font:400 7px/1.7 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);max-width:30ch}
+.howto{margin-top:18px;border:1px solid var(--line);background:rgba(253,251,244,.42);padding:12px 11px}
+.howto .label{font:500 6.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.howto p{font:.76rem/1.55 var(--serif);color:var(--muted);margin-top:5px}
+.howto b{color:var(--ink);font-weight:600}
 
 /* ---------- Aksara nav inside device ---------- */
 .aks-nav{
@@ -710,6 +714,11 @@ a{color:inherit}
         </ul>
         <a class="live-link" id="noteLive" href="https://tharra.vercel.app/aksara" target="_blank" rel="noopener">Buka halaman live <span>↗</span></a>
         <p class="disclaimer">Preview statis untuk review desain. Data nama, surat, dan tempelan adalah contoh. Tidak terhubung ke Firebase.</p>
+        <div class="howto">
+          <p class="label">Cara pakai</p>
+          <p>Klik halaman di sidebar. Di dalam frame, tombol bertanda titik merah cuma menampilkan toast.</p>
+          <p><b>Login, kirim surat, simpan profil</b> tidak menyentuh Firebase. Semua data contoh.</p>
+        </div>
       </aside>
     </div>
   </main>
@@ -809,6 +818,12 @@ a{color:inherit}
   // initial
   const start = (location.hash||'#beranda').slice(1);
   go(meta[start]?start:'beranda', false);
+
+  // kalau hash diubah dari luar (link/back-forward), ikut pindah
+  window.addEventListener('hashchange', () => {
+    const id = (location.hash||'#beranda').slice(1);
+    if (meta[id]) go(id, false);
+  });
 })();
 </script>
 </body>
