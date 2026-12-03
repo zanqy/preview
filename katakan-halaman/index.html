@@ -134,6 +134,7 @@ a{color:inherit}
 .d-nav i{font:500 9px var(--mono);opacity:.7;font-style:normal;width:12px;text-align:center}
 .d-out{margin-top:auto;border-top:1px solid var(--line);padding:8px 3px 0;font:500 .66rem var(--display);color:var(--soft);display:flex;align-items:center;gap:6px}
 .d-main{padding:13px 14px 20px;min-width:0}
+.d-mobilebar{display:none}
 .d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
 .d-head h1{font:700 1.15rem/1.1 var(--display);letter-spacing:-.01em}
 .d-head p{font:.68rem/1.4 var(--serif);color:var(--soft);margin-top:2px}
@@ -276,9 +277,8 @@ a{color:inherit}
   .app{grid-template-columns:1fr}
   .side{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 14px 10px}
   .brand,.side-sub,.side-label{display:none}
-  .page-list{display:flex;gap:4px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
-  .page-list::-webkit-scrollbar{display:none}
-  .page-link{flex:none;display:flex;gap:5px;padding:7px 9px;border:1px solid var(--line);background:rgba(252,249,242,.5)}
+  .page-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;overflow:visible;padding:2px 0 4px}
+  .page-link{display:flex;gap:5px;padding:7px 9px;border:1px solid var(--line);background:rgba(252,249,242,.5)}
   .page-link .num{display:none}
   .page-link .name{font-size:.74rem}
   .page-link .tag{display:none}
@@ -292,15 +292,14 @@ a{color:inherit}
   .notes{position:relative;top:auto;max-width:100%;margin:0 auto;padding:14px 4px 0;border-top:1px solid var(--line)}
   .notes .desc{max-width:none}
   .notes ul{display:none}
-  .desk{grid-template-columns:132px minmax(0,1fr)}
 }
 @media(max-width:520px){
-  .desk{grid-template-columns:112px minmax(0,1fr)}
-  .d-side{padding:8px 6px}
-  .d-brand b{font-size:.64rem}
-  .d-brand small{font-size:4.8px}
-  .d-seal{width:23px;height:23px;font-size:.6rem}
-  .d-nav a{font-size:.6rem;padding:5px 4px;gap:4px}
+  .desk{display:block}
+  .d-side{display:none}
+  .d-mobilebar{display:flex;align-items:center;gap:7px;margin:-10px -9px 10px;padding:7px 9px;border-bottom:1px solid var(--line);background:var(--card)}
+  .d-mobilebar .d-seal{width:24px;height:24px;font-size:.6rem}
+  .d-mobilebar b{font:700 .72rem var(--display);flex:1}
+  .d-mobilebar .menu{font:500 12px var(--mono);color:var(--soft)}
   .d-main{padding:10px 9px 16px}
   .d-head h1{font-size:1rem}
   .d-search{max-width:none;flex-basis:100%}
@@ -395,7 +394,7 @@ a{color:inherit}
               <nav class="d-nav"><a class="on" href="#overview"><i>▤</i>Overview</a><a href="#anggota"><i>◉</i>Anggota</a><a href="#daftar"><i>✉</i>Aspirasi</a></nav>
               <button class="d-out" data-toast="Preview statis: keluar tidak dijalankan."><i style="font-style:normal">↪</i>Keluar</button>
             </aside>
-            <div class="d-main">
+            <div class="d-main"><div class="d-mobilebar"><span class="d-seal">O</span><b>OSIS Humas</b><span class="menu">☰</span></div>
               <div class="d-head"><div><h1>Selamat bertugas, Nadia</h1><p>Ini meja arsip suratmu hari ini. Buka amplopnya satu-satu.</p></div><div class="d-search"><span>⌕</span><input placeholder="Cari kode tiket atau isi surat..."></div></div>
               <div class="d-stats">
                 <div class="d-stat"><div class="lab">Total surat</div><div class="num">17</div><span class="badge">Arsip</span></div>
@@ -422,7 +421,7 @@ a{color:inherit}
               <nav class="d-nav"><a href="#overview"><i>▤</i>Overview</a><a href="#anggota"><i>◉</i>Anggota</a><a class="on" href="#daftar"><i>✉</i>Aspirasi</a></nav>
               <button class="d-out" data-toast="Preview statis: keluar tidak dijalankan."><i style="font-style:normal">↪</i>Keluar</button>
             </aside>
-            <div class="d-main">
+            <div class="d-main"><div class="d-mobilebar"><span class="d-seal">O</span><b>OSIS Humas</b><span class="menu">☰</span></div>
               <div class="d-search" style="max-width:none;margin-top:2px"><span>⌕</span><input placeholder="Cari berdasarkan kode tiket atau isi surat..."></div>
               <div class="d-tabs"><button class="d-tab gold on">Semua map</button><button class="d-tab gold">Akademik</button><button class="d-tab gold">Fasilitas</button><button class="d-tab gold">Kegiatan</button><button class="d-tab gold">Lainnya</button></div>
               <div class="d-tabs"><button class="d-tab on">Semua</button><button class="d-tab">Surat Masuk</button><button class="d-tab">Diproses</button><button class="d-tab">Diteruskan</button><button class="d-tab">Dibalas</button></div>
@@ -445,7 +444,7 @@ a{color:inherit}
               <nav class="d-nav"><a href="#overview"><i>▤</i>Overview</a><a href="#anggota"><i>◉</i>Anggota</a><a class="on" href="#daftar"><i>✉</i>Aspirasi</a></nav>
               <button class="d-out" data-toast="Preview statis: keluar tidak dijalankan."><i style="font-style:normal">↪</i>Keluar</button>
             </aside>
-            <div class="d-main">
+            <div class="d-main"><div class="d-mobilebar"><span class="d-seal">O</span><b>OSIS Humas</b><span class="menu">☰</span></div>
               <div class="detail-card">
                 <div class="detail-seal">SUARA<br>OSIS</div>
                 <div class="detail-inner">
@@ -483,7 +482,7 @@ a{color:inherit}
               <nav class="d-nav"><a href="#overview"><i>▤</i>Overview</a><a class="on" href="#anggota"><i>◉</i>Anggota</a><a href="#daftar"><i>✉</i>Aspirasi</a></nav>
               <button class="d-out" data-toast="Preview statis: keluar tidak dijalankan."><i style="font-style:normal">↪</i>Keluar</button>
             </aside>
-            <div class="d-main">
+            <div class="d-main"><div class="d-mobilebar"><span class="d-seal">O</span><b>OSIS Humas</b><span class="menu">☰</span></div>
               <div class="member-head"><div><h1>Anggota</h1><p>Setujui akses dan atur peran humas.</p></div><div class="d-search" style="max-width:160px"><span>⌕</span><input placeholder="Cari nama..."></div></div>
               <div class="member-tabs"><button class="d-tab on">Menunggu · 2</button><button class="d-tab">Aktif · 8</button></div>
               <div class="d-section">Permintaan Akses</div>
