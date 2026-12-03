@@ -181,53 +181,32 @@ main{max-width:1180px;margin:0 auto;padding:clamp(22px,4vw,48px) clamp(16px,4vw,
 .ledger-row .acts .no{color:var(--red);border-color:rgba(192,59,33,.35)}
 .book-foot{margin-top:12px;font:500 5.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(34,29,21,.45);display:flex;justify-content:space-between;gap:8px}
 
-/* ---------- pintu masuk ---------- */
-.entry{position:relative;min-height:660px;background:#DCCDAE;background-image:var(--grain),repeating-linear-gradient(90deg,rgba(34,29,21,.045) 0 1px,transparent 1px 46px);border:1px solid rgba(34,29,21,.28);display:grid;grid-template-columns:minmax(250px,.82fr) minmax(330px,1.18fr);gap:clamp(22px,5vw,64px);align-items:center;padding:clamp(22px,5vw,54px);overflow:hidden}
-.entry::before{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,transparent,rgba(34,29,21,.18));pointer-events:none}
-.entry::after{content:"RUANG SURAT · OSIS HUMAS · 231";position:absolute;right:18px;top:16px;font:600 5.8px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(34,29,21,.35);border-bottom:1px solid rgba(34,29,21,.2);padding-bottom:3px}
-.doorway{position:relative;width:100%;max-width:300px;justify-self:center;z-index:1}
-.door-frame{position:relative;background:#4D3421;padding:11px 11px 0;border:1px solid #382417;box-shadow:0 26px 40px -26px rgba(24,20,16,.85),inset 0 0 0 2px rgba(255,232,190,.06)}
-.door-frame::before{content:"";position:absolute;top:-7px;left:-11px;right:-11px;height:10px;background:linear-gradient(180deg,#6D4B2F,#4D3421);border:1px solid #382417}
-.door-frame::after{content:"";position:absolute;left:-7px;right:-7px;bottom:-8px;height:10px;background:#3E291A;box-shadow:0 6px 10px rgba(24,20,16,.2)}
-.door-leaf{position:relative;aspect-ratio:.62;background:linear-gradient(90deg,#66452C,#7D5838 32%,#6E4B2F 68%,#543822);border:1px solid #362215;box-shadow:inset 0 0 0 1px rgba(255,228,180,.08),inset -18px 0 28px rgba(24,16,10,.22)}
-.door-panel{position:absolute;left:15%;right:15%;border:1px solid rgba(36,22,12,.55);box-shadow:inset 0 0 0 1px rgba(255,228,180,.07),inset 0 5px 12px rgba(24,16,10,.25);background:linear-gradient(145deg,rgba(255,228,180,.03),rgba(24,16,10,.08))}
-.door-panel.top{top:15%;height:27%}
-.door-panel.bottom{top:50%;height:34%}
-.door-sign{position:absolute;left:50%;top:5%;transform:translateX(-50%) rotate(-.6deg);width:72%;background:#F2ECDE;border:1px solid rgba(34,29,21,.5);padding:7px 6px 6px;text-align:center;box-shadow:0 3px 0 rgba(24,16,10,.25);z-index:2}
-.door-sign b{display:block;font:800 .92rem var(--display);letter-spacing:.04em;color:var(--ink)}
-.door-sign small{display:block;font:600 5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:2px}
-.door-sign::before,.door-sign::after{content:"";position:absolute;top:5px;width:4px;height:4px;border-radius:50%;background:rgba(34,29,21,.4)}
-.door-sign::before{left:5px}.door-sign::after{right:5px}
-.door-plaque{position:absolute;left:50%;bottom:20%;transform:translateX(-50%) rotate(.5deg);width:48%;background:#B08A4A;border:1px solid #6E5127;color:#2B1D10;font:700 5.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:5px 3px;box-shadow:0 2px 0 rgba(24,16,10,.35)}
-.door-slot{position:absolute;left:50%;bottom:38%;transform:translateX(-50%);width:44%;height:13px;background:#2C1D12;border:1px solid #1F140D;box-shadow:inset 0 2px 3px #0F0905,0 1px 0 rgba(255,232,190,.2);display:flex;align-items:center;justify-content:center}
-.door-slot span{font:500 4.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(240,226,170,.45)}
-.door-handle{position:absolute;right:8%;top:53%;width:22px;height:7px;border-radius:4px;background:linear-gradient(180deg,#E0BE7A,#9B7638);border:1px solid #6E5127;box-shadow:0 2px 0 rgba(24,16,10,.4),inset 0 1px 0 rgba(255,245,210,.6);z-index:3}
-.door-handle::before{content:"";position:absolute;left:-7px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E8C98D,#9B7638);border:1px solid #6E5127}
-.door-hinge{position:absolute;left:-5px;width:8px;height:20px;background:linear-gradient(180deg,#C9A35F,#7B5A2D);border:1px solid #4F3A1A;box-shadow:0 1px 2px rgba(24,16,10,.35)}
-.door-hinge.h1{top:20%}.door-hinge.h2{top:48%}.door-hinge.h3{top:74%}
-.floor-shadow{height:26px;margin:0 10%;background:radial-gradient(ellipse at 50% 0%,rgba(24,16,10,.4),transparent 70%)}
-.entry-side{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:11px;max-width:480px}
-.guestbook{position:relative;width:100%;background:#6E4B2F;padding:13px 13px 14px;box-shadow:0 24px 40px -30px rgba(24,16,10,.9);transform:rotate(-.45deg)}
-.guestbook::before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,232,190,.12);pointer-events:none}
-.guestbook .clip{position:absolute;top:-11px;left:50%;width:54px;height:20px;margin-left:-27px;background:linear-gradient(180deg,#C9A35F,#7B5A2D);border:1px solid #4F3A1A;border-radius:3px 3px 1px 1px;box-shadow:0 2px 0 rgba(24,16,10,.35);z-index:2}
-.guestbook .clip::after{content:"";position:absolute;left:50%;top:5px;width:22px;height:7px;margin-left:-11px;border:1px solid rgba(24,16,10,.45);border-radius:2px;background:rgba(24,16,10,.15)}
-.guest-paper{position:relative;background:#FCF8ED;padding:clamp(16px,3vw,24px);box-shadow:inset 0 0 30px rgba(150,110,50,.1);background-image:repeating-linear-gradient(180deg,transparent 0 29px,rgba(34,29,21,.045) 29px 30px)}
-.guest-paper .k{font:500 6.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
-.guest-paper h2{font:800 clamp(1.55rem,4vw,2.1rem)/.98 var(--display);letter-spacing:-.03em;margin-top:4px}
-.guest-paper h2 span{color:var(--red)}
-.guest-paper .lead{font:italic .8rem/1.55 var(--serif);color:var(--soft);margin-top:5px;max-width:38ch}
-.door-form{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:14px}
-.door-form .field{display:grid;gap:3px}
-.door-form .field.full{grid-column:1/-1}
-.door-form label{font:600 5.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(34,29,21,.48)}
-.door-form input{border:0;border-bottom:1.5px solid rgba(34,29,21,.35);background:transparent;padding:6px 1px;outline:none;font:400 .7rem var(--mono);color:var(--ink)}
-.door-form input:focus{border-color:var(--red)}
-.door-form .go{grid-column:1/-1;margin-top:8px;background:var(--red);color:var(--sheet);padding:10px;font:700 .85rem var(--display);border-bottom:2px solid var(--red-deep);letter-spacing:.01em}
-.door-form .google{grid-column:1/-1;border:1px dashed rgba(34,29,21,.35);padding:8px;font:600 .74rem var(--display);display:flex;align-items:center;justify-content:center;gap:6px;background:transparent}
+/* ---------- pintu masuk / buku tamu ---------- */
+.login-book{background:#E6D7B8;background-image:var(--grain);border:1px solid rgba(34,29,21,.28);box-shadow:0 28px 56px -42px rgba(24,20,16,.65);padding:clamp(16px,3vw,30px)}
+.login-book .book-head{align-items:flex-end;margin-bottom:14px}
+.login-book .book-head h2{font:800 clamp(1.7rem,4vw,2.4rem)/.95 var(--display);letter-spacing:-.03em}
+.login-book .book-head h2 span{color:var(--red)}
+.login-spread{grid-template-columns:1.05fr .95fr;min-height:520px}
+.login-page{padding:clamp(18px,3vw,26px);min-height:520px}
+.login-page h3{font:800 1.2rem var(--display);border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.login-page .count{font:500 6px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-top:3px}
+.guest-lead{font:italic .8rem/1.6 var(--serif);color:var(--soft);margin-top:12px;max-width:38ch}
+.guest-rules{list-style:none;margin-top:14px;border-top:1px dashed rgba(34,29,21,.24)}
+.guest-rules li{display:grid;grid-template-columns:17px 1fr;gap:6px;padding:7px 0;border-bottom:1px dashed rgba(34,29,21,.16);font:.75rem/1.45 var(--serif);color:var(--soft)}
+.guest-rules b{font:700 6px var(--mono);letter-spacing:.06em;color:var(--red);padding-top:3px}
+.guest-stamp{display:inline-block;margin-top:18px;border:2px solid var(--red);color:var(--red);font:800 .62rem var(--display);letter-spacing:.1em;padding:5px 8px;transform:rotate(-7deg);opacity:.8}
+.guest-stamp small{display:block;font:500 5px var(--mono);letter-spacing:.12em;margin-top:2px}
+.guest-form{display:grid;gap:8px;margin-top:14px}
+.guest-form label{font:600 5.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(34,29,21,.5)}
+.guest-form input{border:0;border-bottom:1.5px solid rgba(34,29,21,.35);background:transparent;padding:7px 1px;outline:none;font:400 .72rem var(--mono);color:var(--ink)}
+.guest-form input:focus{border-color:var(--red)}
+.guest-form .go{margin-top:8px;background:var(--red);color:var(--sheet);padding:10px;font:700 .85rem var(--display);border-bottom:2px solid var(--red-deep);letter-spacing:.01em}
+.guest-form .google{border:1px dashed rgba(34,29,21,.35);padding:8px;font:600 .74rem var(--display);display:flex;align-items:center;justify-content:center;gap:6px;background:transparent}
 .guest-note{margin-top:12px;padding-top:8px;border-top:1px dashed var(--line);font:italic .66rem/1.5 var(--serif);color:var(--faint);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .guest-note a{text-decoration:underline;text-underline-offset:3px}
-.entry-side .hint{font:600 .9rem/1.3 var(--hand);color:rgba(34,29,21,.62);transform:rotate(-1deg);padding-left:6px}
-.entry-side .hint::before{content:"↖ ";color:var(--red)}
+.login-page .hand-note{font:600 .86rem/1.25 var(--hand);color:rgba(34,29,21,.6);transform:rotate(-1.5deg);margin-top:16px;max-width:22ch}
+.login-page .hand-note::before{content:"↖ ";color:var(--red)}
+.login-book .book-foot{margin-top:12px;font:500 5.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(34,29,21,.45);display:flex;justify-content:space-between;gap:8px}
 
 /* ---------- cek tiket ---------- */
 .counter{position:relative;background:#DCCDAE;background-image:var(--grain),repeating-linear-gradient(180deg,rgba(34,29,21,.035) 0 1px,transparent 1px 34px);border:1px solid rgba(34,29,21,.28);padding:clamp(20px,5vw,48px);min-height:620px;display:grid;place-items:center;overflow:hidden}
@@ -296,12 +275,11 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font:50
   .book-head h2{font-size:1.7rem}
   .baki-grid{grid-template-columns:1fr 1fr}
   .baki-search{min-width:0;flex:1}
-  .entry{grid-template-columns:1fr;min-height:0;padding:22px 14px;gap:22px}
-  .doorway{max-width:190px;order:2;margin-top:6px}
-  .entry-side{max-width:none;order:1}
-  .door-form{grid-template-columns:1fr}
-  .guestbook{transform:none}
-  .entry-side .hint{font-size:.82rem}
+  .login-spread{grid-template-columns:1fr;min-height:0}
+  .login-page{min-height:0;padding:16px 14px 20px}
+  .login-page.right{order:1;border-left:0;border-top:1px dashed rgba(34,29,21,.15)}
+  .login-page.left{order:2}
+  .login-book{padding:14px 12px}
   .counter{padding:18px 12px}
   .ticket-window{padding:18px 14px}
 }
@@ -450,41 +428,35 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font:50
 
   <!-- 3. PINTU MASUK -->
   <section class="screen" data-screen="masuk">
-    <div class="entry">
-      <div class="doorway" aria-hidden="true">
-        <div class="door-frame">
-          <div class="door-leaf">
-            <div class="door-panel top"></div>
-            <div class="door-panel bottom"></div>
-            <div class="door-sign"><b>RUANG SURAT</b><small>OSIS HUMAS · 231</small></div>
-            <div class="door-plaque">KHUSUS PETUGAS</div>
-            <div class="door-slot"><span>SURAT</span></div>
-            <div class="door-handle"></div>
-            <div class="door-hinge h1"></div><div class="door-hinge h2"></div><div class="door-hinge h3"></div>
-          </div>
+    <div class="book login-book">
+      <div class="book-head"><div><p class="k">Ruang surat · buku tamu</p><h2>Buku Tamu<span>.</span></h2></div><div class="desk-meta"><span><b>Edisi 231</b> · 3 Des 2026</span><span>akses petugas OSIS</span></div></div>
+      <div class="spread login-spread">
+        <div class="page left login-page">
+          <h3>Sebelum masuk</h3><div class="count">baca dulu · 3 baris</div>
+          <p class="guest-lead">Buku ini mencatat siapa yang masuk ke ruang surat. Bukan pintu fisik, tapi daftar petugas yang boleh membuka surat siswa.</p>
+          <ul class="guest-rules">
+            <li><b>01</b><span>Masuk pakai akun OSIS yang sudah disetujui admin.</span></li>
+            <li><b>02</b><span>Yang belum disetujui tidak bisa membuka meja, walau sudah punya akun.</span></li>
+            <li><b>03</b><span>Semua balasan dan disposisi tercatat atas nama petugas yang masuk.</span></li>
+          </ul>
+          <div class="guest-stamp">KHUSUS PETUGAS<small>OSIS HUMAS · 231</small></div>
+          <p class="hand-note">kalau cuma mau cek tiket, nggak perlu isi buku ini</p>
         </div>
-        <div class="floor-shadow"></div>
-      </div>
-      <div class="entry-side">
-        <div class="guestbook">
-          <div class="clip" aria-hidden="true"></div>
-          <div class="guest-paper">
-            <p class="k">Buku tamu · ruang surat</p>
-            <h2>Isi buku tamu<span>.</span></h2>
-            <p class="lead">Cukup akun OSIS yang sudah disetujui admin. Setelah pintu terbuka, kamu langsung berdiri di meja hari ini.</p>
-            <div class="door-form">
-              <div class="field full"><label for="dEmail">Email petugas</label><input id="dEmail" value="humas@sekolah.sch.id"></div>
-              <div class="field full"><label for="dPass">Kata sandi</label><input id="dPass" type="password" value="password"></div>
-              <button class="go" data-toast="Preview statis: login tidak dijalankan.">Buka pintu ruang surat →</button>
-              <button class="google" data-toast="Preview statis: login Google tidak dijalankan."><b>G</b> Masuk dengan Google</button>
-            </div>
-            <div class="guest-note"><span>Hanya anggota yang disetujui admin.</span><a href="#tiket">bukan petugas? cek tiket</a></div>
+        <div class="page right login-page">
+          <h3>Isi baris tamu</h3><div class="count">satu akun · satu meja</div>
+          <p class="guest-lead">Setelah dicatat, kamu langsung berdiri di meja hari ini.</p>
+          <div class="guest-form">
+            <label for="dEmail">Email petugas</label><input id="dEmail" value="humas@sekolah.sch.id">
+            <label for="dPass">Kata sandi</label><input id="dPass" type="password" value="password">
+            <button class="go" data-toast="Preview statis: login tidak dijalankan.">Catat &amp; masuk ke meja →</button>
+            <button class="google" data-toast="Preview statis: login Google tidak dijalankan."><b>G</b> Masuk dengan Google</button>
           </div>
+          <div class="guest-note"><span>Hanya anggota yang disetujui admin.</span><a href="#tiket">bukan petugas? cek tiket</a></div>
         </div>
-        <p class="hint">pintu cuma terbuka buat petugas</p>
       </div>
+      <div class="book-foot"><span>Buku tamu ruang surat · bukan pintu fisik</span><span>halaman 1 dari 1</span></div>
     </div>
-    <div class="note-strip"><div><b>01 · Pintu, bukan panel</b><p>Ada daun pintu, papan nama, slot surat, dan handle. Login terasa seperti membuka ruang.</p></div><div><b>02 · Buku tamu</b><p>Form menempel di clipboard kayu, bukan card melayang di tengah layar.</p></div><div><b>03 · Jalan keluar</b><p>Yang bukan petugas diarahkan ke loket cek tiket, bukan ke dashboard.</p></div></div>
+    <div class="note-strip"><div><b>01 · Buku tamu</b><p>Login sebagai baris tamu di buku, bukan card atau pintu literal.</p></div><div><b>02 · Aturan di halaman kiri</b><p>Siapa yang boleh masuk dan apa yang tercatat, jelas sebelum isi form.</p></div><div><b>03 · Jalan keluar</b><p>Yang bukan petugas diarahkan ke loket cek tiket, bukan ke dashboard.</p></div></div>
   </section>
 
   <!-- 4. CEK TIKET -->
