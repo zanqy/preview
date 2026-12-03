@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2ECDE">
+<title>KATAKAN. — Ruang Surat (konsep)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2ECDE; --desk:#E6D7B8; --sheet:#FCF8ED; --ink:#221D15; --soft:#5C5042; --faint:#7A6B54;
+  --red:#C03B21; --red-deep:#8E2A16; --green:#3C6B33; --line:rgba(34,29,21,.2); --line-soft:rgba(34,29,21,.12);
+  --display:'Fraunces',Georgia,serif; --serif:'Spectral',Georgia,serif; --mono:'IBM Plex Mono',monospace; --hand:'Caveat',cursive;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:var(--paper);color:var(--ink);font-family:var(--serif);background-image:var(--grain),radial-gradient(ellipse at 75% -10%,#fff8e6,transparent 55%);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+::selection{background:var(--red);color:var(--paper)}
+
+/* ---------- top concept bar ---------- */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px clamp(16px,4vw,44px);background:rgba(242,236,222,.94);backdrop-filter:blur(9px);border-bottom:1px solid var(--line)}
+.brand{font:800 1.35rem/1 var(--display);letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--red)}
+.brand small{display:block;font:500 6.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.top nav{display:flex;gap:3px;flex-wrap:wrap;margin-left:auto}
+.top nav button{font:600 .72rem var(--display);padding:7px 10px;border-radius:2px;color:var(--soft);border:1px solid transparent}
+.top nav button:hover{background:rgba(34,29,21,.05);color:var(--ink)}
+.top nav button.on{background:var(--ink);color:var(--paper)}
+.top-links{display:flex;gap:9px;font:500 6.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.top-links a{text-decoration:underline;text-underline-offset:3px}
+.top-links a:hover{color:var(--red)}
+
+/* ---------- intro ---------- */
+main{max-width:1180px;margin:0 auto;padding:clamp(22px,4vw,48px) clamp(16px,4vw,44px) 70px}
+.intro{max-width:760px;margin-bottom:26px}
+.kicker{font:500 7.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.intro h1{font:800 clamp(2rem,5vw,3.4rem)/.98 var(--display);letter-spacing:-.035em;margin-top:6px}
+.intro h1 span{color:var(--red)}
+.intro p{font:italic .95rem/1.65 var(--serif);color:var(--soft);max-width:58ch;margin-top:10px}
+.intro .compare{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font:500 7px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.intro .compare a{text-decoration:underline;text-underline-offset:3px}
+.intro .compare a:hover{color:var(--red)}
+
+/* ---------- screens ---------- */
+.screen{display:none}
+.screen.active{display:block;animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.desk{position:relative;background:var(--desk);background-image:var(--grain),repeating-linear-gradient(180deg,rgba(34,29,21,0) 0 31px,rgba(34,29,21,.035) 31px 32px);border:1px solid rgba(34,29,21,.25);box-shadow:0 30px 60px -42px rgba(24,20,16,.65);padding:clamp(14px,2.5vw,26px);overflow:hidden}
+.desk::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(255,248,230,.5),transparent 55%)}
+.desk-top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.desk-top .k{font:500 7px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(34,29,21,.5)}
+.desk-top h2{font:800 clamp(1.7rem,4vw,2.5rem)/.95 var(--display);letter-spacing:-.03em;margin-top:4px}
+.desk-top h2 span{color:var(--red)}
+.desk-meta{text-align:right;font:500 6.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(34,29,21,.55);display:grid;gap:5px}
+.desk-meta b{color:var(--ink);font-weight:500}
+.desk-meta button{font:500 6.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(34,29,21,.3);padding-bottom:2px;color:var(--soft)}
+
+/* folder tabs */
+.folder-tabs{position:relative;display:flex;align-items:flex-end;gap:3px;padding-left:clamp(4px,2vw,18px);margin-bottom:-1px;z-index:2;overflow-x:auto;scrollbar-width:none}
+.folder-tabs::-webkit-scrollbar{display:none}
+.folder-tab{flex:none;background:#E8D9B8;border:1px solid rgba(34,29,21,.22);border-bottom:0;border-radius:4px 4px 0 0;padding:7px 11px 6px;font:600 7px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(34,29,21,.55);position:relative;top:1px}
+.folder-tab.on{background:var(--sheet);color:var(--ink);border-color:rgba(34,29,21,.3);top:0;padding-bottom:8px}
+.folder-tab i{font-style:normal;color:var(--red);margin-right:3px}
+
+/* workspace */
+.workspace{position:relative;display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(16px,2.4vw,26px);background:var(--sheet);border:1px solid rgba(34,29,21,.28);padding:clamp(14px,2.5vw,24px);min-height:520px}
+.workspace::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.2}
+.workspace>*{position:relative;z-index:1}
+
+/* tray */
+.tray-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.tray-head b{font:800 .9rem var(--display)}
+.tray-head span{font:500 6.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.env-stack{display:grid;gap:0;margin-top:12px}
+.env{position:relative;display:block;text-decoration:none;background:#FCF8ED;border:1px solid rgba(34,29,21,.23);padding:29px 10px 9px;min-height:86px;box-shadow:0 7px 12px -10px rgba(24,20,16,.65);margin-top:-8px;transition:transform .2s,box-shadow .2s;z-index:1}
+.env:first-child{margin-top:0}
+.env:nth-child(2){transform:rotate(.6deg)}
+.env:nth-child(3){transform:rotate(-.5deg)}
+.env:nth-child(4){transform:rotate(.4deg)}
+.env:hover{transform:translateY(-3px) rotate(0);box-shadow:0 14px 20px -14px rgba(24,20,16,.7);z-index:4}
+.env.selected{background:#FFF9EA;border-color:rgba(192,59,33,.55);box-shadow:0 0 0 2px rgba(192,59,33,.08),0 10px 16px -12px rgba(24,20,16,.65);z-index:3}
+.env::before{content:"";position:absolute;top:0;left:0;right:0;height:22px;background:#EDE4CF;border-bottom:1px solid rgba(34,29,21,.18);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
+.env .code{font:600 6px var(--mono);letter-spacing:.08em;color:var(--red);position:relative;z-index:1}
+.env .who{font:700 .76rem/1.1 var(--display);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1}
+.env .snippet{font:.66rem/1.35 var(--serif);color:var(--soft);margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;position:relative;z-index:1}
+.env .time{font:500 5.5px var(--mono);color:var(--faint);margin-top:4px;display:flex;justify-content:space-between;gap:4px;position:relative;z-index:1}
+.env .dot{width:5px;height:5px;border-radius:50%;background:var(--red);display:inline-block;box-shadow:0 0 0 2px rgba(192,59,33,.14)}
+.tray-more{margin-top:13px;font:600 6.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:3px;color:var(--soft)}
+.tray-note{margin-top:18px;padding:9px 10px;background:rgba(242,236,222,.6);border-left:2px solid var(--red);font:italic .7rem/1.45 var(--serif);color:var(--soft)}
+
+/* letter */
+.letter{position:relative;background:#FCF8ED;border:1px solid rgba(34,29,21,.2);padding:clamp(14px,2vw,22px);box-shadow:0 12px 22px -20px rgba(24,20,16,.7)}
+.letter::before{content:"";position:absolute;top:-7px;left:50%;width:64px;height:13px;margin-left:-32px;background:rgba(240,226,170,.92);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(24,20,16,.16)}
+.letter-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.letter-top .code{font:600 7px var(--mono);letter-spacing:.08em;color:var(--red);border:1px dashed rgba(192,59,33,.35);padding:4px 7px}
+.letter-top .stamp{font:800 .65rem var(--display);letter-spacing:.1em;color:var(--red);border:2px solid var(--red);padding:4px 7px;transform:rotate(-7deg);opacity:.85}
+.letter h3{font:800 clamp(1.35rem,3vw,2rem)/1 var(--display);letter-spacing:-.03em;margin-top:14px;max-width:18ch}
+.letter h3 span{color:var(--red)}
+.letter .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font:500 6px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.letter .body{font:.82rem/1.65 var(--serif);color:rgba(34,29,21,.82);margin-top:12px;padding-top:11px;border-top:1px solid var(--line-soft);max-width:58ch}
+.letter .body::first-letter{font:800 2.3rem/1 var(--display);float:left;padding-right:6px;color:var(--red)}
+.letter-status{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.status-stamp{font:600 6px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(34,29,21,.24);padding:4px 6px;color:var(--faint);transform:rotate(-2deg)}
+.status-stamp.done{border-color:rgba(192,59,33,.45);color:var(--red);background:rgba(192,59,33,.04)}
+.status-stamp.now{border-color:rgba(60,107,51,.4);color:var(--green);background:rgba(60,107,51,.04)}
+.letter-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:11px;border-top:1px dashed var(--line)}
+.ink-btn{font:700 .72rem var(--display);padding:7px 10px;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.ink-btn.primary{background:var(--red);border-color:var(--red);color:var(--sheet);box-shadow:0 2px 0 var(--red-deep)}
+.ink-btn:hover{transform:translateY(-1px)}
+.reply-slip{margin-top:13px;background:rgba(242,236,222,.6);border:1px dashed rgba(34,29,21,.24);padding:9px 10px}
+.reply-slip .label{font:600 5.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.reply-slip p{font:italic .76rem/1.5 var(--serif);color:var(--soft);margin-top:4px;border-bottom:1px dotted rgba(34,29,21,.25);padding-bottom:4px}
+.reply-slip .send{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.reply-slip .send small{font:500 5.3px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+
+/* ledger */
+.ledger{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr .7fr;gap:clamp(14px,2.4vw,26px);align-items:start;border-top:1px dashed rgba(34,29,21,.24);padding-top:14px;margin-top:2px}
+.ledger-card{background:#FCF8ED;border:1px solid rgba(34,29,21,.22);padding:12px 11px;box-shadow:0 9px 16px -16px rgba(24,20,16,.7);position:relative;transform:rotate(.5deg)}
+.ledger-card::before{content:"";position:absolute;top:-5px;left:50%;width:42px;height:9px;margin-left:-21px;background:rgba(240,226,170,.9);transform:rotate(-2deg)}
+.ledger-card .label{font:600 5.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.ledger-card h4{font:800 1rem var(--display);margin-top:2px}
+.tally{display:grid;gap:5px;margin-top:8px}
+.tally div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px dotted rgba(34,29,21,.2);padding-bottom:3px;font:500 6.3px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.tally b{font:700 .9rem var(--mono);color:var(--ink)}
+.tally .marks{font:500 9px var(--mono);letter-spacing:-.18em;color:rgba(192,59,33,.65)}
+.ledger-note{font:italic .68rem/1.4 var(--serif);color:rgba(34,29,21,.5);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.dispo{margin-top:0}
+.dispo .label{font:600 5.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(34,29,21,.5);margin-bottom:6px}
+.slip{position:relative;background:#FFF9EA;border:1px solid rgba(34,29,21,.2);padding:8px 9px;margin-top:-3px;box-shadow:0 5px 8px -8px rgba(24,20,16,.6);font:.66rem/1.35 var(--serif);color:var(--soft)}
+.slip:nth-child(2){transform:rotate(-1deg)}
+.slip:nth-child(3){transform:rotate(.8deg)}
+.slip b{display:block;font:700 .7rem var(--display);color:var(--ink)}
+.slip span{display:block;font:500 5.2px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+.pinned-note{margin-top:0;background:#FFF3B0;padding:10px 9px;font:600 .82rem/1.1 var(--hand);transform:rotate(-2deg);box-shadow:0 8px 12px -10px rgba(24,20,16,.6);position:relative;justify-self:end;max-width:200px}
+.pinned-note::before{content:"";position:absolute;top:-4px;left:50%;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E3664A,#9E2A15)}
+
+/* ---------- book anggota ---------- */
+.book{background:#E6D7B8;background-image:var(--grain);border:1px solid rgba(34,29,21,.28);padding:clamp(16px,3vw,30px);box-shadow:0 28px 56px -42px rgba(24,20,16,.65)}
+.book-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.book-head h2{font:800 clamp(1.7rem,4vw,2.4rem)/.95 var(--display);letter-spacing:-.03em}
+.book-head h2 span{color:var(--red)}
+.book-head .k{font:500 6.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(34,29,21,.5)}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(34,29,21,.28);border:1px solid rgba(34,29,21,.28);box-shadow:0 18px 30px -26px rgba(24,20,16,.7)}
+.page{background:#FCF8ED;background-image:repeating-linear-gradient(180deg,transparent 0 30px,rgba(34,29,21,.07) 30px 31px);padding:20px 18px 24px;min-height:470px;position:relative}
+.page.right{border-left:1px dashed rgba(34,29,21,.15)}
+.page h3{font:800 1.15rem var(--display);border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.count{font:500 6px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-top:3px}
+.ledger-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 0 5px;border-bottom:1px dotted rgba(34,29,21,.22)}
+.ledger-row .who b{display:block;font:700 .82rem var(--display)}
+.ledger-row .who span{display:block;font:500 5.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+.ledger-row .role{font:600 5.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(34,29,21,.25);padding:3px 5px;color:var(--soft);transform:rotate(-2deg)}
+.ledger-row .role.admin{color:var(--red);border-color:rgba(192,59,33,.4)}
+.ledger-row .acts{display:flex;gap:3px}
+.ledger-row .acts button{font:700 5.2px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:3px 5px;border:1px solid rgba(34,29,21,.25)}
+.ledger-row .acts .yes{background:var(--green);color:#FCF8ED;border-color:var(--green)}
+.ledger-row .acts .no{color:var(--red);border-color:rgba(192,59,33,.35)}
+.book-foot{margin-top:12px;font:500 5.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(34,29,21,.45);display:flex;justify-content:space-between;gap:8px}
+
+/* ---------- pintu masuk ---------- */
+.door{position:relative;min-height:620px;background:#DCCDAE;background-image:var(--grain),repeating-linear-gradient(90deg,rgba(34,29,21,.04) 0 1px,transparent 1px 38px);border:1px solid rgba(34,29,21,.28);display:grid;place-items:center;padding:clamp(20px,5vw,54px);overflow:hidden}
+.door::before{content:"";position:absolute;left:8%;top:0;bottom:0;width:2px;background:rgba(34,29,21,.12)}
+.door::after{content:"RUANG SURAT · KHUSUS PETUGAS";position:absolute;right:18px;top:18px;font:600 6px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(34,29,21,.38);border:1px solid rgba(34,29,21,.2);padding:4px 7px;transform:rotate(3deg)}
+.door-card{position:relative;width:100%;max-width:430px;background:#FCF8ED;border:1px solid rgba(34,29,21,.3);padding:clamp(20px,4vw,30px);box-shadow:0 30px 60px -38px rgba(24,20,16,.8);transform:rotate(-.7deg)}
+.door-card::before{content:"";position:absolute;top:-8px;left:50%;width:72px;height:15px;margin-left:-36px;background:rgba(240,226,170,.92);transform:rotate(-2deg)}
+.door-card .seal{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B5432B,#8E2A16);display:grid;place-items:center;font:800 .95rem var(--display);color:var(--sheet);box-shadow:0 3px 0 #5E1D11;margin-bottom:14px}
+.door-card .k{font:500 6.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.door-card h2{font:800 clamp(1.6rem,4vw,2.2rem)/.98 var(--display);letter-spacing:-.03em;margin-top:4px}
+.door-card h2 span{color:var(--red)}
+.door-card p{font:italic .82rem/1.55 var(--serif);color:var(--soft);margin-top:6px}
+.door-form{display:grid;gap:8px;margin-top:18px}
+.door-form label{font:600 5.8px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(34,29,21,.5);margin-top:5px}
+.door-form input{border:0;border-bottom:1.5px solid rgba(34,29,21,.35);background:transparent;padding:7px 1px;outline:none;font:400 .72rem var(--mono)}
+.door-form input:focus{border-color:var(--red)}
+.door-form .go{margin-top:10px;background:var(--red);color:var(--sheet);padding:10px;font:700 .85rem var(--display);border-bottom:2px solid var(--red-deep)}
+.door-form .google{border:1px dashed rgba(34,29,21,.35);padding:8px;font:600 .76rem var(--display);display:flex;align-items:center;justify-content:center;gap:6px}
+.door-note{margin-top:14px;padding-top:9px;border-top:1px dashed var(--line);font:italic .68rem/1.5 var(--serif);color:var(--faint);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.door-note a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- cek tiket ---------- */
+.counter{position:relative;background:#DCCDAE;background-image:var(--grain),repeating-linear-gradient(180deg,rgba(34,29,21,.035) 0 1px,transparent 1px 34px);border:1px solid rgba(34,29,21,.28);padding:clamp(20px,5vw,48px);min-height:620px;display:grid;place-items:center;overflow:hidden}
+.counter::before{content:"";position:absolute;left:0;right:0;top:38px;height:1px;background:rgba(34,29,21,.14);box-shadow:0 8px 0 rgba(34,29,21,.08)}
+.counter .k{position:absolute;left:22px;top:16px;font:500 6.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(34,29,21,.5)}
+.ticket-window{position:relative;width:100%;max-width:560px;background:#FCF8ED;border:1px solid rgba(34,29,21,.3);box-shadow:0 30px 60px -40px rgba(24,20,16,.8);padding:clamp(18px,4vw,30px)}
+.ticket-window::before{content:"";position:absolute;top:-7px;left:50%;width:90px;height:14px;margin-left:-45px;background:rgba(240,226,170,.92);transform:rotate(-1deg)}
+.ticket-window h2{font:800 clamp(1.9rem,5vw,2.7rem)/.95 var(--display);letter-spacing:-.035em}
+.ticket-window h2 span{color:var(--red)}
+.ticket-window .sub{font:italic .82rem/1.55 var(--serif);color:var(--soft);margin-top:5px}
+.ticket-search{display:flex;gap:7px;margin-top:16px;border-bottom:1.5px solid var(--ink);padding-bottom:5px}
+.ticket-search input{flex:1;border:0;background:transparent;outline:none;font:500 .8rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.ticket-search button{font:700 .76rem var(--display);background:var(--red);color:var(--sheet);padding:7px 10px;border-bottom:2px solid var(--red-deep)}
+.ticket-result{margin-top:16px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:12px 0}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ticket-head .code{font:700 1rem var(--mono);color:var(--red);letter-spacing:.03em}
+.ticket-head .stamp{font:700 6px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(60,107,51,.4);color:var(--green);padding:4px 6px;transform:rotate(-3deg)}
+.ticket-quote{margin-top:9px;font:italic .78rem/1.55 var(--serif);color:var(--ink);border-left:3px solid var(--red);padding-left:9px}
+.ticket-thread{display:grid;gap:6px;margin-top:12px}
+.ticket-msg{border-bottom:1px dotted rgba(34,29,21,.22);padding-bottom:6px}
+.ticket-msg .meta{display:flex;justify-content:space-between;gap:6px;font:500 5.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.ticket-msg .meta b{color:var(--red);font-weight:700}
+.ticket-msg p{font:.7rem/1.5 var(--serif);margin-top:2px;color:var(--soft)}
+.ticket-window .foot{margin-top:12px;font:500 5.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;gap:8px}
+
+/* annotation strip */
+.note-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}
+.note-strip div{background:rgba(252,248,237,.6);padding:12px 13px}
+.note-strip b{font:700 5.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.note-strip p{font:.74rem/1.5 var(--serif);color:var(--soft);margin-top:4px}
+
+footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font:500 6.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media(max-width:980px){
+  .workspace{grid-template-columns:210px minmax(0,1fr)}
+  .ledger{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start}
+  .dispo,.pinned-note{margin-top:0}
+  .note-strip{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .top{gap:8px;padding:10px 14px}
+  .brand small{display:none}
+  .top nav{margin-left:0;order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav button{flex:none;font-size:.66rem;padding:6px 8px}
+  .top-links{font-size:5.5px;gap:6px}
+  main{padding:18px 12px 50px}
+  .intro{margin-bottom:18px}
+  .desk{padding:12px}
+  .workspace{grid-template-columns:1fr;padding:13px}
+  .tray{order:1}
+  .letter{order:2}
+  .ledger{order:3;display:block}
+  .env-stack{grid-template-columns:1fr 1fr;gap:7px}
+  .env{margin-top:0;min-height:102px}
+  .env:nth-child(n){transform:none}
+  .tray-more{display:none}
+  .tray-note{display:none}
+  .letter h3{font-size:1.5rem}
+  .ledger-card{transform:none}
+  .dispo{margin-top:14px}
+  .pinned-note{margin-top:14px;max-width:220px}
+  .spread{grid-template-columns:1fr}
+  .page.right{border-left:0;border-top:1px dashed rgba(34,29,21,.15)}
+  .page{min-height:0;padding:16px 14px 20px}
+  .book-head h2{font-size:1.7rem}
+  .door{min-height:540px;padding:18px 12px}
+  .door-card{padding:20px 16px}
+  .counter{padding:18px 12px}
+  .ticket-window{padding:18px 14px}
+}
+@media(max-width:420px){
+  .desk-top h2{font-size:1.7rem}
+  .folder-tab{font-size:6px;padding:6px 8px}
+  .env-stack{grid-template-columns:1fr}
+  .env{min-height:88px}
+  .letter{padding:13px}
+  .ticket-search{flex-wrap:wrap}
+  .ticket-search button{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://tharra.vercel.app/katakan" target="_blank" rel="noopener">KATAKAN<span>.</span><small>Ruang Surat · konsep</small></a>
+  <nav>
+    <button class="on" data-go="ruang">Ruang Surat</button>
+    <button data-go="anggota">Buku Anggota</button>
+    <button data-go="masuk">Pintu Masuk</button>
+    <button data-go="tiket">Cek Tiket</button>
+  </nav>
+  <div class="top-links"><a href="../katakan-halaman/">versi lama</a><a href="../katakan-meja-arsip/">meja arsip</a><a href="https://tharra.vercel.app/katakan" target="_blank" rel="noopener">live ↗</a></div>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="kicker">Eksperimen struktur · bukan cuma warna</p>
+    <h1>Bukan dashboard.<br>Ini ruang kerja surat<span>.</span></h1>
+    <p>Halaman login dan dashboard biasanya berakhir jadi sidebar, KPI card, dan tabel. Konsep ini membuang itu: surat masuk ada di baki, surat yang dibuka ada di meja, disposisi ada di laci. Navigasi jadi tab folder, statistik jadi catatan tangan.</p>
+    <div class="compare"><a href="../katakan-halaman/">bandingkan versi lama</a><a href="../katakan-meja-arsip/">bandingkan meja arsip</a><a href="https://tharra.vercel.app/katakan" target="_blank" rel="noopener">buka Katakan live</a></div>
+  </section>
+
+  <!-- 1. RUANG SURAT -->
+  <section class="screen active" data-screen="ruang">
+    <div class="desk">
+      <div class="desk-top">
+        <div><p class="k">Ruang surat · OSIS Humas</p><h2>Meja hari ini<span>.</span></h2></div>
+        <div class="desk-meta"><span><b>Rabu</b> · 3 Des 2026</span><span>17 surat · 6 belum dibaca</span><button data-toast="Preview statis: keluar tidak dijalankan.">keluar ↗</button></div>
+      </div>
+      <div class="folder-tabs">
+        <button class="folder-tab on"><i>●</i>Surat masuk</button>
+        <button class="folder-tab">Diproses</button>
+        <button class="folder-tab">Disposisi</button>
+        <button class="folder-tab">Selesai</button>
+      </div>
+      <div class="workspace">
+        <aside class="tray">
+          <div class="tray-head"><b>Baki masuk</b><span>6 baru</span></div>
+          <div class="env-stack">
+            <a class="env selected" href="#ruang"><span class="code">ASP-7K2M</span><span class="who">Lampu kelas 11 IPA 2</span><span class="snippet">Mati sejak Senin, ruangan jadi gelap.</span><span class="time"><span>2 jam lalu</span><span class="dot"></span></span></a>
+            <a class="env" href="#ruang"><span class="code">ASP-3N8Q</span><span class="who">Kantin buka siang</span><span class="snippet">Banyak siswa tidak kebagian makan.</span><span class="time"><span>4 jam lalu</span><span class="dot"></span></span></a>
+            <a class="env" href="#ruang"><span class="code">ASP-9V1C</span><span class="who">Jam konsultasi mapel</span><span class="snippet">Usul tambahan jam di luar pelajaran.</span><span class="time"><span>1 hari lalu</span><span></span></span></a>
+            <a class="env" href="#ruang"><span class="code">ASP-5H4R</span><span class="who">Tempat sampah lantai 2</span><span class="snippet">Terima kasih sudah ditambah.</span><span class="time"><span>2 hari lalu</span><span></span></span></a>
+          </div>
+          <button class="tray-more">lihat semua surat →</button>
+          <p class="tray-note">Baki ini hanya berisi surat yang belum selesai. Surat selesai pindah ke tab Selesai.</p>
+        </aside>
+
+        <article class="letter">
+          <div class="letter-top"><span class="code">ASP-7K2M · FASILITAS</span><span class="stamp">BARU</span></div>
+          <h3>Lampu kelas<br>11 IPA 2<span>.</span></h3>
+          <div class="meta"><span>Diterima 3 Des 2026 · 08.12</span><span>·</span><span>Pengirim anonim</span></div>
+          <p class="body">Lampu di kelas 11 IPA 2 mati sejak Senin. Ada tiga titik yang mati: dua di baris tengah dan satu di dekat papan tulis. Kalau siang ruangan jadi panas dan gelap, kegiatan belajar terganggu. Sudah lapor ke wali kelas, tapi belum ada tindakan.</p>
+          <div class="letter-status"><span class="status-stamp done">Diterima</span><span class="status-stamp done">Dibaca</span><span class="status-stamp now">Diproses</span><span class="status-stamp">Dibalas</span></div>
+          <div class="letter-actions"><button class="ink-btn primary" data-toast="Preview statis: balasan tidak dikirim.">Balas surat</button><button class="ink-btn" data-toast="Preview statis: disposisi tidak diterbitkan.">Teruskan ke Pembina</button><button class="ink-btn" data-toast="Preview statis: status tidak disimpan.">Tandai selesai</button></div>
+          <div class="reply-slip"><div class="label">Balasan humas</div><p>Tulis balasan di sini. Siswa akan melihatnya di halaman cek tiket.</p><div class="send"><small>balasan hanya untuk pengirim</small><button class="ink-btn primary" data-toast="Preview statis: balasan tidak dikirim.">Kirim</button></div></div>
+        </article>
+
+        <aside class="ledger">
+          <div class="ledger-card">
+            <div class="label">Catatan hari ini</div><h4>Buku hitung</h4>
+            <div class="tally"><div><span>Surat masuk</span><span class="marks">|||| |||| |||| ||</span><b>17</b></div><div><span>Belum dibaca</span><span class="marks">|||| |</span><b>6</b></div><div><span>Diproses</span><span class="marks">||||</span><b>4</b></div><div><span>Selesai</span><span class="marks">|||| ||</span><b>7</b></div></div>
+            <p class="ledger-note">Rekap Jumat disiapkan otomatis dari buku ini.</p>
+          </div>
+          <div class="dispo"><div class="label">Laci disposisi</div><div class="slip"><b>Pembina OSIS</b><span>lampu kelas · 2 hari</span></div><div class="slip"><b>Kantor sarana</b><span>kantin · 1 hari</span></div><div class="slip"><b>Wali kelas 11</b><span>konsultasi · 4 jam</span></div></div>
+          <div class="pinned-note">jangan lupa rekap Jumat ✎</div>
+        </aside>
+      </div>
+    </div>
+    <div class="note-strip"><div><b>01 · Baki, bukan sidebar</b><p>Surat masuk jadi tumpukan amplop. Yang belum dibaca ada di atas, bukan di tabel.</p></div><div><b>02 · Meja, bukan halaman detail</b><p>Surat yang dipilih terbuka di tengah meja. Balasan ditulis di slip bawah, bukan modal.</p></div><div><b>03 · Buku hitung, bukan KPI card</b><p>Angka ditulis tangan di buku catatan. Tab filter jadi tab folder, bukan pill.</p></div></div>
+  </section>
+
+  <!-- 2. BUKU ANGGOTA -->
+  <section class="screen" data-screen="anggota">
+    <div class="book">
+      <div class="book-head"><div><p class="k">Ruang surat · buku anggota</p><h2>Buku Anggota<span>.</span></h2></div><div class="desk-meta"><span><b>8</b> aktif · <b>2</b> menunggu</span><span>edisi 231</span></div></div>
+      <div class="spread">
+        <div class="page">
+          <h3>Anggota Aktif</h3><div class="count">8 nama · 1 admin</div>
+          <div class="ledger-row"><div class="who"><b>Nadia Putri</b><span>XI IPS 2 · humas@sekolah.sch.id</span></div><span class="role admin">Admin</span></div>
+          <div class="ledger-row"><div class="who"><b>Bagas Wicaksono</b><span>XI IPS 1 · bagas@sekolah.sch.id</span></div><span class="role">Member</span></div>
+          <div class="ledger-row"><div class="who"><b>Anisa Rahma</b><span>XII IPA 2 · anisa@sekolah.sch.id</span></div><span class="role">Member</span></div>
+          <div class="ledger-row"><div class="who"><b>Dimas Prakoso</b><span>XI IPA 3 · dimas@sekolah.sch.id</span></div><span class="role">Member</span></div>
+          <div class="ledger-row"><div class="who"><b>Rangga Pratama</b><span>XI IPA 1 · rangga@sekolah.sch.id</span></div><span class="role">Member</span></div>
+          <p class="ledger-note">Anggota aktif bisa membuka meja, membalas surat, dan menerbitkan disposisi.</p>
+        </div>
+        <div class="page right">
+          <h3>Permintaan Akses</h3><div class="count">2 menunggu · dicek manual</div>
+          <div class="ledger-row"><div class="who"><b>Salsabila A.</b><span>X-3 · salsa@sekolah.sch.id</span></div><div class="acts"><button class="yes" data-toast="Preview statis: persetujuan tidak disimpan.">Setujui</button><button class="no" data-toast="Preview statis: penolakan tidak disimpan.">Tolak</button></div></div>
+          <div class="ledger-row"><div class="who"><b>Fajar Nugroho</b><span>XI IPA 2 · fajar@sekolah.sch.id</span></div><div class="acts"><button class="yes" data-toast="Preview statis: persetujuan tidak disimpan.">Setujui</button><button class="no" data-toast="Preview statis: penolakan tidak disimpan.">Tolak</button></div></div>
+          <p class="ledger-note">Hanya admin yang bisa menyetujui. Pengurus biasa hanya melihat daftar.</p>
+          <div class="pinned-note" style="margin-top:24px;max-width:190px">cek email sekolah dulu sebelum setujui</div>
+        </div>
+      </div>
+      <div class="book-foot"><span>Buku anggota · tidak bisa dibuka anggota biasa</span><span>halaman 1 dari 1</span></div>
+    </div>
+    <div class="note-strip"><div><b>01 · Buku terbuka</b><p>Dua halaman: anggota aktif dan permintaan akses. Bukan tabel dashboard.</p></div><div><b>02 · Cap peran</b><p>Admin dan member dibedakan lewat cap miring, bukan badge pill.</p></div><div><b>03 · Aksi di baris</b><p>Setujui atau tolak langsung di baris, seperti mencatat di buku.</p></div></div>
+  </section>
+
+  <!-- 3. PINTU MASUK -->
+  <section class="screen" data-screen="masuk">
+    <div class="door">
+      <div class="door-card">
+        <div class="seal">K</div>
+        <p class="k">Ruang surat · akses petugas</p>
+        <h2>Masuk dulu,<br>baru buka surat<span>.</span></h2>
+        <p>Cukup akun OSIS yang sudah disetujui admin. Setelah masuk, kamu langsung berdiri di meja hari ini.</p>
+        <div class="door-form">
+          <label for="dEmail">Email petugas</label><input id="dEmail" value="humas@sekolah.sch.id">
+          <label for="dPass">Kata sandi</label><input id="dPass" type="password" value="password">
+          <button class="go" data-toast="Preview statis: login tidak dijalankan.">Buka ruang surat →</button>
+          <button class="google" data-toast="Preview statis: login Google tidak dijalankan."><b>G</b> Masuk dengan Google</button>
+        </div>
+        <div class="door-note"><span>Hanya anggota yang disetujui admin.</span><a href="#tiket">bukan petugas? cek tiket</a></div>
+      </div>
+    </div>
+    <div class="note-strip"><div><b>01 · Pintu, bukan panel</b><p>Login terasa seperti membuka ruang, bukan mengisi form admin.</p></div><div><b>02 · Kartu petugas</b><p>Segel lilin, selotip, dan garis field. Label tetap eksplisit.</p></div><div><b>03 · Jalan keluar</b><p>Yang bukan petugas diarahkan ke cek tiket, bukan ke dashboard.</p></div></div>
+  </section>
+
+  <!-- 4. CEK TIKET -->
+  <section class="screen" data-screen="tiket">
+    <div class="counter">
+      <p class="k">Loket cek tiket · tanpa login</p>
+      <div class="ticket-window">
+        <h2>Cek suratmu<span>.</span></h2>
+        <p class="sub">Masukkan kode tiket. Semua balasan muncul di bawah tiket yang sama.</p>
+        <div class="ticket-search"><input value="ASP-7K2M" aria-label="Kode tiket"><button data-toast="Preview statis: pencarian tidak dijalankan.">Lacak →</button></div>
+        <div class="ticket-result">
+          <div class="ticket-head"><span class="code">ASP-7K2M</span><span class="stamp">Dibalas</span></div>
+          <div class="ticket-quote">Lampu di kelas 11 IPA 2 mati sejak Senin. Kalau siang ruangan jadi panas dan gelap.</div>
+          <div class="ticket-thread">
+            <div class="ticket-msg"><div class="meta"><b>Siswa · anonim</b><span>3 hari lalu</span></div><p>Sudah lapor ke wali kelas, tapi belum ada tindakan. Mohon dicek.</p></div>
+            <div class="ticket-msg"><div class="meta"><b>Humas OSIS</b><span>2 hari lalu</span></div><p>Sudah kami teruskan ke Pembina OSIS dan bagian sarana. Kami kabari lagi kalau lampu sudah diganti.</p></div>
+          </div>
+        </div>
+        <div class="foot"><span>kode tiket dikirim ke emailmu</span><span>tanpa akun · tanpa nama</span></div>
+      </div>
+    </div>
+    <div class="note-strip"><div><b>01 · Loket, bukan card</b><p>Tiket dan balasan tampil seperti bukti antrean di loket.</p></div><div><b>02 · Satu tiket, satu utas</b><p>Semua balasan menempel di tiket yang sama, bukan chat terpisah.</p></div><div><b>03 · Tetap publik</b><p>Tanpa login, tanpa nama. Kode tiket adalah satu-satunya kunci.</p></div></div>
+  </section>
+
+  <footer><span>KATAKAN. · eksperimen struktur · data contoh</span><span>landing asli: <a href="https://tharra.vercel.app/katakan" target="_blank" rel="noopener">tharra.vercel.app/katakan</a></span></footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  const screens=[...document.querySelectorAll('[data-screen]')];
+  const links=[...document.querySelectorAll('[data-go]')];
+  const toast=document.getElementById('toast'); let timer;
+  function showToast(msg){toast.textContent=msg;toast.style.opacity='1';toast.style.transform='translate(-50%,0)';clearTimeout(timer);timer=setTimeout(()=>{toast.style.opacity='0';toast.style.transform='translate(-50%,12px)'},2400)}
+  function go(id,push){
+    const s=screens.find(x=>x.dataset.screen===id); if(!s) return;
+    screens.forEach(x=>x.classList.toggle('active',x===s));
+    links.forEach(x=>x.classList.toggle('on',x.dataset.go===id));
+    if(push!==false) history.replaceState(null,'','#'+id);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  links.forEach(l=>l.addEventListener('click',()=>go(l.dataset.go)));
+  document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showToast(b.dataset.toast)}));
+  document.querySelectorAll('.folder-tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.folder-tab').forEach(x=>x.classList.toggle('on',x===t))}));
+  const start=(location.hash||'#ruang').slice(1); go(document.querySelector('[data-screen="'+start+'"]')?start:'ruang',false);
+  window.addEventListener('hashchange',()=>{const id=(location.hash||'#ruang').slice(1); if(document.querySelector('[data-screen="'+id+'"]')) go(id,false)});
+})();
+</script>
+<style>.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);font:500 9px var(--mono);letter-spacing:.06em;padding:9px 12px;border-radius:3px;opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 8px 20px rgba(0,0,0,.24)}</style>
+</body>
+</html>
