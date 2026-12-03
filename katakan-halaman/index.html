@@ -89,6 +89,25 @@ a{color:inherit}
 .frame-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);font:500 6.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);background:rgba(252,249,242,.7)}
 .frame-bar a{text-decoration:underline;text-underline-offset:3px;color:var(--red)}
 
+/* ---------- status terkirim ---------- */
+.success-screen{min-height:690px;background:var(--paper);padding:18px 15px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.success-screen::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(180deg,rgba(34,29,21,0) 0 27px,rgba(34,29,21,.045) 27px 28px);pointer-events:none}
+.success-card{position:relative;width:100%;max-width:352px;background:#FCF8ED;border:1px solid rgba(34,29,21,.3);border-radius:12px;padding:24px 18px 18px;text-align:center;box-shadow:0 24px 50px -34px rgba(24,20,16,.7);z-index:1}
+.success-card::before{content:"";position:absolute;top:-7px;left:50%;width:64px;height:13px;margin-left:-32px;background:rgba(240,226,170,.95);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(24,20,16,.2)}
+.stamp{display:inline-flex;flex-direction:column;align-items:center;padding:10px 21px 8px;border:3px solid var(--red);border-radius:9px;color:var(--red);transform:rotate(-8deg);position:relative;background:rgba(252,248,237,.6)}
+.stamp::after{content:"";position:absolute;inset:4px;border:1px solid var(--red);border-radius:6px}
+.stamp b{font:800 1.35rem/1 var(--display);letter-spacing:.12em}
+.stamp small{font:500 7px var(--mono);letter-spacing:.14em;margin-top:4px}
+.s-lead{font:600 1.1rem/1.2 var(--display);margin-top:18px}
+.s-quote{font:italic .82rem/1.55 var(--serif);color:var(--soft);max-width:42ch;margin:9px auto 0}
+.s-meta{font:500 7px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:8px}
+.s-count{font:400 6.5px var(--mono);letter-spacing:.08em;color:var(--faint);margin-top:5px}
+.s-save{margin-top:14px;background:var(--ink);color:var(--paper);border-radius:3px;padding:9px 20px;font:600 .82rem var(--display);width:100%}
+.s-minor{display:flex;justify-content:center;gap:14px;margin-top:11px;flex-wrap:wrap}
+.s-minor button{font:500 6.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding:3px 1px}
+.s-link{display:inline-block;margin-top:14px;font:italic .74rem var(--serif);color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.s-note{font:400 6px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:12px;padding-top:9px;border-top:1px dashed var(--line)}
+
 /* ---------- cek aspirasi ---------- */
 .k-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 13px;border-bottom:1px solid var(--line);background:rgba(242,236,222,.96);position:sticky;top:0;z-index:20}
 .k-logo{font:800 1.05rem/1 var(--display);letter-spacing:-.03em;text-decoration:none}
@@ -318,13 +337,14 @@ a{color:inherit}
     <p class="side-label">Halaman</p>
     <ul class="page-list">
       <li><button class="page-link active" data-go="landing"><span class="num">01</span><span class="name">Landing</span><span class="tag">publik</span></button></li>
-      <li><button class="page-link" data-go="cek"><span class="num">02</span><span class="name">Cek Aspirasi</span><span class="tag">publik</span></button></li>
-      <li><button class="page-link" data-go="login"><span class="num">03</span><span class="name">Login OSIS</span><span class="tag">auth</span></button></li>
-      <li><button class="page-link" data-go="overview"><span class="num">04</span><span class="name">Overview</span><span class="tag">dashboard</span></button></li>
-      <li><button class="page-link" data-go="daftar"><span class="num">05</span><span class="name">Daftar Aspirasi</span><span class="tag">dashboard</span></button></li>
-      <li><button class="page-link" data-go="detail"><span class="num">06</span><span class="name">Detail Aspirasi</span><span class="tag">dashboard</span></button></li>
-      <li><button class="page-link" data-go="anggota"><span class="num">07</span><span class="name">Anggota</span><span class="tag">admin</span></button></li>
-      <li><button class="page-link" data-go="lembar"><span class="num">08</span><span class="name">Lembar Disposisi</span><span class="tag">publik</span></button></li>
+      <li><button class="page-link" data-go="terkirim"><span class="num">02</span><span class="name">Aspirasi Terkirim</span><span class="tag">state</span></button></li>
+      <li><button class="page-link" data-go="cek"><span class="num">03</span><span class="name">Cek Aspirasi</span><span class="tag">publik</span></button></li>
+      <li><button class="page-link" data-go="login"><span class="num">04</span><span class="name">Login OSIS</span><span class="tag">auth</span></button></li>
+      <li><button class="page-link" data-go="overview"><span class="num">05</span><span class="name">Overview</span><span class="tag">dashboard</span></button></li>
+      <li><button class="page-link" data-go="daftar"><span class="num">06</span><span class="name">Daftar Aspirasi</span><span class="tag">dashboard</span></button></li>
+      <li><button class="page-link" data-go="detail"><span class="num">07</span><span class="name">Detail Aspirasi</span><span class="tag">dashboard</span></button></li>
+      <li><button class="page-link" data-go="anggota"><span class="num">08</span><span class="name">Anggota</span><span class="tag">admin</span></button></li>
+      <li><button class="page-link" data-go="lembar"><span class="num">09</span><span class="name">Lembar Disposisi</span><span class="tag">publik</span></button></li>
     </ul>
     <p class="side-foot">Preview statis · data contoh<br><a href="https://tharra.vercel.app/katakan" target="_blank" rel="noopener">buka Katakan live →</a></p>
   </aside>
@@ -346,7 +366,24 @@ a{color:inherit}
           </div>
         </section>
 
-        <!-- 02 CEK ASPIRASI -->
+        <!-- 02 ASPIRASI TERKIRIM -->
+        <section class="screen" data-screen="terkirim">
+          <div class="success-screen">
+            <div class="success-card">
+              <div class="stamp"><b>TERCATAT</b><small>No. ASP-7K2M</small></div>
+              <p class="s-lead">Suratmu sudah kami terima.</p>
+              <p class="s-quote">“Lampu di kelas 11 IPA 2 mati sejak Senin. Kalau siang ruangan jadi panas dan gelap, kegiatan belajar terganggu.”</p>
+              <p class="s-meta">Anonim · 3 Des 2026</p>
+              <p class="s-count">aspirasi ke-1 yang tercatat di perangkat ini</p>
+              <button class="s-save" data-toast="Preview statis: kartu tidak diunduh.">simpan kartu</button>
+              <div class="s-minor"><button data-toast="Preview statis: kode tidak disalin.">salin kode</button><button data-toast="Preview statis: form baru tidak dibuka.">tulis surat lain</button></div>
+              <a class="s-link" href="#cek">sudah kirim? cek status aspirasimu</a>
+              <p class="s-note">kode ini satu-satunya kunci untuk melacak suratmu</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 CEK ASPIRASI -->
         <section class="screen" data-screen="cek">
           <header class="k-top"><a class="back" href="#landing">←</a><a class="k-logo" href="#landing">KATAKAN<span>.</span></a><a class="live" href="https://tharra.vercel.app/cek-aspirasi" target="_blank" rel="noopener">live ↗</a></header>
           <div class="k-page">
@@ -553,13 +590,14 @@ a{color:inherit}
   const links=[...document.querySelectorAll('[data-go]')];
   const meta={
     landing:{n:'01',tag:'publik',title:'Landing Katakan',route:'GET /katakan',desc:'Halaman amplop tertutup. Klik amplop untuk membuka kartu form aspirasi. File asli, bukan mockup.',tags:['publik','interaktif','file asli'],notes:['Iframe memuat landing.html yang disalin dari public/katakan/index.html.','Klik amplop untuk membuka form. Semua state asli tetap jalan.','Di host GitHub Pages, pengiriman diblokir dan landing menampilkan mode demo.'],live:'https://tharra.vercel.app/katakan'},
-    cek:{n:'02',tag:'publik',title:'Cek aspirasi',route:'GET /cek-aspirasi',desc:'Lacak tiket dan utas balasan. Siswa bisa membalas setelah humas merespons.',tags:['publik','lacak','thread'],notes:['Input kode tiket memakai mono dan uppercase.','Status dibalas membuka composer balasan.','Kode tiket adalah satu-satunya kunci akses, tanpa login.'],live:'https://tharra.vercel.app/cek-aspirasi'},
-    login:{n:'03',tag:'auth',title:'Login meja kerja',route:'GET /dashboard/login',desc:'Login email/password atau Google. Hanya anggota yang disetujui admin.',tags:['auth','dashboard','osis'],notes:['Kartu login memakai seal OSIS dan border kertas.','Ada dua jalur: email/password dan Google.','Status pending/rejected ditampilkan sebagai banner di atas form.'],live:'https://tharra.vercel.app/dashboard/login'},
-    overview:{n:'04',tag:'dashboard',title:'Overview',route:'GET /dashboard',desc:'Ringkasan surat: total, belum dibuka, diproses, selesai, plus daftar terbaru.',tags:['dashboard','statistik','surat'],notes:['Empat kartu statistik dengan badge stempel.','Tab status memfilter daftar di bawah.','Klik surat untuk masuk ke detail dan membalas.'],live:'https://tharra.vercel.app/dashboard'},
-    daftar:{n:'05',tag:'dashboard',title:'Daftar aspirasi',route:'GET /dashboard/aspirasi',desc:'Semua surat dengan filter kategori, status, dan pencarian kode/isi.',tags:['dashboard','filter','daftar'],notes:['Filter kategori dan status dipisah menjadi dua baris chip.','Setiap item berbentuk amplop mini dengan lipatan di pojok.','Dot emas menandai surat yang belum dibuka.'],live:'https://tharra.vercel.app/dashboard/aspirasi'},
-    detail:{n:'06',tag:'dashboard',title:'Detail aspirasi',route:'GET /dashboard/aspirasi/[id]',desc:'Surat dibuka sebagai kertas: isi, rel status, lembar disposisi, dan utas balasan.',tags:['dashboard','detail','disposisi'],notes:['Kartu surat memakai seal SUARA OSIS dan lipatan amplop.','Lembar disposisi bisa diterbitkan, disalin, atau dikirim WhatsApp.','Balasan humas muncul di utas yang sama dengan siswa.'],live:'https://tharra.vercel.app/dashboard/aspirasi'},
-    anggota:{n:'07',tag:'admin',title:'Anggota',route:'GET /dashboard/anggota',desc:'Admin menyetujui akses, menolak, dan menghapus anggota humas.',tags:['admin','anggota','akses'],notes:['Dua kelompok: permintaan akses dan anggota aktif.','Aksi massal muncul saat beberapa anggota dipilih.','Hanya admin yang bisa mengubah peran dan menghapus.'],live:'https://tharra.vercel.app/dashboard/anggota'},
-    lembar:{n:'08',tag:'publik',title:'Lembar disposisi',route:'GET /l/[token]',desc:'Lembar surat untuk Pembina OSIS. Link bertoken, tanpa login, kedaluwarsa 14 hari.',tags:['publik','token','cetak'],notes:['Amplop terbuka dengan flap dan segel lilin.','Isi surat, catatan disposisi, dan tanda tangan dalam satu kertas.','Token 59-bit dan kedaluwarsa; /l/contoh memakai tampilan yang sama dengan badge contoh.'],live:'https://tharra.vercel.app/l/contoh'}
+    terkirim:{n:'02',tag:'state',title:'Aspirasi terkirim',route:'POST /api/aspirasi → state sukses',desc:'Bukan route terpisah. Kartu sukses menimpa form setelah API mengembalikan kode tiket.',tags:['state','sukses','tiket'],notes:['Stempel TERCATAT dan nomor tiket muncul setelah surat berhasil dikirim.','Kutipan isi dipotong 140 karakter; tombol simpan kartu mengunduh PNG.','Kode tiket bisa disalin, lalu dipakai di halaman Cek Aspirasi.'],live:'https://tharra.vercel.app/katakan'},
+    cek:{n:'03',tag:'publik',title:'Cek aspirasi',route:'GET /cek-aspirasi',desc:'Lacak tiket dan utas balasan. Siswa bisa membalas setelah humas merespons.',tags:['publik','lacak','thread'],notes:['Input kode tiket memakai mono dan uppercase.','Status dibalas membuka composer balasan.','Kode tiket adalah satu-satunya kunci akses, tanpa login.'],live:'https://tharra.vercel.app/cek-aspirasi'},
+    login:{n:'04',tag:'auth',title:'Login meja kerja',route:'GET /dashboard/login',desc:'Login email/password atau Google. Hanya anggota yang disetujui admin.',tags:['auth','dashboard','osis'],notes:['Kartu login memakai seal OSIS dan border kertas.','Ada dua jalur: email/password dan Google.','Status pending/rejected ditampilkan sebagai banner di atas form.'],live:'https://tharra.vercel.app/dashboard/login'},
+    overview:{n:'05',tag:'dashboard',title:'Overview',route:'GET /dashboard',desc:'Ringkasan surat: total, belum dibuka, diproses, selesai, plus daftar terbaru.',tags:['dashboard','statistik','surat'],notes:['Empat kartu statistik dengan badge stempel.','Tab status memfilter daftar di bawah.','Klik surat untuk masuk ke detail dan membalas.'],live:'https://tharra.vercel.app/dashboard'},
+    daftar:{n:'06',tag:'dashboard',title:'Daftar aspirasi',route:'GET /dashboard/aspirasi',desc:'Semua surat dengan filter kategori, status, dan pencarian kode/isi.',tags:['dashboard','filter','daftar'],notes:['Filter kategori dan status dipisah menjadi dua baris chip.','Setiap item berbentuk amplop mini dengan lipatan di pojok.','Dot emas menandai surat yang belum dibuka.'],live:'https://tharra.vercel.app/dashboard/aspirasi'},
+    detail:{n:'07',tag:'dashboard',title:'Detail aspirasi',route:'GET /dashboard/aspirasi/[id]',desc:'Surat dibuka sebagai kertas: isi, rel status, lembar disposisi, dan utas balasan.',tags:['dashboard','detail','disposisi'],notes:['Kartu surat memakai seal SUARA OSIS dan lipatan amplop.','Lembar disposisi bisa diterbitkan, disalin, atau dikirim WhatsApp.','Balasan humas muncul di utas yang sama dengan siswa.'],live:'https://tharra.vercel.app/dashboard/aspirasi'},
+    anggota:{n:'08',tag:'admin',title:'Anggota',route:'GET /dashboard/anggota',desc:'Admin menyetujui akses, menolak, dan menghapus anggota humas.',tags:['admin','anggota','akses'],notes:['Dua kelompok: permintaan akses dan anggota aktif.','Aksi massal muncul saat beberapa anggota dipilih.','Hanya admin yang bisa mengubah peran dan menghapus.'],live:'https://tharra.vercel.app/dashboard/anggota'},
+    lembar:{n:'09',tag:'publik',title:'Lembar disposisi',route:'GET /l/[token]',desc:'Lembar surat untuk Pembina OSIS. Link bertoken, tanpa login, kedaluwarsa 14 hari.',tags:['publik','token','cetak'],notes:['Amplop terbuka dengan flap dan segel lilin.','Isi surat, catatan disposisi, dan tanda tangan dalam satu kertas.','Token 59-bit dan kedaluwarsa; /l/contoh memakai tampilan yang sama dengan badge contoh.'],live:'https://tharra.vercel.app/l/contoh'}
   };
   const toast=document.getElementById('toast'); let timer;
   function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),2400)}
