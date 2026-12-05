@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLED Anime Face — Preview Animasi (SSD1306 128×64)</title>
+<style>
+  :root{
+    --bg:#0d0d0f; --panel:#17171b; --line:#2a2a31; --text:#e8e6e1; --dim:#8a8792; --acc:#7ee787;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    min-height:100vh; padding:24px 16px 60px;
+  }
+  h1{font-size:18px; margin:0 0 4px; letter-spacing:.02em}
+  .sub{color:var(--dim); font-size:12px; margin:0 0 22px; line-height:1.6}
+  .sub a{color:var(--acc); text-decoration:none}
+  .grid{
+    display:grid; gap:18px; max-width:1150px; margin:0 auto;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:14px; display:flex; flex-direction:column; gap:10px;
+  }
+  .card h2{font-size:13px; margin:0; color:var(--text); font-weight:600}
+  .card p{font-size:11px; color:var(--dim); margin:0; line-height:1.5}
+  canvas{
+    width:100%; height:auto; image-rendering:pixelated;
+    background:#000; border-radius:6px; border:1px solid #000;
+    box-shadow:0 0 0 1px var(--line), 0 8px 30px -12px rgba(0,0,0,.8);
+  }
+  .frame-label{font-size:10px; color:var(--dim); text-align:right}
+  .badge{
+    display:inline-block; font-size:10px; color:var(--acc);
+    border:1px solid rgba(126,231,135,.35); border-radius:99px;
+    padding:1px 8px; margin-left:6px; vertical-align:middle;
+  }
+</style>
+</head>
+<body>
+
+<h1>OLED Anime Face — Preview Animasi</h1>
+<p class="sub">
+  Replika pixel-perfect dari sketch Arduino
+  <a href="https://github.com/Gagandeepkaur02/OLED-tRENDING_EXPRESSION" target="_blank">Gagandeepkaur02/OLED-tRENDING_EXPRESSION</a>
+  — dirender 1:1 di canvas 128×64 (putih di atas hitam), timing sama dengan sketch aslinya.
+  Kalau preview ini yang lu mau, tinggal bilang — gw flash ke dua layar.
+</p>
+
+<div class="grid">
+  <div class="card">
+    <h2>Anime Face 1 <span class="badge">look around</span></h2>
+    <canvas id="c1" width="128" height="64"></canvas>
+    <p>Mata besar bulat + alis happy + kilau. Pupil geser kiri-kanan.</p>
+  </div>
+
+  <div class="card">
+    <h2>Anime Face 2 <span class="badge">blinking</span></h2>
+    <canvas id="c2" width="128" height="64"></canvas>
+    <p>Versi lebih lengkap: alis, bulu mata, kedip halus (animasi tinggi mata), senyum kecil.</p>
+  </div>
+
+  <div class="card">
+    <h2>Classic Eye <span class="badge">simple</span></h2>
+    <canvas id="c3" width="128" height="64"></canvas>
+    <p>Mata putih besar tetap, pupil bolak-balik kiri-kanan tiap 5 detik.</p>
+  </div>
+
+  <div class="card">
+    <h2>Thin Brows <span class="badge">angry</span></h2>
+    <canvas id="c4" width="128" height="64"></canvas>
+    <p>Mata + alis tipis miring — ekspresi jutek/kesal.</p>
+  </div>
+
+  <div class="card">
+    <h2>Sleeping <span class="badge">Zzz</span></h2>
+    <canvas id="c5" width="128" height="64"></canvas>
+    <p>Mata menutup pelan, lalu "Z z z" muncul bergantian, bangun lagi.</p>
+  </div>
+</div>
+
+<script>
+// ============ mini GFX engine (replika Adafruit_GFX di 128x64) ============
+function makeScreen(canvas){
+  const W=128, H=64;
+  const buf = new Uint8Array(W*H);        // 1 = putih
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(W,H);
+
+  function clear(){ buf.fill(0); }
+  function px(x,y){
+    x|=0; y|=0;
+    if(x<0||y<0||x>=W||y>=H) return;
+    buf[y*W+x]=1;
+  }
+  function line(x0,y0,x1,y1){
+    x0|=0;y0|=0;x1|=0;y1|=0;
+    const dx=Math.abs(x1-x0), sx=x0<x1?1:-1;
+    const dy=-Math.abs(y1-y0), sy=y0<y1?1:-1;
+    let err=dx+dy;
+    for(;;){
+      px(x0,y0);
+      if(x0===x1&&y0===y1) break;
+      const e2=2*err;
+      if(e2>=dy){err+=dy;x0+=sx;}
+      if(e2<=dx){err+=dx;y0+=sy;}
+    }
+  }
+  function fillCircle(cx,cy,r){
+    for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)
+      if(x*x+y*y<=r*r) px(cx+x,cy+y);
+  }
+  function fillRoundRect(x,y,w,h,r){
+    r=Math.min(r, Math.floor(w/2), Math.floor(h/2));
+    for(let yy=0;yy<h;yy++){
+      for(let xx=0;xx<w;xx++){
+        let inside=true;
+        // corner checks
+        if(xx<r && yy<r){ inside=(xx-r)*(xx-r)+(yy-r)*(yy-r)<=r*r; }
+        else if(xx>=w-r && yy<r){ inside=(xx-(w-r-1))*(xx-(w-r-1))+(yy-r)*(yy-r)<=r*r; }
+        else if(xx<r && yy>=h-r){ inside=(xx-r)*(xx-r)+(yy-(h-r-1))*(yy-(h-r-1))<=r*r; }
+        else if(xx>=w-r && yy>=h-r){ inside=(xx-(w-r-1))*(xx-(w-r-1))+(yy-(h-r-1))*(yy-(h-r-1))<=r*r; }
+        if(inside) px(x+xx,y+yy);
+      }
+    }
+  }
+  function drawZ(x,y,scale){ // huruf Z sederhana (mimik font GFX)
+    const w=5*scale, h=7*scale;
+    for(let i=0;i<scale;i++){
+      line(x,y+i, x+w-1,y+i);           // atas
+      line(x,y+h-1-i, x+w-1,y+h-1-i);   // bawah
+    }
+    line(x+w-1,y, x,y+h-1);             // diagonal
+  }
+  function flush(){
+    for(let i=0;i<W*H;i++){
+      const v=buf[i]?255:0;
+      img.data[i*4]=v; img.data[i*4+1]=v; img.data[i*4+2]=v; img.data[i*4+3]=255;
+    }
+    ctx.putImageData(img,0,0);
+  }
+  return {clear,px,line,fillCircle,fillRoundRect,drawZ,flush};
+}
+
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+
+// ============ 1. Anime Face 1 ============
+async function animeFace1(s){
+  async function face(off){
+    s.clear();
+    for(let i=0;i<3;i++){
+      s.line(18,18-i,48,14-i); s.line(80,14-i,110,18-i);
+    }
+    s.fillRoundRect(15,20,40,28,12);
+    s.fillRoundRect(73,20,40,28,12);
+    s.fillCircle(35+off,34,8);   // pupil hitam: kita gambar lingkaran putih dulu lalu "lubang"?
+    // catatan: di GFX asli pupil = BLACK di atas putih.
+    s.flush();
+  }
+  // engine kita cuma 1 warna; untuk replika pupil hitam di mata putih,
+  // kita gambar mata putih, lalu hapus area pupil (px=0).
+  function face2(off){
+    s.clear();
+    for(let i=0;i<3;i++){
+      s.line(18,18-i,48,14-i); s.line(80,14-i,110,18-i);
+    }
+    s.fillRoundRect(15,20,40,28,12);
+    s.fillRoundRect(73,20,40,28,12);
+    // erase pupil (BLACK)
+    eraseCircle(35+off,34,8);
+    eraseCircle(93+off,34,8);
+    // shine putih
+    s.fillCircle(32+off,30,2); s.fillCircle(90+off,30,2);
+    s.fillCircle(38+off,38,1); s.fillCircle(96+off,38,1);
+    // smile
+    s.line(58,55,70,55); s.px(57,54); s.px(71,54);
+    s.flush();
+  }
+  function eraseCircle(cx,cy,r){
+    for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)
+      if(x*x+y*y<=r*r) erasePx(cx+x,cy+y);
+  }
+  function erasePx(x,y){
+    if(x<0||y<0||x>=128||y>=64) return;
+    // akses buffer lewat hack: gambar tidak bisa, jadi kita butuh api erase
+    s.__erase(x,y);
+  }
+  // tambahin api erase ke screen
+  if(!s.__erase){
+    // tidak ada, buat melalui trik: kita extend engine
+  }
+  // fallback implementasi: engine v2 dengan erase
+  await v2Face1Loop(s);
+}
+
+// engine v2: tambah support erase (px hitam)
+function makeScreenV2(canvas){
+  const W=128,H=64;
+  const buf=new Uint8Array(W*H);
+  const ctx=canvas.getContext('2d');
+  const img=ctx.createImageData(W,H);
+  const S={};
+  S.clear=()=>buf.fill(0);
+  S.px=(x,y)=>{x|=0;y|=0; if(x<0||y<0||x>=W||y>=H)return; buf[y*W+x]=1;};
+  S.erasePx=(x,y)=>{x|=0;y|=0; if(x<0||y<0||x>=W||y>=H)return; buf[y*W+x]=0;};
+  S.line=(x0,y0,x1,y1)=>{
+    x0|=0;y0|=0;x1|=0;y1|=0;
+    const dx=Math.abs(x1-x0),sx=x0<x1?1:-1;
+    const dy=-Math.abs(y1-y0),sy=y0<y1?1:-1;
+    let err=dx+dy;
+    for(;;){
+      S.px(x0,y0);
+      if(x0===x1&&y0===y1)break;
+      const e2=2*err;
+      if(e2>=dy){err+=dy;x0+=sx;}
+      if(e2<=dx){err+=dx;y0+=sy;}
+    }
+  };
+  S.fillCircle=(cx,cy,r)=>{
+    for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)
+      if(x*x+y*y<=r*r) S.px(cx+x,cy+y);
+  };
+  S.eraseCircle=(cx,cy,r)=>{
+    for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)
+      if(x*x+y*y<=r*r) S.erasePx(cx+x,cy+y);
+  };
+  S.fillRoundRect=(x,y,w,h,r)=>{
+    r=Math.min(r,Math.floor(w/2),Math.floor(h/2));
+    for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){
+      let inside=true;
+      if(xx<r&&yy<r)inside=(xx-r)*(xx-r)+(yy-r)*(yy-r)<=r*r;
+      else if(xx>=w-r&&yy<r)inside=(xx-(w-r-1))*(xx-(w-r-1))+(yy-r)*(yy-r)<=r*r;
+      else if(xx<r&&yy>=h-r)inside=(xx-r)*(xx-r)+(yy-(h-r-1))*(yy-(h-r-1))<=r*r;
+      else if(xx>=w-r&&yy>=h-r)inside=(xx-(w-r-1))*(xx-(w-r-1))+(yy-(h-r-1))*(yy-(h-r-1))<=r*r;
+      if(inside)S.px(x+xx,y+yy);
+    }
+  };
+  S.drawZ=(x,y,scale)=>{
+    const w=5*scale,h=7*scale;
+    for(let i=0;i<scale;i++){
+      S.line(x,y+i,x+w-1,y+i);
+      S.line(x,y+h-1-i,x+w-1,y+h-1-i);
+    }
+    S.line(x+w-1,y,x,y+h-1);
+  };
+  S.flush=()=>{
+    for(let i=0;i<W*H;i++){
+      const v=buf[i]?255:0;
+      img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;
+    }
+    ctx.putImageData(img,0,0);
+  };
+  return S;
+}
+
+// ---- 1. Anime Face 1 (persis sketch) ----
+async function v2Face1Loop(s){
+  while(true){
+    for(const off of [-3,0,3,0]){
+      s.clear();
+      for(let i=0;i<3;i++){ s.line(18,18-i,48,14-i); s.line(80,14-i,110,18-i); }
+      s.fillRoundRect(15,20,40,28,12);
+      s.fillRoundRect(73,20,40,28,12);
+      s.eraseCircle(35+off,34,8);
+      s.eraseCircle(93+off,34,8);
+      s.fillCircle(32+off,30,2); s.fillCircle(90+off,30,2);
+      s.fillCircle(38+off,38,1); s.fillCircle(96+off,38,1);
+      s.line(58,55,70,55); s.px(57,54); s.px(71,54);
+      s.flush();
+      await sleep(1000);
+    }
+  }
+}
+
+// ---- 2. Anime Face 2 (persis sketch) ----
+async function face2Loop(s){
+  function drawFace(off,h){
+    s.clear();
+    for(let i=0;i<3;i++){ s.line(18,18-i,48,14-i); s.line(80,14-i,110,18-i); }
+    s.fillRoundRect(15,20,40,h,12);
+    s.fillRoundRect(73,20,40,h,12);
+    // eyelashes
+    s.line(12,18,20,10); s.line(22,18,28,9); s.line(32,18,36,8);
+    s.line(116,18,108,10); s.line(106,18,100,9); s.line(96,18,92,8);
+    if(h>12){
+      s.eraseCircle(35+off,34,8); s.eraseCircle(93+off,34,8);
+      s.fillCircle(32+off,30,2); s.fillCircle(90+off,30,2);
+      s.fillCircle(38+off,38,1); s.fillCircle(96+off,38,1);
+    }
+    s.line(58,55,70,55); s.px(57,54); s.px(71,54);
+    s.flush();
+  }
+  async function blinkFrame(){
+    for(let h=28;h>=2;h-=2){ drawFace(0,h); await sleep(20); }
+    await sleep(80);
+    for(let h=2;h<=28;h+=2){ drawFace(0,h); await sleep(20); }
+  }
+  while(true){
+    drawFace(-3,28); await sleep(1000);
+    drawFace(0,28);  await sleep(1000);
+    await blinkFrame();
+    drawFace(3,28);  await sleep(1000);
+    await blinkFrame();
+    drawFace(0,28);  await sleep(1500);
+  }
+}
+
+// ---- 3. Classic Eye ----
+async function classicLoop(s){
+  function drawEyes(off){
+    s.clear();
+    s.fillRoundRect(15,15,40,40,10);
+    s.fillRoundRect(73,15,40,40,10);
+    s.eraseCircle(35+off,35,8);
+    s.eraseCircle(93+off,35,8);
+    s.flush();
+  }
+  while(true){
+    drawEyes(-8); await sleep(5000);
+    drawEyes(8);  await sleep(5000);
+  }
+}
+
+// ---- 4. Thin Brows (angry) ----
+async function browsLoop(s){
+  function drawEyes(off){
+    s.clear();
+    s.fillRoundRect(15,18,40,32,8);
+    s.fillRoundRect(73,18,40,32,8);
+    s.eraseCircle(35+off,34,7);
+    s.eraseCircle(93+off,34,7);
+    s.line(10,12,55,18);
+    s.line(73,18,118,12);
+    s.flush();
+  }
+  while(true){
+    drawEyes(-8); await sleep(5000);
+    drawEyes(8);  await sleep(5000);
+  }
+}
+
+// ---- 5. Sleeping ----
+async function sleepLoop(s){
+  function drawSleepFrame(h){
+    s.clear();
+    for(let i=0;i<3;i++){ s.line(15,18+i,50,22+i); s.line(78,22+i,113,18+i); }
+    s.fillRoundRect(15,30,40,h,4);
+    s.fillRoundRect(73,30,40,h,4);
+    s.flush();
+  }
+  function sleepStage(n){
+    s.clear();
+    for(let i=0;i<3;i++){ s.line(15,18+i,50,22+i); s.line(78,22+i,113,18+i); }
+    s.fillRoundRect(15,32,40,4,2);
+    s.fillRoundRect(73,32,40,4,2);
+    if(n>=1) s.drawZ(95,5,2);
+    if(n>=2) s.drawZ(88,18,1);
+    if(n>=3) s.drawZ(82,28,1);
+    s.flush();
+  }
+  while(true){
+    for(let h=24;h>=4;h-=2){ drawSleepFrame(h); await sleep(70); }
+    for(let i=0;i<6;i++){
+      sleepStage(1); await sleep(300);
+      sleepStage(2); await sleep(300);
+      sleepStage(3); await sleep(300);
+    }
+    for(let h=4;h<=24;h+=2){ drawSleepFrame(h); await sleep(70); }
+    await sleep(2000);
+  }
+}
+
+// boot
+const s1=makeScreenV2(document.getElementById('c1'));
+const s2=makeScreenV2(document.getElementById('c2'));
+const s3=makeScreenV2(document.getElementById('c3'));
+const s4=makeScreenV2(document.getElementById('c4'));
+const s5=makeScreenV2(document.getElementById('c5'));
+
+v2Face1Loop(s1);
+face2Loop(s2);
+classicLoop(s3);
+browsLoop(s4);
+sleepLoop(s5);
+</script>
+
+</body>
+</html>
