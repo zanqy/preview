@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion Week TikTok Style — OLED Preview</title>
+<style>
+  :root{--bg:#0b0b0d;--panel:#151518;--line:#2a2a31;--text:#eceae5;--dim:#8f8b96;--acc:#7ee787}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,Menlo,Consolas,monospace;padding:24px 16px 60px}
+  h1{font-size:18px;margin:0 0 6px}
+  .sub{color:var(--dim);font-size:12px;line-height:1.7;margin:0 0 24px;max-width:640px}
+  .sub b{color:var(--text)}
+  .wrap{max-width:640px;margin:0 auto}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  canvas{width:100%;height:auto;image-rendering:pixelated;background:#000;border-radius:6px;box-shadow:0 0 0 1px var(--line),0 8px 30px -12px rgba(0,0,0,.8)}
+  .meta{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Fashion Week — TikTok Style (OLED)</h1>
+<p class="sub">
+  Versi OLED dari edit TikTok <b>@_liliisaaa_</b>: teks lirik besar bertumpuk di kiri,
+  <b>CD case + gigi monster</b> di kanan, waveform di bawah.
+  Ini yang <b>sudah jalan di dua layar lu</b> (plus glitch flash tiap ganti baris di perangkat). Font preview aproksimasi.
+</p>
+<div class="card">
+  <canvas id="cv" width="128" height="64"></canvas>
+  <div class="meta"><span>128×64 · 1-bit · 6 frasa loop</span><span>~9.8s per loop</span></div>
+</div>
+</div>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+
+const WAVE = [
+  [3,6,2,8,4,7,3,9,5,2,6,8,3,7,4,6],
+  [5,3,7,4,9,2,6,8,3,5,7,4,8,2,6,3],
+  [2,5,8,3,6,9,4,7,2,8,5,3,9,6,4,7],
+  [7,2,4,8,3,6,9,5,7,2,8,4,6,3,9,5],
+  [4,8,3,6,2,9,5,7,4,8,2,6,9,3,7,5],
+  [6,3,9,5,7,2,8,4,6,3,7,9,2,5,8,4],
+  [3,7,5,9,2,6,4,8,3,7,9,5,2,8,6,4],
+  [8,4,2,6,9,3,7,5,8,4,6,2,9,7,3,5],
+  [5,9,6,2,7,4,8,3,9,5,2,7,6,4,8,3],
+  [2,6,8,4,3,7,2,9,6,8,4,3,7,2,9,5]
+];
+
+const PHRASES = [
+  ["Every","week",""],
+  ["is","fashion","week"],
+  ["Never","wore","Yeezys"],
+  ["N.Y.","LA","Milan"],
+  ["Every","week is","fashion"],
+  ["fashion","week","for me"]
+];
+
+function clear(){ ctx.fillStyle='#000'; ctx.fillRect(0,0,128,64); }
+
+function drawTextLeft(s, y){
+  if (!s) return;
+  ctx.save();
+  ctx.fillStyle = '#fff';
+  ctx.font = '8px monospace';
+  ctx.textBaseline = 'top';
+  ctx.translate(2, y);
+  ctx.scale(2,2);
+  for (let i = 0; i < s.length; i++){
+    ctx.fillText(s[i], i * 6, 0);
+  }
+  ctx.restore();
+}
+
+function drawCdArt(){
+  ctx.strokeStyle = '#fff';
+  ctx.fillStyle = '#fff';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(78, 10, 46, 30);
+  ctx.beginPath(); ctx.arc(101, 25, 12, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(101, 25, 8, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(101, 25, 3, 0, Math.PI*2); ctx.fill();
+  for (let x = 76; x < 124; x += 8){
+    ctx.beginPath();
+    ctx.moveTo(x,2); ctx.lineTo(x+8,2); ctx.lineTo(x+4,9);
+    ctx.closePath(); ctx.fill();
+  }
+  for (let x = 76; x < 124; x += 8){
+    ctx.beginPath();
+    ctx.moveTo(x,48); ctx.lineTo(x+8,48); ctx.lineTo(x+4,41);
+    ctx.closePath(); ctx.fill();
+  }
+}
+
+function drawWave(phase){
+  const row = WAVE[phase % 10];
+  ctx.fillStyle = '#fff';
+  for (let i = 0; i < 16; i++){
+    const h = row[i];
+    ctx.fillRect(i*8+1, 64-h-1, 6, h);
+  }
+}
+
+function render(p, phase){
+  clear();
+  drawTextLeft(p[0], 2);
+  drawTextLeft(p[1], 19);
+  drawTextLeft(p[2], 36);
+  drawCdArt();
+  drawWave(phase);
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+(async function loopForever(){
+  while(true){
+    for (const p of PHRASES){
+      render(p, 0);
+      await sleep(70);
+      for (let ph = 0; ph < 16; ph++){
+        render(p, ph);
+        await sleep(95);
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>
