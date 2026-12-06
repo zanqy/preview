@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referensi UI player — yang sudah ada</title>
+<style>
+:root{
+  --bg:#08090B; --panel:#0F1114; --panel2:#14171B; --line:#22262C;
+  --ink:#ECE9E2; --dim:#9AA1AA; --dim2:#6A727C;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,'Times New Roman',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;
+  background-image:radial-gradient(900px 480px at 90% -10%,rgba(255,118,84,.05),transparent 60%),
+                   radial-gradient(700px 400px at 0% 30%,rgba(124,224,180,.04),transparent 60%);}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(20px,5vw,60px)}
+.topbar{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:10.5px var(--mono);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--dim2);border-bottom:1px solid var(--line);padding-bottom:13px}
+.topbar b{color:#FFD9A0;font-weight:500}
+header{margin-top:clamp(30px,6vw,64px)}
+.eyebrow{font:10.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#8FA0B0;margin-bottom:12px}
+h1{font:600 clamp(1.9rem,4.8vw,3rem)/1.02 var(--serif);letter-spacing:-.02em}
+h1 em{font-style:italic;color:#FFB98A}
+.lede{margin-top:16px;max-width:68ch;color:#B9C0C8;font-size:15px}
+.lede b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pill{font:10.5px var(--mono);letter-spacing:.04em;border:1px solid var(--line);background:var(--panel);
+  border-radius:999px;padding:6px 10px;color:#CDD3DA}
+.pill b{color:#FFD9A0;font-weight:500}
+section{margin-top:clamp(42px,6vw,72px)}
+.shead{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:22px}
+.shead h2{font:600 1.15rem/1.2 var(--sans);letter-spacing:-.01em}
+.shead .n{font:10.5px var(--mono);color:var(--dim2);letter-spacing:.12em}
+.shead .hint{margin-left:auto;font:10px var(--mono);color:var(--dim2);text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:#3A4048}
+.mock{height:206px;position:relative;overflow:hidden;display:flex;flex-direction:column;
+  justify-content:flex-end;gap:10px;padding:16px}
+.info{padding:14px 16px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:9px;flex:1}
+.info h3{font:600 14.5px/1.2 var(--sans);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);
+  border-radius:4px;padding:2px 5px;color:var(--dim)}
+.tag.own{border-color:rgba(255,185,138,.4);color:#FFB98A}
+.info p{font-size:12.5px;color:#A9B1BA;line-height:1.45}
+.sw{display:flex;gap:5px;margin-top:auto}
+.sw i{width:16px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,.12)}
+.meta-row{display:flex;justify-content:space-between;gap:10px;font:10px var(--mono);color:var(--dim2);
+  letter-spacing:.03em;border-top:1px dashed #232830;padding-top:8px}
+.meta-row b{color:#C9D0D8;font-weight:500;text-align:right}
+/* ---------- mock shared ---------- */
+.art{width:46px;height:46px;border-radius:6px;flex:0 0 auto;position:relative;overflow:hidden}
+.mtop{display:flex;align-items:center;gap:11px}
+.mtt{display:flex;flex-direction:column;min-width:0}
+.mtt b{font-size:12.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtt span{font-size:10.5px;opacity:.62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:2px;border-radius:2px;position:relative;overflow:hidden;opacity:.9}
+.bar i{position:absolute;inset:0 auto 0 0;width:38%;border-radius:2px}
+.mctl{display:flex;align-items:center;gap:14px}
+.mctl svg{width:12px;height:12px;fill:currentColor;opacity:.85}
+.mctl .big{width:20px;height:20px;opacity:1}
+/* ---------- 01 suara ---------- */
+.m-suara{background:radial-gradient(120% 90% at 18% 0%,#1C241C 0%,#0B0D0B 58%)}
+.m-suara .art{background:
+  radial-gradient(circle at 50% 50%,#0B0D0B 0 9%,#F3F0E7 9.5% 10.5%,#222A22 11% 100%),
+  conic-gradient(from 20deg,#2A332A,#3C4A3C,#22301F,#2A332A);border-radius:50%}
+.m-suara .mtt b{font-family:var(--serif);font-size:15px;color:#F3F0E7}
+.m-suara .mtt span{color:#B7BFB4}
+.m-suara .bar{background:#2A312A}.m-suara .bar i{background:#FF7654}
+.m-suara .mctl{color:#F3F0E7}
+.m-suara .mctl .accent{color:#F3C45C}
+.m-suara::after{content:"SUARA / 01";position:absolute;top:12px;left:16px;font:8.5px var(--mono);
+  letter-spacing:.18em;color:#7C8A7C}
+/* ---------- 02 aksara ---------- */
+.m-aksara{background:#F2ECDE;color:#221D15;font-family:var(--serif)}
+.m-aksara::before{content:"";position:absolute;inset:10px;border:1px solid #D4C4A3;pointer-events:none}
+.m-aksara .art{border-radius:0;background:linear-gradient(135deg,#E0A526,#C03B21);border:1px solid #221D15}
+.m-aksara .mtt b{font-size:14px}
+.m-aksara .mtt span{color:#5C5042;font-style:italic}
+.m-aksara .bar{background:#D4C4A3}.m-aksara .bar i{background:#C03B21}
+.m-aksara .mctl{color:#221D15}
+.m-aksara .stamp{position:absolute;top:14px;right:14px;font:9px var(--mono);letter-spacing:.1em;
+  color:#C03B21;border:1px solid #C03B21;padding:3px 5px;transform:rotate(-5deg);background:rgba(242,236,222,.7)}
+.m-aksara .lines{position:absolute;left:16px;right:16px;top:44%;height:1px;background:#D4C4A3}
+.m-aksara .lines::after{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:#D4C4A3}
+/* ---------- 03 katakan ---------- */
+.m-katakan{background:#F2ECDE;color:#221D15}
+.m-katakan .kicker{position:absolute;top:12px;left:16px;font:8.5px var(--mono);letter-spacing:.2em;color:#7A6B54}
+.m-katakan .art{width:56px;height:56px;border-radius:0;background:
+  linear-gradient(180deg,rgba(34,29,21,.12),rgba(34,29,21,.02)),linear-gradient(135deg,#3C6B33,#8C2F1D 60%,#E0A526)}
+.m-katakan .mtt b{font-family:var(--serif);font-size:16px}
+.m-katakan .mtt span{color:#5C5042}
+.m-katakan .bar{background:#D4C4A3}.m-katakan .bar i{background:#8C2F1D}
+.m-katakan .mctl{color:#221D15}
+.m-katakan .col{position:absolute;right:16px;top:44px;width:74px;font:7.5px/1.5 var(--sans);color:#7A6B54}
+.m-katakan .col u{display:block;height:1px;background:#D4C4A3;margin:4px 0;text-decoration:none}
+/* ---------- 04 cue ---------- */
+.m-cue{background:#0B0D0B;color:#F3F0E7;font-family:var(--mono)}
+.m-cue::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(0deg,transparent 0 23px,rgba(243,240,231,.035) 23px 24px)}
+.m-cue .art{border-radius:2px;background:#171B17;border:1px solid #333B33;display:grid;place-items:center}
+.m-cue .art::after{content:"42";font:600 15px var(--mono);color:#FF7654}
+.m-cue .mtt b{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+.m-cue .mtt span{color:#B7BFB4;font-size:9.5px;letter-spacing:.08em}
+.m-cue .bar{height:4px;background:#1E241E}.m-cue .bar i{background:#7CE0B4}
+.m-cue .mctl{color:#F3F0E7;justify-content:space-between}
+.m-cue .mctl .k{font:8.5px var(--mono);letter-spacing:.1em;color:#B7BFB4}
+.m-cue .mctl .hot{color:#FF7654}
+/* ---------- 05 spotify ---------- */
+.m-spot{background:linear-gradient(180deg,#1F3B2B 0%,#121212 62%);color:#fff;font-family:var(--sans)}
+.m-spot .art{border-radius:2px;background:linear-gradient(145deg,#3BE477,#0E5C33 70%)}
+.m-spot .mtt b{font-weight:700;font-size:12.5px}
+.m-spot .mtt span{color:#B3B3B3}
+.m-spot .bar{background:#4D4D4D}.m-spot .bar i{background:#1DB954}
+.m-spot .mctl{color:#fff}
+.m-spot .label{position:absolute;top:12px;left:16px;font:8.5px var(--mono);letter-spacing:.18em;color:#9ED8B4}
+/* ---------- 06 apple ---------- */
+.m-apple{background:linear-gradient(165deg,#F7EFE6 0%,#E9D8CF 55%,#F6F4F1 100%);color:#1B1B1D}
+.m-apple .art{width:58px;height:58px;border-radius:8px;background:linear-gradient(135deg,#D98E6A,#8C4B3C 60%,#3B2A2A);
+  box-shadow:0 10px 24px rgba(80,40,20,.28)}
+.m-apple .mtt b{font-weight:650;font-size:13.5px}
+.m-apple .mtt span{color:#7A6F66}
+.m-apple .bar{background:rgba(27,27,29,.16)}.m-apple .bar i{background:#1B1B1D}
+.m-apple .mctl{color:#1B1B1D}
+.m-apple .label{position:absolute;top:12px;left:16px;font:8.5px var(--mono);letter-spacing:.18em;color:#8A7A6E}
+/* ---------- 07 poweramp ---------- */
+.m-power{background:#0D0F11;color:#E6E2D8;font-family:var(--mono)}
+.m-power .art{border-radius:0;border:1px solid #3A3F44;background:linear-gradient(180deg,#1B2024,#0B0E10)}
+.m-power .art::after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:12px;
+  background:repeating-linear-gradient(90deg,#F3C45C 0 2px,transparent 2px 5px);opacity:.75}
+.m-power .mtt b{font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.m-power .mtt span{color:#8E959C;font-size:9px}
+.m-power .bar{height:6px;background:#1B2024;border:1px solid #2C3238}.m-power .bar i{background:#F3C45C}
+.m-power .mctl{color:#F3C45C}
+.m-power .label{position:absolute;top:11px;left:16px;font:8px var(--mono);letter-spacing:.16em;color:#8E959C}
+/* ---------- 08 musicolet ---------- */
+.m-musi{background:#F7F7F4;color:#16181A}
+.m-musi .art{border-radius:4px;background:#E4E4DE;border:1px solid #D5D5CE;display:grid;place-items:center}
+.m-musi .art::after{content:"♪";font:22px/1 var(--sans);color:#8A8F95}
+.m-musi .mtt b{font-size:12.5px;font-weight:600}
+.m-musi .mtt span{color:#6E7378}
+.m-musi .bar{background:#DADAD4}.m-musi .bar i{background:#2B2E31}
+.m-musi .mctl{color:#2B2E31}
+.m-musi .label{position:absolute;top:12px;left:16px;font:8.5px var(--mono);letter-spacing:.18em;color:#8A8F95}
+/* ---------- 09 oto ---------- */
+.m-oto{background:linear-gradient(180deg,#F3EEFF 0%,#FFFFFF 60%);color:#1C1B22}
+.m-oto .art{border-radius:14px;background:linear-gradient(140deg,#7C5CFF,#B49BFF 55%,#FF9EC4);
+  box-shadow:0 8px 18px rgba(124,92,255,.28)}
+.m-oto .mtt b{font-weight:700;font-size:12.5px}
+.m-oto .mtt span{color:#6E6880}
+.m-oto .bar{height:4px;background:#E4DEF7}.m-oto .bar i{background:#7C5CFF}
+.m-oto .mctl{color:#1C1B22}
+.m-oto .mctl .big{color:#7C5CFF}
+.m-oto .label{position:absolute;top:12px;left:16px;font:8.5px var(--mono);letter-spacing:.18em;color:#8B84A8}
+/* ---------- 10 auxio ---------- */
+.m-auxio{background:#101014;color:#E7E5E4}
+.m-auxio .art{border-radius:10px;background:#2A2A31}
+.m-auxio .art::after{content:"";position:absolute;inset:14px;border:1px solid #4A4A55;border-radius:50%}
+.m-auxio .mtt b{font-weight:500;font-size:12.5px;letter-spacing:-.005em}
+.m-auxio .mtt span{color:#9A97A0}
+.m-auxio .bar{background:#2C2C33}.m-auxio .bar i{background:#D0C6E8}
+.m-auxio .mctl{color:#E7E5E4}
+.m-auxio .label{position:absolute;top:12px;left:16px;font:8.5px var(--mono);letter-spacing:.18em;color:#77737E}
+footer{margin-top:clamp(48px,7vw,90px);border-top:1px solid var(--line);padding-top:15px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:10px var(--mono);color:var(--dim2);letter-spacing:.08em}
+a{color:#FFD9A0;text-decoration:none;border-bottom:1px solid rgba(255,217,160,.3)}
+a:hover{border-bottom-color:#FFD9A0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 4h2v16H6zM20 4.5v15L9 12z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M16 4h2v16h-2zM4 4.5v15L15 12z"/></symbol>
+  </defs>
+</svg>
+<div class="wrap">
+
+  <div class="topbar">
+    <div><b>REFERENSI</b> / UI MUSIC PLAYER</div>
+    <div>07 Dec 2026 &middot; 01:30 WIB</div>
+  </div>
+
+  <header>
+    <div class="eyebrow">Inventaris gaya, bukan pilihan final</div>
+    <h1>Referensi yang <em>sudah ada</em></h1>
+    <p class="lede">Sepuluh bahasa visual yang bisa jadi titik awal buat Suara. Empat dari proyek kita sendiri,
+    enam dari pola player yang sudah terbukti di pasaran. Semua dirender sebagai <b>mock now-playing</b>
+    dengan lagu yang sama, jadi bedanya kelihatan langsung: kepadatan, posisi cover, warna, dan tipografi.</p>
+    <div class="legend">
+      <span class="pill"><b>4</b> internal</span>
+      <span class="pill"><b>6</b> pola populer</span>
+      <span class="pill">mock 1:1, bukan screenshot</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="shead"><span class="n">BAGIAN 1</span><h2>Gaya kita sendiri</h2><span class="hint">sudah dipakai di proyek lain</span></div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="mock m-suara">
+          <div class="mtop">
+            <div class="art"></div>
+            <div class="mtt"><b>Lagu Untuk Hujan</b><span>Senja &middot; 2026</span></div>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="mctl">
+            <svg><use href="#i-prev"/></svg>
+            <svg class="big accent"><use href="#i-pause"/></svg>
+            <svg><use href="#i-next"/></svg>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Suara <span class="tag own">internal</span></h3>
+          <p>Hangat dan analog. Cover bulat kayak piringan, judul serif Fraunces, aksen coral dan amber. Paling dekat sama identitas app yang sudah ada.</p>
+          <div class="sw"><i style="background:#0B0D0B"></i><i style="background:#F3F0E7"></i><i style="background:#FF7654"></i><i style="background:#F3C45C"></i><i style="background:#7CE0B4"></i></div>
+          <div class="meta-row"><span>Font</span><b>Fraunces / DM Sans</b></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="mock m-aksara">
+          <div class="stamp">ARSIP 014</div>
+          <div class="lines"></div>
+          <div class="mtop">
+            <div class="art"></div>
+            <div class="mtt"><b>Lagu Untuk Hujan</b><span>Senja, 2026</span></div>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="mctl">
+            <svg><use href="#i-prev"/></svg>
+            <svg class="big"><use href="#i-pause"/></svg>
+            <svg><use href="#i-next"/></svg>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Aksara <span class="tag own">internal</span></h3>
+          <p>Kertas tua, garis tipis, cap merah. Cover kotak tanpa sudut bulat. Cocok kalau player mau terasa kayak lembar arsip atau kartu surat.</p>
+          <div class="sw"><i style="background:#F2ECDE"></i><i style="background:#221D15"></i><i style="background:#C03B21"></i><i style="background:#E0A526"></i></div>
+          <div class="meta-row"><span>Font</span><b>Georgia / mono</b></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="mock m-katakan">
+          <div class="kicker">EDISI 12 / MUSIK</div>
+          <div class="col">Sisi A<u></u>Lagu Untuk Hujan<u></u>Durasi 3:42<u></u>Senja, 2026</div>
+          <div class="mtop">
+            <div class="art"></div>
+            <div class="mtt"><b>Lagu Untuk Hujan</b><span>Senja &middot; album Sketsa</span></div>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="mctl">
+            <svg><use href="#i-prev"/></svg>
+            <svg class="big"><use href="#i-pause"/></svg>
+            <svg><use href="#i-next"/></svg>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Katakan <span class="tag own">internal</span></h3>
+          <p>Editorial majalah. Judul serif besar, kolom kecil di kanan, warna tinta dan emas. Bikin satu lagu terasa kayak artikel, bukan sekadar track.</p>
+          <div class="sw"><i style="background:#F2ECDE"></i><i style="background:#FCF9F2"></i><i style="background:#221D15"></i><i style="background:#8C2F1D"></i><i style="background:#E0A526"></i></div>
+          <div class="meta-row"><span>Font</span><b>Serif / mono label</b></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="mock m-cue">
+          <div class="mtop">
+            <div class="art"></div>
+            <div class="mtt"><b>Lagu Untuk Hujan</b><span>TRACK 04 / 12</span></div>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="mctl">
+            <span class="k">-01:42</span>
+            <svg><use href="#i-prev"/></svg>
+            <svg class="big"><use href="#i-pause"/></svg>
+            <svg><use href="#i-next"/></svg>
+            <span class="k hot">LIVE</span>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Suara Cue <span class="tag own">internal</span></h3>
+          <p>Konsol gelap, semua monospace, angka waktu dominan, status nyala. Paling pas kalau player-nya nanti dipakai sambil kerja atau main musik, bukan santai.</p>
+          <div class="sw"><i style="background:#0B0D0B"></i><i style="background:#171B17"></i><i style="background:#F3F0E7"></i><i style="background:#FF7654"></i><i style="background:#7CE0B4"></i></div>
+          <div class="meta-row"><span>Font</span><b>IBM Plex Mono</b></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="n">BAGIAN 2</span><h2>Pola player populer</h2><span class="hint">bukan untuk ditiru bulat, buat diambil prinsipnya</span></div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="mock m-spot">
+          <div class="label">SPOTIFY</div>
+          <div class="mtop">
+            <div class="art"></div>
+            <div class="mtt"><b>Lagu Untuk Hujan</b><span>Senja &middot; 2026</span></div>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="mctl">
+            <svg><use href="#i-prev"/></svg>
+            <svg class="big"><use href="#i-pause"/></svg>
+            <svg><use href="#i-next"/></svg>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Spotify</h3>
+          <p>Gelap netral, hijau tunggal sebagai aksen, cover kecil dan list rapat. Kekuatannya: navigasi cepat dan fokus ke daftar lagu, bukan ornamen.</p>
+          <div class="sw"><i style="background:#121212"></i><i style="background:#1DB954"></i><i style="background:#3BE477"></i><i style="background:#B3B3B3"></i></div>
+          <div class="meta-row"><span>Kepadatan</span><b>tinggi / list-first</b></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="mock m-apple">
+          <div class="label">APPLE MUSIC</div>
+          <div class="mtop">
+            <div class="art"></div>
+            <div class="mtt"><b>Lagu Untuk Hujan</b><span>Senja &middot; Sketsa</span></div>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="mctl">
+            <svg><use href="#i-prev"/></svg>
+            <svg class="big"><use href="#i-pause"/></svg>
+            <svg><use href="#i-next"/></svg>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Apple Music</h3>
+          <p>Cover besar, latar diambil dari warna artwork, tipografi tebal dan bersih. Paling bagus buat layar now-playing yang jadi pusat perhatian.</p>
+          <div class="sw"><i style="background:#F7EFE6"></i><i style="background:#D98E6A"></i><i style="background:#8C4B3C"></i><i style="background:#1B1B1D"></i></div>
+          <div class="meta-row"><span>Kepadatan</span><b>rendah / art-first</b></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="mock m-power">
+          <div class="label">POWERAMP</div>
+          <div class="mtop">
+            <div class="art"></div>
+            <div class="mtt"><b>Lagu Untuk Hujan</b><span>44.1 kHz / FLAC</span></div>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="mctl">
+            <svg><use href="#i-prev"/></svg>
+            <svg class="big"><use href="#i-pause"/></svg>
+            <svg><use href="#i-next"/></svg>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Poweramp</h3>
+          <p>Gelap teknikal, meter dan label format ditonjolkan, kuning amber. Nuansa alat audio, bukan aplikasi sosial. Banyak info tanpa keliatan penuh.</p>
+          <div class="sw"><i style="background:#0D0F11"></i><i style="background:#1B2024"></i><i style="background:#F3C45C"></i><i style="background:#E6E2D8"></i></div>
+          <div class="meta-row"><span>Kepadatan</span><b>tinggi / teknis</b></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="mock m-musi">
+          <div class="label">MUSICOLET</div>
+          <div class="mtop">
+            <div class="art"></div>
+            <div class="mtt"><b>Lagu Untuk Hujan</b><span>Senja &middot; 2026</span></div>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="mctl">
+            <svg><use href="#i-prev"/></svg>
+            <svg class="big"><use href="#i-pause"/></svg>
+            <svg><use href="#i-next"/></svg>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Musicolet</h3>
+          <p>Hampir tanpa warna, abu dan hitam, kontrol kecil. Fokus ke folder dan file, bukan visual. Berguna buat library lokal yang isinya ribuan lagu tak teratur.</p>
+          <div class="sw"><i style="background:#F7F7F4"></i><i style="background:#E4E4DE"></i><i style="background:#16181A"></i><i style="background:#8A8F95"></i></div>
+          <div class="meta-row"><span>Kepadatan</span><b>tinggi / fungsional</b></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="mock m-oto">
+          <div class="label">OTO MUSIC</div>
+          <div class="mtop">
+            <div class="art"></div>
+            <div class="mtt"><b>Lagu Untuk Hujan</b><span>Senja &middot; 2026</span></div>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="mctl">
+            <svg><use href="#i-prev"/></svg>
+            <svg class="big"><use href="#i-pause"/></svg>
+            <svg><use href="#i-next"/></svg>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Oto Music</h3>
+          <p>Material berwarna, sudut membulat, aksen ungu yang bisa ikut cover. Ramah dan modern, tapi paling gampang terasa generik kalau tidak dikunci paletnya.</p>
+          <div class="sw"><i style="background:#F3EEFF"></i><i style="background:#7C5CFF"></i><i style="background:#B49BFF"></i><i style="background:#FF9EC4"></i></div>
+          <div class="meta-row"><span>Kepadatan</span><b>sedang / ramah</b></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="mock m-auxio">
+          <div class="label">AUXIO</div>
+          <div class="mtop">
+            <div class="art"></div>
+            <div class="mtt"><b>Lagu Untuk Hujan</b><span>Senja &middot; 2026</span></div>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="mctl">
+            <svg><use href="#i-prev"/></svg>
+            <svg class="big"><use href="#i-pause"/></svg>
+            <svg><use href="#i-next"/></svg>
+          </div>
+        </div>
+        <div class="info">
+          <h3>Auxio</h3>
+          <p>Material 3 monokrom, tipografi tenang, tanpa aksen menyala. Paling bersih dari semuanya. Bagus kalau mau player yang nggak berteriak, tapi butuh disiplin layout.</p>
+          <div class="sw"><i style="background:#101014"></i><i style="background:#2A2A31"></i><i style="background:#E7E5E4"></i><i style="background:#D0C6E8"></i></div>
+          <div class="meta-row"><span>Kepadatan</span><b>sedang / senyap</b></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <div>REFERENSI / 10 GAYA / 07 DEC 2026</div>
+    <div><a href="../">kembali ke hub preview</a></div>
+  </footer>
+</div>
+</body>
+</html>
