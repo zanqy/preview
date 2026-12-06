@@ -165,15 +165,15 @@ a:hover{border-bottom-color:var(--lime)}
     <div class="grid2">
       <div class="panel">
         <table>
-          <tr><th>Bagian</th><th class="mono">Bobot</th></tr>
-          <tr><td>DEX (7 file)</td><td class="mono">50,9 MB</td></tr>
-          <tr><td>DEX Meta Audience Network<span class="sub">assets/audience_network/classes*.dex</span></td><td class="mono">5,3 MB</td></tr>
-          <tr><td>resources.arsc + res</td><td class="mono">11 MB</td></tr>
-          <tr><td>assets (template iklan, MRAID, OM SDK, video endcard)</td><td class="mono">41 MB</td></tr>
-          <tr><td>Native libs arm64</td><td class="mono">1,9 MB</td></tr>
+          <tr><th>Bagian base APK</th><th class="mono">Mentah</th><th class="mono">Di APK</th></tr>
+          <tr><td>DEX aplikasi (7 file, disimpan tanpa kompresi)</td><td class="mono">51,4 MB</td><td class="mono">51,4 MB</td></tr>
+          <tr><td>DEX Meta Audience Network di assets</td><td class="mono">5,3 MB</td><td class="mono">2,5 MB</td></tr>
+          <tr><td>res/ + resources.arsc</td><td class="mono">4,8 MB</td><td class="mono">3,0 MB</td></tr>
+          <tr><td>assets lain (MRAID, OM SDK, template iklan)</td><td class="mono">2,0 MB</td><td class="mono">0,6 MB</td></tr>
+          <tr><td>META-INF + lain-lain</td><td class="mono">0,5 MB</td><td class="mono">0,2 MB</td></tr>
         </table>
         <div class="note">Tidak ada library pemrosesan gambar native. Pipeline kamera murni Java/Kotlin lewat Camera1/Camera2 API,
-        persis warisan Open Camera.</div>
+        persis warisan Open Camera. Dex sengaja disimpan tanpa kompresi, jadi 51 MB kode langsung masuk ukuran APK.</div>
       </div>
       <div class="panel">
         <p class="body" style="margin-top:0"><b class="hl">61.004 file smali</b> setelah decode. Kelas per dex:</p>
@@ -188,6 +188,21 @@ a:hover{border-bottom-color:var(--lime)}
           <tr><td class="mono">classes7.dex</td><td class="mono">5.344</td></tr>
         </table>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">03b</span><h2>Kenapa 62 MB, bukan 5 MB</h2><span class="hint">perbandingan langsung dengan Open Camera 1.56.2</span></div>
+    <div class="panel">
+      <table>
+        <tr><th>APK</th><th class="mono">DEX</th><th class="mono">Total APK</th></tr>
+        <tr><td>Open Camera 1.56.2 (F-Droid)</td><td class="mono">7,1 MB (2,6 MB setelah kompresi)</td><td class="mono">4,9 MB</td></tr>
+        <tr><td>Camera GCam 2.24.8 (base)</td><td class="mono">51,4 MB, disimpan tanpa kompresi</td><td class="mono">57,7 MB</td></tr>
+      </table>
+      <p class="body" style="margin-top:14px">Dari 498 MB teks smali hasil decode, kode aplikasi sendiri cuma <b class="hl">10 MB</b>.
+      Sisanya SDK pihak ketiga, urut bobot: Google/AdMob/Firebase 77, RevenueCat 44, Mintegral 40, Meta Audience Network 34,
+      ByteDance 28, AppLovin 20, ironSource 20, Yandex 19, Unity 17, Fyber 15, InMobi 11, AppMetrica 11, PubNative 10,
+      PubMatic 6, Vungle 5. Belum termasuk split bahasa yang menambah 4,6 MB.</p>
     </div>
   </section>
 
@@ -325,7 +340,7 @@ a:hover{border-bottom-color:var(--lime)}
     ├── AndroidManifest.xml
     ├── res/                            <span class="c">11 MB, values/strings.xml 543 key preferensi</span>
     ├── smali/ ... smali_classes7/      <span class="c">61.004 file</span>
-    └── smali_assets/                   <span class="c">41 MB aset iklan</span></div>
+    └── smali_assets/                   <span class="c">41 MB hasil baksmali dex Audience Network</span></div>
       <p class="body" style="margin-top:14px">Alat: <code>aapt</code>, <code>apktool</code>, <code>apksigner 36.0.0</code>,
       <code>dexdump</code>, <code>strings</code>, <code>curl</code>. Versi yang dibongkar identik dengan bundel
       <code>Camera GCam-2.24.8-split-apks.zip</code> dari APKPure (62.276.900 byte, cocok dengan full_size di URL unduhan).</p>
