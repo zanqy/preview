@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teardown: Camera GCam 2.24.8 (com.sgmediapp.gcam)</title>
+<style>
+:root{
+  --bg:#0B0D10; --panel:#12151A; --panel2:#171B21; --line:#252B33;
+  --ink:#E9E7E3; --dim:#9AA3AE; --dim2:#6E7783;
+  --lime:#C6F24E; --amber:#F5B54A; --red:#FF6B5E; --blue:#6FB4FF;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(198,242,78,.07),transparent 60%),
+                   radial-gradient(700px 400px at 0% 20%,rgba(111,180,255,.05),transparent 60%);}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(20px,5vw,64px)}
+.topbar{display:flex;justify-content:space-between;gap:16px;font:11px var(--mono);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--dim2);border-bottom:1px solid var(--line);padding-bottom:14px}
+.topbar b{color:var(--lime);font-weight:500}
+.hero{display:flex;gap:clamp(16px,3vw,28px);align-items:flex-start;margin-top:clamp(28px,5vw,56px)}
+.icon{width:96px;height:96px;border-radius:22px;flex:0 0 auto;border:1px solid var(--line);
+  box-shadow:0 18px 50px rgba(0,0,0,.6);background:#000}
+.eyebrow{font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+h1{font-size:clamp(1.7rem,4.4vw,2.85rem);line-height:1.05;letter-spacing:-.02em;font-weight:650}
+h1 small{display:block;font:13px var(--mono);letter-spacing:.06em;color:var(--dim);margin-top:10px;font-weight:400}
+.lede{margin-top:16px;color:#C9CDD3;max-width:62ch;font-size:15.5px}
+.lede b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:clamp(28px,5vw,44px)}
+.stat{background:var(--panel);padding:16px 16px 14px}
+.stat .k{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+.stat .v{font:600 clamp(18px,2.6vw,24px)/1.2 var(--mono);letter-spacing:-.02em;margin-top:8px;color:var(--ink)}
+.stat .v em{font-style:normal;color:var(--lime);font-size:.62em;letter-spacing:0}
+section{margin-top:clamp(40px,6vw,72px)}
+.shead{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.num{font:11px var(--mono);color:var(--lime);letter-spacing:.1em}
+.shead h2{font-size:clamp(1.05rem,2.2vw,1.35rem);letter-spacing:-.01em;font-weight:600}
+.shead .hint{margin-left:auto;font:10.5px var(--mono);color:var(--dim2);text-align:right}
+p.body{color:#C4C9D0;font-size:14.5px;max-width:74ch}
+p.body + p.body{margin-top:10px}
+b.hl{color:var(--ink)}
+code{font:12.5px var(--mono);background:#1B2027;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#DCE3EA}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+th{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim2);text-align:left;
+  padding:9px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #1D222A;vertical-align:top;color:#CBD0D6}
+td.mono,th.mono{font-family:var(--mono);font-size:12px}
+td .sub{display:block;color:var(--dim2);font-size:11.5px;margin-top:2px}
+tr:last-child td{border-bottom:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.4vw,22px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.bar{display:flex;height:26px;border-radius:7px;overflow:hidden;border:1px solid var(--line);margin-top:14px}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font:11px var(--mono);color:var(--dim)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{font:11px var(--mono);letter-spacing:.02em;border:1px solid var(--line);background:var(--panel2);
+  color:#D6DBE1;padding:5px 9px;border-radius:999px}
+.chip.g{border-color:rgba(198,242,78,.4);color:var(--lime)}
+.chip.a{border-color:rgba(245,181,74,.4);color:var(--amber)}
+.chip.r{border-color:rgba(255,107,94,.4);color:var(--red)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.4vw,20px);position:relative}
+.card h3{font-size:14.5px;font-weight:600;letter-spacing:-.01em;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card p{color:#B9C0C8;font-size:13.5px;margin-top:8px}
+.card .sev{font:9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:4px}
+.sev.hi{background:rgba(255,107,94,.13);color:var(--red);border:1px solid rgba(255,107,94,.35)}
+.sev.md{background:rgba(245,181,74,.12);color:var(--amber);border:1px solid rgba(245,181,74,.32)}
+.sev.lo{background:rgba(111,180,255,.1);color:var(--blue);border:1px solid rgba(111,180,255,.3)}
+.sev.ok{background:rgba(198,242,78,.1);color:var(--lime);border:1px solid rgba(198,242,78,.32)}
+.findings{display:grid;gap:12px}
+.tree{font:12px/1.75 var(--mono);color:#AEB6BF;background:#0E1115;border:1px solid var(--line);
+  border-radius:12px;padding:16px 18px;overflow-x:auto;white-space:pre}
+.tree b{color:var(--lime);font-weight:500}
+.tree .c{color:var(--dim2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.hero{flex-direction:column}.icon{width:78px;height:78px}}
+.note{border-left:2px solid var(--lime);padding:2px 0 2px 14px;color:#C4C9D0;font-size:13.5px;margin-top:14px}
+.foot{margin-top:clamp(44px,6vw,80px);border-top:1px solid var(--line);padding-top:16px;display:flex;
+  justify-content:space-between;gap:14px;flex-wrap:wrap;font:10.5px var(--mono);color:var(--dim2);letter-spacing:.06em}
+a{color:var(--lime);text-decoration:none;border-bottom:1px solid rgba(198,242,78,.3)}
+a:hover{border-bottom-color:var(--lime)}
+.small{font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div><b>TEARDOWN</b> / ANDROID APK</div>
+    <div>06 Dec 2026 &middot; 19:45 WIB</div>
+  </div>
+
+  <header class="hero">
+    <img class="icon" src="icon.png" alt="Ikon Camera GCam">
+    <div>
+      <div class="eyebrow">com.sgmediapp.gcam &middot; versionCode 64</div>
+      <h1>Camera GCam 2.24.8<small>62,3 MB bundle &middot; 19 split APK &middot; Play-signed</small></h1>
+      <p class="lede">Bukan Google Camera. Ini <b>fork Open Camera</b> (GPLv3, Mark Harman) yang di-rebrand jadi "GCam",
+      lalu dibalut <b>13+ jaringan iklan</b>, paywall RevenueCat, dan tiga SDK pelacak. Secara teknis aplikasi kamera
+      yang berfungsi, tapi klaim di Play Store dan teks privasinya tidak nyambung dengan isi APK.</p>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Bundle</div><div class="v">62,3 <em>MB</em></div></div>
+    <div class="stat"><div class="k">Kelas di dex</div><div class="v">57.674</div></div>
+    <div class="stat"><div class="k">Izin</div><div class="v">28</div></div>
+    <div class="stat"><div class="k">Ad SDK</div><div class="v">13+</div></div>
+    <div class="stat"><div class="k">targetSdk</div><div class="v">36</div></div>
+    <div class="stat"><div class="k">Play installs</div><div class="v">10M+</div></div>
+  </div>
+
+  <section>
+    <div class="shead"><span class="num">01</span><h2>Identitas paket</h2><span class="hint">aapt dump badging + manifest.json</span></div>
+    <div class="panel">
+      <table>
+        <tr><th style="width:32%">Field</th><th>Nilai</th></tr>
+        <tr><td>Nama tampilan</td><td>Camera GCam <span class="sub">judul Play Store: "GCamera: GCam &amp; HD Pro Photos", developer "Gcam"</span></td></tr>
+        <tr><td>Package</td><td class="mono">com.sgmediapp.gcam</td></tr>
+        <tr><td>Versi</td><td class="mono">2.24.8 (versionCode 64)</td></tr>
+        <tr><td>minSdk / targetSdk</td><td class="mono">24 (Android 7.0) / 36 (Android 16)</td></tr>
+        <tr><td>compileSdk</td><td class="mono">36, platform build Android 16</td></tr>
+        <tr><td>Ukuran total</td><td class="mono">62.276.900 byte &middot; 22 file dalam zip</td></tr>
+        <tr><td>Signature</td><td class="mono">v2 + v3 valid &middot; SourceStamp ada<span class="sub">DN: CN=Android, O=Google Inc. &rarr; pola Play App Signing, bukan repack sideload</span></td></tr>
+        <tr><td>Sertifikat SHA-256</td><td class="mono" style="word-break:break-all">c87c50b598247a6bddce9a4015b001d04f5e4629884ee48626746626447b7d1c</td></tr>
+        <tr><td>Launcher</td><td class="mono">com.sgmediapp.gcam.SplashActivity &rarr; MainActivity</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">02</span><h2>Isi bundel split</h2><span class="hint">unzip -l &middot; 22 entri</span></div>
+    <div class="panel">
+      <p class="body">Base APK mengangkut hampir semua bobot. Split bahasa 17 buah, satu split native arm64, satu split density.
+      Tidak ada split armeabi-v7a, jadi perangkat 32-bit tidak bisa pakai bundel ini.</p>
+      <div class="bar" aria-hidden="true">
+        <span style="width:93.2%;background:linear-gradient(90deg,#C6F24E,#9FD52F)" title="base 58,0 MB"></span>
+        <span style="width:3.3%;background:#6FB4FF" title="arm64 2,0 MB"></span>
+        <span style="width:0.34%;background:#F5B54A" title="xxhdpi 0,2 MB"></span>
+        <span style="width:3.16%;background:#5A6470" title="18 split lain 2,0 MB"></span>
+      </div>
+      <div class="legend">
+        <span><i style="background:#C6F24E"></i>base 58,0 MB</span>
+        <span><i style="background:#6FB4FF"></i>config.arm64_v8a 2,0 MB</span>
+        <span><i style="background:#F5B54A"></i>config.xxhdpi 210 KB</span>
+        <span><i style="background:#5A6470"></i>17 split bahasa + icon + manifest.json 2,0 MB</span>
+      </div>
+      <table style="margin-top:18px">
+        <tr><th>File</th><th class="mono">Ukuran</th><th>Isi</th></tr>
+        <tr><td class="mono">com.sgmediapp.gcam.apk</td><td class="mono">58.029.862</td><td>Kode + resource + assets iklan</td></tr>
+        <tr><td class="mono">config.arm64_v8a.apk</td><td class="mono">2.032.771</td><td>10 <code>.so</code>, semuanya milik SDK iklan / AndroidX</td></tr>
+        <tr><td class="mono">config.xxhdpi.apk</td><td class="mono">210.363</td><td>Aset ikon density tinggi</td></tr>
+        <tr><td class="mono">config.{ar,de,en,es,fr,hi,in,it,ja,ko,my,pt,ru,th,tr,vi,zh}.apk</td><td class="mono">1,9 jt total</td><td>Resource bahasa, 61-164 KB per split</td></tr>
+        <tr><td class="mono">manifest.json</td><td class="mono">2.489</td><td>Metadata XAPK: daftar split, izin, versi</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">03</span><h2>Bongkaran base APK</h2><span class="hint">apktool d &rarr; 646 MB, 61.004 file smali</span></div>
+    <div class="grid2">
+      <div class="panel">
+        <table>
+          <tr><th>Bagian</th><th class="mono">Bobot</th></tr>
+          <tr><td>DEX (7 file)</td><td class="mono">50,9 MB</td></tr>
+          <tr><td>DEX Meta Audience Network<span class="sub">assets/audience_network/classes*.dex</span></td><td class="mono">5,3 MB</td></tr>
+          <tr><td>resources.arsc + res</td><td class="mono">11 MB</td></tr>
+          <tr><td>assets (template iklan, MRAID, OM SDK, video endcard)</td><td class="mono">41 MB</td></tr>
+          <tr><td>Native libs arm64</td><td class="mono">1,9 MB</td></tr>
+        </table>
+        <div class="note">Tidak ada library pemrosesan gambar native. Pipeline kamera murni Java/Kotlin lewat Camera1/Camera2 API,
+        persis warisan Open Camera.</div>
+      </div>
+      <div class="panel">
+        <p class="body" style="margin-top:0"><b class="hl">61.004 file smali</b> setelah decode. Kelas per dex:</p>
+        <table>
+          <tr><th class="mono">dex</th><th class="mono">kelas</th></tr>
+          <tr><td class="mono">classes.dex</td><td class="mono">10.109</td></tr>
+          <tr><td class="mono">classes2.dex</td><td class="mono">141</td></tr>
+          <tr><td class="mono">classes3.dex</td><td class="mono">11.326</td></tr>
+          <tr><td class="mono">classes4.dex</td><td class="mono">10.583</td></tr>
+          <tr><td class="mono">classes5.dex</td><td class="mono">9.246</td></tr>
+          <tr><td class="mono">classes6.dex</td><td class="mono">10.925</td></tr>
+          <tr><td class="mono">classes7.dex</td><td class="mono">5.344</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">04</span><h2>Izin: 28 buah</h2><span class="hint">dikelompokkan per fungsi</span></div>
+    <div class="panel">
+      <table>
+        <tr><th style="width:22%">Grup</th><th>Izin</th><th style="width:34%">Alasan di kode</th></tr>
+        <tr><td>Kamera &amp; audio</td><td class="mono">CAMERA, RECORD_AUDIO</td><td>Fungsi kamera dan video, termasuk audio control</td></tr>
+        <tr><td>Lokasi</td><td class="mono">ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION</td><td>Geotag foto/video + syarat scan BLE di Android 11 ke bawah</td></tr>
+        <tr><td>Bluetooth</td><td class="mono">BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_SCAN, BLUETOOTH_CONNECT</td><td>Remote shutter BLE (driver "Kraken")</td></tr>
+        <tr><td>Penyimpanan</td><td class="mono">READ/WRITE_EXTERNAL_STORAGE (maxSdk 28)</td><td>Simpan foto ke storage lama</td></tr>
+        <tr><td>Iklan &amp; atribusi</td><td class="mono">AD_ID, ACCESS_ADSERVICES_AD_ID, ATTRIBUTION, TOPICS, BIND_GET_INSTALL_REFERRER_SERVICE</td><td>AdMob, Singular, AppMetrica, Firebase</td></tr>
+        <tr><td>Jaringan &amp; proses</td><td class="mono">INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, WAKE_LOCK, FOREGROUND_SERVICE</td><td>Muat iklan, remote config, layanan foreground tile</td></tr>
+        <tr><td>Notifikasi &amp; lain</td><td class="mono">POST_NOTIFICATIONS, VIBRATE, CHECK_LICENSE, BILLING, c2dm.RECEIVE, Amazon ATTEST</td><td>FCM, langganan, lisensi Play</td></tr>
+      </table>
+      <div class="note">Tidak ada izin kontak, SMS, telepon, atau <code>QUERY_ALL_PACKAGES</code>. Tidak ada AccessibilityService,
+      tidak ada <code>REQUEST_INSTALL_PACKAGES</code>, tidak ada <code>Runtime.exec</code> / <code>DexClassLoader</code> di kode aplikasi.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">05</span><h2>Tumpukan iklan &amp; pelacak</h2><span class="hint">dari manifest, package smali, dan assets</span></div>
+    <div class="panel">
+      <div class="chips">
+        <span class="chip g">AppLovin MAX</span><span class="chip g">Google AdMob</span><span class="chip g">Meta Audience Network</span>
+        <span class="chip g">Unity Ads</span><span class="chip g">ironSource / LevelPlay</span><span class="chip g">Pangle (ByteDance)</span>
+        <span class="chip g">Mintegral / MBridge</span><span class="chip g">Fyber / Inneractive</span><span class="chip g">Digital Turbine</span>
+        <span class="chip g">InMobi</span><span class="chip g">PubMatic OpenWrap</span><span class="chip g">PubNative HyBid</span>
+        <span class="chip g">Vungle / Liftoff</span><span class="chip g">Yandex Ads</span>
+      </div>
+      <div class="chips" style="margin-top:10px">
+        <span class="chip a">Singular (attribution)</span><span class="chip a">TikTok Business SDK</span>
+        <span class="chip a">AppMetrica / APM Insight</span><span class="chip a">Firebase Analytics, Crashlytics, FCM, Remote Config</span>
+        <span class="chip a">RevenueCat + JedyApps billing</span>
+      </div>
+      <table style="margin-top:18px">
+        <tr><th>Bukti di APK</th><th>Arti</th></tr>
+        <tr><td class="mono">com.applovin.mediation.MaxDebuggerActivity ...</td><td>Mediator AppLovin MAX dengan 8+ bidder (Yandex, ORTB, PubMatic, dsb)</td></tr>
+        <tr><td class="mono">assets/audience_network/classes2.dex (5,2 MB)</td><td>Meta Audience Network dibundel sebagai dex terpisah di assets</td></tr>
+        <tr><td class="mono">assets/{mraid3.js, omsdk-v1.js, openwrapsdk.js, template/*}</td><td>Mesin render iklan video/playable/MRAID</td></tr>
+        <tr><td class="mono">https://sdk-api-v1.singular.net/api/v1</td><td>Atribusi install &amp; event ke Singular</td></tr>
+        <tr><td class="mono">com.tiktok.appevents / TikTokBusinessSdk</td><td>Pelacakan event + deferred deeplink TikTok</td></tr>
+        <tr><td class="mono">ca-app-pub-8519912990016124/*</td><td>Unit AdMob: banner, interstitial, app ID</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">06</span><h2>Isi kode: ini Open Camera</h2><span class="hint">bukan Google Camera, bukan HDR+</span></div>
+    <div class="two">
+      <div class="panel">
+        <p class="body" style="margin-top:0">Struktur kelas kamera identik dengan proyek Open Camera:</p>
+        <div class="tree"><b>com/sgmediapp/gcam/</b>
+├── cameracontroller/
+│   ├── CameraController1.smali   <span class="c">(Camera1 API)</span>
+│   ├── CameraController2.smali   <span class="c">(Camera2 API)</span>
+│   ├── CameraControllerManager1/2
+│   └── ... 40+ kelas pendukung
+├── OpenCameraApplication.smali
+├── MainActivity.smali
+├── SettingsManager.smali
+├── MyPreferenceFragment.smali  <span class="c">(543 key preferensi)</span>
+├── remotecontrol/              <span class="c">(BLE shutter "Kraken")</span>
+├── MyTileService{,Video,FrontCamera}
+└── MyWidgetProvider{,TakePhoto}</div>
+        <p class="body" style="margin-top:14px">Fitur nyata yang ketemu di resource: <b class="hl">HDR</b>, <b class="hl">RAW</b>,
+        burst sampai 200x, 4K UHD, noise reduction, scene mode night/portrait, X-HDR / X-Night / X-Bty, manual ISO/fokus/brightness.</p>
+      </div>
+      <div class="panel">
+        <p class="body" style="margin-top:0">Jejak lisensi yang ditinggal apa adanya:</p>
+        <table>
+          <tr><td style="color:#C9CDD3">"GCam is &copy; 2013-2022 Mark Harman, released under the GPL v3 or later."</td></tr>
+          <tr><td style="color:#C9CDD3">"GCam is developed by Mark Harman." (teks privacy policy)</td></tr>
+          <tr><td style="color:#C9CDD3">Kontak di kebijakan privasi: <code>okten1220@gmail.com</code></td></tr>
+        </table>
+        <p class="body" style="margin-top:14px">Tidak ada satu pun tautan source code GPL di aplikasi. Rebranding "GCam" juga
+        menutupi asal-usul proyek. Ini paket Open Camera yang dimodifikasi komersial tanpa penawaran sumber.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">07</span><h2>Temuan</h2><span class="hint">dari isi APK, bukan dugaan</span></div>
+    <div class="findings">
+      <div class="card">
+        <h3><span class="sev hi">tinggi</span> Nama "GCam" menyesatkan, klaim Play Store tidak ada di kode</h3>
+        <p>Listing Play menjual "HDR+ Mode", "Night Sight", dan "Astrophotography". Di APK: string <code>HDR+</code>,
+        <code>Night Sight</code>, dan <code>astrophotography</code> nol hasil. Yang ada cuma HDR biasa warisan Open Camera
+        plus scene mode night. Tidak ada pipeline computational photography Google.</p>
+      </div>
+      <div class="card">
+        <h3><span class="sev hi">tinggi</span> Pelanggaran GPLv3</h3>
+        <p>Kode Open Camera (GPLv3) dipakai, di-rebrand, dan dijual dengan iklan + langganan, tapi tidak ada tautan sumber
+        maupun penawaran source code. Teks lisensi Mark Harman masih terpasang, jadi mereka tahu asalnya.</p>
+      </div>
+      <div class="card">
+        <h3><span class="sev hi">tinggi</span> Kebijakan privasi bertabrakan dengan isi APK</h3>
+        <p>Teks di aplikasi: "GCam does not transmit personal or sensitive information to me." Kenyataannya ada Singular,
+        TikTok Business SDK, AppMetrica, Firebase Analytics, dan 13 jaringan iklan yang jelas mengirim ID iklan, model
+        perangkat, IP, dan event pemakaian. Teks itu juga masih menyebut Mark Harman sebagai pengembang.</p>
+      </div>
+      <div class="card">
+        <h3><span class="sev md">sedang</span> Fitur dikunci paywall</h3>
+        <p><code>PremiumListPreference</code> / <code>PremiumSwitchPreference</code> mengunci timer, format gambar,
+        HDR save exposure, dan "Remove Ads". Paywall RevenueCat dengan paket mingguan/bulanan/2 bulan/tahunan,
+        plus billing Play dan Amazon.</p>
+      </div>
+      <div class="card">
+        <h3><span class="sev lo">info</span> Sisi keamanan relatif bersih</h3>
+        <p>Signature v2+v3 valid dan konsisten, Play App Signing. Tidak ada akses SMS/kontak/IMEI, tidak ada shell,
+        tidak ada AccessibilityService, tidak ada dynamic code loading di kode aplikasi. Komponen sensitif
+        (<code>TakePhoto</code>, <code>BluetoothLeService</code>) tidak exported.</p>
+      </div>
+      <div class="card">
+        <h3><span class="sev lo">info</span> Remote BLE dan tile itu fitur asli</h3>
+        <p><code>BluetoothLeService</code> + <code>KrakenGattAttributes</code> = dukungan remote shutter Bluetooth LE
+        (merek Kraken). Tile kamera/video/selfie dan widget foto juga bagian Open Camera, bukan backdoor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">08</span><h2>Hasil bongkaran di disk</h2><span class="hint">/mnt/gudang/apk/gcam/</span></div>
+    <div class="panel">
+      <div class="tree"><b>/mnt/gudang/apk/gcam/</b>
+├── Camera GCam-2.24.8-split-apks.zip   <span class="c">62,3 MB, arsip asli</span>
+├── extracted/                          <span class="c">20 APK split + icon + manifest.json</span>
+│   ├── com.sgmediapp.gcam.apk          <span class="c">base 58,0 MB</span>
+│   ├── config.arm64_v8a.apk
+│   ├── config.xxhdpi.apk
+│   └── config.*.apk                    <span class="c">17 bahasa</span>
+├── dex/                                <span class="c">classes.dex s/d classes7.dex + assets</span>
+└── base-dec/                           <span class="c">apktool: 646 MB</span>
+    ├── AndroidManifest.xml
+    ├── res/                            <span class="c">11 MB, values/strings.xml 543 key preferensi</span>
+    ├── smali/ ... smali_classes7/      <span class="c">61.004 file</span>
+    └── smali_assets/                   <span class="c">41 MB aset iklan</span></div>
+      <p class="body" style="margin-top:14px">Alat: <code>aapt</code>, <code>apktool</code>, <code>apksigner 36.0.0</code>,
+      <code>dexdump</code>, <code>strings</code>, <code>curl</code>. Versi yang dibongkar identik dengan bundel
+      <code>Camera GCam-2.24.8-split-apks.zip</code> dari APKPure (62.276.900 byte, cocok dengan full_size di URL unduhan).</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div>TEARDOWN / com.sgmediapp.gcam 2.24.8 / 19:45 WIB</div>
+    <div>bukti: <a href="https://github.com/zanqy/preview/tree/master/gcam-2248" target="_blank" rel="noopener">repo preview</a></div>
+  </div>
+</div>
+</body>
+</html>
