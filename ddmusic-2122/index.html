@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teardown: Music Player &amp; MP3 - DDMusic 2.12.2</title>
+<style>
+:root{
+  --bg:#0A0C10; --panel:#11151B; --panel2:#161B22; --line:#242B34;
+  --ink:#E8EAEE; --dim:#98A2AE; --dim2:#6B7581;
+  --acc:#6EE7F5; --amber:#F5B54A; --red:#FF6B5E; --green:#8CE99A; --violet:#B197FC;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;
+  background-image:radial-gradient(900px 480px at 88% -8%,rgba(110,231,245,.08),transparent 60%),
+                   radial-gradient(700px 420px at 0% 18%,rgba(177,151,252,.06),transparent 60%);}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(20px,5vw,64px)}
+.topbar{display:flex;justify-content:space-between;gap:16px;font:11px var(--mono);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--dim2);border-bottom:1px solid var(--line);padding-bottom:14px}
+.topbar b{color:var(--acc);font-weight:500}
+.hero{display:flex;gap:clamp(16px,3vw,28px);align-items:flex-start;margin-top:clamp(28px,5vw,56px)}
+.icon{width:96px;height:96px;border-radius:22px;flex:0 0 auto;border:1px solid var(--line);
+  box-shadow:0 18px 50px rgba(0,0,0,.6);background:#000;object-fit:cover}
+.eyebrow{font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+h1{font-size:clamp(1.6rem,4.2vw,2.7rem);line-height:1.05;letter-spacing:-.02em;font-weight:650}
+h1 small{display:block;font:13px var(--mono);letter-spacing:.06em;color:var(--dim);margin-top:10px;font-weight:400}
+.lede{margin-top:16px;color:#C7CCD3;max-width:64ch;font-size:15.5px}
+.lede b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:clamp(28px,5vw,44px)}
+.stat{background:var(--panel);padding:16px 16px 14px}
+.stat .k{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+.stat .v{font:600 clamp(18px,2.6vw,24px)/1.2 var(--mono);letter-spacing:-.02em;margin-top:8px}
+.stat .v em{font-style:normal;color:var(--acc);font-size:.62em;letter-spacing:0}
+section{margin-top:clamp(40px,6vw,72px)}
+.shead{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.num{font:11px var(--mono);color:var(--acc);letter-spacing:.1em}
+.shead h2{font-size:clamp(1.05rem,2.2vw,1.35rem);letter-spacing:-.01em;font-weight:600}
+.shead .hint{margin-left:auto;font:10.5px var(--mono);color:var(--dim2);text-align:right}
+p.body{color:#C2C8D0;font-size:14.5px;max-width:76ch}
+p.body + p.body{margin-top:10px}
+b.hl{color:var(--ink)}
+code{font:12.5px var(--mono);background:#1A2028;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#DDE5EC}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+th{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim2);text-align:left;
+  padding:9px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #1C222A;vertical-align:top;color:#C9CFD6}
+td.mono,th.mono{font-family:var(--mono);font-size:12px}
+td .sub{display:block;color:var(--dim2);font-size:11.5px;margin-top:2px}
+tr:last-child td{border-bottom:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.4vw,22px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.bar{display:flex;height:26px;border-radius:7px;overflow:hidden;border:1px solid var(--line);margin-top:14px}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font:11px var(--mono);color:var(--dim)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{font:11px var(--mono);border:1px solid var(--line);background:var(--panel2);color:#D5DBE2;
+  padding:5px 9px;border-radius:999px}
+.chip.a{border-color:rgba(245,181,74,.4);color:var(--amber)}
+.chip.g{border-color:rgba(140,233,154,.35);color:var(--green)}
+.chip.r{border-color:rgba(255,107,94,.4);color:var(--red)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.4vw,20px)}
+.card h3{font-size:14.5px;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card p{color:#B7BEC7;font-size:13.5px;margin-top:8px}
+.card .sev{font:9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:4px}
+.sev.hi{background:rgba(255,107,94,.13);color:var(--red);border:1px solid rgba(255,107,94,.35)}
+.sev.md{background:rgba(245,181,74,.12);color:var(--amber);border:1px solid rgba(245,181,74,.32)}
+.sev.lo{background:rgba(110,231,245,.1);color:var(--acc);border:1px solid rgba(110,231,245,.3)}
+.sev.ok{background:rgba(140,233,154,.1);color:var(--green);border:1px solid rgba(140,233,154,.3)}
+.findings{display:grid;gap:12px}
+.tree{font:12px/1.75 var(--mono);color:#ADB6C0;background:#0D1116;border:1px solid var(--line);
+  border-radius:12px;padding:16px 18px;overflow-x:auto;white-space:pre}
+.tree b{color:var(--acc);font-weight:500}
+.tree .c{color:var(--dim2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.hero{flex-direction:column}.icon{width:78px;height:78px}}
+.note{border-left:2px solid var(--acc);padding:2px 0 2px 14px;color:#C2C8D0;font-size:13.5px;margin-top:14px}
+.verdict{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(180deg,rgba(110,231,245,.07),rgba(110,231,245,.02));
+  border:1px solid rgba(110,231,245,.25);border-radius:14px;padding:18px}
+.verdict .mark{font:600 22px var(--mono);color:var(--acc);line-height:1}
+.verdict p{color:#CBD2DA;font-size:14px}
+.foot{margin-top:clamp(44px,6vw,80px);border-top:1px solid var(--line);padding-top:16px;display:flex;
+  justify-content:space-between;gap:14px;flex-wrap:wrap;font:10.5px var(--mono);color:var(--dim2);letter-spacing:.06em}
+a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(110,231,245,.3)}
+a:hover{border-bottom-color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div><b>TEARDOWN</b> / ANDROID SPLIT APK</div>
+    <div>07 Dec 2026 &middot; 01:05 WIB</div>
+  </div>
+
+  <header class="hero">
+    <img class="icon" src="icon.webp" alt="Ikon DDMusic">
+    <div>
+      <div class="eyebrow">musicplayer.playmusic.audioplayer &middot; versionCode 72</div>
+      <h1>Music Player &amp; MP3 - DDMusic 2.12.2<small>57,9 MB terpasang &middot; Flutter + FFmpeg &middot; 100 juta+ install</small></h1>
+      <p class="lede">Ini <b>aplikasi beneran</b>, bukan cangkang kayak GCam tadi. Player offline lengkap, video player,
+      equalizer, lirik, widget. Tapi di balik itu ada <b>11 jaringan iklan</b>, Adjust buat atribusi preinstall,
+      dan 38 izin termasuk kamera, overlay, dan dua provider yang kebuka buat app lain.</p>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Bundel</div><div class="v">57,9 <em>MB</em></div></div>
+    <div class="stat"><div class="k">Native libs</div><div class="v">38,3 <em>MB</em></div></div>
+    <div class="stat"><div class="k">DEX</div><div class="v">30,7 <em>MB</em></div></div>
+    <div class="stat"><div class="k">Izin</div><div class="v">38</div></div>
+    <div class="stat"><div class="k">Ad SDK</div><div class="v">11</div></div>
+    <div class="stat"><div class="k">Play installs</div><div class="v">100M+</div></div>
+  </div>
+
+  <section>
+    <div class="shead"><span class="num">01</span><h2>Identitas</h2><span class="hint">manifest.json + aapt</span></div>
+    <div class="panel">
+      <table>
+        <tr><th style="width:30%">Field</th><th>Nilai</th></tr>
+        <tr><td>Nama</td><td>Music Player &amp; MP3 - DDMusic <span class="sub">label resource: "Music Player - DDMusic", 100+ terjemahan</span></td></tr>
+        <tr><td>Package</td><td class="mono">musicplayer.playmusic.audioplayer</td></tr>
+        <tr><td>Versi</td><td class="mono">2.12.2 (72)</td></tr>
+        <tr><td>minSdk / targetSdk</td><td class="mono">32 (Android 12L) / 36 (Android 16)</td></tr>
+        <tr><td>Developer</td><td>Hitchhike Tech (Hong Kong) <span class="sub">Play: 4,7 bintang, 1,58 juta review, 100 juta+ download</span></td></tr>
+        <tr><td>Signature</td><td class="mono">v2 + v3, Play App Signing<span class="sub">SHA-256 70ecf67f2c0bdb09025a5b794966a09a40a3005bbc9c161b58a3d638a2547aa9</span></td></tr>
+        <tr><td>Launcher</td><td class="mono">...ui.splash.SplashActivity</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">02</span><h2>Isi bundel</h2><span class="hint">zip 40.012.127 byte, 3 file</span></div>
+    <div class="panel">
+      <p class="body">Cuma dua APK: base dan split native arm64. Semua resource bahasa sudah ada di dalam base, bukan split per bahasa.</p>
+      <div class="bar">
+        <span style="width:69.9%;background:linear-gradient(90deg,#6EE7F5,#3FB6C9)" title="base 40,5 MB"></span>
+        <span style="width:30.1%;background:#B197FC" title="arm64 17,4 MB"></span>
+      </div>
+      <div class="legend"><span><i style="background:#6EE7F5"></i>base.apk 40,5 MB</span><span><i style="background:#B197FC"></i>split arm64 17,4 MB</span></div>
+      <table style="margin-top:18px">
+        <tr><th>Bagian</th><th class="mono">Mentah</th><th class="mono">Di APK</th></tr>
+        <tr><td>DEX aplikasi (4 file)</td><td class="mono">25,45 MB</td><td class="mono">25,45 MB</td></tr>
+        <tr><td>DEX Meta Audience Network di assets</td><td class="mono">5,29 MB</td><td class="mono">2,50 MB</td></tr>
+        <tr><td>res/</td><td class="mono">8,73 MB</td><td class="mono">6,59 MB</td></tr>
+        <tr><td>resources.arsc</td><td class="mono">4,38 MB</td><td class="mono">4,38 MB</td></tr>
+        <tr><td>assets (Lottie, font, gambar, SDK)</td><td class="mono">1,23 MB</td><td class="mono">0,53 MB</td></tr>
+        <tr><td>Native libs arm64 (split)</td><td class="mono">38,33 MB</td><td class="mono">17,38 MB</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">03</span><h2>Isi base APK</h2><span class="hint">34.067 smali, 316 MB setelah decode</span></div>
+    <div class="grid2">
+      <div class="panel">
+        <p class="body" style="margin-top:0"><b class="hl">Flutter app.</b> UI-nya Dart AOT (<code>libapp.so</code>), sisanya Java untuk service, ads, dan player native.
+        Lib paling gede:</p>
+        <table>
+          <tr><th class="mono">lib/arm64-v8a</th><th class="mono">Ukuran</th></tr>
+          <tr><td class="mono">libinxffm.so</td><td class="mono">14,2 MB</td></tr>
+          <tr><td class="mono">libflutter.so</td><td class="mono">10,6 MB</td></tr>
+          <tr><td class="mono">libijkffmpeg.so</td><td class="mono">3,36 MB</td></tr>
+          <tr><td class="mono">libapp.so (Dart AOT)</td><td class="mono">2,36 MB</td></tr>
+          <tr><td class="mono">libsigner.so</td><td class="mono">1,30 MB</td></tr>
+          <tr><td class="mono">libinxplayer.so</td><td class="mono">1,25 MB</td></tr>
+          <tr><td class="mono">libx264.so, libdav1d.so, libijkplayer.so</td><td class="mono">2,4 MB</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <p class="body" style="margin-top:0"><b class="hl">Kelas per dex:</b></p>
+        <table>
+          <tr><th class="mono">dex</th><th class="mono">ukuran</th></tr>
+          <tr><td class="mono">classes.dex</td><td class="mono">8,84 MB</td></tr>
+          <tr><td class="mono">classes2.dex</td><td class="mono">190 KB</td></tr>
+          <tr><td class="mono">classes3.dex</td><td class="mono">10,86 MB</td></tr>
+          <tr><td class="mono">classes4.dex</td><td class="mono">5,56 MB</td></tr>
+          <tr><td class="mono">assets/audience_network/classes2.dex</td><td class="mono">5,24 MB</td></tr>
+        </table>
+        <div class="note">DEX disimpan tanpa kompresi, sama kayak GCam. Itu sebabnya 25 MB kode langsung jadi 25 MB APK.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">04</span><h2>38 izin, mana yang wajar</h2><span class="hint">wajar buat player, sebagian nggak</span></div>
+    <div class="panel">
+      <table>
+        <tr><th style="width:26%">Grup</th><th>Izin</th><th style="width:30%">Penilaian</th></tr>
+        <tr><td>Media &amp; storage</td><td class="mono">READ_MEDIA_AUDIO, READ_MEDIA_VIDEO, READ_MEDIA_VISUAL_USER_SELECTED, READ/WRITE_EXTERNAL_STORAGE (maxSdk 32)</td><td>Wajar</td></tr>
+        <tr><td>Playback</td><td class="mono">FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK, WAKE_LOCK, POST_NOTIFICATIONS, VIBRATE</td><td>Wajar</td></tr>
+        <tr><td>Player &amp; widget</td><td class="mono">RECEIVE_BOOT_COMPLETED, BROADCAST_STICKY, INSTALL_SHORTCUT</td><td>Wajar</td></tr>
+        <tr><td>Transfer antar HP</td><td class="mono">CHANGE_WIFI_STATE, ACCESS_WIFI_STATE, NEARBY_WIFI_DEVICES, ACCESS_FINE/COARSE_LOCATION (maxSdk 32), CAMERA</td><td>Wajar, kamera buat scan QR pairing</td></tr>
+        <tr><td>Iklan &amp; billing</td><td class="mono">AD_ID, ACCESS_ADSERVICES_* (3), BILLING, BIND_GET_INSTALL_REFERRER_SERVICE</td><td>Konsekuensi monetisasi</td></tr>
+        <tr><td>Izin aneh</td><td class="mono">SYSTEM_ALERT_WINDOW, SYSTEM_OVERLAY_WINDOW, WRITE_SETTINGS, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, MOUNT_UNMOUNT_FILESYSTEMS, WRITE_MEDIA_VIDEOO</td><td><span class="chip r">berlebih</span> overlay dan write settings nggak jelas buat player; MOUNT_* cuma system app; WRITE_MEDIA_VIDEOO salah ketik</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">05</span><h2>Iklan &amp; pelacak</h2><span class="hint">dari manifest dan package smali</span></div>
+    <div class="panel">
+      <div class="chips">
+        <span class="chip">Google AdMob</span><span class="chip">Meta Audience Network</span><span class="chip">InMobi</span>
+        <span class="chip">Pangle / ByteDance</span><span class="chip">Bigo Ads</span><span class="chip">Moloco</span>
+        <span class="chip">AppLovin</span><span class="chip">ironSource</span><span class="chip">Unity Ads</span>
+        <span class="chip">Vungle</span><span class="chip">Yandex Ads</span>
+      </div>
+      <div class="chips" style="margin-top:10px">
+        <span class="chip a">Adjust (atribusi install + preinstall)</span><span class="chip a">Firebase Analytics, Crashlytics, FCM</span>
+        <span class="chip a">Inston SDK (ltd.inston, gpay.inston.ltd)</span><span class="chip a">Play Billing 8.3.0</span>
+      </div>
+      <table style="margin-top:18px">
+        <tr><th>Bukti</th><th>Arti</th></tr>
+        <tr><td class="mono">com.adjust.preinstall.READ_PERMISSION + AdjustPreinstallReferrerReceiver</td><td>Build ini disiapkan buat distribusi <b>preinstall</b> (dipasang pabrik/operator), bukan cuma unduh dari Play</td></tr>
+        <tr><td class="mono">ca-app-pub-5930538976859658~3370284314</td><td>Application ID AdMob DDMusic</td></tr>
+        <tr><td class="mono">sg.bigo.ads.*</td><td>Bigo Ads, jaringan iklan tambahan</td></tr>
+        <tr><td class="mono">com.moloco.sdk.xenoss.*</td><td>Moloco (iklan performa), termasuk renderer VAST/MRAID</td></tr>
+        <tr><td class="mono">gpay.inston.ltd/api/v1/android/ack</td><td>Endpoint SDK Inston buat ack/pelaporan</td></tr>
+        <tr><td class="mono">assets/mraid.js, omsdk, ad_full_loading.json</td><td>Mesin render iklan fullscreen dan loading palsu</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">06</span><h2>Fitur yang beneran ada</h2><span class="hint">dari manifest, resource, dan lib</span></div>
+    <div class="two">
+      <div class="panel">
+        <p class="body" style="margin-top:0">Ini bukan player kosong. Yang ketemu:</p>
+        <table>
+          <tr><td style="color:#C9CFD6">Player offline MP3, FLAC, WAV, AAC, OGG, ditambah video player ijkplayer + x264 + dav1d</td></tr>
+          <tr><td style="color:#C9CFD6">Equalizer, bass boost, reverb, virtualizer</td></tr>
+          <tr><td style="color:#C9CFD6">Lirik tersinkron plus editor lirik</td></tr>
+          <tr><td style="color:#C9CFD6">Subtitle via API OpenSubtitles, cast DLNA, video sync</td></tr>
+          <tr><td style="color:#C9CFD6">Backup/restore playlist, editor tag ID3, crop cover (UCrop)</td></tr>
+          <tr><td style="color:#C9CFD6">Widget 2x1 sampai 4x4, tema app dan tema player, monthly recap + achievement</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <p class="body" style="margin-top:0"><b class="hl">Arsitektur:</b></p>
+        <div class="tree"><b>musicplayer.playmusic.audioplayer</b>
+├── ui/                  <span class="c">Flutter screens + native activity</span>
+├── dev.android.player/  <span class="c">engine player, sync, widget</span>
+├── com.google.android.player.transfer/
+│                        <span class="c">kirim musik antar HP via hotspot</span>
+├── ltd.inston/          <span class="c">SDK player &amp; video</span>
+└── advertise/           <span class="c">slot iklan native/open</span></div>
+        <div class="note">Paket <code>com.google.android.player.*</code> dipakai app pihak ketiga. Bukan punya Google,
+        tapi menempati namespace Google. Bau impersonation dan bikin audit jadi kabur.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">07</span><h2>Temuan</h2><span class="hint">fakta dari smali dan manifest</span></div>
+    <div class="findings">
+      <div class="card">
+        <h3><span class="sev md">sedang</span> Dua content provider exported tanpa izin</h3>
+        <p><code>MusicStorageProvider</code> (authority <code>...audioplayer.data</code>) dan <code>MultiProcessPreferences</code>
+        (authority <code>...PREFERENCE_AUTHORITY</code>) punya <code>exported=true</code> tanpa <code>android:permission</code>.
+        Di smali nggak ada <code>getCallingUid</code>, <code>getCallingPackage</code>, atau <code>enforceCallingPermission</code>.
+        Artinya app lain di HP yang sama bisa query database musik dan memanggil method prefs lewat <code>call()</code>.
+        Namanya sengaja diobfuscate pakai base64 + fungsi <code>tq8.k</code>, jadi nggak gampang dipakai sembarangan, tapi pagarnya nggak ada.</p>
+      </div>
+      <div class="card">
+        <h3><span class="sev md">sedang</span> Cleartext HTTP dibuka global</h3>
+        <p><code>network_security_config.xml</code> isinya <code>base-config cleartextTrafficPermitted="true"</code>, ditambah
+        <code>usesCleartextTraffic="true"</code>. Semua koneksi HTTP ke domain mana pun diizinkan. Buat transfer lokal wajar,
+        buat SDK iklan dan API remote ini celah buat MITM di WiFi publik.</p>
+      </div>
+      <div class="card">
+        <h3><span class="sev md">sedang</span> Jalur preinstall + Adjust</h3>
+        <p>Ada <code>PreinstallGuideActivity</code>, receiver Adjust preinstall, dan izin <code>com.adjust.preinstall.READ_PERMISSION</code>.
+        Ini build yang disiapkan buat dipasang bareng ROM/operator, lengkap dengan atribusi install preinstall.
+        APK dari Play kemungkinan besar punya jalur yang sama, cuma nggak aktif.</p>
+      </div>
+      <div class="card">
+        <h3><span class="sev lo">info</span> Izin berlebih dan salah ketik</h3>
+        <p><code>SYSTEM_ALERT_WINDOW</code>, <code>SYSTEM_OVERLAY_WINDOW</code>, <code>WRITE_SETTINGS</code>,
+        <code>MOUNT_UNMOUNT_FILESYSTEMS</code>, dan <code>WRITE_MEDIA_VIDEOO</code> (permission ini nggak ada di Android).
+        Sebagian diabaikan sistem, tapi nunjukin manifest nggak dibersihin.</p>
+      </div>
+      <div class="card">
+        <h3><span class="sev lo">info</span> Backup kebuka</h3>
+        <p><code>allowBackup="true"</code> plus <code>hasFragileUserData="true"</code>. Playlist dan preferensi bisa ikut cloud backup,
+        dan di perangkat lama bisa ditarik lewat <code>adb backup</code>.</p>
+      </div>
+      <div class="card">
+        <h3><span class="sev ok">bersih</span> Nggak ada backdoor yang ketemu</h3>
+        <p>Nggak ada AccessibilityService, nggak ada <code>Runtime.exec</code>, nggak ada DexClassLoader di kode app,
+        nggak ada akses SMS/kontak/IMEI. Kamera dipakai buat scan QR transfer dan crop cover, bukan spy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">08</span><h2>Verdict</h2><span class="hint">beda sama kasus GCam</span></div>
+    <div class="verdict">
+      <div class="mark">&#10003;</div>
+      <p><b>Aplikasi nyata, bukan cangkang.</b> Fiturnya lengkap dan jalan: format audio luas, equalizer, lirik, video player,
+      widget, backup, transfer antar HP. Yang berat itu monetisasi dan izin, bukan fungsinya.
+      Bandingkan dengan GCam tadi yang cuma Open Camera rebrand tanpa fitur tambahan. DDMusic bikin engine sendiri di atas
+      Flutter dan FFmpeg, dan memang dipakai 100 juta orang. Kalau mau dipakai, aman secara fungsi, tapi pantau izin
+      overlay dan kamera kalau nggak butuh fitur transfer.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="num">09</span><h2>Hasil bongkaran</h2><span class="hint">/mnt/gudang/apk/ddmusic/</span></div>
+    <div class="panel">
+      <div class="tree"><b>/mnt/gudang/apk/ddmusic/</b>
+├── Pemutar Musik - DDMusic-2.12.2-split-apks.zip   <span class="c">40,0 MB, dari repo GitHub gudang</span>
+├── extracted/
+│   ├── base.apk                    <span class="c">40,5 MB</span>
+│   ├── split_config.arm64_v8a.apk  <span class="c">17,4 MB</span>
+│   └── manifest.json
+├── dex/                            <span class="c">classes*.dex, 30,7 MB total</span>
+└── base-dec/                       <span class="c">apktool, 316 MB, 34.067 smali</span>
+    ├── AndroidManifest.xml
+    ├── res/                        <span class="c">8,7 MB</span>
+    ├── assets/                     <span class="c">Lottie, font, SDK iklan</span>
+    └── smali*/                     <span class="c">kode app + 11 SDK iklan</span></div>
+      <p class="body" style="margin-top:14px">SHA-256 base <code>a56e9ae7...b55e6</code>, split <code>94476312...72fab0</code>,
+      cocok dengan manifest.json dari repo. Alat: aapt, apktool 2.9.3, apksigner 36.0.0, strings, dumpsys.</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div>TEARDOWN / musicplayer.playmusic.audioplayer 2.12.2 / 01:05 WIB</div>
+    <div>sumber: <a href="https://github.com/zanqy/gudang/tree/main/DDMusic" target="_blank" rel="noopener">zanqy/gudang</a></div>
+  </div>
+</div>
+</body>
+</html>
