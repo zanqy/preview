@@ -7,134 +7,162 @@
 <style>
 :root{
   --paper:#F2ECDE;
-  --paper-deep:#E9E1CF;
-  --ink:#221D15;
-  --soft:#5C5042;
-  --faint:#7A6B54;
-  --red:#C03B21;
-  --gold:#E0A526;
-  --line:#D4C4A3;
+  --paper-hi:#FBF6E9;
+  --ink:#1A1610;
+  --soft:#574B3A;
+  --faint:#82715A;
+  --red:#B5341C;
+  --red-deep:#8C2413;
+  --gold:#D99A1E;
+  --line:#CDBB98;
   --serif:Georgia,'Times New Roman',serif;
   --mono:'Courier New',Courier,monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
 body{
-  background:#171410;
-  background-image:radial-gradient(900px 500px at 50% -10%,rgba(224,165,38,.07),transparent 60%);
+  background:#120F0B;
+  background-image:
+    radial-gradient(1000px 600px at 50% -15%,rgba(217,154,30,.10),transparent 60%),
+    radial-gradient(700px 500px at 90% 110%,rgba(181,52,28,.08),transparent 60%);
   display:flex;align-items:center;justify-content:center;padding:24px;
   font-family:var(--serif);color:var(--ink);
 }
 .stage{width:390px;max-width:100%}
 .phone{
-  background:#0E0C09;border-radius:34px;padding:9px;
-  box-shadow:0 40px 90px rgba(0,0,0,.65),0 2px 0 rgba(255,255,255,.06) inset;
+  background:#0B0906;border-radius:36px;padding:9px;
+  box-shadow:0 50px 110px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.08) inset;
 }
 .screen{
-  position:relative;background:var(--paper);border-radius:26px;overflow:hidden;
-  height:min(780px,calc(100vh - 90px));min-height:620px;
+  position:relative;background:var(--paper);border-radius:28px;overflow:hidden;
+  height:min(800px,calc(100vh - 80px));min-height:640px;
   display:flex;flex-direction:column;
   background-image:
-    radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.5),transparent 55%),
-    repeating-linear-gradient(0deg,rgba(34,29,21,.018) 0 1px,transparent 1px 3px);
-}
-.screen::before{
-  content:"";position:absolute;inset:10px;border:1px solid rgba(34,29,21,.28);
-  border-radius:18px;pointer-events:none;z-index:5;
+    radial-gradient(140% 90% at 50% -10%,rgba(255,255,255,.55),transparent 55%),
+    repeating-linear-gradient(0deg,rgba(26,22,16,.022) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(26,22,16,.018) 0 1px,transparent 1px 4px);
+  box-shadow:0 0 0 1px rgba(26,22,16,.4) inset;
 }
 .screen::after{
-  content:"";position:absolute;left:22px;top:0;bottom:0;width:1px;
-  background:rgba(192,59,33,.18);pointer-events:none;z-index:4;
-}
-header{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
-  padding:24px 26px 10px 30px;position:relative;z-index:6;
-}
-.brand{display:flex;flex-direction:column;gap:2px}
-.brand b{font-size:22px;letter-spacing:.04em;font-weight:400}
-.brand span{font:8.5px var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--faint)}
-.issue{text-align:right;font:8px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--faint);line-height:1.9}
-.rule{height:3px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 26px 0 30px;position:relative;z-index:6}
-.now{padding:16px 26px 0 30px;position:relative;z-index:6}
-.plate{
-  position:relative;background:#FBF7EC;padding:10px 10px 0;border:1px solid var(--line);
-  box-shadow:0 10px 24px rgba(34,29,21,.12);transform:rotate(-.35deg);
-}
-.art{
-  height:212px;position:relative;overflow:hidden;border:1px solid rgba(34,29,21,.25);
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:20;
   background:
-    radial-gradient(circle at 68% 30%,#C03B21 0 13px,rgba(192,59,33,.35) 14px,transparent 40px),
-    linear-gradient(180deg,#D9C7A7 0%,#CBB58F 46%,#9A9B7E 47%,#6E7B5A 78%,#4B5542 100%);
+    linear-gradient(90deg,rgba(26,22,16,.10),transparent 7%,transparent 93%,rgba(26,22,16,.10)),
+    linear-gradient(180deg,rgba(26,22,16,.06),transparent 8%);
+  mix-blend-mode:multiply;
 }
-.art::before{
-  content:"";position:absolute;left:-10%;right:-10%;bottom:34%;height:34%;
-  background:linear-gradient(180deg,rgba(34,29,21,.18),rgba(34,29,21,0));
-  clip-path:polygon(0 62%,14% 40%,29% 58%,44% 26%,58% 44%,72% 20%,86% 46%,100% 30%,100% 100%,0 100%);
-  opacity:.55;
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--ink);color:var(--paper);padding:12px 20px 11px;position:relative;z-index:6;
 }
-.art::after{
+.topbar b{font-weight:400;font-size:17px;letter-spacing:.08em}
+.topbar b i{font-style:normal;color:var(--gold)}
+.topbar span{font:8px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:#C9BFA8}
+
+.hero{position:relative;z-index:6}
+.cover{
+  position:relative;height:240px;overflow:hidden;
+  background:
+    radial-gradient(circle at 71% 26%,var(--red) 0 34px,rgba(181,52,28,.45) 35px 78px,transparent 79px),
+    linear-gradient(180deg,#D8C4A0 0%,#CFB88F 34%,#B39C74 35%,#8F8A64 52%,#687252 70%,#3F4A39 100%);
+}
+.cover::before{
+  content:"";position:absolute;left:-8%;right:-8%;bottom:0;height:62%;
+  background:linear-gradient(180deg,rgba(26,22,16,.05),rgba(26,22,16,.55));
+  clip-path:polygon(0 70%,10% 54%,22% 66%,34% 42%,46% 58%,58% 30%,70% 50%,82% 26%,94% 46%,100% 36%,100% 100%,0 100%);
+}
+.cover::after{
   content:"";position:absolute;inset:0;
-  background:repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);
+  background:
+    repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.07) 0 1px,transparent 1px 4px),
+    linear-gradient(180deg,rgba(26,22,16,0) 55%,rgba(26,22,16,.62) 100%);
   mix-blend-mode:soft-light;
 }
-.caption{
-  display:flex;justify-content:space-between;align-items:baseline;
-  padding:7px 2px 6px;font:7.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--faint);
+.side-label{
+  position:absolute;left:12px;top:14px;z-index:3;writing-mode:vertical-rl;
+  font:8px var(--mono);letter-spacing:.34em;text-transform:uppercase;color:rgba(251,246,233,.78);
+}
+.cover-no{
+  position:absolute;right:14px;top:12px;z-index:3;font:9px var(--mono);letter-spacing:.2em;
+  color:rgba(251,246,233,.8);
 }
 .stamp{
-  position:absolute;right:-14px;top:22px;transform:rotate(7deg);
-  border:2px solid var(--red);color:var(--red);padding:6px 9px 5px;
-  font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase;
-  background:rgba(242,236,222,.72);box-shadow:0 0 0 2px rgba(242,236,222,.6) inset;
+  position:absolute;right:16px;top:126px;z-index:9;transform:rotate(8deg);
+  border:2px solid var(--red);color:var(--red);padding:7px 10px 6px;text-align:center;
+  background:rgba(242,236,222,.82);box-shadow:0 0 0 2px rgba(242,236,222,.7) inset,0 6px 16px rgba(26,22,16,.25);
+  font:7.5px var(--mono);letter-spacing:.26em;text-transform:uppercase;
+  animation:press .7s cubic-bezier(.2,1.4,.4,1) both;
 }
-.stamp b{display:block;font:600 13px var(--serif);letter-spacing:.12em;margin-top:2px}
-.meta{margin-top:16px}
-.kicker{font:8.5px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
-h1{font-size:30px;line-height:1.04;font-weight:400;letter-spacing:-.01em;margin-top:6px}
-.artist{font-size:13px;color:var(--soft);font-style:italic;margin-top:4px}
-.track-no{font:9px var(--mono);letter-spacing:.18em;color:var(--faint);margin-top:10px;text-transform:uppercase}
-.track-no b{color:var(--ink);font-weight:400}
-.progress{margin-top:16px}
-.ticks{display:flex;justify-content:space-between;align-items:flex-end;height:12px}
-.ticks i{width:1px;height:7px;background:var(--line)}
-.ticks i:nth-child(5n+1){height:11px;background:var(--soft)}
-.bar{height:2px;background:var(--line);position:relative;margin-top:2px}
-.bar span{position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--red)}
-.bar span::after{
-  content:"";position:absolute;right:-4px;top:-3px;width:8px;height:8px;
-  background:var(--red);transform:rotate(45deg);
+.stamp b{display:block;font:600 15px var(--serif);letter-spacing:.16em;margin-top:3px}
+@keyframes press{from{transform:rotate(8deg) scale(1.6);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}
+
+.sleeve{
+  position:relative;z-index:7;background:var(--paper-hi);margin:-38px 0 0 20px;width:calc(100% - 20px);
+  border-top:1px solid var(--ink);border-left:1px solid var(--ink);
+  box-shadow:0 -8px 24px rgba(26,22,16,.16);
+  padding:12px 18px 10px 18px;
 }
-.times{display:flex;justify-content:space-between;font:9px var(--mono);color:var(--faint);margin-top:6px;letter-spacing:.06em}
-.controls{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:0 2px}
+.kicker{font:8px var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--red)}
+h1{font-size:36px;line-height:.98;font-weight:400;letter-spacing:-.02em;margin-top:6px}
+h1 em{font-style:italic;color:var(--red-deep)}
+.artist{font-size:13px;color:var(--soft);font-style:italic;margin-top:5px}
+.meta-line{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font:8px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);border-top:1px solid var(--line);padding-top:7px}
+.meta-line b{color:var(--ink);font-weight:400}
+
+.transport{padding:12px 20px 0;position:relative;z-index:8;background:var(--paper)}
+.scale{display:flex;justify-content:space-between;align-items:flex-end;height:14px;margin-top:2px}
+.scale i{width:1px;height:6px;background:var(--line)}
+.scale i:nth-child(5n+1){height:12px;background:var(--ink);opacity:.65}
+.track{height:4px;background:rgba(26,22,16,.16);position:relative;margin-top:3px}
+.track span{position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--red)}
+.track span::after{
+  content:"";position:absolute;right:-7px;top:-5px;width:12px;height:12px;
+  background:var(--red);transform:rotate(45deg);border:1px solid var(--paper-hi);
+}
+.times{display:flex;justify-content:space-between;font:9px var(--mono);color:var(--faint);margin-top:7px;letter-spacing:.06em}
+.times b{color:var(--ink);font-weight:400}
+
+.controls{display:flex;align-items:center;justify-content:space-between;padding:10px 20px 4px;position:relative;z-index:8;background:var(--paper)}
 button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.ctl{width:42px;height:42px;opacity:.8}
-.ctl svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.4}
+.ctl{width:40px;height:40px;opacity:.75;transition:opacity .2s,transform .2s}
+.ctl:hover{opacity:1;transform:translateY(-1px)}
+.ctl svg{width:21px;height:21px;fill:none;stroke:var(--ink);stroke-width:1.5}
 .play{
-  width:62px;height:62px;border-radius:50%;border:1px solid var(--ink);
-  display:flex;align-items:center;justify-content:center;background:transparent;
-  box-shadow:0 0 0 5px rgba(34,29,21,.035);
+  width:66px;height:66px;border-radius:50%;background:var(--red);border:1px solid var(--red-deep);
+  box-shadow:0 10px 22px rgba(140,36,19,.35),0 0 0 6px rgba(181,52,28,.10);
+  transition:transform .15s,box-shadow .2s;
 }
-.play svg{width:22px;height:22px;fill:var(--ink);stroke:none;margin-left:2px}
+.play:active{transform:scale(.95)}
+.play svg{width:26px;height:26px;fill:var(--paper-hi);stroke:none;margin-left:3px}
 .play.playing svg{margin-left:0}
-.mini-labels{display:flex;justify-content:space-between;margin-top:8px;font:7px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
-.list{flex:1;min-height:0;display:flex;flex-direction:column;padding:18px 26px 0 30px;position:relative;z-index:6}
-.list-head{display:flex;justify-content:space-between;align-items:baseline;font:8px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--ink);padding-bottom:6px}
+.controls-label{display:flex;justify-content:space-between;padding:2px 22px 10px;font:7px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);position:relative;z-index:8;background:var(--paper)}
+
+.list{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 20px;position:relative;z-index:8;background:var(--paper)}
+.list-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding:9px 0 7px;font:8px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
 .list-head b{color:var(--ink);font-weight:400}
-.rows{flex:1;overflow:auto;margin-top:2px;scrollbar-width:none}
+.rows{flex:1;overflow:auto;scrollbar-width:none}
 .rows::-webkit-scrollbar{display:none}
-.row{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.row .n{font:9px var(--mono);color:var(--faint);width:18px}
-.row .t{flex:1;font-size:15px;line-height:1.2}
-.row .a{display:block;font-size:10.5px;color:var(--soft);font-style:italic;margin-top:1px}
+.row{display:grid;grid-template-columns:32px 1fr auto 12px;align-items:center;gap:10px;padding:8px 0 7px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.row .n{font-size:20px;line-height:1;color:var(--faint);font-variant-numeric:tabular-nums}
+.row .t{font-size:16px;line-height:1.15}
+.row .a{display:block;font-size:10.5px;color:var(--soft);font-style:italic;margin-top:2px}
 .row .d{font:9px var(--mono);color:var(--faint)}
-.row.active .t{color:var(--red)}
-.row.active .n{color:var(--red)}
-.row .mark{width:10px;font-size:11px;color:var(--red);opacity:0}
+.row .mark{font-size:11px;color:var(--red);opacity:0;text-align:right}
 .row.fav .mark{opacity:1}
-.tabs{display:flex;gap:18px;padding:12px 26px 20px 30px;border-top:1px solid var(--ink);margin-top:auto;position:relative;z-index:6}
-.tab{font:8.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--faint);background:none;border:0;padding:0;cursor:pointer}
-.tab.on{color:var(--ink);border-bottom:1px solid var(--red);padding-bottom:3px}
-@media(max-width:430px){body{padding:0}.stage{width:100%}.phone{border-radius:0;padding:0;box-shadow:none}.screen{border-radius:0;height:100vh;min-height:100vh}}
+.row.active{padding-left:10px}
+.row.active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--red)}
+.row.active .n{color:var(--red);font-style:italic}
+.row.active .t{color:var(--red-deep)}
+
+.tabs{display:flex;align-items:baseline;gap:18px;padding:10px 20px 16px;border-top:1px solid var(--ink);background:var(--paper);position:relative;z-index:8}
+.tab{font:8.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);padding:0 0 3px;border-bottom:1px solid transparent}
+.tab.on{color:var(--ink);border-bottom-color:var(--red)}
+.page{margin-left:auto;font:8px var(--mono);letter-spacing:.16em;color:var(--faint)}
+@media(max-width:430px){
+  body{padding:0}
+  .stage{width:100%}
+  .phone{border-radius:0;padding:0;box-shadow:none}
+  .screen{border-radius:0;height:100vh;min-height:100vh}
+}
 </style>
 </head>
 <body>
@@ -142,75 +170,75 @@ button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;displa
   <div class="phone">
     <div class="screen">
 
-      <header>
-        <div class="brand">
-          <b>Nada</b>
-          <span>pemutar musik</span>
-        </div>
-        <div class="issue">EDISI 07 DES 2026<br>ARSIP / 014</div>
-      </header>
-      <div class="rule"></div>
+      <div class="topbar">
+        <b>Nada<i>.</i></b>
+        <span>Edisi 014 &middot; 07 Des 2026</span>
+      </div>
 
-      <section class="now">
-        <div class="plate">
-          <div class="art"></div>
-          <div class="caption"><span>Fotografi · Senja</span><span>Sisi A · 03</span></div>
+      <section class="hero">
+        <div class="cover">
+          <div class="side-label">Sisi A</div>
+          <div class="cover-no">NADA / 014</div>
           <div class="stamp">Putar<b>Nada</b></div>
         </div>
 
-        <div class="meta">
+        <div class="sleeve">
           <div class="kicker">Sedang diputar</div>
-          <h1 id="title">Lagu Untuk Hujan</h1>
-          <div class="artist" id="artist">Senja · album Sketsa, 2026</div>
-          <div class="track-no">Track <b id="trackno">03</b> dari <b>12</b> · FLAC 44,1 kHz</div>
-        </div>
-
-        <div class="progress">
-          <div class="ticks">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <h1 id="title">Lagu Untuk <em>Hujan</em></h1>
+          <div class="artist" id="artist">Senja &middot; album Sketsa, 2026</div>
+          <div class="meta-line">
+            <span>Track <b id="trackno">03</b> / 12</span>
+            <span>FLAC &middot; 44,1 kHz</span>
+            <span>4 menit 51 detik</span>
           </div>
-          <div class="bar"><span id="fill"></span></div>
-          <div class="times"><span id="cur">01:42</span><span id="dur">04:51</span></div>
         </div>
-
-        <div class="controls">
-          <button class="ctl" aria-label="Acak">
-            <svg viewBox="0 0 24 24"><path d="M4 7h3l10 10h3M17 4l3 3-3 3M4 17h3l3-3M14 10l3-3h3M17 14l3 3-3 3"/></svg>
-          </button>
-          <button class="ctl" aria-label="Sebelumnya">
-            <svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg>
-          </button>
-          <button class="play" id="play" aria-label="Putar">
-            <svg id="playicon" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
-          </button>
-          <button class="ctl" aria-label="Berikutnya">
-            <svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg>
-          </button>
-          <button class="ctl" aria-label="Ulangi">
-            <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2M17 17H7v-3l-4 4 4 4v-3h12v-6h-2"/></svg>
-          </button>
-        </div>
-        <div class="mini-labels"><span>acak</span><span>sebelumnya</span><span>putar</span><span>sesudahnya</span><span>ulangi</span></div>
       </section>
+
+      <section class="transport">
+        <div class="scale">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="track"><span id="fill"></span></div>
+        <div class="times"><span id="cur">01:42</span><span><b id="dur">04:51</b> tersisa</span></div>
+      </section>
+
+      <div class="controls">
+        <button class="ctl" aria-label="Acak">
+          <svg viewBox="0 0 24 24"><path d="M4 7h3l10 10h3M17 4l3 3-3 3M4 17h3l3-3M14 10l3-3h3M17 14l3 3-3 3"/></svg>
+        </button>
+        <button class="ctl" aria-label="Sebelumnya">
+          <svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg>
+        </button>
+        <button class="play" id="play" aria-label="Putar">
+          <svg id="playicon" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        </button>
+        <button class="ctl" aria-label="Berikutnya">
+          <svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg>
+        </button>
+        <button class="ctl" aria-label="Ulangi">
+          <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2M17 17H7v-3l-4 4 4 4v-3h12v-6h-2"/></svg>
+        </button>
+      </div>
+      <div class="controls-label"><span>acak</span><span>sebelumnya</span><span>putar</span><span>sesudahnya</span><span>ulangi</span></div>
 
       <section class="list">
         <div class="list-head"><span>Daftar lagu</span><b>04 / 12</b></div>
         <div class="rows" id="rows">
           <div class="row fav" data-title="Lagu Untuk Hujan" data-artist="Senja · album Sketsa, 2026" data-no="03" data-dur="04:51" data-pct="38">
-            <span class="n">03</span><span class="t">Lagu Untuk Hujan<span class="a">Senja</span></span><span class="mark">✳</span><span class="d">04:51</span>
+            <span class="n">03</span><span class="t">Lagu Untuk Hujan<span class="a">Senja</span></span><span class="d">04:51</span><span class="mark">✳</span>
           </div>
           <div class="row" data-title="Kertas dan Tinta" data-artist="Senja · album Sketsa, 2026" data-no="04" data-dur="03:28" data-pct="12">
-            <span class="n">04</span><span class="t">Kertas dan Tinta<span class="a">Senja</span></span><span class="mark">✳</span><span class="d">03:28</span>
+            <span class="n">04</span><span class="t">Kertas dan Tinta<span class="a">Senja</span></span><span class="d">03:28</span><span class="mark">✳</span>
           </div>
           <div class="row" data-title="Surat yang Tak Terkirim" data-artist="Rimbun · album Pos" data-no="05" data-dur="05:07" data-pct="64">
-            <span class="n">05</span><span class="t">Surat yang Tak Terkirim<span class="a">Rimbun</span></span><span class="mark">✳</span><span class="d">05:07</span>
+            <span class="n">05</span><span class="t">Surat yang Tak Terkirim<span class="a">Rimbun</span></span><span class="d">05:07</span><span class="mark">✳</span>
           </div>
           <div class="row fav" data-title="Pulang Lewat Pasar" data-artist="Rimbun · album Pos" data-no="06" data-dur="02:56" data-pct="22">
-            <span class="n">06</span><span class="t">Pulang Lewat Pasar<span class="a">Rimbun</span></span><span class="mark">✳</span><span class="d">02:56</span>
+            <span class="n">06</span><span class="t">Pulang Lewat Pasar<span class="a">Rimbun</span></span><span class="d">02:56</span><span class="mark">✳</span>
           </div>
           <div class="row" data-title="Malam di Beranda" data-artist="Awan · album Utara" data-no="07" data-dur="04:12" data-pct="50">
-            <span class="n">07</span><span class="t">Malam di Beranda<span class="a">Awan</span></span><span class="mark">✳</span><span class="d">04:12</span>
+            <span class="n">07</span><span class="t">Malam di Beranda<span class="a">Awan</span></span><span class="d">04:12</span><span class="mark">✳</span>
           </div>
         </div>
       </section>
@@ -220,6 +248,7 @@ button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;displa
         <button class="tab">Album</button>
         <button class="tab">Artis</button>
         <button class="tab">Folder</button>
+        <span class="page">014</span>
       </div>
 
     </div>
@@ -231,35 +260,26 @@ button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;displa
   const icon = document.getElementById('playicon');
   const fill = document.getElementById('fill');
   const cur = document.getElementById('cur');
+  const dur = document.getElementById('dur');
   const title = document.getElementById('title');
   const artist = document.getElementById('artist');
   const trackno = document.getElementById('trackno');
-  const dur = document.getElementById('dur');
-  let playing = false;
-  let pct = 38;
-  let timer = null;
-  let seconds = 102;
-  let totalSeconds = 291;
+  let playing = false, pct = 38, timer = null, seconds = 102, totalSeconds = 291;
 
   function fmt(s){
     const m = Math.floor(s / 60);
-    const r = Math.floor(s % 60).toString().padStart(2,'0');
-    return m + ':' + r;
+    return m + ':' + Math.floor(s % 60).toString().padStart(2,'0');
   }
-
   function paint(){
     fill.style.width = pct + '%';
     cur.textContent = fmt(seconds);
   }
-
   function tick(){
-    const step = 1;
-    seconds = Math.min(totalSeconds, seconds + step);
+    seconds = Math.min(totalSeconds, seconds + 1);
     pct = seconds / totalSeconds * 100;
     paint();
     if (seconds >= totalSeconds) stop();
   }
-
   function stop(){
     playing = false;
     clearInterval(timer);
@@ -267,42 +287,36 @@ button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;displa
     play.classList.remove('playing');
     icon.innerHTML = '<path d="M7 4.5v15l13-7.5z"/>';
   }
-
   play.addEventListener('click', () => {
     playing = !playing;
     if (playing){
       play.classList.add('playing');
       icon.innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
       timer = setInterval(tick, 1000);
-    } else {
-      stop();
-    }
+    } else stop();
   });
-
   document.querySelectorAll('.row').forEach(row => {
     row.addEventListener('click', () => {
       document.querySelectorAll('.row').forEach(r => r.classList.remove('active'));
       row.classList.add('active');
-      title.textContent = row.dataset.title;
+      title.innerHTML = row.dataset.title.replace('Hujan', '<em>Hujan</em>');
       artist.textContent = row.dataset.artist;
       trackno.textContent = row.dataset.no;
       dur.textContent = row.dataset.dur;
-      const parts = row.dataset.dur.split(':');
-      totalSeconds = parseInt(parts[0],10) * 60 + parseInt(parts[1],10);
+      const [m, s] = row.dataset.dur.split(':').map(Number);
+      totalSeconds = m * 60 + s;
       pct = parseFloat(row.dataset.pct);
       seconds = Math.floor(totalSeconds * pct / 100);
       paint();
       stop();
     });
   });
-
   document.querySelector('.tabs').addEventListener('click', (e) => {
     const tab = e.target.closest('.tab');
     if (!tab) return;
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
     tab.classList.add('on');
   });
-
   paint();
 </script>
 </body>
