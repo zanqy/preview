@@ -66,17 +66,13 @@ body{
     linear-gradient(180deg,#D8C4A0 0%,#CFB88F 34%,#B39C74 35%,#8F8A64 52%,#687252 70%,#3F4A39 100%);
 }
 .art{position:absolute;inset:0;width:100%;height:100%;display:block}
-.cover::before{
-  content:"";position:absolute;left:-8%;right:-8%;bottom:0;height:62%;
-  background:linear-gradient(180deg,rgba(26,22,16,.05),rgba(26,22,16,.55));
-  clip-path:polygon(0 70%,10% 54%,22% 66%,34% 42%,46% 58%,58% 30%,70% 50%,82% 26%,94% 46%,100% 36%,100% 100%,0 100%);
-}
 .cover::after{
-  content:"";position:absolute;inset:0;
+  content:"";position:absolute;inset:0;pointer-events:none;
   background:
-    repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.07) 0 1px,transparent 1px 4px),
-    linear-gradient(180deg,rgba(26,22,16,0) 55%,rgba(26,22,16,.62) 100%);
-  mix-blend-mode:soft-light;
+    radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(26,22,16,.22) 100%),
+    repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.06) 0 1px,transparent 1px 4px);
+  mix-blend-mode:multiply;
+  opacity:.7;
 }
 .side-label{
   position:absolute;left:12px;top:14px;z-index:3;writing-mode:vertical-rl;
