@@ -12,7 +12,7 @@
   --serif:Georgia,'Times New Roman',serif;--mono:'Courier New',Courier,monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{min-height:100%}
+html,body{min-height:100%;overflow-x:hidden}
 body{
   background-color:#241C14;
   background-image:
@@ -31,7 +31,7 @@ body::before{
 }
 .board{display:flex;gap:clamp(18px,3vw,42px);flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
 .sheet{
-  position:relative;width:380px;max-width:100%;min-height:780px;background:var(--paper);
+  position:relative;width:380px;max-width:100%;min-height:780px;background:var(--paper);overflow:hidden;
   padding:20px 20px 16px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.4) inset;
   background-image:
     radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.5),transparent 55%),
