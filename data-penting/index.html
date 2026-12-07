@@ -233,10 +233,10 @@ function renderCards(){
 function renderFindings(f){
   const el = document.getElementById("findings");
   const big = f.big.slice(0,10).map(x=>`<li>${size(x.s)} — ${x.p}</li>`).join("");
-  const dups = f.dup_top.slice(0,12).map(g=>`<li>${g.n}× ${g.name} (${size(g.size)}): ${g.paths.slice(0,3).join(" · ")}</li>`).join("");
+  const dups = (f.verified_examples||[]).slice(0,12).map(g=>`<li>${g.n}× ${g.name} (${size(g.size)}) · md5 ${g.md5.slice(0,10)}…<br>${g.paths.slice(0,3).join("<br>")}</li>`).join("");
   el.innerHTML = `
-   <details open><summary>${f.dup_groups.toLocaleString("id-ID")} grup file identik — potensi hemat ${size(f.dup_waste)}</summary>
-     <p style="font-size:.86rem;color:var(--ink60);margin-top:6px">Duplikat dihitung dari nama+ukuran sama. ${f.mirror_groups.toLocaleString("id-ID")} grup karena salinan di <code>direktory f</code> (mirror lama).</p>
+   <details open><summary>${f.true_groups.toLocaleString("id-ID")} grup terbukti byte-identik (MD5) — ${f.true_files.toLocaleString("id-ID")} file, hemat ${size(f.true_waste)}</summary>
+     <p style="font-size:.86rem;color:var(--ink60);margin-top:6px">Cara ukur: kandidat diambil dari nama file + ukuran byte sama (${f.cand_groups.toLocaleString("id-ID")} grup / ${f.cand_files.toLocaleString("id-ID")} file), lalu tiap file di-hash MD5. Hasil: ${f.true_groups.toLocaleString("id-ID")} grup isinya benar-benar sama, dan <b>${f.false_groups.toLocaleString("id-ID")} grup ternyata beda isi</b> walau nama+ukuran sama. ${f.mirror_groups.toLocaleString("id-ID")} grup melibatkan salinan di <code>direktory f</code>.</p>
      <ul>${dups}</ul></details>
    <details><summary>${f.temp.length} file temp Office (~$…) — sisa Word/Excel yang aman dihapus</summary><ul>${f.temp.slice(0,40).map(p=>`<li>${p}</li>`).join("")}</ul></details>
    <details><summary>${f.empty.length} folder kosong</summary><ul>${f.empty.slice(0,40).map(p=>`<li>${p||"/"}</li>`).join("")}</ul></details>
