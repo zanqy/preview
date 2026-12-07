@@ -65,6 +65,7 @@ body{
     radial-gradient(circle at 71% 26%,var(--red) 0 34px,rgba(181,52,28,.45) 35px 78px,transparent 79px),
     linear-gradient(180deg,#D8C4A0 0%,#CFB88F 34%,#B39C74 35%,#8F8A64 52%,#687252 70%,#3F4A39 100%);
 }
+.art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cover::before{
   content:"";position:absolute;left:-8%;right:-8%;bottom:0;height:62%;
   background:linear-gradient(180deg,rgba(26,22,16,.05),rgba(26,22,16,.55));
@@ -177,6 +178,44 @@ button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;displa
 
       <section class="hero">
         <div class="cover">
+          <svg class="art" viewBox="0 0 390 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E7D6B4"/>
+                <stop offset=".55" stop-color="#DCC198"/>
+                <stop offset="1" stop-color="#CDAA7C"/>
+              </linearGradient>
+              <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9AA47E"/><stop offset="1" stop-color="#78855F"/>
+              </linearGradient>
+              <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#63704F"/><stop offset="1" stop-color="#4A5539"/>
+              </linearGradient>
+              <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3B452F"/><stop offset="1" stop-color="#232A1E"/>
+              </linearGradient>
+            </defs>
+            <rect width="390" height="240" fill="url(#sky)"/>
+            <circle cx="278" cy="62" r="52" fill="#B5341C" opacity=".10"/>
+            <circle cx="278" cy="62" r="52" fill="none" stroke="#B5341C" stroke-width=".8" opacity=".30"/>
+            <circle cx="278" cy="62" r="33" fill="#B5341C"/>
+            <path d="M0 150 L38 120 L68 137 L108 103 L148 131 L188 109 L228 133 L268 111 L308 135 L348 117 L390 139 V240 H0 Z" fill="url(#far)" opacity=".92"/>
+            <path d="M0 177 L34 151 L62 167 L102 139 L138 165 L180 147 L222 171 L262 149 L304 173 L342 155 L390 177 V240 H0 Z" fill="url(#mid)"/>
+            <path d="M0 207 L46 187 L90 201 L138 181 L188 203 L236 185 L286 205 L334 191 L390 209 V240 H0 Z" fill="url(#near)"/>
+            <g fill="#20261A">
+              <path d="M300 196h26v20h-26z"/>
+              <path d="M296 196l17-12 17 12z"/>
+              <rect x="309" y="183" width="3" height="9"/>
+              <rect x="306" y="203" width="5" height="7" fill="#B5341C" opacity=".75"/>
+            </g>
+            <g stroke="#2A3124" stroke-width=".8" opacity=".45">
+              <path d="M0 224h390"/><path d="M0 229h390"/><path d="M0 234h390"/>
+            </g>
+            <g stroke="#20261A" stroke-width="1.2" fill="none" opacity=".55">
+              <path d="M84 66l7-4 7 4"/><path d="M102 58l5-3 5 3"/>
+            </g>
+            <rect width="390" height="240" fill="#1A1610" opacity=".04"/>
+          </svg>
           <div class="side-label">Sisi A</div>
           <div class="cover-no">NADA / 014</div>
           <div class="stamp">Putar<b>Nada</b></div>
