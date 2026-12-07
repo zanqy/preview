@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nada — Swiss</title>
+<style>
+:root{
+  --bg:#E9E9E4;--paper:#F8F8F3;--ink:#0C0C0C;--grey:#6E6E68;--line:#D2D2CA;--red:#E2231A;
+  --sans:'Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;--mono:'Courier New',Courier,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;font-family:var(--sans);color:var(--ink)}
+.stage{width:390px;max-width:100%}
+.phone{background:#111;border-radius:30px;padding:8px;box-shadow:0 40px 90px rgba(0,0,0,.35)}
+.screen{position:relative;height:min(800px,calc(100vh - 80px));min-height:640px;overflow:hidden;border-radius:23px;background:var(--paper);display:flex;flex-direction:column}
+.top{display:flex;align-items:baseline;justify-content:space-between;padding:17px 20px 10px;border-bottom:2px solid var(--ink)}
+.brand{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.top .date{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);font-family:var(--mono)}
+.poster{position:relative;margin:14px 20px 0;height:196px;background:var(--red);overflow:hidden}
+.poster .circle{position:absolute;right:-26px;top:-38px;width:150px;height:150px;border-radius:50%;background:var(--ink)}
+.poster .rule{position:absolute;left:0;right:0;top:96px;height:10px;background:var(--ink)}
+.poster .num{position:absolute;left:12px;bottom:-20px;font-size:118px;line-height:1;font-weight:700;letter-spacing:-.07em;color:var(--paper)}
+.poster .cap{position:absolute;right:10px;bottom:10px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;font-family:var(--mono);color:var(--paper);text-align:right;line-height:1.6}
+.info{padding:14px 20px 0}
+.kicker{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:700}
+h1{font-size:48px;line-height:.92;letter-spacing:-.045em;font-weight:700;margin-top:6px}
+.artist{font-size:12px;color:var(--grey);margin-top:7px}
+.meta{display:flex;justify-content:space-between;margin-top:9px;padding-top:7px;border-top:1px solid var(--line);font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.meta b{color:var(--ink);font-weight:400}
+.seek{padding:11px 20px 0}
+.bar{height:7px;background:#DCDCD4;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--ink)}
+.bar i::after{content:"";position:absolute;right:-2px;top:-2px;bottom:-2px;width:5px;background:var(--red)}
+.times{display:flex;justify-content:space-between;margin-top:5px;font:9px var(--mono);color:var(--grey)}
+.times b{color:var(--ink);font-weight:400}
+.controls{display:flex;align-items:center;justify-content:space-between;padding:9px 20px 5px}
+button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;display:flex;align-items:center;justify-content:center}
+.ctl{width:42px;height:42px;border:1.5px solid var(--ink);border-radius:50%}
+.ctl svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.6}
+.play{width:62px;height:62px;border-radius:50%;background:var(--ink)}
+.play svg{width:20px;height:20px;fill:var(--paper);stroke:none;margin-left:3px}
+.play .ico-pause{display:none}
+.play.playing .ico-play{display:none}
+.play.playing .ico-pause{display:block;margin-left:0}
+.queue{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 20px 0}
+.qhead{display:flex;justify-content:space-between;padding:6px 0 5px;border-bottom:2px solid var(--ink);font-size:8px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.rows{flex:1;overflow:auto;scrollbar-width:none}
+.rows::-webkit-scrollbar{display:none}
+.row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row .n{font:9px var(--mono);color:var(--grey);font-variant-numeric:tabular-nums}
+.row .t{font-size:14px;font-weight:500;line-height:1.2}
+.row .a{display:block;font-size:9.5px;color:var(--grey);font-weight:400;margin-top:1px}
+.row .d{font:9px var(--mono);color:var(--grey)}
+.row.active{background:var(--ink);color:var(--paper);padding-left:8px;padding-right:8px;margin:0 -8px}
+.row.active .n{color:var(--red)}
+.row.active .a,.row.active .d{color:#B9B9B1}
+.tabs{display:flex;gap:16px;padding:9px 20px 14px;border-top:2px solid var(--ink);background:var(--paper)}
+.tab{font-size:8.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);padding:0 0 3px;border-bottom:3px solid transparent}
+.tab.on{color:var(--ink);border-bottom-color:var(--red)}
+@media(max-width:430px){body{padding:0}.stage{width:100%}.phone{border-radius:0;padding:0;box-shadow:none}.screen{border-radius:0;height:100vh;min-height:100vh}}
+</style>
+</head>
+<body>
+<div class="stage"><div class="phone"><div class="screen">
+  <header class="top"><div class="brand">Nada / Pemutar</div><div class="date">07.12.26 &middot; 014</div></header>
+  <div class="poster">
+    <div class="circle"></div><div class="rule"></div><div class="num">03</div>
+    <div class="cap">Sketsa<br>Sisi A<br>2026</div>
+  </div>
+  <section class="info">
+    <div class="kicker">Sedang diputar</div>
+    <h1 id="title">Lagu Untuk Hujan</h1>
+    <div class="artist" id="artist">Senja &middot; Sketsa, 2026</div>
+    <div class="meta"><span>Track <b id="trackno">03</b> / 12</span><span>FLAC 44,1</span><span id="dur">04:51</span></div>
+  </section>
+  <section class="seek">
+    <div class="bar"><i id="fill"></i></div>
+    <div class="times"><span id="cur">01:42</span><span>04:51</span></div>
+  </section>
+  <div class="controls">
+    <button class="ctl" aria-label="Acak"><svg viewBox="0 0 24 24"><path d="M4 7h3l10 10h3M17 4l3 3-3 3M4 17h3l3-3M14 10l3-3h3M17 14l3 3-3 3"/></svg></button>
+    <button class="ctl" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button>
+    <button class="play" id="play" aria-label="Putar">
+      <svg class="ico-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+      <svg class="ico-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+    <button class="ctl" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
+    <button class="ctl" aria-label="Ulangi"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2M17 17H7v-3l-4 4 4 4v-3h12v-6h-2"/></svg></button>
+  </div>
+  <section class="queue">
+    <div class="qhead"><span>Daftar lagu</span><span>04 / 12</span></div>
+    <div class="rows">
+      <div class="row active" data-title="Lagu Untuk Hujan" data-artist="Senja · Sketsa, 2026" data-no="03" data-dur="04:51" data-pct="38">
+        <span class="n">03</span><span class="t">Lagu Untuk Hujan<span class="a">Senja</span></span><span class="d">04:51</span>
+      </div>
+      <div class="row" data-title="Kertas dan Tinta" data-artist="Senja · Sketsa, 2026" data-no="04" data-dur="03:28" data-pct="12">
+        <span class="n">04</span><span class="t">Kertas dan Tinta<span class="a">Senja</span></span><span class="d">03:28</span>
+      </div>
+      <div class="row" data-title="Surat yang Tak Terkirim" data-artist="Rimbun · Pos" data-no="05" data-dur="05:07" data-pct="64">
+        <span class="n">05</span><span class="t">Surat yang Tak Terkirim<span class="a">Rimbun</span></span><span class="d">05:07</span>
+      </div>
+      <div class="row" data-title="Pulang Lewat Pasar" data-artist="Rimbun · Pos" data-no="06" data-dur="02:56" data-pct="22">
+        <span class="n">06</span><span class="t">Pulang Lewat Pasar<span class="a">Rimbun</span></span><span class="d">02:56</span>
+      </div>
+      <div class="row" data-title="Malam di Beranda" data-artist="Awan · Utara" data-no="07" data-dur="04:12" data-pct="50">
+        <span class="n">07</span><span class="t">Malam di Beranda<span class="a">Awan</span></span><span class="d">04:12</span>
+      </div>
+    </div>
+  </section>
+  <nav class="tabs"><button class="tab on">Lagu</button><button class="tab">Album</button><button class="tab">Artis</button><button class="tab">Folder</button></nav>
+</div></div></div>
+<script>
+(function(){
+  var play=document.getElementById('play'),fill=document.getElementById('fill'),cur=document.getElementById('cur'),
+      title=document.getElementById('title'),artist=document.getElementById('artist'),trackno=document.getElementById('trackno'),dur=document.getElementById('dur');
+  var playing=false,timer=null,seconds=102,total=291;
+  function fmt(s){var m=Math.floor(s/60);return m+':'+String(Math.floor(s%60)).padStart(2,'0');}
+  function paint(){fill.style.width=(seconds/total*100)+'%';cur.textContent=fmt(seconds);}
+  function stop(){playing=false;clearInterval(timer);timer=null;play.classList.remove('playing');}
+  function tick(){seconds=Math.min(total,seconds+1);paint();if(seconds>=total)stop();}
+  play.addEventListener('click',function(){playing=!playing;if(playing){play.classList.add('playing');timer=setInterval(tick,1000);}else stop();});
+  document.querySelectorAll('.row').forEach(function(row){
+    row.addEventListener('click',function(){
+      document.querySelectorAll('.row').forEach(function(r){r.classList.remove('active');});
+      row.classList.add('active');
+      title.textContent=row.dataset.title;artist.textContent=row.dataset.artist;trackno.textContent=row.dataset.no;dur.textContent=row.dataset.dur;
+      var p=row.dataset.dur.split(':');total=parseInt(p[0],10)*60+parseInt(p[1],10);
+      seconds=Math.round(total*parseFloat(row.dataset.pct)/100);paint();stop();
+    });
+  });
+  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});t.classList.add('on');});});
+  paint();
+})();
+</script>
+</body>
+</html>
