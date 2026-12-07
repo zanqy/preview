@@ -28,12 +28,12 @@ body{
     repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px);
   display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(201,162,39,.22) inset;
 }
-.screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:30;background:radial-gradient(110% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(110% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
 .top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 12px;border-bottom:1px solid var(--line);position:relative;z-index:5}
 .brand{font-size:21px;letter-spacing:.3em;color:var(--ivory)}
 .brand i{font-style:normal;color:var(--gold)}
 .top .side{font:7.5px var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--dim);text-align:right;line-height:1.8}
-.artwrap{margin:16px 22px 0;height:246px;border:1px solid var(--line);position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.artwrap{margin:16px 22px 0;height:246px;border:1px solid var(--line);position:relative;z-index:2;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .artwrap svg{position:absolute;inset:0;width:100%;height:100%}
 .art-tag{position:absolute;left:12px;top:12px;font:7px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:rgba(239,227,200,.6);z-index:3}
 .info{padding:16px 22px 0;position:relative;z-index:5}
@@ -112,7 +112,6 @@ button{background:none;border:0;color:inherit;cursor:pointer;display:flex;align-
         <circle cx="52" cy="40" r=".9"/><circle cx="72" cy="58" r=".7"/><circle cx="104" cy="34" r=".8"/><circle cx="140" cy="64" r=".6"/><circle cx="180" cy="42" r=".7"/><circle cx="212" cy="30" r=".6"/>
       </g>
     </svg>
-    <div class="art-tag">Tinta emas di atas kertas hitam</div>
   </div>
   <section class="info">
     <div class="kicker">Sedang diputar</div>
