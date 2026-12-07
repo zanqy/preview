@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peta Data Penting — indeks penyimpanan</title>
+<style>
+:root{--paper:#F2ECDE;--ink:#221D15;--ink60:rgba(34,29,21,.6);--ink35:rgba(34,29,21,.35);--red:#C03B21;--line:rgba(34,29,21,.16);--card:#FAF6EC}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5;padding:clamp(16px,4vw,40px)}
+.wrap{max-width:1080px;margin:0 auto}
+.eyebrow{font:10px 'Courier New',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--ink60)}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:600;letter-spacing:-.015em;line-height:1.05;margin-top:6px}
+h1 span{color:var(--red)}
+.sub{margin-top:8px;color:var(--ink60);font-style:italic;max-width:60ch;font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:18px;font:11.5px 'Courier New',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink60)}
+.stats b{color:var(--ink);font-size:15px;letter-spacing:0}
+h2{font-size:1.05rem;margin:36px 0 12px;letter-spacing:-.01em;border-top:1px solid var(--line);padding-top:18px}
+h2 small{font:10px 'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink60);margin-left:8px}
+.search{position:sticky;top:0;z-index:20;background:var(--paper);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+#q{width:100%;padding:13px 14px;font:15px Georgia,serif;background:var(--card);border:1px solid var(--ink35);color:var(--ink);border-radius:2px}
+#q:focus{outline:none;border-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
+.chip{font:10px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--ink35);background:transparent;color:var(--ink60);cursor:pointer;border-radius:2px}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.spacer{flex:1}
+select{font:10px 'Courier New',monospace;padding:5px 6px;background:transparent;border:1px solid var(--ink35);color:var(--ink)}
+.meta{font:10px 'Courier New',monospace;letter-spacing:.08em;color:var(--ink60);margin-top:8px}
+#results{list-style:none;margin-top:6px}
+#results li{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+#results li:hover{background:rgba(192,59,33,.05)}
+.p{font:12.5px 'Courier New',monospace;word-break:break-word;line-height:1.45;padding-left:2px}
+.p em{font-style:normal;background:rgba(192,59,33,.16);padding:0 1px;border-radius:1px}
+.m{font:11px 'Courier New',monospace;color:rgba(34,29,21,.72);letter-spacing:.02em;white-space:nowrap;text-align:right}
+.tag{display:inline-block;font:9px 'Courier New',monospace;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border:1px solid var(--ink35);color:var(--ink60);margin-right:7px;vertical-align:2px}
+.more{margin-top:14px;font:11px 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;background:transparent;border:1px solid var(--ink35);padding:9px 14px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);padding:14px 15px;border-radius:2px}
+.card h3{font-size:.95rem;font-weight:600}
+.card .k{font:10px 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.card p{font-size:.86rem;color:var(--ink60);margin-top:6px}
+.card .path{font:10px 'Courier New',monospace;color:var(--ink);margin-top:8px;word-break:break-all;opacity:.8}
+.card button{font:10px 'Courier New',monospace;letter-spacing:.06em;margin-top:10px;background:none;border:none;color:var(--red);cursor:pointer;text-decoration:underline;padding:0}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font:11px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase}
+details ul{margin:8px 0 4px 18px}
+details li{font:11px 'Courier New',monospace;padding:2px 0;word-break:break-all;color:var(--ink60)}
+.tree{font:11px 'Courier New',monospace;max-height:60vh;overflow:auto;border:1px solid var(--line);padding:10px;background:var(--card)}
+.tree details{padding:1px 0;border:0}
+.tree summary{font:11px 'Courier New',monospace;letter-spacing:0;text-transform:none}
+.tree .sz{color:var(--ink60);font-size:10px}
+.tree .lnk{color:var(--red);cursor:pointer;text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font:11px 'Courier New',monospace;padding:9px 14px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font:10px 'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink60)}
+kbd{font:10px 'Courier New',monospace;border:1px solid var(--ink35);padding:1px 4px;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Peta penyimpanan · drive data penting</div>
+  <h1>Data Penting<span>.</span></h1>
+  <p class="sub">Indeks isi drive <code>/media/trfth/Data Penting</code> biar gampang nyari: ketik nama file, folder, atau tahun. Klik hasil untuk menyalin path lengkapnya.</p>
+  <div class="stats">
+    <span><b>83 GB</b> total</span>
+    <span><b>95.936</b> file mentah</span>
+    <span><b id="sFiles">41.290</b> file terindeks</span>
+    <span><b id="sDirs">3.344</b> folder</span>
+    <span>scan <b>8 Des 2026</b></span>
+  </div>
+
+  <h2>Pencarian <small>semua file &amp; folder</small></h2>
+  <div class="search">
+    <input id="q" type="search" autocomplete="off" placeholder="cari: ceklis, buku pink, spm, 2026, rujukan, arduino…">
+    <div class="chips">
+      <button class="chip on" data-t="all">semua</button>
+      <button class="chip" data-t="doc">dokumen</button>
+      <button class="chip" data-t="img">gambar</button>
+      <button class="chip" data-t="vid">video</button>
+      <button class="chip" data-t="code">kode</button>
+      <span class="spacer"></span>
+      <select id="sort">
+        <option value="rel">urut: relevansi</option>
+        <option value="new">urut: terbaru</option>
+        <option value="big">urut: terbesar</option>
+        <option value="name">urut: nama a-z</option>
+      </select>
+    </div>
+    <div class="meta" id="meta">memuat indeks…</div>
+  </div>
+  <ul id="results"></ul>
+  <button class="more" id="more" style="display:none">muat lebih banyak</button>
+
+  <h2>Kenali areanya <small>8 tempat utama</small></h2>
+  <div class="cards" id="cards"></div>
+
+  <h2>Temuan <small>duplikat, sampah, file raksasa</small></h2>
+  <div id="findings"></div>
+
+  <h2>Struktur folder <small>klik untuk buka</small></h2>
+  <div class="tree" id="tree">memuat struktur…</div>
+
+  <footer>hermes · indeks dibuat dari scan <code>/media/trfth/Data Penting</code> · posyandu-app (52.248 file kode) &amp; folder sistem tidak diindeks · klik hasil = salin path</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PREFIX = "/media/trfth/Data Penting/";
+let FILES = [], LOWER = [], FILTER = "all", Q = "", SORT = "rel", SHOWN = 0;
+const PAGE = 200;
+
+const TYPES = {
+  doc: ["pdf","doc","docx","xls","xlsx","ppt","pptx","txt","rtf","odt","csv","md","json"],
+  img: ["jpg","jpeg","png","webp","gif","bmp","jfif","svg","heic"],
+  vid: ["mp4","mkv","avi","mov","wmv","3gp","flv","webm"],
+  code: ["py","js","jsx","ts","tsx","c","h","cpp","hpp","ino","s","ld","html","css","sh","java","kt","php","sql"]
+};
+const TAGNAME = {doc:"doc", img:"img", vid:"vid", code:"kode"};
+
+function size(b){
+  const u=["B","KB","MB","GB","TB"]; let i=0;
+  while(b>=1024 && i<u.length-1){b/=1024;i++;}
+  return (i<2? b.toFixed(0): b.toFixed(1))+" "+u[i];
+}
+function dateOf(s){ return new Date(s*1000); }
+function fdate(s){ const d=dateOf(s); return d.toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}); }
+
+function typeOf(ext){ for(const k in TYPES) if(TYPES[k].includes(ext)) return k; return "other"; }
+function hl(path){
+  if(!Q) return path;
+  let out = path, idx = out.toLowerCase().indexOf(Q.toLowerCase());
+  if(idx < 0) return out;
+  return out.slice(0,idx)+"<em>"+out.slice(idx, idx+Q.length)+"</em>"+out.slice(idx+Q.length);
+}
+
+function match(f, q){
+  if(!q) return true;
+  const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const p = f[0].toLowerCase();
+  return tokens.every(t => p.includes(t));
+}
+
+function render(){
+  const box = document.getElementById("results");
+  const q = Q.trim();
+  let list = FILES.filter(f => {
+    if(FILTER !== "all" && typeOf(f[3]) !== FILTER) return false;
+    return match(f, q);
+  });
+  if(SORT === "new") list.sort((a,b)=>b[2]-a[2]);
+  else if(SORT === "big") list.sort((a,b)=>b[1]-a[1]);
+  else if(SORT === "name") list.sort((a,b)=>a[0].localeCompare(b[0]));
+  else if(q) list.sort((a,b)=> a[0].toLowerCase().indexOf(q.toLowerCase()) - b[0].toLowerCase().indexOf(q.toLowerCase()));
+  document.getElementById("meta").textContent =
+    list.length.toLocaleString("id-ID") + " hasil" + (q ? " untuk “"+q+"”" : "") + (FILTER!=="all" ? " · filter "+FILTER : "");
+  SHOWN = Math.min(PAGE, list.length);
+  box.innerHTML = list.slice(0, SHOWN).map(f => {
+    const t = typeOf(f[3]);
+    return `<li data-p="${f[0].replace(/"/g,'&quot;')}">
+      <div class="p"><span class="tag">${f[3].replace(".","")||"file"}</span>${hl(f[0])}</div>
+      <div class="m">${size(f[1])}<br>${fdate(f[2])}</div></li>`;
+  }).join("");
+  document.getElementById("more").style.display = list.length > SHOWN ? "block" : "none";
+  window._list = list;
+}
+
+document.getElementById("q").addEventListener("input", e => {
+  Q = e.target.value; clearTimeout(window._t); window._t = setTimeout(render, 120);
+});
+document.getElementById("sort").addEventListener("change", e => { SORT = e.target.value; render(); });
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); FILTER = c.dataset.t; render();
+}));
+document.getElementById("more").addEventListener("click", () => {
+  const list = window._list || [];
+  const box = document.getElementById("results");
+  const next = Math.min(SHOWN + PAGE, list.length);
+  box.insertAdjacentHTML("beforeend", list.slice(SHOWN, next).map(f =>
+    `<li data-p="${f[0].replace(/"/g,'&quot;')}"><div class="p"><span class="tag">${f[3].replace(".","")||"file"}</span>${hl(f[0])}</div>
+     <div class="m">${size(f[1])}<br>${fdate(f[2])}</div></li>`).join(""));
+  SHOWN = next;
+  document.getElementById("more").style.display = list.length > SHOWN ? "block" : "none";
+});
+document.getElementById("results").addEventListener("click", e => {
+  const li = e.target.closest("li[data-p]"); if(!li) return;
+  const full = PREFIX + li.dataset.p;
+  navigator.clipboard?.writeText(full).then(()=>toast("path disalin: "+full)).catch(()=>toast(full));
+});
+
+const CARDS = [
+  {k:"Berkas klaim", h:"PMB — klaim PCARE", n:"2.249 file · 2,3 GB",
+   d:"Berkas klaim per bulan 2020–2026: ANC, INC, PNC, pra rujukan, bundel PDF bulanan, template checklist & surat SPTJM.",
+   p:"PMB/PCARE KLAIM/<TAHUN>/<BULAN>/", q:"PMB/PCARE KLAIM"},
+  {k:"Klaim dipisah", h:"PCARE Desember 2025", n:"54 file · 110 MB",
+   d:"Bundel klaim Desember 2025 yang sudah dipisah per pasien (ANC 34 file), dipakai untuk pencocokan per orang.",
+   p:"PCARE DESEMBER 2025 PMB SRI RATNAWATI/", q:"PCARE DESEMBER 2025"},
+  {k:"Foto & video", h:"flesdis", n:"12.485 file · 64,6 GB",
+   d:"Arsip HP: foto/video Vivo & Infinix, WhatsApp Documents, LOST.DIR. 46 GB ada di subfolder FOTO.",
+   p:"flesdis/", q:"flesdis"},
+  {k:"Dokumen kerja", h:"Documents", n:"14.285 file · 954 MB",
+   d:"Dokumen kantor + proyek: Arduino (14 ribu file library), KAK INDAH, BLANGKO CAPIL, IMUNISASI, SK pelayanan.",
+   p:"Documents/", q:"Documents"},
+  {k:"Unduhan", h:"Downloads", n:"1.049 file · 2,4 GB",
+   d:"Campuran unduhan: installer, berkas klaim PDF, gambar WhatsApp, runtime WebView2, tools flash.",
+   p:"Downloads/", q:"Downloads"},
+  {k:"Arsip lama", h:"direktory f", n:"11.099 file · 2,7 GB",
+   d:"Arsip/duplikat: PMB lama, BERKAS (KTI, STR), DATA APOTIK, PKM. 4.780 grup duplikat melibatkan folder ini.",
+   p:"direktory f/", q:"direktory f"},
+  {k:"Proyek kode", h:"posyandu-app", n:"52.248 file · 5,2 GB",
+   d:"Aplikasi React/Vite + node_modules. Tidak diindeks per file supaya pencarian tetap cepat.",
+   p:"posyandu-app/", q:"posyandu-app"},
+  {k:"Akar drive", h:"File di root", n:"10 file · 4,2 GB",
+   d:"Berkas besar di akar: locales.zip (3,7 GB), SuaraCue installer, dokumen PDF, dsb.",
+   p:"", q:""}
+];
+
+function renderCards(){
+  document.getElementById("cards").innerHTML = CARDS.map((c,i)=>
+    `<div class="card"><div class="k">${c.k}</div><h3>${c.h}</h3>
+     <div class="m" style="text-align:left;margin-top:2px">${c.n}</div>
+     <p>${c.d}</p><div class="path">${c.p||"/"}</div>
+     <button data-i="${i}">cari isi folder ini →</button></div>`).join("");
+  document.querySelectorAll(".card button").forEach(b=>b.addEventListener("click",()=>{
+    const c = CARDS[+b.dataset.i];
+    document.getElementById("q").value = c.q; Q = c.q; FILTER="all";
+    document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+    document.querySelector('.chip[data-t="all"]').classList.add("on");
+    render(); document.getElementById("q").scrollIntoView({behavior:"smooth",block:"center"});
+  }));
+}
+
+function renderFindings(f){
+  const el = document.getElementById("findings");
+  const big = f.big.slice(0,10).map(x=>`<li>${size(x.s)} — ${x.p}</li>`).join("");
+  const dups = f.dup_top.slice(0,12).map(g=>`<li>${g.n}× ${g.name} (${size(g.size)}): ${g.paths.slice(0,3).join(" · ")}</li>`).join("");
+  el.innerHTML = `
+   <details open><summary>${f.dup_groups.toLocaleString("id-ID")} grup file identik — potensi hemat ${size(f.dup_waste)}</summary>
+     <p style="font-size:.86rem;color:var(--ink60);margin-top:6px">Duplikat dihitung dari nama+ukuran sama. ${f.mirror_groups.toLocaleString("id-ID")} grup karena salinan di <code>direktory f</code> (mirror lama).</p>
+     <ul>${dups}</ul></details>
+   <details><summary>${f.temp.length} file temp Office (~$…) — sisa Word/Excel yang aman dihapus</summary><ul>${f.temp.slice(0,40).map(p=>`<li>${p}</li>`).join("")}</ul></details>
+   <details><summary>${f.empty.length} folder kosong</summary><ul>${f.empty.slice(0,40).map(p=>`<li>${p||"/"}</li>`).join("")}</ul></details>
+   <details><summary>10 file terbesar</summary><ul>${big}</ul></details>`;
+}
+
+function renderTree(node, depth){
+  const label = node.p === "" ? "Data Penting" : node.n;
+  const kids = node.c.slice(0, 200).map(c => renderTree(c, depth+1)).join("");
+  const open = depth < 1 ? " open" : "";
+  return `<details${open}><summary><span class="lnk" data-p="${node.p}">${label}</span> <span class="sz">— ${node.f.toLocaleString("id-ID")} file · ${size(node.s)}</span></summary>${kids}</details>`;
+}
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(window._tt); window._tt = setTimeout(()=>t.classList.remove("on"), 2600);
+}
+
+Promise.all([
+  fetch("files.json").then(r=>r.json()),
+  fetch("findings.json").then(r=>r.json()),
+  fetch("tree.json").then(r=>r.json())
+]).then(([files, findings, tree]) => {
+  FILES = files;
+  document.getElementById("sFiles").textContent = files.length.toLocaleString("id-ID");
+  renderCards(); renderFindings(findings); render();
+  document.getElementById("tree").innerHTML = renderTree(tree, 0);
+  document.getElementById("tree").addEventListener("click", e => {
+    const s = e.target.closest(".lnk"); if(!s) return;
+    const p = s.dataset.p;
+    document.getElementById("q").value = p; Q = p;
+    render(); document.getElementById("q").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}).catch(err => {
+  document.getElementById("meta").textContent = "gagal memuat indeks: " + err;
+});
+</script>
+</body>
+</html>
