@@ -92,6 +92,18 @@ body{
 .stamp b{display:block;font:600 15px var(--serif);letter-spacing:.16em;margin-top:3px}
 @keyframes press{from{transform:rotate(8deg) scale(1.6);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}
 
+.seal{
+  position:absolute;right:18px;top:214px;z-index:12;width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#C8462A,#B5341C 55%,#8C2413);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  color:#F6EBD6;transform:rotate(9deg);
+  box-shadow:0 6px 14px rgba(26,22,16,.35),0 0 0 2px rgba(140,36,19,.35) inset;
+}
+.seal::before{content:"";position:absolute;inset:5px;border:1px dashed rgba(246,235,214,.55);border-radius:50%}
+.seal b{font:400 26px/1 var(--serif);letter-spacing:.02em}
+.seal span{font:5.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+
+
 .sleeve{
   position:relative;z-index:7;background:var(--paper-hi);margin:-38px 0 0 20px;width:calc(100% - 20px);
   border-top:1px solid var(--ink);border-left:1px solid var(--ink);
@@ -100,6 +112,7 @@ body{
 }
 .kicker{font:8px var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--red)}
 h1{font-size:36px;line-height:.98;font-weight:400;letter-spacing:-.02em;margin-top:6px}
+h1::first-letter{float:left;font-size:64px;line-height:.76;color:var(--red);margin:5px 7px 0 0;font-weight:400}
 h1 em{font-style:italic;color:var(--red-deep)}
 .artist{font-size:13px;color:var(--soft);font-style:italic;margin-top:5px}
 .meta-line{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font:8px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);border-top:1px solid var(--line);padding-top:7px}
@@ -150,7 +163,9 @@ button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;displa
 .row.active .n{color:var(--red);font-style:italic}
 .row.active .t{color:var(--red-deep)}
 
-.tabs{display:flex;align-items:baseline;gap:18px;padding:10px 20px 16px;border-top:1px solid var(--ink);background:var(--paper);position:relative;z-index:8}
+.ticker{background:var(--ink);color:#C9BFA8;font:7px var(--mono);letter-spacing:.26em;text-transform:uppercase;padding:6px 0;white-space:nowrap;overflow:hidden;position:relative;z-index:8}
+.ticker span{display:block;padding-left:8px}
+.tabs{display:flex;align-items:baseline;gap:18px;padding:10px 20px 14px;border-top:1px solid var(--ink);background:var(--paper);position:relative;z-index:8}
 .tab{font:8.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);padding:0 0 3px;border-bottom:1px solid transparent}
 .tab.on{color:var(--ink);border-bottom-color:var(--red)}
 .page{margin-left:auto;font:8px var(--mono);letter-spacing:.16em;color:var(--faint)}
@@ -214,8 +229,18 @@ button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;displa
           </svg>
           <div class="side-label">Sisi A</div>
           <div class="cover-no">NADA / 014</div>
-          <div class="stamp">Putar<b>Nada</b></div>
+          <svg class="corners" viewBox="0 0 390 240" aria-hidden="true">
+            <g stroke="#F2ECDE" stroke-width="1" opacity=".55" fill="none">
+              <path d="M12 30V12h18M360 12h18v18M378 210v18h-18M30 228H12v-18"/>
+            </g>
+            <g fill="#F2ECDE" opacity=".6">
+              <rect x="9" y="9" width="4" height="4"/><rect x="377" y="9" width="4" height="4"/>
+              <rect x="377" y="227" width="4" height="4"/><rect x="9" y="227" width="4" height="4"/>
+            </g>
+          </svg>
         </div>
+
+        <div class="seal"><b>N</b><span>Nada · 014</span></div>
 
         <div class="sleeve">
           <div class="kicker">Sedang diputar</div>
@@ -277,6 +302,8 @@ button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;displa
           </div>
         </div>
       </section>
+
+      <div class="ticker"><span>NADA · SISI A · 33⅓ RPM · ARSIP 014 · NADA · SISI A · 33⅓ RPM · ARSIP 014 · NADA · SISI A</span></div>
 
       <div class="tabs">
         <button class="tab on">Lagu</button>
