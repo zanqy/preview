@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laporan Motion Probe · vivo vivo 1808</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080A;--panel:#0E0E12;--ink:#F5F4EF;--muted:#8C8C96;--dim:#5E5E68;
+--line:rgba(245,244,239,.10);--line2:rgba(245,244,239,.18);--lime:#D8FF3E;
+--ok:#7CE38B;--warn:#FFB020;--fail:#FF5A47;
+--sans:'Space Grotesk',system-ui,sans-serif;--display:'Archivo',system-ui,sans-serif;
+--mono:'JetBrains Mono',ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;
+background-image:radial-gradient(900px 520px at 82% -12%,rgba(216,255,62,.07),transparent 62%),
+repeating-linear-gradient(to right,rgba(245,244,239,.028) 0 1px,transparent 1px 96px),
+repeating-linear-gradient(to bottom,rgba(245,244,239,.022) 0 1px,transparent 1px 96px)}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;
+padding:18px 0;border-bottom:1px solid var(--line);font:500 10px/1 var(--mono);
+letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+header b{color:var(--ink);font-weight:700;letter-spacing:.18em}
+header b span{color:var(--lime)}
+.hero{padding:56px 0 34px}
+.kicker{font:500 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:-.04em;line-height:.96}
+h1 em{font-style:normal;color:var(--lime)}
+.sub{color:var(--muted);max-width:60ch;margin-top:16px;font-size:.98rem}
+.verdict{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.chip{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 18px;min-width:140px}
+.chip .k{font:500 9px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.chip .v{font-family:var(--display);font-weight:700;font-size:1.9rem;letter-spacing:-.03em;margin-top:7px;line-height:1}
+.chip.pass .v{color:var(--ok)}.chip.warn .v{color:var(--warn)}.chip.fail .v{color:var(--fail)}
+section{padding:30px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:600;font-size:1.35rem;letter-spacing:-.02em;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font:400 10.5px/1.4 var(--mono)}
+th,td{padding:9px 8px;border-bottom:1px solid rgba(245,244,239,.06);text-align:right;white-space:nowrap}
+th{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+th:first-child,td:first-child{text-align:left}
+td.name{color:var(--ink)}
+.badge{display:inline-block;padding:3px 7px;border-radius:4px;border:1px solid currentColor;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase}
+.badge.pass{color:var(--ok)}.badge.warn{color:var(--warn)}.badge.fail{color:var(--fail)}
+.rowcard{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px;margin-bottom:10px}
+.rowhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.rowhead .nm{font:500 11px/1 var(--mono);color:var(--ink)}
+.rowhead .meta{font:400 9px/1.4 var(--mono);color:var(--dim)}
+.bars{display:flex;align-items:flex-end;gap:1px;height:30px}
+.bars i{flex:1;min-width:1px;background:rgba(124,227,139,.55);border-radius:1px 1px 0 0}
+.bars i.w{background:rgba(255,176,32,.75)}.bars i.f{background:rgba(255,90,71,.85)}
+.no-bars{font:400 9px/1.4 var(--mono);color:var(--dim)}
+ol.findings{padding-left:18px;color:var(--muted);font-size:.94rem}
+ol.findings li{margin-bottom:10px}
+ol.findings b{color:var(--ink);font-weight:500}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.meta-grid div{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--panel)}
+.meta-grid .k{font:500 8.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.meta-grid .v{font:500 11px/1.4 var(--mono);color:var(--ink);margin-top:5px}
+details{border:1px solid var(--line);border-radius:10px;background:#0A0A0D;padding:12px 14px}
+summary{cursor:pointer;font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+pre{overflow:auto;margin-top:12px;font:400 9.5px/1.5 var(--mono);color:var(--muted);max-height:320px}
+.note{color:var(--dim);font-size:.86rem;max-width:66ch}
+footer{padding:26px 0 64px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:400 9px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+a{color:inherit}
+@media(max-width:620px){table{font-size:9.5px}th,td{padding:7px 5px}}
+</style></head>
+<body>
+<div class="wrap">
+<header><b>MOTION <span>PROBE</span></b><span>laporan dari log · 12 Dec 2026 11:06</span></header>
+
+<div class="hero">
+  <p class="kicker">Diagnostik gerak / FrameMetrics</p>
+  <h1>Hasilnya <em>pass.</em></h1>
+  <p class="sub">Laporan ini dibangkitkan langsung dari <code>motionprobe.jsonl</code> yang ditulis
+  perangkat. Angka di bawah bukan rekaan dan bukan rerata manual: semuanya dihitung dari baris log.</p>
+  <div class="verdict">
+    <div class="chip pass"><div class="k">Verdict</div><div class="v">PASS</div></div>
+    <div class="chip"><div class="k">p95 frame</div><div class="v">11.6<span style="font-size:.55em"> ms</span></div></div>
+    <div class="chip"><div class="k">Frame jatuh</div><div class="v">0</div></div>
+    <div class="chip"><div class="k">Budget</div><div class="v">16.7<span style="font-size:.55em"> ms</span></div></div>
+  </div>
+</div>
+
+<section>
+  <h2>Perangkat dan sesi</h2>
+  <div class="meta-grid">
+    <div><div class="k">Perangkat</div><div class="v">vivo vivo 1808</div></div>
+    <div><div class="k">Android</div><div class="v">8.1.0</div></div>
+    <div><div class="k">Refresh</div><div class="v">60 Hz</div></div>
+    <div><div class="k">Transisi diukur</div><div class="v">5</div></div>
+    <div><div class="k">Dibuat</div><div class="v">12 Dec 2026 11:06</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Hasil per transisi</h2>
+  <table>
+    <thead><tr><th>transisi</th><th>n</th><th>target</th><th>durasi</th><th>p50</th>
+    <th>p95</th><th>p99</th><th>terburuk</th><th>jatuh</th><th>verdict</th></tr></thead>
+    <tbody><tr><td class='name'>kartu:buka</td><td>1</td><td>420</td><td>446.1</td><td>14.4</td><td>15.8</td><td>20.5</td><td>22.0</td><td>0</td><td><span class='badge pass'>PASS</span></td></tr><tr><td class='name'>kartu:tutup</td><td>1</td><td>300</td><td>321.9</td><td>9.3</td><td>10.4</td><td>11.3</td><td>11.5</td><td>0</td><td><span class='badge pass'>PASS</span></td></tr><tr><td class='name'>laci:buka</td><td>1</td><td>—</td><td>331.3</td><td>9.7</td><td>10.3</td><td>10.9</td><td>11.0</td><td>0</td><td><span class='badge pass'>PASS</span></td></tr><tr><td class='name'>laci:tutup</td><td>1</td><td>—</td><td>321.9</td><td>9.3</td><td>10.0</td><td>10.2</td><td>10.2</td><td>0</td><td><span class='badge pass'>PASS</span></td></tr><tr><td class='name'>tab:geser</td><td>3</td><td>320</td><td>342.8</td><td>10.8</td><td>11.6</td><td>11.9</td><td>12.4</td><td>0</td><td><span class='badge pass'>PASS</span></td></tr></tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Timeline frame</h2>
+  <p class="note" style="margin-bottom:14px">Tiap batang satu frame. Hijau di dalam budget,
+  kuning di atas 1,5x, merah di atas 2x budget.</p>
+  <div class='rowcard'><div class='rowhead'><span class='nm'>kartu:buka</span><span class='meta'>p95 15.8 ms · jatuh 0 · <span class='badge pass'>PASS</span></span></div><div class="bars"><i class="" style="height:44.0%"></i><i class="" style="height:28.7%"></i><i class="" style="height:28.8%"></i><i class="" style="height:28.5%"></i><i class="" style="height:28.5%"></i><i class="" style="height:27.7%"></i><i class="" style="height:28.5%"></i><i class="" style="height:28.9%"></i><i class="" style="height:28.6%"></i><i class="" style="height:29.1%"></i><i class="" style="height:28.6%"></i><i class="" style="height:28.2%"></i><i class="" style="height:28.3%"></i><i class="" style="height:28.0%"></i><i class="" style="height:28.9%"></i><i class="" style="height:28.5%"></i><i class="" style="height:29.3%"></i><i class="" style="height:28.4%"></i><i class="" style="height:28.0%"></i><i class="" style="height:28.9%"></i><i class="" style="height:29.1%"></i><i class="" style="height:28.9%"></i><i class="" style="height:31.6%"></i><i class="" style="height:31.6%"></i><i class="" style="height:31.2%"></i><i class="" style="height:30.7%"></i></div></div><div class='rowcard'><div class='rowhead'><span class='nm'>kartu:tutup</span><span class='meta'>p95 10.4 ms · jatuh 0 · <span class='badge pass'>PASS</span></span></div><div class="bars"><i class="" style="height:23.0%"></i><i class="" style="height:17.7%"></i><i class="" style="height:16.8%"></i><i class="" style="height:19.7%"></i><i class="" style="height:19.6%"></i><i class="" style="height:18.3%"></i><i class="" style="height:17.7%"></i><i class="" style="height:19.9%"></i><i class="" style="height:18.7%"></i><i class="" style="height:20.0%"></i><i class="" style="height:18.5%"></i><i class="" style="height:18.5%"></i><i class="" style="height:17.5%"></i><i class="" style="height:20.4%"></i><i class="" style="height:18.2%"></i><i class="" style="height:19.3%"></i><i class="" style="height:16.3%"></i><i class="" style="height:19.0%"></i></div></div><div class='rowcard'><div class='rowhead'><span class='nm'>laci:buka</span><span class='meta'>p95 10.3 ms · jatuh 0 · <span class='badge pass'>PASS</span></span></div><div class="bars"><i class="" style="height:18.2%"></i><i class="" style="height:19.8%"></i><i class="" style="height:16.5%"></i><i class="" style="height:20.4%"></i><i class="" style="height:17.8%"></i><i class="" style="height:20.4%"></i><i class="" style="height:20.5%"></i><i class="" style="height:19.7%"></i><i class="" style="height:19.5%"></i><i class="" style="height:19.4%"></i><i class="" style="height:18.7%"></i><i class="" style="height:19.6%"></i><i class="" style="height:19.4%"></i><i class="" style="height:22.0%"></i><i class="" style="height:20.0%"></i><i class="" style="height:17.6%"></i><i class="" style="height:19.3%"></i><i class="" style="height:19.0%"></i><i class="" style="height:17.9%"></i></div></div><div class='rowcard'><div class='rowhead'><span class='nm'>laci:tutup</span><span class='meta'>p95 10.0 ms · jatuh 0 · <span class='badge pass'>PASS</span></span></div><div class="bars"><i class="" style="height:17.9%"></i><i class="" style="height:18.5%"></i><i class="" style="height:19.9%"></i><i class="" style="height:16.5%"></i><i class="" style="height:19.4%"></i><i class="" style="height:17.5%"></i><i class="" style="height:19.7%"></i><i class="" style="height:16.6%"></i><i class="" style="height:17.1%"></i><i class="" style="height:18.9%"></i><i class="" style="height:19.3%"></i><i class="" style="height:17.6%"></i><i class="" style="height:18.5%"></i><i class="" style="height:17.6%"></i><i class="" style="height:17.1%"></i><i class="" style="height:20.5%"></i><i class="" style="height:19.6%"></i><i class="" style="height:19.0%"></i></div></div><div class='rowcard'><div class='rowhead'><span class='nm'>tab:geser</span><span class='meta'>p95 11.6 ms · jatuh 0 · <span class='badge pass'>PASS</span></span></div><div class="bars"><i class="" style="height:24.1%"></i><i class="" style="height:20.8%"></i><i class="" style="height:19.9%"></i><i class="" style="height:22.6%"></i><i class="" style="height:21.5%"></i><i class="" style="height:22.5%"></i><i class="" style="height:21.4%"></i><i class="" style="height:20.0%"></i><i class="" style="height:24.7%"></i><i class="" style="height:24.2%"></i><i class="" style="height:24.7%"></i><i class="" style="height:21.4%"></i><i class="" style="height:23.2%"></i><i class="" style="height:22.7%"></i><i class="" style="height:23.8%"></i><i class="" style="height:23.3%"></i><i class="" style="height:23.9%"></i><i class="" style="height:23.9%"></i><i class="" style="height:22.4%"></i><i class="" style="height:20.6%"></i></div></div>
+</section>
+
+<section>
+  <h2>Temuan</h2>
+  <ol class="findings"><li>Semua 5 transisi dinilai PASS. Tidak ada yang melewati ambang durasi 15 persen, tidak ada frame jatuh, dan p95 di bawah 1,25x budget.</li><li>p95 seluruh run 11.6 ms, sekitar 31 persen headroom di bawah budget 16.7 ms per frame. Rata-rata frame masih di dalam anggaran.</li><li>Nol frame jatuh. Artinya tidak ada satu frame pun yang lewat 1,5x budget, jadi gerakan tidak punya titik patah yang terukur di perangkat ini.</li><li>Frame terburuk 22.0 ms di kartu:buka, 1.3x budget. Masih di bawah ambang 1,5x, tapi ini frame pertama setelah gerak mulai, jadi biaya awalnya paling mahal.</li><li>Transisi paling berat menurut p95 adalah kartu:buka (15.8 ms, — frame). Kalau nanti ada regresi, mulai periksa dari sini.</li><li>kartu:buka: durasi 446.1 ms terhadap target 420 ms (+6.2 persen), masih di dalam toleransi 15 persen.</li><li>kartu:tutup: durasi 321.9 ms terhadap target 300 ms (+7.3 persen), masih di dalam toleransi 15 persen.</li><li>tab:geser: durasi 342.8 ms terhadap target 320 ms (+7.1 persen), masih di dalam toleransi 15 persen.</li></ol>
+</section>
+
+<section>
+  <h2>Batas pembacaan</h2>
+  <p class="note">Satu sesi, satu perangkat. Angka ini snapshot yang sah untuk build ini,
+  bukan jaminan untuk semua HP. FrameMetrics mengukur TOTAL_DURATION per frame, termasuk
+  kerja main thread dan sinkronisasi render. Verdict memakai ambang tetap: durasi dalam 15
+  persen, nol frame jatuh, p95 di bawah 1,25x budget. Build yang diukur adalah debug build,
+  jadi angka produksi biasanya sedikit lebih ringan.</p>
+</section>
+
+<section>
+  <h2>Log mentah</h2>
+  <details><summary>Buka 13 baris JSONL</summary>
+  <pre>{&quot;schema&quot;:&quot;motionprobe.v1&quot;,&quot;kind&quot;:&quot;meta&quot;,&quot;generatedAt&quot;:1797048382905,&quot;device&quot;:&quot;vivo vivo 1808&quot;,&quot;android&quot;:&quot;8.1.0&quot;,&quot;hz&quot;:60,&quot;budgetMs&quot;:16.7,&quot;verdict&quot;:&quot;PASS&quot;,&quot;p95&quot;:11.6,&quot;drops&quot;:0}
+{&quot;kind&quot;:&quot;row&quot;,&quot;name&quot;:&quot;kartu:buka&quot;,&quot;targetMs&quot;:420,&quot;n&quot;:1,&quot;durMs&quot;:446.1,&quot;p50&quot;:14.4,&quot;p95&quot;:15.8,&quot;p99&quot;:20.5,&quot;dropped&quot;:0,&quot;worst&quot;:22,&quot;heavy&quot;:0,&quot;verdict&quot;:&quot;PASS&quot;,&quot;bars&quot;:[22.045675,14.389005,14.407935,14.280764,14.259556,13.89171,14.301589,14.481448,14.338013,14.573971,14.342061,14.105009,14.189129,14.012009,14.497333,14.278396,14.690934,14.24042,14.048828,14.47518,14.5717,14.503213,15.815411,15.831016,15.610533,15.390787]}
+{&quot;kind&quot;:&quot;row&quot;,&quot;name&quot;:&quot;kartu:tutup&quot;,&quot;targetMs&quot;:300,&quot;n&quot;:1,&quot;durMs&quot;:321.9,&quot;p50&quot;:9.3,&quot;p95&quot;:10.4,&quot;p99&quot;:11.3,&quot;dropped&quot;:0,&quot;worst&quot;:11.5,&quot;heavy&quot;:0,&quot;verdict&quot;:&quot;PASS&quot;,&quot;bars&quot;:[11.501389,8.873564,8.434891,9.876632,9.837246,9.156956,8.886225,9.989601,9.353267,9.995571,9.281581,9.276008,8.789751,10.223412,9.100023,9.65613,8.159545,9.536992]}
+{&quot;kind&quot;:&quot;row&quot;,&quot;name&quot;:&quot;laci:buka&quot;,&quot;targetMs&quot;:null,&quot;n&quot;:1,&quot;durMs&quot;:331.3,&quot;p50&quot;:9.7,&quot;p95&quot;:10.3,&quot;p99&quot;:10.9,&quot;dropped&quot;:0,&quot;worst&quot;:11,&quot;heavy&quot;:0,&quot;verdict&quot;:&quot;PASS&quot;,&quot;bars&quot;:[9.121986,9.930122,8.283702,10.241117,8.918906,10.235976,10.251207,9.88185,9.781163,9.698659,9.383493,9.813513,9.731472,11.02561,10.012977,8.821713,9.671882,9.532174,8.988467]}
+{&quot;kind&quot;:&quot;row&quot;,&quot;name&quot;:&quot;laci:tutup&quot;,&quot;targetMs&quot;:null,&quot;n&quot;:1,&quot;durMs&quot;:321.9,&quot;p50&quot;:9.3,&quot;p95&quot;:10,&quot;p99&quot;:10.2,&quot;dropped&quot;:0,&quot;worst&quot;:10.2,&quot;heavy&quot;:0,&quot;verdict&quot;:&quot;PASS&quot;,&quot;bars&quot;:[8.94339,9.288345,9.986727,8.268727,9.736564,8.774012,9.854828,8.337971,8.565138,9.453533,9.684478,8.809158,9.267255,8.803163,8.569064,10.24989,9.797212,9.525471]}
+{&quot;kind&quot;:&quot;row&quot;,&quot;name&quot;:&quot;tab:geser&quot;,&quot;targetMs&quot;:320,&quot;n&quot;:3,&quot;durMs&quot;:342.8,&quot;p50&quot;:10.8,&quot;p95&quot;:11.6,&quot;p99&quot;:11.9,&quot;dropped&quot;:0,&quot;worst&quot;:12.4,&quot;heavy&quot;:0,&quot;verdict&quot;:&quot;PASS&quot;,&quot;bars&quot;:[12.087107,10.404723,9.946337,11.340164,10.761909,11.255028,10.708291,10.025698,12.360668,12.143413,12.390618,10.704141,11.619391,11.367734,11.916424,11.656319,11.988362,11.970863,11.216395,10.322366]}
+{&quot;kind&quot;:&quot;transition&quot;,&quot;name&quot;:&quot;tab:geser&quot;,&quot;durMs&quot;:332.1,&quot;frames&quot;:20,&quot;p95&quot;:12.4,&quot;dropped&quot;:0,&quot;worst&quot;:12.4,&quot;verdict&quot;:&quot;PASS&quot;}
+{&quot;kind&quot;:&quot;transition&quot;,&quot;name&quot;:&quot;tab:geser&quot;,&quot;durMs&quot;:350.2,&quot;frames&quot;:20,&quot;p95&quot;:12,&quot;dropped&quot;:0,&quot;worst&quot;:12.2,&quot;verdict&quot;:&quot;PASS&quot;}
+{&quot;kind&quot;:&quot;transition&quot;,&quot;name&quot;:&quot;tab:geser&quot;,&quot;durMs&quot;:346,&quot;frames&quot;:20,&quot;p95&quot;:10.3,&quot;dropped&quot;:0,&quot;worst&quot;:11.3,&quot;verdict&quot;:&quot;PASS&quot;}
+{&quot;kind&quot;:&quot;transition&quot;,&quot;name&quot;:&quot;kartu:buka&quot;,&quot;durMs&quot;:446.1,&quot;frames&quot;:26,&quot;p95&quot;:15.8,&quot;dropped&quot;:0,&quot;worst&quot;:22,&quot;verdict&quot;:&quot;PASS&quot;}
+{&quot;kind&quot;:&quot;transition&quot;,&quot;name&quot;:&quot;kartu:tutup&quot;,&quot;durMs&quot;:321.9,&quot;frames&quot;:18,&quot;p95&quot;:10.4,&quot;dropped&quot;:0,&quot;worst&quot;:11.5,&quot;verdict&quot;:&quot;PASS&quot;}
+{&quot;kind&quot;:&quot;transition&quot;,&quot;name&quot;:&quot;laci:buka&quot;,&quot;durMs&quot;:331.3,&quot;frames&quot;:19,&quot;p95&quot;:10.3,&quot;dropped&quot;:0,&quot;worst&quot;:11,&quot;verdict&quot;:&quot;PASS&quot;}
+{&quot;kind&quot;:&quot;transition&quot;,&quot;name&quot;:&quot;laci:tutup&quot;,&quot;durMs&quot;:321.9,&quot;frames&quot;:18,&quot;p95&quot;:10,&quot;dropped&quot;:0,&quot;worst&quot;:10.2,&quot;verdict&quot;:&quot;PASS&quot;}
+</pre></details>
+  <p class="note" style="margin-top:12px"><a href="probe.jsonl">unduh probe.jsonl</a></p>
+</section>
+
+<footer><span>Motion Probe · laporan otomatis dari log</span>
+<span>schema motionprobe.v1</span></footer>
+</div></body></html>
