@@ -310,7 +310,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <p class="rail-note" id="budget">Menunggu gerakan pertama. Angka muncul setelah transisi dijalankan.</p>
       <ul class="log" id="log"><li class="empty">Belum ada transisi tercatat.</li></ul>
       <div class="jank">
-        <label for="jankToggle">Suntik jank +12 ms/frame</label>
+        <label for="jankToggle">Suntik jank 45 ms / 3 frame</label>
         <button class="switch" id="jankToggle" role="switch" aria-checked="false" aria-label="Suntik jank"></button>
       </div>
       <div class="rail-actions">
@@ -394,13 +394,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   };
   window.__ML = ML;
 
-  var rafId = null;
+  var rafId = null, frameCount = 0;
   function loop(t){
     ML.frames.push(t);
     if (ML.frames.length > 1200) ML.frames.shift();
-    if (ML.jank) {
-      var stop = performance.now() + 12;
-      while (performance.now() < stop) { /* mensimulasikan kerja main-thread */ }
+    frameCount++;
+    if (ML.jank && frameCount % 3 === 0) {
+      var stop = performance.now() + 45;
+      while (performance.now() < stop) { /* long task: mensimulasikan kerja main-thread berat */ }
     }
     if (t % 6 < 1) updateFps(t);
     rafId = requestAnimationFrame(loop);
