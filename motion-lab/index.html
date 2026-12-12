@@ -531,7 +531,7 @@ td.bad{color:var(--fail)}
   }
 
   /* ================= demo: kartu ================= */
-  var detail = $('#detail'), lastCard = null, detailOpen = false;
+  var detail = $('#detail'), lastCard = null, detailOpen = false, openRects = null;
   function openDetail(card){
     if (detailOpen) return Promise.resolve();
     detailOpen = true; lastCard = card;
@@ -539,6 +539,7 @@ td.bad{color:var(--fail)}
     $('#detailTitle').textContent = card.dataset.title || 'Panel';
     detail.classList.add('on');
     var tr = detail.getBoundingClientRect(), fr = card.getBoundingClientRect();
+    openRects = { tr: tr, fr: fr };
     var dx = fr.left-tr.left, dy = fr.top-tr.top;
     var sx = fr.width/tr.width, sy = fr.height/tr.height;
     detail.style.transformOrigin = 'top left';
@@ -558,8 +559,8 @@ td.bad{color:var(--fail)}
   function closeDetail(){
     if (!detailOpen) return Promise.resolve();
     detailOpen = false;
-    var tr = detail.getBoundingClientRect();
-    var fr = lastCard ? lastCard.getBoundingClientRect() : tr;
+    var tr = openRects ? openRects.tr : detail.getBoundingClientRect();
+    var fr = openRects ? openRects.fr : (lastCard ? lastCard.getBoundingClientRect() : tr);
     var dx = fr.left-tr.left, dy = fr.top-tr.top;
     var sx = fr.width/tr.width, sy = fr.height/tr.height;
     return tracked('kartu:tutup', detail,
@@ -573,6 +574,7 @@ td.bad{color:var(--fail)}
   }
   $$('.card').forEach(function(c){ c.addEventListener('click', function(){ openDetail(c); }); });
   $('#detailClose').addEventListener('click', function(){ closeDetail(); });
+  window.addEventListener('scroll', function(){ if (detailOpen) openRects = null; }, {passive:true});
 
   /* ================= demo: laci ================= */
   var sheet = $('#sheet'), scrim = $('#scrim'), sheetOpen = false, dragY=0, dragT=0, dragStart=0, dragging=false;
