@@ -576,20 +576,39 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
 @keyframes knPage{from{opacity:.4;transform:translateY(9px)}to{opacity:1;transform:none}}
 
 /* ---------- 2. panduan bertahap ---------- */
-.tr{position:fixed;inset:0;z-index:130}
+.tr{position:fixed;inset:0;z-index:130;opacity:0;pointer-events:none;
+  transition:opacity .28s ease}
+.tr.on{opacity:1;pointer-events:auto}
+.tr.off{opacity:0;pointer-events:none;transition:opacity .22s ease}
 .tr[hidden]{display:none}
-.tr-scrim{position:fixed;inset:0;background:transparent}
-.tr-spot{position:fixed;border-radius:2px;pointer-events:none;
-  box-shadow:0 0 0 3px rgba(246,240,223,.94),0 0 0 5px rgba(180,49,31,.82),
-             0 0 0 100vmax rgba(33,27,19,.52)}
-.tr-mark{position:fixed;pointer-events:none;font-family:var(--fm);font-size:8px;letter-spacing:.16em;
-  text-transform:uppercase;color:#FBF6E7;background:var(--red);padding:2px 6px;border-radius:1px;z-index:2}
-.tr-card{position:fixed;width:min(344px,calc(100vw - 24px));background:var(--card);
-  border:1px solid var(--line);border-radius:1px;padding:13px 14px 12px;z-index:3;
+.tr-veil{position:fixed;inset:0;background:rgba(33,27,19,.52);opacity:0;pointer-events:none;
+  transition:opacity .3s ease;z-index:0}
+.tr.dim .tr-veil{opacity:1}
+.tr-pn{position:fixed;inset:0;pointer-events:none;transition:opacity .26s ease;z-index:1}
+.tr-pn i{position:absolute;top:0;left:0;width:2px;height:2px;background:rgba(33,27,19,.52);
+  transform-origin:0 0;transform:translate(0,0) scale(0,0);
+  transition:transform .34s cubic-bezier(.22,1,.36,1)}
+.tr.dim .tr-pn{opacity:0}
+.tr.scrolling .tr-pn i{transition:none}
+.tr-ring{position:fixed;left:0;top:0;border-radius:1px;pointer-events:none;z-index:1;
+  box-shadow:0 0 0 3px rgba(246,240,223,.94),0 0 0 5px rgba(180,49,31,.82);
+  transition:top .34s cubic-bezier(.22,1,.36,1),left .34s cubic-bezier(.22,1,.36,1),
+             width .34s cubic-bezier(.22,1,.36,1),height .34s cubic-bezier(.22,1,.36,1),
+             opacity .26s ease}
+.tr.dim .tr-ring,.tr.scrolling .tr-ring{opacity:0}
+.tr.scrolling .tr-ring{transition:opacity .18s ease}
+.tr-mark{position:fixed;left:0;top:0;pointer-events:none;font-family:var(--fm);font-size:8px;letter-spacing:.16em;
+  text-transform:uppercase;color:#FBF6E7;background:var(--red);padding:2px 6px;border-radius:1px;z-index:2;
+  transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+.tr.scrolling .tr-mark{opacity:0;transition:opacity .18s ease}
+.tr-card{position:fixed;left:0;top:0;transform:translate(0,0);width:min(344px,calc(100vw - 24px));
+  background:var(--card);border:1px solid var(--line);border-radius:1px;padding:13px 14px 12px;z-index:3;
   box-shadow:0 26px 44px -30px rgba(40,26,8,.95),0 1px 0 rgba(255,255,255,.6) inset;
-  animation:trIn .34s cubic-bezier(.22,1.2,.36,1) both}
-@keyframes trIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.tr.dim .tr-scrim{background:rgba(33,27,19,.52)}
+  transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .22s ease;will-change:transform}
+.tr.on .tr-card{animation:trIn .38s ease both}
+@keyframes trIn{from{opacity:0}to{opacity:1}}
+.tr-isi{transition:opacity .18s ease,transform .18s ease}
+.tr-isi.swap{opacity:0;transform:translateY(-4px)}
 .tr-fin{display:flex;flex-direction:column;gap:8px;margin-top:13px}
 .tr-fin[hidden]{display:none}
 .tr-cta{min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--red);
@@ -625,7 +644,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   .kn-desc{font-size:13.5px}
   .kn-meta{gap:16px}
   .kn-go{flex:1 1 auto;justify-content:center}
-  .tr-card{left:12px !important;width:calc(100vw - 24px)}
+  .tr-card{width:calc(100vw - 24px)}
 }
 @media(prefers-reduced-motion:reduce){
   .kn-card{animation:none;transform:none}
@@ -633,8 +652,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   .kn-rev{opacity:1;transform:none;transition:none}
   .kn.out .kn-card{transition:none}
   body.kn-reveal .wrap{animation:none}
-  .tr-card{animation:none}
-  .tr-spot{transition:none}
+  .tr,.tr-card,.tr-ring,.tr-pn,.tr-pn i,.tr-veil,.tr-mark,.tr-isi{transition:none !important;animation:none !important}
 }
 </style>
 </head>
@@ -1423,14 +1441,17 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
 </div>
 
 <div class="tr" id="tour" role="dialog" aria-modal="true" aria-label="Panduan memakai Tharra" hidden>
-  <div class="tr-scrim"></div>
-  <div class="tr-spot" id="trSpot"></div>
+  <div class="tr-veil"></div>
+  <div class="tr-pn" id="trPn"><i></i><i></i><i></i><i></i></div>
+  <div class="tr-ring" id="trRing"></div>
   <span class="tr-mark" id="trMark">Tekan di sini</span>
   <div class="tr-card" id="trCard">
     <div class="tr-top"><span class="tr-k" id="trStep">Langkah 01 / 06</span>
       <button class="tr-x" id="trClose" type="button" aria-label="Tutup panduan">×</button></div>
-    <h3 class="tr-title" id="trTitle"></h3>
-    <p class="tr-body" id="trBody"></p>
+    <div class="tr-isi" id="trIsi">
+      <h3 class="tr-title" id="trTitle"></h3>
+      <p class="tr-body" id="trBody"></p>
+    </div>
     <div class="tr-fin" id="trFin" hidden>
       <a class="tr-cta" href="https://tharra.vercel.app/katakan">Tulis aspirasi →</a>
       <a class="tr-cta alt" href="https://tharra.vercel.app/aksara">Buka mading →</a>
@@ -1474,7 +1495,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       document.body.classList.add('kn-reveal');
       document.documentElement.classList.remove('pond');
       window.setTimeout(function () { kenal.hidden = true; }, 520);
-      if (mulaiTour) window.setTimeout(startTour, 620);
+      if (mulaiTour) window.setTimeout(startTour, 470);
     }
     go.addEventListener('click', function () { tutupKartu(true); });
     skip.addEventListener('click', function () { tutupKartu(false); });
@@ -1499,9 +1520,11 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       title: 'Dua pintu, tinggal pilih', body: '<b>Katakan</b> untuk menulis tanpa nama. <b>Aksara</b> untuk mading dan surat, perlu akun sekolah. Panduan ini muncul sekali, saat pertama membuka Tharra.' }
   ];
 
-  var spot = document.getElementById('trSpot');
+  var ring = document.getElementById('trRing');
+  var pn = Array.prototype.slice.call(document.getElementById('trPn').children);
   var mark = document.getElementById('trMark');
   var tc = document.getElementById('trCard');
+  var trIsi = document.getElementById('trIsi');
   var elStep = document.getElementById('trStep');
   var elTitle = document.getElementById('trTitle');
   var elBody = document.getElementById('trBody');
@@ -1511,7 +1534,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   var btnClose = document.getElementById('trClose');
   var trFin = document.getElementById('trFin');
   var trAct = document.querySelector('.tr-act');
-  var idx = 0, aktif = false;
+  var idx = 0, aktif = false, scrollT = 0, isiT = 0, pending = null;
 
   STEPS.forEach(function () { elDots.appendChild(document.createElement('i')); });
 
@@ -1531,117 +1554,204 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     return null;
   }
 
-  function place() {
+  /* gulir yang dibutuhkan supaya elemen ini enak dilihat */
+  function wantScroll(el) {
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var docTop = r.top + window.pageYOffset;
+    var top = r.height > vh * 0.55 ? docTop - 18 : docTop - Math.max(18, (vh - r.height) / 2);
+    var max = Math.max(0, document.documentElement.scrollHeight - vh);
+    return Math.round(Math.max(0, Math.min(top, max)));
+  }
+
+  function placePanels() {
     if (!aktif) return;
     var el = pick();
     if (!el) return;
     var r = el.getBoundingClientRect();
-    var pad = 5;
-    var w = r.width + pad * 2, h = r.height + pad * 2;
-    var top = r.top - pad, left = r.left - pad;
-    spot.style.width = w + 'px';
-    spot.style.height = h + 'px';
-    spot.style.top = top + 'px';
-    spot.style.left = left + 'px';
+    var vw = window.innerWidth, vh = window.innerHeight;
 
-    var cw = tc.offsetWidth, ch = tc.offsetHeight;
-    var vw = window.innerWidth, vh = window.innerHeight, m = 12;
-    var gap = 16;
-    var spaceRight = vw - (left + w), spaceLeft = left;
-    var ctop, cleft;
+    /* empat panel peredup mengelilingi lubang (transform, bukan bayangan raksasa) */
+    var hx0 = Math.max(0, Math.round(r.left) - 8), hy0 = Math.max(0, Math.round(r.top) - 8);
+    var hx1 = Math.min(vw, Math.round(r.left + r.width) + 8), hy1 = Math.min(vh, Math.round(r.top + r.height) + 8);
+    /* panel dasar 2x2 px, diskalakan: tekstur tetap kecil, jadi murah digambar */
+    var P2 = 2;
+    pn[0].style.transform = 'translate(0,0) scale(' + (vw / P2) + ',' + (hy0 / P2) + ')';
+    pn[1].style.transform = 'translate(0,' + hy1 + 'px) scale(' + (vw / P2) + ',' + ((vh - hy1) / P2) + ')';
+    pn[2].style.transform = 'translate(0,' + hy0 + 'px) scale(' + (hx0 / P2) + ',' + ((hy1 - hy0) / P2) + ')';
+    pn[3].style.transform = 'translate(' + hx1 + 'px,' + hy0 + 'px) scale(' + ((vw - hx1) / P2) + ',' + ((hy1 - hy0) / P2) + ')';
 
-    if (vw >= 900 && spaceRight >= cw + gap) {
-      cleft = left + w + gap;
-      ctop = Math.min(Math.max(m, top + (h - ch) / 2), vh - ch - m);
-    } else if (vw >= 900 && spaceLeft >= cw + gap) {
-      cleft = left - cw - gap;
-      ctop = Math.min(Math.max(m, top + (h - ch) / 2), vh - ch - m);
-    } else if (top + h + ch + m + 8 <= vh) {
-      cleft = Math.min(Math.max(m, left), vw - cw - m);
-      ctop = top + h + 8;
-    } else if (top - ch - 8 >= m) {
-      cleft = Math.min(Math.max(m, left), vw - cw - m);
-      ctop = top - ch - 8;
-    } else {
-      cleft = Math.min(Math.max(m, left), vw - cw - m);
-      ctop = vh - ch - m;
-    }
-    tc.style.top = Math.round(ctop) + 'px';
-    tc.style.left = Math.round(cleft) + 'px';
-
-    var mTop = top - 15;
-    if (mTop < 6) mTop = top + h - 6;
-    var mLeft = Math.min(Math.max(6, left), vw - mark.offsetWidth - 6);
-    mark.style.top = Math.round(mTop) + 'px';
-    mark.style.left = Math.round(mLeft) + 'px';
   }
 
-  function show(i) {
+  function placeFront() {
+    if (!aktif) return;
+    var el = pick();
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight, m = 12, gap = 16;
+
+    /* cincin: kotak target + 2px */
+    var rx = Math.round(r.left - 2), ry = Math.round(r.top - 2);
+    var rw = Math.round(r.width + 4), rh = Math.round(r.height + 4);
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    ring.style.width = rw + 'px';
+    ring.style.height = rh + 'px';
+
+    /* kartu penjelasan */
+    var cw = tc.offsetWidth, ch = tc.offsetHeight;
+    var spaceRight = vw - (rx + rw), spaceLeft = rx;
+    var ctop, cleft;
+    if (vw >= 900 && spaceRight >= cw + gap) {
+      cleft = rx + rw + gap;
+      ctop = Math.min(Math.max(m, ry + (rh - ch) / 2), vh - ch - m);
+    } else if (vw >= 900 && spaceLeft >= cw + gap) {
+      cleft = rx - cw - gap;
+      ctop = Math.min(Math.max(m, ry + (rh - ch) / 2), vh - ch - m);
+    } else if (ry + rh + ch + m + 8 <= vh) {
+      cleft = Math.min(Math.max(m, rx), vw - cw - m);
+      ctop = ry + rh + 8;
+    } else if (ry - ch - 8 >= m) {
+      cleft = Math.min(Math.max(m, rx), vw - cw - m);
+      ctop = ry - ch - 8;
+    } else {
+      cleft = Math.min(Math.max(m, rx), vw - cw - m);
+      ctop = vh - ch - m;
+    }
+    tc.style.transform = 'translate(' + Math.round(cleft) + 'px,' + Math.round(ctop) + 'px)';
+
+    /* label kecil di dekat cincin */
+    var mTop = ry - 15;
+    if (mTop < 6) mTop = ry + rh - 6;
+    var mLeft = Math.min(Math.max(6, rx), vw - mark.offsetWidth - 6);
+    mark.style.transform = 'translate(' + Math.round(mLeft) + 'px,' + Math.round(mTop) + 'px)';
+  }
+
+  function place() { placePanels(); placeFront(); }
+
+  /* ganti teks dengan silang-pudar, bukan tukar mendadak */
+  function fill(step) {
+    elStep.textContent = 'Langkah ' + String(idx + 1).padStart(2, '0') + ' / ' + String(STEPS.length).padStart(2, '0');
+    if (reduce) {
+      elTitle.textContent = step.title;
+      elBody.innerHTML = step.body;
+      return;
+    }
+    trIsi.classList.add('swap');
+    window.clearTimeout(isiT);
+    isiT = window.setTimeout(function () {
+      elTitle.textContent = step.title;
+      elBody.innerHTML = step.body;
+      trIsi.classList.remove('swap');
+    }, 130);
+  }
+
+  function show(i, instant) {
     if (i >= STEPS.length) { endTour(); return; }
     idx = Math.max(0, i);
     var step = STEPS[idx];
     var isFinal = !!step.final;
     var el = isFinal ? null : pick();
-    if (!isFinal && !el) { show(idx + 1); return; }
-    if (el) {
-      var r0 = el.getBoundingClientRect();
-      el.scrollIntoView({ block: r0.height > window.innerHeight * 0.55 ? 'start' : 'center', inline: 'nearest', behavior: 'auto' });
-      window.scrollBy(0, -18);
-    }
+    if (!isFinal && !el) { show(idx + 1, true); return; }
+    pending = null;
+
     tour.classList.toggle('dim', isFinal);
-    spot.style.display = isFinal ? 'none' : '';
     trFin.hidden = !isFinal;
     trAct.hidden = isFinal;
-    elStep.textContent = 'Langkah ' + String(idx + 1).padStart(2, '0') + ' / ' + String(STEPS.length).padStart(2, '0');
-    elTitle.textContent = step.title;
-    elBody.innerHTML = step.body;
-    mark.textContent = step.mark || '';
-    mark.hidden = !step.mark;
     Array.prototype.forEach.call(elDots.children, function (d, n) { d.className = n === idx ? 'on' : ''; });
     btnNext.textContent = 'Lanjut →';
+    fill(step);
+
     if (isFinal) {
-      var cw = tc.offsetWidth, ch = tc.offsetHeight;
-      tc.style.left = Math.round(Math.max(12, (window.innerWidth - cw) / 2)) + 'px';
-      tc.style.top = Math.round(Math.max(12, (window.innerHeight - ch) / 2)) + 'px';
       mark.hidden = true;
+      var cw = tc.offsetWidth, ch = tc.offsetHeight;
+      var fx = Math.max(12, (window.innerWidth - cw) / 2);
+      var fy = Math.max(12, (window.innerHeight - ch) / 2);
+      tc.style.transform = 'translate(' + Math.round(fx) + 'px,' + Math.round(fy) + 'px)';
       try { trFin.querySelector('.tr-cta').focus({ preventScroll: true }); } catch (e) {}
-    } else {
+      return;
+    }
+
+    mark.hidden = !step.mark;
+    mark.textContent = step.mark || '';
+
+    var desired = wantScroll(el);
+    var perlu = !instant && !reduce && Math.abs(desired - Math.round(window.pageYOffset)) > 6;
+    if (!perlu) {
       place();
       try { btnNext.focus({ preventScroll: true }); } catch (e) {}
+      return;
     }
+
+    /* langkah ini butuh gulir: sorotan menyingkir, halaman digulir mulus, lalu muncul lagi */
+    tour.classList.add('scrolling');
+    tc.style.opacity = '0';
+    window.scrollTo({ top: desired, behavior: 'smooth' });
+    pending = function () {
+      place();
+      tour.classList.remove('scrolling');
+      tc.style.opacity = '1';
+      try { btnNext.focus({ preventScroll: true }); } catch (e) {}
+    };
+    window.setTimeout(function () { if (pending) { var p = pending; pending = null; p(); } }, 900);
   }
 
   function startTour() {
     if (!tour || aktif) return;
     aktif = true;
     tour.hidden = false;
-    show(0);
+    show(0, true);
+    void tour.offsetWidth;
+    tour.classList.add('on');
+    try { btnNext.focus({ preventScroll: true }); } catch (e) {}
   }
 
   function endTour() {
     if (!aktif) return;
     aktif = false;
-    tour.hidden = true;
+    pending = null;
+    window.clearTimeout(scrollT);
+    window.clearTimeout(isiT);
     tour.classList.remove('dim');
-    spot.style.display = '';
-    trFin.hidden = true;
-    trAct.hidden = false;
+    tour.classList.remove('scrolling');
+    tour.classList.remove('on');
+    tour.classList.add('off');
+    tc.style.opacity = '';
+    trIsi.classList.remove('swap');
+    window.setTimeout(function () {
+      if (aktif) return;
+      tour.hidden = true;
+      tour.classList.remove('off');
+      trFin.hidden = true;
+      trAct.hidden = false;
+    }, reduce ? 0 : 240);
   }
 
   btnNext.addEventListener('click', function () {
     if (idx === STEPS.length - 1) endTour();
-    else show(idx + 1);
+    else show(idx + 1, false);
   });
   btnSkip.addEventListener('click', endTour);
   btnClose.addEventListener('click', endTour);
   window.addEventListener('keydown', function (e) {
     if (!aktif) return;
     if (e.key === 'Escape' || e.key === 'Esc') endTour();
-    else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); btnNext.click(); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); btnNext.click(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1, false); }
   });
   window.addEventListener('resize', place);
-  window.addEventListener('scroll', place, { passive: true });
+  var rafT = 0;
+  window.addEventListener('scroll', function () {
+    if (!aktif) return;
+    tour.classList.add('scrolling');
+    if (!rafT) rafT = window.requestAnimationFrame(function () { rafT = 0; placePanels(); });
+    window.clearTimeout(scrollT);
+    scrollT = window.setTimeout(function () {
+      if (pending) { var p = pending; pending = null; p(); return; }
+      place();
+      tour.classList.remove('scrolling');
+    }, 140);
+  }, { passive: true });
 
   /* putar ulang panduan tanpa kartu: ?tour=1 */
   if (/[?&]tour=1/.test(location.search)) {
