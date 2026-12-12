@@ -323,7 +323,7 @@ td.bad{color:var(--fail)}
     </div>
 
     <div class="panelbox">
-      <div class="box-head"><h3>Timeline frame</h3><div class="hint">tiap batang = satu frame · hijau di dalam budget, kuning 1,5×, merah 2×</div></div>
+      <div class="box-head"><h3>Timeline frame</h3><div class="hint">transisi utama · tiap batang satu frame · hijau di budget, kuning 1,5×, merah 2×</div></div>
       <div class="timeline" id="timeline"><div class="empty">Belum ada data.</div></div>
     </div>
 
@@ -667,7 +667,7 @@ td.bad{color:var(--fail)}
     results.forEach(function(r){
       var a = map[r.name];
       if (!a){
-        a = map[r.name] = { name:r.name, target:r.target, n:0, dur:0, p50:0, p95:0, p99:0, dropped:0, worst:0, longTasks:0, gaps:[], sub:false };
+        a = map[r.name] = { name:r.name, target:r.target, n:0, dur:0, p50:0, p95:0, p99:0, dropped:0, worst:0, longTasks:0, gaps:[], worstDrops:-1, sub:false };
       }
       a.n++;
       a.dur += r.dur; a.p50 += r.p50; a.p95 += r.p95; a.p99 += r.p99;
@@ -675,7 +675,7 @@ td.bad{color:var(--fail)}
       a.worst = Math.max(a.worst, r.worst);
       a.longTasks += r.longTasks;
       if (a.target == null && r.target != null) a.target = r.target;
-      if (r.gaps && r.gaps.length > a.gaps.length) a.gaps = r.gaps;
+      if (r.gaps && r.gaps.length && r.dropped > a.worstDrops) { a.gaps = r.gaps; a.worstDrops = r.dropped; }
       if (r.name.indexOf('baris') >= 0) a.sub = true;
     });
     var rows = Object.keys(map).map(function(k){
@@ -726,7 +726,7 @@ td.bad{color:var(--fail)}
       r.gaps.forEach(function(g){
         var b = document.createElement('i');
         b.style.height = (Math.max(.1, Math.min(1, g / (ML.budget*3))) * 100) + '%';
-        if (g > ML.budget*2) b.className='fail';
+        if (g >= ML.budget*2) b.className='fail';
         else if (g > ML.budget*1.5) b.className='warn';
         bars.appendChild(b);
       });
@@ -750,7 +750,7 @@ td.bad{color:var(--fail)}
     var lt = main.reduce(function(a,b){ return a+b.longTasks; },0);
     setStat('statVerdict', v, ML.run.reps + ' putaran · ' + (ML.run.jank ? 'jank aktif' : 'tanpa jank'), v === 'PASS' ? 'ok' : v === 'WARN' ? 'warn' : 'fail');
     setStat('statP95', p95 + ' ms', 'ambang ' + round(ML.budget*1.25) + ' ms', p95 <= ML.budget*1.25 ? 'ok' : p95 <= ML.budget*2 ? 'warn' : 'fail');
-    setStat('statDrop', String(drop), 'gap > ' + round(ML.budget*1.5) + ' ms', drop === 0 ? 'ok' : drop <= 2 ? 'warn' : 'fail');
+    setStat('statDrop', String(drop), 'transisi utama · gap > ' + round(ML.budget*1.5) + ' ms', drop === 0 ? 'ok' : drop <= 2 ? 'warn' : 'fail');
     setStat('statLT', String(lt), 'selama transisi', lt === 0 ? 'ok' : 'fail');
     $('#runMeta').textContent = ML.run.id + ' · ' + new Date(ML.run.ts).toLocaleTimeString('id-ID') + ' · ' + ML.run.reps + '×';
   }
