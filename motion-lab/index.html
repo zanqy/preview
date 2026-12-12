@@ -31,7 +31,6 @@ body{
     radial-gradient(700px 420px at 8% 8%, rgba(120,140,255,.05), transparent 60%),
     repeating-linear-gradient(to right, rgba(245,244,239,.028) 0 1px, transparent 1px 96px),
     repeating-linear-gradient(to bottom, rgba(245,244,239,.022) 0 1px, transparent 1px 96px);
-  background-attachment:fixed;
 }
 ::selection{background:var(--acid);color:#0A0A0A}
 a{color:inherit}
@@ -61,7 +60,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lede{max-width:52ch;color:var(--muted);font-size:clamp(.98rem,1.5vw,1.12rem);line-height:1.65;margin-top:28px}
 .lede b{color:var(--ink);font-weight:500}
 .ruler{margin-top:44px;display:flex;align-items:flex-end;gap:6px;height:46px;max-width:520px;border-bottom:1px solid var(--line)}
-.ruler i{flex:1;background:linear-gradient(to top, rgba(216,255,62,.55), rgba(216,255,62,.06));transform-origin:bottom;border-radius:1px 1px 0 0;animation:bar 2.8s var(--ease) infinite alternate}
+.ruler i{flex:1;background:linear-gradient(to top, rgba(216,255,62,.55), rgba(216,255,62,.06));transform-origin:bottom;border-radius:1px 1px 0 0;animation:bar 2.8s var(--ease) 3 alternate}
 .ruler i:nth-child(3n){animation-delay:.2s}
 .ruler i:nth-child(3n+1){animation-delay:.45s}
 .ruler i:nth-child(4n){animation-delay:.7s}
