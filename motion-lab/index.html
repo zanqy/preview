@@ -648,7 +648,7 @@ td.bad{color:var(--fail)}
   var ORDER = { 'PASS':0, 'WARN':1, 'FAIL':2 };
 
   function verdictOf(a){
-    var durOk = a.target ? Math.abs(a.dur - a.target) / a.target <= 0.15 : true;
+    var durOk = (!a.sub && a.target) ? Math.abs(a.dur - a.target) / a.target <= 0.15 : true;
     var smooth = a.dropped === 0 && a.p95 <= ML.budget * 1.25;
     var ltOk = a.longTasks === 0;
     var score = (durOk?1:0) + (smooth?1:0) + (ltOk?1:0);
@@ -699,7 +699,7 @@ td.bad{color:var(--fail)}
       tr.innerHTML =
         '<td class="name">' + r.name + (r.sub ? ' <span style="color:var(--dim)">· sub</span>' : '') + '</td>' +
         '<td>' + r.n + '</td>' +
-        '<td>' + (r.target != null ? r.target : '—') + '</td>' +
+        '<td>' + (r.sub || r.target == null ? '—' : r.target) + '</td>' +
         '<td>' + Math.round(r.dur) + '</td>' +
         '<td>' + r.p50 + '</td>' +
         '<td>' + r.p95 + '</td>' +
