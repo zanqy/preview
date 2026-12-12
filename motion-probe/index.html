@@ -62,6 +62,8 @@ pre{overflow:auto;margin-top:12px;font:400 9.5px/1.5 var(--mono);color:var(--mut
 .note{color:var(--dim);font-size:.86rem;max-width:66ch}
 footer{padding:26px 0 64px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:400 9px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 a{color:inherit}
+code{background:rgba(245,244,239,.06);padding:1px 5px;border-radius:3px;font-family:var(--mono);font-size:.88em;white-space:nowrap}
+.footnote{font:400 9.5px/1.6 var(--mono);color:var(--dim);margin-top:10px}
 @media(max-width:620px){table{font-size:9.5px}th,td{padding:7px 5px}}
 </style></head>
 <body>
@@ -75,7 +77,7 @@ a{color:inherit}
   perangkat. Angka di bawah bukan rekaan dan bukan rerata manual: semuanya dihitung dari baris log.</p>
   <div class="verdict">
     <div class="chip pass"><div class="k">Verdict</div><div class="v">PASS</div></div>
-    <div class="chip"><div class="k">p95 frame</div><div class="v">11.6<span style="font-size:.55em"> ms</span></div></div>
+    <div class="chip"><div class="k">p95 rata-rata</div><div class="v">11.6<span style="font-size:.55em"> ms</span></div></div>
     <div class="chip"><div class="k">Frame jatuh</div><div class="v">0</div></div>
     <div class="chip"><div class="k">Budget</div><div class="v">16.7<span style="font-size:.55em"> ms</span></div></div>
   </div>
@@ -84,7 +86,7 @@ a{color:inherit}
 <section>
   <h2>Perangkat dan sesi</h2>
   <div class="meta-grid">
-    <div><div class="k">Perangkat</div><div class="v">vivo vivo 1808</div></div>
+    <div><div class="k">Perangkat</div><div class="v">vivo 1808</div></div>
     <div><div class="k">Android</div><div class="v">8.1.0</div></div>
     <div><div class="k">Refresh</div><div class="v">60 Hz</div></div>
     <div><div class="k">Transisi diukur</div><div class="v">5</div></div>
@@ -99,6 +101,7 @@ a{color:inherit}
     <th>p95</th><th>p99</th><th>terburuk</th><th>jatuh</th><th>verdict</th></tr></thead>
     <tbody><tr><td class='name'>kartu:buka</td><td>1</td><td>420</td><td>446.1</td><td>14.4</td><td>15.8</td><td>20.5</td><td>22.0</td><td>0</td><td><span class='badge pass'>PASS</span></td></tr><tr><td class='name'>kartu:tutup</td><td>1</td><td>300</td><td>321.9</td><td>9.3</td><td>10.4</td><td>11.3</td><td>11.5</td><td>0</td><td><span class='badge pass'>PASS</span></td></tr><tr><td class='name'>laci:buka</td><td>1</td><td>—</td><td>331.3</td><td>9.7</td><td>10.3</td><td>10.9</td><td>11.0</td><td>0</td><td><span class='badge pass'>PASS</span></td></tr><tr><td class='name'>laci:tutup</td><td>1</td><td>—</td><td>321.9</td><td>9.3</td><td>10.0</td><td>10.2</td><td>10.2</td><td>0</td><td><span class='badge pass'>PASS</span></td></tr><tr><td class='name'>tab:geser</td><td>3</td><td>320</td><td>342.8</td><td>10.8</td><td>11.6</td><td>11.9</td><td>12.4</td><td>0</td><td><span class='badge pass'>PASS</span></td></tr></tbody>
   </table>
+  <p class="footnote">Target = durasi animasi, toleransi 15%. Jatuh = frame di atas 1,5x budget. p95 rata-rata = rerata p95 tiap transisi, bukan persentil gabungan semua frame.</p>
 </section>
 
 <section>
