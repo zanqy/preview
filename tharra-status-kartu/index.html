@@ -58,7 +58,13 @@ html[data-s="401"] .st[data-k="401"],
 html[data-s="429"] .st[data-k="429"],
 html[data-s="413"] .st[data-k="413"],
 html[data-s="502"] .st[data-k="502"],
-html[data-s="409"] .st[data-k="409"]{display:block}
+html[data-s="409"] .st[data-k="409"],
+html[data-s="400"] .st[data-k="400"],
+html[data-s="404"] .st[data-k="404"],
+html[data-s="410"] .st[data-k="410"],
+html[data-s="422"] .st[data-k="422"],
+html[data-s="503"] .st[data-k="503"],
+html[data-s="507"] .st[data-k="507"]{display:block}
 
 .body{padding:16px 22px 20px 46px}
 .kick{font:500 8.4px var(--fm);letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
@@ -278,6 +284,150 @@ footer a:hover{color:var(--red);border-color:var(--red)}
         <p class="hint">Duplikat tidak mengurangi jatah kirim per 10 menit.</p>
       </div>
     </section>
+
+    <!-- 400 -->
+    <section class="st" data-k="400">
+      <div class="body">
+        <div class="kick">Kode 400 · permintaan tidak lengkap</div>
+        <h1>Kirimanmu <i>terpotong di jalan.</i></h1>
+        <p class="lead">Server menerima surat tanpa kategori dan isi cuma 4 karakter. Biasanya ini terjadi karena sambungan putus pas tombol kirim ditekan.</p>
+        <ul class="fields">
+          <li><span class="k">Kode</span><span class="dots"></span><span class="v sorot">400 · PERMINTAAN RUSAK</span></li>
+          <li><span class="k">Terjadi</span><span class="dots"></span><span class="v">13.42 WIB · 11 Des 2026</span></li>
+          <li><span class="k">Bagian hilang</span><span class="dots"></span><span class="v">kategori · isi</span></li>
+          <li><span class="k">Panjang isi</span><span class="dots"></span><span class="v">4 huruf · minimal 20</span></li>
+        </ul>
+        <ul class="langkah">
+          <li><span class="n">01</span><span>Kembali ke kolom isian, kategori dan teks biasanya masih tersimpan.</span></li>
+          <li><span class="n">02</span><span>Kirim ulang setelah indikator sambungan hijau.</span></li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="https://tharra.vercel.app/katakan">Kembali ke isian</a>
+          <a class="btn ghost" href="">Muat ulang</a>
+        </div>
+        <p class="hint">Surat tidak tercatat, jadi tidak ada salinan yang perlu dihapus.</p>
+      </div>
+    </section>
+
+    <!-- 404 -->
+    <section class="st" data-k="404">
+      <div class="body">
+        <div class="kick">Kode 404 · alamat tidak ada</div>
+        <h1>Halaman ini <i>tidak masuk edisi.</i></h1>
+        <p class="lead">Alamat <b>/aksara/surat/abc</b> tidak ada di arsip. Mungkin salah ketik, atau halamannya sudah dipindah ke ruang lain.</p>
+        <ul class="fields">
+          <li><span class="k">Kode</span><span class="dots"></span><span class="v sorot">404 · ALAMAT TIDAK ADA</span></li>
+          <li><span class="k">Alamat</span><span class="dots"></span><span class="v">/aksara/surat/abc</span></li>
+          <li><span class="k">Edisi terakhir</span><span class="dots"></span><span class="v">11 Des 2026</span></li>
+          <li><span class="k">Halaman ada</span><span class="dots"></span><span class="v">6 ruang</span></li>
+        </ul>
+        <ul class="langkah">
+          <li><span class="n">01</span><span>Buka beranda, lalu masuk lewat menu yang ada.</span></li>
+          <li><span class="n">02</span><span>Kalau kamu ikut tautan lama, minta tautan baru ke Humas.</span></li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="https://tharra.vercel.app/">Kembali ke beranda</a>
+          <a class="btn ghost" href="https://tharra.vercel.app/cek-aspirasi">Lacak aspirasi</a>
+        </div>
+        <p class="hint">Alamat yang salah tidak membaca, mengubah, atau menghapus data.</p>
+      </div>
+    </section>
+
+    <!-- 410 -->
+    <section class="st" data-k="410">
+      <div class="body">
+        <div class="kick">Kode 410 · tiket ditarik</div>
+        <h1>Tiket ini <i>sudah ditarik dari rak.</i></h1>
+        <p class="lead">Aspirasi disimpan 90 hari, lembar disposisi 14 hari. Tiket <b>ASP-4K7Q2M</b> sudah lewat masa simpannya.</p>
+        <ul class="fields">
+          <li><span class="k">Kode</span><span class="dots"></span><span class="v sorot">410 · KEDALUWARSA</span></li>
+          <li><span class="k">Tiket</span><span class="dots"></span><span class="v">ASP-4K7Q2M</span></li>
+          <li><span class="k">Ditutup</span><span class="dots"></span><span class="v">1 Nov 2026</span></li>
+          <li><span class="k">Masa simpan</span><span class="dots"></span><span class="v">90 hari</span></li>
+        </ul>
+        <ul class="langkah">
+          <li><span class="n">01</span><span>Minta ringkasan ke Humas kalau masih perlu isinya.</span></li>
+          <li><span class="n">02</span><span>Kirim aspirasi baru kalau masalahnya belum selesai.</span></li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="mailto:humas@tharra.sch.id">Hubungi Humas</a>
+          <a class="btn ghost" href="https://tharra.vercel.app/katakan">Kirim aspirasi baru</a>
+        </div>
+        <p class="hint">Isi tiket lama sudah dibuang dari penyimpanan, bukan dipindah.</p>
+      </div>
+    </section>
+
+    <!-- 422 -->
+    <section class="st" data-k="422">
+      <div class="body">
+        <div class="kick">Kode 422 · isian belum lolos</div>
+        <h1>Ada kolom yang <i>belum memenuhi syarat.</i></h1>
+        <p class="lead">Isianmu diterima, tapi tidak lolos pemeriksaan. <b>Tiga kolom</b> perlu dibenahi sebelum bisa dikirim.</p>
+        <ul class="fields">
+          <li><span class="k">Kode</span><span class="dots"></span><span class="v sorot">422 · ISIAN DITOLAK</span></li>
+          <li><span class="k">Kategori</span><span class="dots"></span><span class="v">kosong</span></li>
+          <li><span class="k">Isi</span><span class="dots"></span><span class="v">12 huruf · minimal 20</span></li>
+          <li><span class="k">Lampiran</span><span class="dots"></span><span class="v">3 berkas · maksimal 2</span></li>
+        </ul>
+        <ul class="langkah">
+          <li><span class="n">01</span><span>Pilih kategori: sarana, kegiatan, atau kedisiplinan.</span></li>
+          <li><span class="n">02</span><span>Tambahkan keterangan sampai 20 huruf, dan buang satu lampiran.</span></li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="https://tharra.vercel.app/katakan">Perbaiki isian</a>
+          <a class="btn ghost" href="">Baca aturan</a>
+        </div>
+        <p class="hint">Teks yang sudah kamu tulis tidak hilang, cuma belum terkirim.</p>
+      </div>
+    </section>
+
+    <!-- 503 -->
+    <section class="st" data-k="503">
+      <div class="body">
+        <div class="kick">Kode 503 · ruang ditutup</div>
+        <h1>Ruang baca <i>ditutup sebentar.</i></h1>
+        <p class="lead">Perawatan arsip sampai pukul <b>14.20 WIB</b>. Surat yang sudah masuk tetap utuh dan tidak perlu dikirim ulang.</p>
+        <ul class="fields">
+          <li><span class="k">Kode</span><span class="dots"></span><span class="v sorot">503 · PERAWATAN</span></li>
+          <li><span class="k">Mulai</span><span class="dots"></span><span class="v">13.02 WIB</span></li>
+          <li><span class="k">Perkiraan</span><span class="dots"></span><span class="v">14.20 WIB</span></li>
+          <li><span class="k">Sisa</span><span class="dots"></span><span class="v" id="sisa503">00:38:00</span></li>
+        </ul>
+        <ul class="langkah">
+          <li><span class="n">01</span><span>Tunggu sampai hitungan habis, halaman menyala sendiri.</span></li>
+          <li><span class="n">02</span><span>Kalau lewat 14.30 masih tertutup, hubungi Humas.</span></li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="">Muat ulang</a>
+          <a class="btn ghost" href="https://tharra.vercel.app/">Kembali ke beranda</a>
+        </div>
+        <p class="hint">Tidak ada data yang dihapus selama perawatan.</p>
+      </div>
+    </section>
+
+    <!-- 507 -->
+    <section class="st" data-k="507">
+      <div class="body">
+        <div class="kick">Kode 507 · kotak arsip penuh</div>
+        <h1>Kotak arsip <i>penuh sampai akhir bulan.</i></h1>
+        <p class="lead">Penyimpanan menyentuh batas. Surat baru ditahan sementara, arsip lama tetap bisa dibaca dan dilacak.</p>
+        <ul class="fields">
+          <li><span class="k">Kode</span><span class="dots"></span><span class="v sorot">507 · ARSIP PENUH</span></li>
+          <li><span class="k">Terpakai</span><span class="dots"></span><span class="v">4,82 GB</span></li>
+          <li><span class="k">Batas</span><span class="dots"></span><span class="v">5 GB</span></li>
+          <li><span class="k">Mode</span><span class="dots"></span><span class="v">baca saja</span></li>
+        </ul>
+        <ul class="langkah">
+          <li><span class="n">01</span><span>Baca dan lacak tiket lama tetap jalan seperti biasa.</span></li>
+          <li><span class="n">02</span><span>Simpan suratmu sebagai draf, kirim setelah kotak dikosongkan.</span></li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="https://tharra.vercel.app/cek-aspirasi">Baca arsip</a>
+          <a class="btn ghost" href="mailto:humas@tharra.sch.id">Hubungi Humas</a>
+        </div>
+        <p class="hint">Peringatan otomatis sudah dikirim ke Humas sejak pemakaian 90%.</p>
+      </div>
+    </section>
   </article>
 </main>
 
@@ -288,7 +438,7 @@ footer a:hover{color:var(--red);border-color:var(--red)}
 
 <script>
 (function(){
-  var ok=['403','401','429','413','502','409'];
+  var ok=['403','401','429','413','502','409','400','404','410','422','503','507'];
   var s=new URLSearchParams(location.search).get('s');
   if(ok.indexOf(s)>=0) document.documentElement.setAttribute('data-s',s);
   function dua(n){return String(n).padStart(2,'0')}
@@ -306,7 +456,7 @@ footer a:hover{color:var(--red);border-color:var(--red)}
   var tab=document.getElementById('tab'), nomor=document.getElementById('nomor');
   if(tab) tab.textContent=kode;
   if(nomor) nomor.textContent='NO. '+kode+'/12/2026';
-  var jd={'403':'Akses ditolak','401':'Sesi berakhir','429':'Terlalu sering','413':'Lampiran besar','502':'Gerbang waktu','409':'Duplikat'};
+  var jd={'403':'Akses ditolak','401':'Sesi berakhir','429':'Terlalu sering','413':'Lampiran besar','502':'Gerbang waktu','409':'Duplikat','400':'Permintaan rusak','404':'Alamat tidak ada','410':'Tiket ditarik','422':'Isian ditolak','503':'Ruang ditutup','507':'Arsip penuh'};
   document.title='Tharra — '+(jd[kode]||'Galat');
 
   // hitung mundur 429
@@ -321,6 +471,17 @@ footer a:hover{color:var(--red);border-color:var(--red)}
       sisa--;
     }
     tick(); setInterval(tick,1000);
+  }
+
+  // hitung mundur perawatan (503)
+  var s503=document.getElementById('sisa503');
+  if(s503){
+    function tick503(){
+      var d=kini(), t=new Date(d); t.setHours(14,20,0,0);
+      var ms=t-d; if(ms<0) ms=0;
+      s503.textContent=dua(Math.floor(ms/3600000))+':'+dua(Math.floor(ms%3600000/60000))+':'+dua(Math.floor(ms%60000/1000));
+    }
+    tick503(); setInterval(tick503,1000);
   }
 })();
 </script>
