@@ -934,16 +934,6 @@ html.intro-run .aboutcard{opacity:0}
     later(cleanup, CFG.cleanup);
     later(function () { root.classList.remove('intro-run'); }, CFG.cleanup + 120);
 
-    function finishNow() {
-      anims.forEach(function (a) { try { a.finish(); } catch (e) {} });
-      timers.forEach(function (t) { window.clearTimeout(t); });
-      if (cardFinalize) cardFinalize();
-      cleanup();
-    }
-    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) {
-      window.addEventListener(ev, finishNow, { once: true, passive: true });
-    });
-
   })();
   </script>
 
