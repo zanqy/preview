@@ -212,6 +212,9 @@ a{color:inherit}
     border-bottom:none;padding:0;color:var(--soft)}
   .nav .links a.on{color:var(--red);box-shadow:inset 0 -2px 0 var(--red)}
   .nav .links a:nth-child(n+5){display:none}
+  .nav .links{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:1px}
+  .nav .links::-webkit-scrollbar{display:none}
+  .nav .links a{flex:0 0 auto}
   .nav .navcta{margin-left:auto;flex:none}
   .dek{grid-template-columns:1fr;gap:18px}
   .dek .side-note{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:12px;
@@ -510,14 +513,14 @@ html.intro-run .aboutcard{opacity:0}
 
 <style id="kenal-css">
 /* ---------- 1. kartu nama ---------- */
-.kn{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;
-  background:var(--paper);
+.kn{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;
+  background:var(--paper);overflow-y:auto;
   background-image:radial-gradient(rgba(60,44,18,.055) 1px,transparent 1px);background-size:6px 6px;
   transition:opacity .5s ease}
 .kn[hidden]{display:none}
 .kn::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(130% 95% at 50% 40%,transparent 42%,rgba(60,44,18,.10) 100%)}
-.kn-card{position:relative;width:min(430px,100%);perspective:1300px;
+.kn-card{position:relative;width:min(430px,100%);margin:auto;perspective:1300px;
   animation:knLand .78s cubic-bezier(.2,1.12,.32,1) both}
 @keyframes knLand{
   0%{opacity:0;transform:translate(12px,30px) rotate(-3.2deg) scale(.95)}
@@ -552,14 +555,15 @@ html.intro-run .aboutcard{opacity:0}
 .kn-meta div{display:flex;flex-direction:column;gap:2px}
 .kn-meta dt{font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
 .kn-meta dd{margin:0;font-family:var(--fd);font-size:12.5px;color:var(--ink)}
-.kn-aksi{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.kn-aksi{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
 .kn-go{min-height:46px;padding:0 18px;border:1px solid var(--red);border-radius:2px;background:var(--red);
   color:#FBF6E7;font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
 .kn-go:hover{background:#9E2A1A;border-color:#9E2A1A}
-.kn-alt{font-family:var(--fm);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);
-  background:none;border:none;border-bottom:1px solid rgba(87,75,57,.35);padding:0 0 3px;cursor:pointer}
+.kn-alt{min-height:46px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--fm);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);
+  background:none;border:none;border-bottom:1px solid rgba(87,75,57,.35);cursor:pointer}
 .kn-alt:hover{color:var(--red);border-color:var(--red)}
-.kn-hint{margin:12px 0 0;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.kn-hint{margin:10px 0 0;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .kn-rev{opacity:0;transform:translateY(9px);transition:opacity .5s ease,transform .55s cubic-bezier(.22,1,.34,1)}
 .kn-card.flip .kn-rev{opacity:1;transform:none}
 .kn-card.flip .kn-lede{transition-delay:.16s}
@@ -602,49 +606,57 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .22s ease}
 .tr.scrolling .tr-mark{opacity:0;transition:opacity .18s ease}
 .tr-card{position:fixed;left:0;top:0;transform:translate(0,0);width:min(344px,calc(100vw - 24px));
-  background:var(--card);border:1px solid var(--line);border-radius:1px;padding:13px 14px 12px;z-index:3;
+  max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;
+  background:var(--card);border:1px solid var(--line);border-radius:1px;padding:12px 14px 10px;z-index:3;
   box-shadow:0 26px 44px -30px rgba(40,26,8,.95),0 1px 0 rgba(255,255,255,.6) inset;
   transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .22s ease;will-change:transform}
 .tr.on .tr-card{animation:trIn .38s ease both}
 @keyframes trIn{from{opacity:0}to{opacity:1}}
 .tr-isi{transition:opacity .18s ease,transform .18s ease}
 .tr-isi.swap{opacity:0;transform:translateY(-4px)}
-.tr-fin{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.tr-fin{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .tr-fin[hidden]{display:none}
-.tr-cta{min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--red);
+.tr-cta{min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--red);
   background:var(--red);color:#FBF6E7;text-decoration:none;font-family:var(--fm);font-size:9.5px;
   letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
 .tr-cta:hover{background:#9E2A1A;border-color:#9E2A1A}
 .tr-cta.alt{background:transparent;color:var(--soft);border-color:var(--line)}
 .tr-cta.alt:hover{background:#F3E9D2;color:var(--ink);border-color:var(--line)}
 .tr-top{display:flex;justify-content:space-between;align-items:center;gap:10px;
-  border-bottom:1px solid rgba(213,196,162,.9);padding-bottom:8px}
+  border-bottom:1px solid rgba(213,196,162,.9);padding-bottom:6px}
 .tr-k{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
-.tr-x{width:26px;height:26px;flex:none;border:1px solid var(--line);background:transparent;border-radius:50%;
-  color:var(--soft);font-size:14px;line-height:1;cursor:pointer}
-.tr-x:hover{background:#F3E9D2;color:var(--ink)}
-.tr-title{margin:10px 0 0;font-family:var(--fd);font-weight:800;font-size:18px;line-height:1.15;
+.tr-x{width:44px;height:44px;flex:none;margin:-8px -8px -8px 0;border:1px solid transparent;background:transparent;
+  border-radius:50%;color:var(--soft);font-size:16px;line-height:1;cursor:pointer}
+.tr-x:hover{background:#F3E9D2;color:var(--ink);border-color:var(--line)}
+.tr-title{margin:8px 0 0;font-family:var(--fd);font-weight:800;font-size:18px;line-height:1.15;
   letter-spacing:-.02em}
-.tr-body{margin:6px 0 0;font-family:var(--fd);font-size:13px;line-height:1.56;color:var(--soft)}
+.tr-body{margin:5px 0 0;font-family:var(--fd);font-size:13px;line-height:1.56;color:var(--soft)}
 .tr-body b{color:var(--ink);font-weight:600}
-.tr-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}
+.tr-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 .tr-dots{display:flex;gap:4px}
 .tr-dots i{display:block;width:13px;height:2px;background:rgba(213,196,162,1)}
 .tr-dots i.on{background:var(--red)}
-.tr-act{display:flex;align-items:center;gap:10px}
+.tr-act{display:flex;align-items:center;gap:6px}
 .tr-act[hidden]{display:none}
-.tr-next{min-height:38px;padding:0 13px;border:1px solid var(--red);border-radius:2px;background:var(--red);
+.tr-prev{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:2px;background:transparent;
+  color:var(--soft);font-family:var(--fm);font-size:13px;line-height:1;cursor:pointer}
+.tr-prev:hover{background:#F3E9D2;color:var(--ink)}
+.tr-prev[hidden]{display:none}
+.tr-next{min-height:44px;padding:0 14px;border:1px solid var(--red);border-radius:2px;background:var(--red);
   color:#FBF6E7;font-family:var(--fm);font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .tr-next:hover{background:#9E2A1A;border-color:#9E2A1A}
-.tr-skip{background:none;border:none;padding:0;font-family:var(--fm);font-size:9px;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--faint);cursor:pointer;border-bottom:1px solid rgba(110,95,69,.4)}
+.tr-skip{min-height:44px;padding:0 6px;display:inline-flex;align-items:center;background:none;border:none;
+  font-family:var(--fm);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+  cursor:pointer;border-bottom:1px solid rgba(110,95,69,.4)}
 .tr-skip:hover{color:var(--soft)}
+@media(hover:none){.kn-hint{display:none}}
 @media(max-width:560px){
   .kn-face{padding:17px 17px 13px}
   .kn-desc{font-size:13.5px}
   .kn-meta{gap:16px}
   .kn-go{flex:1 1 auto;justify-content:center}
-  .tr-card{width:calc(100vw - 24px)}
+  .tr-card{width:calc(100vw - 24px);padding:11px 13px 9px}
+  .tr-title{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){
   .kn-card{animation:none;transform:none}
@@ -1440,7 +1452,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   </div>
 </div>
 
-<div class="tr" id="tour" role="dialog" aria-modal="true" aria-label="Panduan memakai Tharra" hidden>
+<div class="tr" id="tour" role="dialog" aria-modal="true" aria-labelledby="trTitle" hidden>
   <div class="tr-veil"></div>
   <div class="tr-pn" id="trPn"><i></i><i></i><i></i><i></i></div>
   <div class="tr-ring" id="trRing"></div>
@@ -1459,6 +1471,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     <div class="tr-foot">
       <div class="tr-dots" id="trDots" aria-hidden="true"></div>
       <div class="tr-act">
+        <button class="tr-prev" id="trPrev" type="button" aria-label="Langkah sebelumnya" hidden>←</button>
         <button class="tr-next" id="trNext" type="button">Lanjut →</button>
         <button class="tr-skip" id="trSkip" type="button">Lewati</button>
       </div>
@@ -1472,12 +1485,51 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   var kenal = document.getElementById('kenal');
   var card = document.getElementById('knCard');
   var tour = document.getElementById('tour');
+  var wrap = document.querySelector('.wrap');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sentuh = window.matchMedia('(hover: none)').matches;
+  var fokusTerakhir = null;
+
+  /* kunci halaman di belakang supaya tidak bisa difokus/dibaca */
+  function kunciLatar(on) {
+    if (!wrap) return;
+    if (on) {
+      wrap.setAttribute('inert', '');
+      wrap.setAttribute('aria-hidden', 'true');
+    } else {
+      wrap.removeAttribute('inert');
+      wrap.removeAttribute('aria-hidden');
+    }
+  }
+
+  /* Tab berputar di dalam kotak, tidak keluar ke halaman */
+  function jebakTab(e, kotak) {
+    if (e.key !== 'Tab' || !kotak) return;
+    var f = kotak.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    var list = Array.prototype.filter.call(f, function (el) {
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+    });
+    if (!list.length) return;
+    var first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !kotak.contains(document.activeElement))) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !kotak.contains(document.activeElement))) {
+      e.preventDefault(); first.focus();
+    }
+  }
+
+  function fokusAwal(kotak) {
+    var f = kotak.querySelector('button, a[href]');
+    if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+  }
 
   /* ---------- kartu nama ---------- */
   if (kenal && card) {
+    fokusTerakhir = document.activeElement;
     kenal.hidden = false;
     document.body.classList.add('kn-lock');
+    kunciLatar(true);
     if (reduce) card.classList.add('flip');
     else window.setTimeout(function () { card.classList.add('flip'); }, 900);
     var go = document.getElementById('knGo');
@@ -1494,20 +1546,33 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       document.body.classList.remove('kn-lock');
       document.body.classList.add('kn-reveal');
       document.documentElement.classList.remove('pond');
+      kunciLatar(false);
       window.setTimeout(function () { kenal.hidden = true; }, 520);
       if (mulaiTour) window.setTimeout(startTour, 470);
+      else {
+        var balik0 = document.querySelector('.nav .navcta') || fokusTerakhir;
+        if (balik0 && balik0.focus) { try { balik0.focus({ preventScroll: true }); } catch (e) {} }
+      }
     }
     go.addEventListener('click', function () { tutupKartu(true); });
     skip.addEventListener('click', function () { tutupKartu(false); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' || e.key === 'Esc') tutupKartu(false);
+      if (kenal.hidden || closed) return;
+      if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); tutupKartu(false); }
+      jebakTab(e, kenal);
     });
   }
 
   /* ---------- panduan bertahap ---------- */
+  var HP = function () { return window.innerWidth < 900; };
   var STEPS = [
-    { sel: ['.nav .links'], mark: 'peta halaman',
-      title: 'Peta halaman', body: 'Tujuh tautan ini isi Tharra. <b>Katakan</b> dan <b>Aksara</b> ruang untuk siswa, <b>Lacak aspirasi</b> untuk membaca balasan, <b>Dashboard</b> untuk pengurus.' },
+    { sel: ['.navwrap', '.nav .links'], mark: 'peta halaman',
+      title: 'Peta halaman',
+      body: function () {
+        return HP()
+          ? 'Ini menunya. Di layar HP sebagian tautan disembunyikan: <b>Lacak aspirasi</b> dan <b>Panduan</b> tetap bisa dibuka dari kaki halaman.'
+          : 'Tujuh tautan ini isi Tharra. <b>Katakan</b> dan <b>Aksara</b> ruang untuk siswa, <b>Lacak aspirasi</b> untuk membaca balasan, <b>Dashboard</b> untuk pengurus.';
+      } },
     { sel: ['.nav .navcta'], mark: 'paling cepat',
       title: 'Jalan tercepat', body: 'Kalau sudah tahu mau menulis, tombol ini langsung membuka formulir. Tanpa akun, sekitar dua menit.' },
     { sel: ['.ruang.a'], mark: 'ruang 01',
@@ -1532,9 +1597,10 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   var btnNext = document.getElementById('trNext');
   var btnSkip = document.getElementById('trSkip');
   var btnClose = document.getElementById('trClose');
+  var btnPrev = document.getElementById('trPrev');
   var trFin = document.getElementById('trFin');
   var trAct = document.querySelector('.tr-act');
-  var idx = 0, aktif = false, scrollT = 0, isiT = 0, pending = null;
+  var idx = 0, aktif = false, scrollT = 0, isiT = 0, reflowT = 0, pending = null;
 
   STEPS.forEach(function () { elDots.appendChild(document.createElement('i')); });
 
@@ -1545,8 +1611,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   }
 
   function pick() {
-    var list = STEPS[idx].sel;
-    if (typeof list === 'string') list = [list];
+    var list = STEPS[idx].sel || [];
     for (var i = 0; i < list.length; i++) {
       var el = document.querySelector(list[i]);
       if (visible(el)) return el;
@@ -1554,95 +1619,135 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     return null;
   }
 
-  /* gulir yang dibutuhkan supaya elemen ini enak dilihat */
+  function bodyOf(step) {
+    return typeof step.body === 'function' ? step.body() : step.body;
+  }
+
+  /* ruang yang tersedia di atas kartu saat panduan jadi panel bawah */
+  function areaAtas() {
+    return window.innerHeight - tc.offsetHeight - 24;
+  }
+
   function wantScroll(el) {
     var r = el.getBoundingClientRect();
     var vh = window.innerHeight;
     var docTop = r.top + window.pageYOffset;
-    var top = r.height > vh * 0.55 ? docTop - 18 : docTop - Math.max(18, (vh - r.height) / 2);
     var max = Math.max(0, document.documentElement.scrollHeight - vh);
+    var top;
+    if (HP()) {
+      var avail = areaAtas();
+      top = r.height + 24 <= avail
+        ? docTop - (12 + (avail - r.height) / 2)
+        : docTop - 16;
+    } else {
+      top = r.height > vh * 0.55 ? docTop - 18 : docTop - Math.max(18, (vh - r.height) / 2);
+    }
     return Math.round(Math.max(0, Math.min(top, max)));
   }
 
-  function placePanels() {
-    if (!aktif) return;
-    var el = pick();
-    if (!el) return;
-    var r = el.getBoundingClientRect();
-    var vw = window.innerWidth, vh = window.innerHeight;
-
-    /* empat panel peredup mengelilingi lubang (transform, bukan bayangan raksasa) */
-    var hx0 = Math.max(0, Math.round(r.left) - 8), hy0 = Math.max(0, Math.round(r.top) - 8);
-    var hx1 = Math.min(vw, Math.round(r.left + r.width) + 8), hy1 = Math.min(vh, Math.round(r.top + r.height) + 8);
-    /* panel dasar 2x2 px, diskalakan: tekstur tetap kecil, jadi murah digambar */
-    var P2 = 2;
+  /* peredup: empat panel tekstur kecil */
+  function placePanels(rl, rt, rw, rh) {
+    var vw = window.innerWidth, vh = window.innerHeight, P2 = 2;
+    var hx0 = Math.max(0, rl - 6), hy0 = Math.max(0, rt - 6);
+    var hx1 = Math.min(vw, rl + rw + 6), hy1 = Math.min(vh, rt + rh + 6);
     pn[0].style.transform = 'translate(0,0) scale(' + (vw / P2) + ',' + (hy0 / P2) + ')';
     pn[1].style.transform = 'translate(0,' + hy1 + 'px) scale(' + (vw / P2) + ',' + ((vh - hy1) / P2) + ')';
     pn[2].style.transform = 'translate(0,' + hy0 + 'px) scale(' + (hx0 / P2) + ',' + ((hy1 - hy0) / P2) + ')';
     pn[3].style.transform = 'translate(' + hx1 + 'px,' + hy0 + 'px) scale(' + ((vw - hx1) / P2) + ',' + ((hy1 - hy0) / P2) + ')';
-
   }
 
-  function placeFront() {
+  function place() {
     if (!aktif) return;
     var el = pick();
     if (!el) return;
     var r = el.getBoundingClientRect();
     var vw = window.innerWidth, vh = window.innerHeight, m = 12, gap = 16;
-
-    /* cincin: kotak target + 2px */
-    var rx = Math.round(r.left - 2), ry = Math.round(r.top - 2);
-    var rw = Math.round(r.width + 4), rh = Math.round(r.height + 4);
-    ring.style.left = rx + 'px';
-    ring.style.top = ry + 'px';
-    ring.style.width = rw + 'px';
-    ring.style.height = rh + 'px';
-
-    /* kartu penjelasan */
     var cw = tc.offsetWidth, ch = tc.offsetHeight;
-    var spaceRight = vw - (rx + rw), spaceLeft = rx;
-    var ctop, cleft;
-    if (vw >= 900 && spaceRight >= cw + gap) {
-      cleft = rx + rw + gap;
-      ctop = Math.min(Math.max(m, ry + (rh - ch) / 2), vh - ch - m);
-    } else if (vw >= 900 && spaceLeft >= cw + gap) {
-      cleft = rx - cw - gap;
-      ctop = Math.min(Math.max(m, ry + (rh - ch) / 2), vh - ch - m);
-    } else if (ry + rh + ch + m + 8 <= vh) {
-      cleft = Math.min(Math.max(m, rx), vw - cw - m);
-      ctop = ry + rh + 8;
-    } else if (ry - ch - 8 >= m) {
-      cleft = Math.min(Math.max(m, rx), vw - cw - m);
-      ctop = ry - ch - 8;
-    } else {
-      cleft = Math.min(Math.max(m, rx), vw - cw - m);
-      ctop = vh - ch - m;
-    }
-    tc.style.transform = 'translate(' + Math.round(cleft) + 'px,' + Math.round(ctop) + 'px)';
+    var rl, rt, rw, rh;
 
-    /* label kecil di dekat cincin */
-    var mTop = ry - 15;
-    if (mTop < 6) mTop = ry + rh - 6;
-    var mLeft = Math.min(Math.max(6, rx), vw - mark.offsetWidth - 6);
+    if (HP()) {
+      /* kartu jadi panel bawah; cincin dibatasi supaya tidak tertutup kartu */
+      var ctop = Math.round(vh - ch - m), cleft = m;
+      rl = Math.round(r.left - 2); rt = Math.round(r.top - 2);
+      rw = Math.round(r.width + 4); rh = Math.round(r.height + 4);
+      var batas = ctop - 10;
+      if (rt + rh > batas) {
+        if (rt < batas - 40) { rh = batas - rt; }
+        else { rt = Math.max(m, batas - 64); rh = Math.max(28, batas - rt); }
+      }
+      tc.style.transform = 'translate(' + cleft + 'px,' + ctop + 'px)';
+    } else {
+      rl = Math.round(r.left - 2); rt = Math.round(r.top - 2);
+      rw = Math.round(r.width + 4); rh = Math.round(r.height + 4);
+      var spaceRight = vw - (rl + rw), spaceLeft = rl, ctop2, cleft2;
+      if (spaceRight >= cw + gap) {
+        cleft2 = rl + rw + gap;
+        ctop2 = Math.min(Math.max(m, rt + (rh - ch) / 2), vh - ch - m);
+      } else if (spaceLeft >= cw + gap) {
+        cleft2 = rl - cw - gap;
+        ctop2 = Math.min(Math.max(m, rt + (rh - ch) / 2), vh - ch - m);
+      } else if (rt + rh + ch + m + 8 <= vh) {
+        cleft2 = Math.min(Math.max(m, rl), vw - cw - m);
+        ctop2 = rt + rh + 8;
+      } else if (rt - ch - 8 >= m) {
+        cleft2 = Math.min(Math.max(m, rl), vw - cw - m);
+        ctop2 = rt - ch - 8;
+      } else {
+        cleft2 = Math.min(Math.max(m, rl), vw - cw - m);
+        ctop2 = vh - ch - m;
+        if (rt + rh > ctop2 - 10) rh = Math.max(28, ctop2 - 10 - rt);
+      }
+      tc.style.transform = 'translate(' + Math.round(cleft2) + 'px,' + Math.round(ctop2) + 'px)';
+    }
+
+    ring.style.left = rl + 'px';
+    ring.style.top = rt + 'px';
+    ring.style.width = rw + 'px';
+    ring.style.height = Math.max(10, rh) + 'px';
+    ring.setAttribute('data-clamp', rh < Math.round(r.height + 4) - 1 ? '1' : '');
+    placePanels(rl, rt, rw, Math.max(10, rh));
+
+    var mTop = rt - 15;
+    if (mTop < 6) mTop = rt + Math.max(10, rh) - 6;
+    var mLeft = Math.min(Math.max(6, rl), vw - mark.offsetWidth - 6);
     mark.style.transform = 'translate(' + Math.round(mLeft) + 'px,' + Math.round(mTop) + 'px)';
   }
 
-  function place() { placePanels(); placeFront(); }
+  /* setelah teks berganti, tinggi kartu berubah: hitung ulang posisinya */
+  function reflow() {
+    window.clearTimeout(reflowT);
+    window.requestAnimationFrame(function () {
+      if (!aktif) return;
+      var step = STEPS[idx];
+      if (step && step.final) { tempatKartuFinal(); return; }
+      place();
+      reflowT = window.setTimeout(function () { if (aktif && !(STEPS[idx] && STEPS[idx].final)) place(); }, 220);
+    });
+  }
 
-  /* ganti teks dengan silang-pudar, bukan tukar mendadak */
+  function tempatKartuFinal() {
+    var cw = tc.offsetWidth, ch = tc.offsetHeight;
+    var fx = Math.max(12, (window.innerWidth - cw) / 2);
+    var fy = Math.max(12, (window.innerHeight - ch) / 2);
+    tc.style.transform = 'translate(' + Math.round(fx) + 'px,' + Math.round(fy) + 'px)';
+  }
+
   function fill(step) {
     elStep.textContent = 'Langkah ' + String(idx + 1).padStart(2, '0') + ' / ' + String(STEPS.length).padStart(2, '0');
+    var isi = bodyOf(step);
     if (reduce) {
       elTitle.textContent = step.title;
-      elBody.innerHTML = step.body;
+      elBody.innerHTML = isi;
+      reflow();
       return;
     }
     trIsi.classList.add('swap');
     window.clearTimeout(isiT);
     isiT = window.setTimeout(function () {
       elTitle.textContent = step.title;
-      elBody.innerHTML = step.body;
+      elBody.innerHTML = isi;
       trIsi.classList.remove('swap');
+      reflow();
     }, 130);
   }
 
@@ -1658,16 +1763,15 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     tour.classList.toggle('dim', isFinal);
     trFin.hidden = !isFinal;
     trAct.hidden = isFinal;
+    btnPrev.hidden = isFinal || idx === 0;
     Array.prototype.forEach.call(elDots.children, function (d, n) { d.className = n === idx ? 'on' : ''; });
     btnNext.textContent = 'Lanjut →';
     fill(step);
 
     if (isFinal) {
       mark.hidden = true;
-      var cw = tc.offsetWidth, ch = tc.offsetHeight;
-      var fx = Math.max(12, (window.innerWidth - cw) / 2);
-      var fy = Math.max(12, (window.innerHeight - ch) / 2);
-      tc.style.transform = 'translate(' + Math.round(fx) + 'px,' + Math.round(fy) + 'px)';
+      tempatKartuFinal();
+      window.setTimeout(function () { if (aktif && STEPS[idx] && STEPS[idx].final) tempatKartuFinal(); }, 170);
       try { trFin.querySelector('.tr-cta').focus({ preventScroll: true }); } catch (e) {}
       return;
     }
@@ -1683,7 +1787,6 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       return;
     }
 
-    /* langkah ini butuh gulir: sorotan menyingkir, halaman digulir mulus, lalu muncul lagi */
     tour.classList.add('scrolling');
     tc.style.opacity = '0';
     window.scrollTo({ top: desired, behavior: 'smooth' });
@@ -1693,13 +1796,15 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       tc.style.opacity = '1';
       try { btnNext.focus({ preventScroll: true }); } catch (e) {}
     };
-    window.setTimeout(function () { if (pending) { var p = pending; pending = null; p(); } }, 900);
+    window.setTimeout(function () { var p = pending; if (p) { pending = null; p(); } }, 1000);
   }
 
   function startTour() {
     if (!tour || aktif) return;
     aktif = true;
+    fokusTerakhir = document.activeElement;
     tour.hidden = false;
+    kunciLatar(true);
     show(0, true);
     void tour.offsetWidth;
     tour.classList.add('on');
@@ -1712,39 +1817,51 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     pending = null;
     window.clearTimeout(scrollT);
     window.clearTimeout(isiT);
+    window.clearTimeout(reflowT);
     tour.classList.remove('dim');
     tour.classList.remove('scrolling');
     tour.classList.remove('on');
     tour.classList.add('off');
     tc.style.opacity = '';
     trIsi.classList.remove('swap');
+    kunciLatar(false);
+    var balik = document.querySelector('.nav .navcta') || fokusTerakhir;
+    if (balik && balik.focus) { try { balik.focus({ preventScroll: true }); } catch (e) {} }
     window.setTimeout(function () {
       if (aktif) return;
       tour.hidden = true;
       tour.classList.remove('off');
       trFin.hidden = true;
       trAct.hidden = false;
+      btnPrev.hidden = true;
     }, reduce ? 0 : 240);
   }
 
-  btnNext.addEventListener('click', function () {
+  var lastNav = 0;
+  function maju() {
+    var now = Date.now();
+    if (now - lastNav < 240) return;   /* cegah klik ganda melompati dua langkah */
+    lastNav = now;
     if (idx === STEPS.length - 1) endTour();
     else show(idx + 1, false);
-  });
+  }
+  btnNext.addEventListener('click', maju);
+  btnPrev.addEventListener('click', function () { if (idx > 0) show(idx - 1, false); });
   btnSkip.addEventListener('click', endTour);
   btnClose.addEventListener('click', endTour);
   window.addEventListener('keydown', function (e) {
     if (!aktif) return;
-    if (e.key === 'Escape' || e.key === 'Esc') endTour();
-    else if (e.key === 'ArrowRight') { e.preventDefault(); btnNext.click(); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1, false); }
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); endTour(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); maju(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); if (idx > 0) show(idx - 1, false); }
+    else jebakTab(e, tour);
   });
   window.addEventListener('resize', place);
   var rafT = 0;
   window.addEventListener('scroll', function () {
     if (!aktif) return;
     tour.classList.add('scrolling');
-    if (!rafT) rafT = window.requestAnimationFrame(function () { rafT = 0; placePanels(); });
+    if (!rafT) rafT = window.requestAnimationFrame(function () { rafT = 0; place(); });
     window.clearTimeout(scrollT);
     scrollT = window.setTimeout(function () {
       if (pending) { var p = pending; pending = null; p(); return; }
@@ -1755,9 +1872,14 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
 
   /* putar ulang panduan tanpa kartu: ?tour=1 */
   if (/[?&]tour=1/.test(location.search)) {
-    if (kenal) { kenal.hidden = true; kenal.classList.add('out'); }
+    if (kenal) { kenal.hidden = true; kenal.classList.add('out'); kunciLatar(false); }
     document.body.classList.remove('kn-lock');
     window.setTimeout(startTour, 260);
+  }
+
+  /* ukuran kartu bisa berubah setelah font selesai dimuat */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { if (aktif) reflow(); });
   }
 })();
 </script>
