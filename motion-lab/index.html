@@ -388,7 +388,7 @@ td.bad{color:var(--fail)}
   /* ================= inti pengukuran ================= */
   var ML = {
     frames: [], entries: [], events: [], runs: [], history: [],
-    jank: false, running: false, hz: 60, budget: 16.7,
+    jank: false, running: false, silent: false, hz: 60, budget: 16.7,
     longTasks: [], loaf: [], run: null
   };
   window.__ML = ML;
@@ -472,6 +472,7 @@ td.bad{color:var(--fail)}
       target: meta && meta.target != null ? meta.target : null,
       gaps: gaps.map(function(g){ return round(g); })
     };
+    if (ML.silent) return e;
     ML.entries.push(e);
     if (ML.entries.length > 400) ML.entries.shift();
     logEvent('info','anim.end', name + ' dur=' + e.dur + 'ms p95=' + e.p95 + ' drop=' + e.dropped + (e.longTasks ? ' lt=' + e.longTasks : ''));
@@ -818,6 +819,19 @@ td.bad{color:var(--fail)}
     $('#runMeta').textContent = 'berjalan...';
 
     try {
+      logEvent('info','warmup.start','satu putaran pemanasan, tidak dihitung');
+      ML.silent = true;
+      await selectTab(1); await wait(380);
+      await selectTab(2); await wait(380);
+      await selectTab(0); await wait(380);
+      await openDetail($$('.card')[0]); await wait(480);
+      await closeDetail(); await wait(380);
+      await openSheet(); await wait(480);
+      await closeSheet(); await wait(380);
+      ML.silent = false;
+      logEvent('info','warmup.end','pemanasan selesai');
+      await wait(250);
+
       for (var r=1; r<=reps; r++){
         logEvent('run','rep.start', r + '/' + reps);
         await selectTab(1); await wait(420);
