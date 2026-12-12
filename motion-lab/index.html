@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .col{min-width:0}
 
 /* ---------- header ---------- */
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:rgba(8,8,10,.86);backdrop-filter:blur(14px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:rgba(8,8,10,.97)}
 .brand{font-family:var(--display);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
 .brand span{color:var(--acid)}
 .top-meta{font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
@@ -115,7 +115,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn:hover{background:var(--acid);border-color:var(--acid);color:#0A0A0A}
 .btn .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
 
-.scrim{position:fixed;inset:0;background:rgba(4,4,6,.7);backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:opacity .28s}
+.scrim{position:fixed;inset:0;background:rgba(4,4,6,.78);z-index:60;opacity:0;pointer-events:none;transition:opacity .28s}
 .scrim.on{opacity:1;pointer-events:auto}
 .sheet{display:none;position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);z-index:70;background:#101015;border:1px solid var(--line-2);border-bottom:0;border-radius:20px 20px 0 0;padding:10px clamp(20px,4vw,32px) 30px;will-change:transform}
 .sheet.on{display:block}
@@ -145,7 +145,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .foot a:hover{color:var(--acid);border-color:var(--acid)}
 
 /* ---------- HUD ---------- */
-.rail{position:sticky;top:24px;align-self:start;border:1px solid var(--line);border-radius:14px;background:rgba(14,14,18,.92);backdrop-filter:blur(10px);overflow:hidden;z-index:40}
+.rail{position:sticky;top:24px;align-self:start;border:1px solid var(--line);border-radius:14px;background:rgba(14,14,18,.97);overflow:hidden;z-index:40}
 .rail-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
 .rail-head h2{font:500 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .rail-head .pulse{display:flex;align-items:center;gap:6px;font:500 9px/1 var(--mono);letter-spacing:.14em;color:var(--acid)}
