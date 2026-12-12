@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motion Lab — gerak yang bisa diukur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080A; --panel:#0E0E12; --panel-2:#131318;
+  --ink:#F5F4EF; --muted:#8C8C96; --dim:#5E5E68;
+  --line:rgba(245,244,239,.10); --line-2:rgba(245,244,239,.18);
+  --acid:#D8FF3E; --acid-soft:rgba(216,255,62,.12);
+  --warn:#FF7A45;
+  --sans:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  --display:'Archivo',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-flip:cubic-bezier(.2,.9,.16,1);
+  --ease-spring:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased; line-height:1.5;
+  background-image:
+    radial-gradient(900px 520px at 82% -12%, rgba(216,255,62,.07), transparent 62%),
+    radial-gradient(700px 420px at 8% 8%, rgba(120,140,255,.05), transparent 60%),
+    repeating-linear-gradient(to right, rgba(245,244,239,.028) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(to bottom, rgba(245,244,239,.022) 0 1px, transparent 1px 96px);
+  background-attachment:fixed;
+}
+::selection{background:var(--acid);color:#0A0A0A}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acid);outline-offset:3px;border-radius:4px}
+
+.shell{max-width:1240px;margin:0 auto;padding:0 clamp(18px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) 306px;gap:clamp(28px,4vw,64px);align-items:start}
+.col{min-width:0}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:rgba(8,8,10,.86);backdrop-filter:blur(14px)}
+.brand{font-family:var(--display);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.brand span{color:var(--acid)}
+.top-meta{font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.live{display:flex;align-items:center;gap:8px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 0 0 rgba(216,255,62,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(216,255,62,.42)}70%{box-shadow:0 0 0 9px rgba(216,255,62,0)}100%{box-shadow:0 0 0 0 rgba(216,255,62,0)}}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(56px,9vw,116px) 0 clamp(40px,6vw,72px)}
+.kicker{font:500 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--line-2)}
+.hero h1{font-family:var(--display);font-weight:700;letter-spacing:-.045em;line-height:.92;font-size:clamp(2.9rem,8.4vw,6.6rem);max-width:15ch}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hero h1 .w > span{display:inline-block;will-change:transform}
+.hero h1 em{font-style:normal;color:var(--acid)}
+.lede{max-width:52ch;color:var(--muted);font-size:clamp(.98rem,1.5vw,1.12rem);line-height:1.65;margin-top:28px}
+.lede b{color:var(--ink);font-weight:500}
+.ruler{margin-top:44px;display:flex;align-items:flex-end;gap:6px;height:46px;max-width:520px;border-bottom:1px solid var(--line)}
+.ruler i{flex:1;background:linear-gradient(to top, rgba(216,255,62,.55), rgba(216,255,62,.06));transform-origin:bottom;border-radius:1px 1px 0 0;animation:bar 2.8s var(--ease) infinite alternate}
+.ruler i:nth-child(3n){animation-delay:.2s}
+.ruler i:nth-child(3n+1){animation-delay:.45s}
+.ruler i:nth-child(4n){animation-delay:.7s}
+@keyframes bar{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
+.ruler-note{margin-top:12px;font:400 10px/1.6 var(--mono);letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+
+/* ---------- sections ---------- */
+.lab{padding:clamp(44px,6vw,76px) 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:64px minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:start;margin-bottom:clamp(24px,3.4vw,40px)}
+.sec-num{font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--acid);padding-top:8px}
+.sec-head h2{font-family:var(--display);font-weight:600;letter-spacing:-.025em;font-size:clamp(1.5rem,3.2vw,2.25rem);line-height:1.08}
+.sec-head p{color:var(--muted);font-size:.94rem;line-height:1.6;margin-top:10px;max-width:56ch}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{position:relative;text-align:left;min-height:236px;padding:22px;border:1px solid var(--line);border-radius:14px;background:
+  linear-gradient(158deg,rgba(255,255,255,.045),rgba(255,255,255,0) 46%),var(--panel);
+  display:flex;flex-direction:column;justify-content:space-between;gap:22px;overflow:hidden;
+  transition:border-color .3s,transform .35s var(--ease),background-color .3s}
+.card:hover{border-color:rgba(216,255,62,.38);transform:translateY(-3px)}
+.card:active{transform:translateY(-1px) scale(.995)}
+.card .idx{font:500 10px/1 var(--mono);letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.card h3{font-family:var(--display);font-weight:600;font-size:1.12rem;letter-spacing:-.01em;line-height:1.25;max-width:16ch}
+.card .meta{font:400 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acid);opacity:.85}
+.card .open{position:absolute;right:18px;bottom:16px;font:500 9px/1 var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase;transition:color .25s,transform .35s var(--ease)}
+.card:hover .open{color:var(--acid);transform:translateX(3px)}
+.card .num{position:absolute;right:-6px;top:-24px;font-family:var(--display);font-weight:800;font-size:6.4rem;letter-spacing:-.06em;color:rgba(245,244,239,.035);pointer-events:none}
+
+/* detail overlay */
+.detail{display:none;position:fixed;inset:clamp(10px,2.4vw,26px);z-index:80;overflow:auto;background:#0B0B0F;border:1px solid var(--line-2);border-radius:2px;padding:clamp(22px,4.4vw,58px);will-change:transform}
+.detail.on{display:block}
+.detail-close{position:sticky;top:0;margin-left:auto;display:flex;align-items:center;gap:8px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:10px 0 18px 18px;background:linear-gradient(to bottom,#0B0B0F 62%,transparent);z-index:2}
+.detail-close:hover{color:var(--acid)}
+.detail-kicker{font:500 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--acid);margin-bottom:18px}
+.detail h2{font-family:var(--display);font-weight:700;letter-spacing:-.04em;line-height:.98;font-size:clamp(2rem,5.4vw,4rem);max-width:18ch}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:clamp(20px,4vw,48px);margin-top:clamp(22px,3.4vw,38px);align-items:start}
+.detail p{color:var(--muted);line-height:1.72;max-width:60ch;margin-bottom:16px}
+.detail p b{color:var(--ink);font-weight:500}
+.detail-spec{border-top:1px solid var(--line);padding-top:14px}
+.detail-spec div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font:400 10.5px/1.4 var(--mono);letter-spacing:.06em}
+.detail-spec dt{color:var(--dim);text-transform:uppercase}
+.detail-spec dd{color:var(--ink)}
+.detail-line{opacity:0}
+
+/* drawer */
+.stage{position:relative;border:1px solid var(--line);border-radius:14px;background:linear-gradient(150deg,rgba(255,255,255,.04),transparent 55%),var(--panel);padding:clamp(22px,3.4vw,38px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;overflow:hidden}
+.stage-copy{max-width:44ch}
+.stage-copy strong{display:block;font-family:var(--display);font-weight:600;font-size:1.08rem;margin-bottom:6px}
+.stage-copy span{color:var(--muted);font-size:.9rem;line-height:1.6}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:999px;padding:13px 22px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;background:rgba(255,255,255,.03);transition:background .25s,border-color .25s,color .25s}
+.btn:hover{background:var(--acid);border-color:var(--acid);color:#0A0A0A}
+.btn .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+.scrim{position:fixed;inset:0;background:rgba(4,4,6,.7);backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:opacity .28s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{display:none;position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);z-index:70;background:#101015;border:1px solid var(--line-2);border-bottom:0;border-radius:20px 20px 0 0;padding:10px clamp(20px,4vw,32px) 30px;will-change:transform}
+.sheet.on{display:block}
+.grip{width:44px;height:4px;border-radius:99px;background:rgba(245,244,239,.22);margin:6px auto 20px;cursor:grab;touch-action:none}
+.sheet h3{font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.015em;margin-bottom:4px}
+.sheet .sub{color:var(--dim);font:400 10px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.seasons{display:grid;gap:8px}
+.season{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;text-align:left;transition:border-color .2s,background .2s}
+.season:hover{border-color:rgba(216,255,62,.4);background:rgba(216,255,62,.04)}
+.season b{font-weight:500;font-size:.94rem}
+.season span{font:400 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+
+/* tabs */
+.tabs-wrap{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:6px;display:inline-flex;position:relative;max-width:100%}
+.pill{position:absolute;top:6px;bottom:6px;left:6px;border-radius:9px;background:var(--acid);z-index:0;will-change:transform;width:calc((100% - 12px)/3)}
+.tab{position:relative;z-index:1;padding:11px 22px;border-radius:9px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .25s;white-space:nowrap}
+.tab[aria-selected="true"]{color:#0A0A0A}
+.panels{margin-top:22px;min-height:96px;position:relative}
+.panel{position:absolute;inset:0;opacity:0;pointer-events:none}
+.panel.on{opacity:1;pointer-events:auto;position:relative}
+.panel p{color:var(--muted);font-size:.94rem;line-height:1.7;max-width:56ch}
+.panel p b{color:var(--ink);font-weight:500}
+
+/* footer */
+.foot{padding:44px 0 80px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--dim);font:400 10px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.foot a{text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:2px}
+.foot a:hover{color:var(--acid);border-color:var(--acid)}
+
+/* ---------- HUD ---------- */
+.rail{position:sticky;top:24px;align-self:start;border:1px solid var(--line);border-radius:14px;background:rgba(14,14,18,.92);backdrop-filter:blur(10px);overflow:hidden;z-index:40}
+.rail-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.rail-head h2{font:500 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.rail-head .pulse{display:flex;align-items:center;gap:6px;font:500 9px/1 var(--mono);letter-spacing:.14em;color:var(--acid)}
+.rail-head .pulse i{width:5px;height:5px;border-radius:50%;background:var(--acid)}
+.rail-body{padding:16px}
+.stat{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.stat b{font-family:var(--display);font-weight:700;font-size:2.4rem;letter-spacing:-.04em;line-height:1}
+.stat span{font:500 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.rail-note{font:400 9.5px/1.6 var(--mono);letter-spacing:.06em;color:var(--dim);margin:10px 0 16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.log{list-style:none;display:grid;gap:0;margin-bottom:14px}
+.log li{display:grid;grid-template-columns:minmax(0,1fr) 46px 40px 28px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(245,244,239,.06);font:400 9.5px/1.3 var(--mono);letter-spacing:.02em}
+.log li:last-child{border-bottom:0}
+.log .nm{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.log .du{color:var(--ink);text-align:right}
+.log .fp{color:var(--dim);text-align:right}
+.log .dr{text-align:right;color:var(--dim)}
+.log li.bad .dr{color:var(--warn)}
+.log .empty{color:var(--dim);grid-column:1/-1;font-style:italic;letter-spacing:.02em}
+.jank{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);margin-top:2px}
+.jank label{font:500 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.switch{width:38px;height:22px;border-radius:99px;background:rgba(245,244,239,.12);position:relative;transition:background .25s;flex:none;border:1px solid var(--line-2)}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:transform .25s var(--ease),background .25s}
+.switch[aria-checked="true"]{background:var(--acid-soft);border-color:rgba(216,255,62,.5)}
+.switch[aria-checked="true"]::after{transform:translateX(16px);background:var(--acid)}
+.rail-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.mini{border:1px solid var(--line-2);border-radius:8px;padding:10px 8px;font:500 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .2s,border-color .2s,background .2s}
+.mini:hover{color:var(--acid);border-color:rgba(216,255,62,.45);background:rgba(216,255,62,.04)}
+.rail-toggle{display:none}
+
+@media (max-width:1040px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{position:fixed;left:12px;right:12px;bottom:12px;top:auto;max-height:min(60vh,460px);overflow:auto;transform:translateY(calc(100% - 58px));transition:transform .35s var(--ease)}
+  .rail.open{transform:none}
+  .rail-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 16px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .rail-toggle b{color:var(--acid);font-weight:500}
+  .rail-head{position:sticky;top:0;background:rgba(14,14,18,.98);cursor:pointer}
+  .foot{padding-bottom:120px}
+  .detail-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .cards{grid-template-columns:1fr}
+  .card{min-height:180px}
+  .hero h1{font-size:clamp(2.6rem,11.5vw,3.6rem)}
+  .sec-head{grid-template-columns:44px minmax(0,1fr)}
+  .top-meta{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="col">
+    <header class="top">
+      <div class="brand">Motion <span>Lab</span></div>
+      <div class="top-meta">001 / referensi gerak</div>
+      <div class="live"><i aria-hidden="true"></i><span>trace aktif</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="kicker">Antarmuka tidak pernah diam</p>
+        <h1 id="heroTitle" aria-label="Gerak itu bisa diukur.">
+          <span class="w"><span>Gerak</span></span> <span class="w"><span>itu</span></span>
+          <span class="w"><span>bisa</span></span> <span class="w"><span><em>diukur.</em></span></span>
+        </h1>
+        <p class="lede">Tiga transisi, satu alat ukur. Setiap gerakan mencatat <b>durasi</b>, <b>jumlah frame</b>, dan <b>frame yang jatuh</b>, supaya kualitas gerak bisa diperiksa dengan angka, bukan tebakan dari screenshot.</p>
+        <div class="ruler" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p class="ruler-note">Cara baca: durasi = lama gerak · jatuh = frame lewat 20 ms · fps = frame per detik selama gerak</p>
+      </section>
+
+      <section class="lab" id="lab-kartu">
+        <div class="sec-head">
+          <div class="sec-num">01</div>
+          <div>
+            <h2>Kartu membuka</h2>
+            <p>Panel tumbuh dari posisi kartu yang diklik, isinya masuk berurutan. Yang diukur: konsistensi transform dan biaya frame saat panel sudah penuh.</p>
+          </div>
+        </div>
+        <div class="cards" id="cards">
+          <button class="card" data-kicker="Catatan 01 / Pembukaan" data-title="Panel lahir dari kartu" data-note="FLIP 420 ms">
+            <span class="num">01</span>
+            <span class="idx">01 / flip</span>
+            <h3>Panel lahir dari kartu</h3>
+            <span class="meta">FLIP · 420 ms</span>
+            <span class="open">Buka →</span>
+          </button>
+          <button class="card" data-kicker="Catatan 02 / Laci" data-title="Pegas yang bisa ditarik" data-note="SPRING 460 ms">
+            <span class="num">02</span>
+            <span class="idx">02 / pegas</span>
+            <h3>Pegas yang bisa ditarik</h3>
+            <span class="meta">SPRING · 460 ms</span>
+            <span class="open">Buka →</span>
+          </button>
+          <button class="card" data-kicker="Catatan 03 / Tab" data-title="Pil yang meluncur" data-note="OVERSHOOT 320 ms">
+            <span class="num">03</span>
+            <span class="idx">03 / geser</span>
+            <h3>Pil yang meluncur</h3>
+            <span class="meta">OVERSHOOT · 320 ms</span>
+            <span class="open">Buka →</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="lab" id="lab-laci">
+        <div class="sec-head">
+          <div class="sec-num">02</div>
+          <div>
+            <h2>Laci turun</h2>
+            <p>Laci naik dengan pegas, bisa ditarik turun untuk menutup. Yang diukur: apakah gerakan terputus saat drag, dan berapa lama pemulihannya.</p>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-copy">
+            <strong>Pilih musim, lalu tarik laci turun.</strong>
+            <span>Pegas 460 ms. Tarik pelan untuk membatalkan, lepas cepat untuk menutup. Semua tercatat.</span>
+          </div>
+          <button class="btn" id="openSheet"><span class="dot" aria-hidden="true"></span>Buka laci</button>
+        </div>
+      </section>
+
+      <section class="lab" id="lab-tab">
+        <div class="sec-head">
+          <div class="sec-num">03</div>
+          <div>
+            <h2>Tab geser</h2>
+            <p>Pil penanda meluncur dengan sedikit pantulan. Yang diukur: overshoot dan waktu tempuh, bukan cuma "kelihatan halus".</p>
+          </div>
+        </div>
+        <div class="tabs-wrap" role="tablist" aria-label="Contoh tab">
+          <span class="pill" id="pill" aria-hidden="true"></span>
+          <button class="tab" role="tab" id="tab-0" aria-selected="true" aria-controls="panel-0">Masuk</button>
+          <button class="tab" role="tab" id="tab-1" aria-selected="false" aria-controls="panel-1">Tenang</button>
+          <button class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2">Keluar</button>
+        </div>
+        <div class="panels">
+          <div class="panel on" id="panel-0" role="tabpanel" aria-labelledby="tab-0"><p>Gerakan masuk harus <b>cepat dan langsung</b>. Diukur 320 ms, pantulan kecil 4 persen, supaya terasa hidup tanpa bikin mata menunggu.</p></div>
+          <div class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1"><p>Gerakan tenang dipakai saat konten berganti tanpa hierarki baru. <b>Crossfade 180 ms</b>, tanpa geser, karena tidak ada arah spasial yang perlu dijelaskan.</p></div>
+          <div class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2"><p>Gerakan keluar lebih singkat dari masuk. <b>Keluar 220 ms</b>, masuk 320 ms, karena perhatian sudah pergi dan menahan lebih lama terasa lambat.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Motion Lab · diukur, bukan dikira</span>
+      <span><a href="../">kembali ke indeks preview</a></span>
+    </footer>
+  </div>
+
+  <aside class="rail" id="rail" aria-label="Panel trace gerak">
+    <button class="rail-toggle" id="railToggle" aria-expanded="false">Trace <b id="railMini">60 fps</b></button>
+    <div class="rail-head" id="railHead">
+      <h2>Trace</h2>
+      <div class="pulse"><i aria-hidden="true"></i>live</div>
+    </div>
+    <div class="rail-body">
+      <div class="stat"><b id="fps">--</b><span>fps sekarang</span></div>
+      <p class="rail-note" id="budget">Menunggu gerakan pertama. Angka muncul setelah transisi dijalankan.</p>
+      <ul class="log" id="log"><li class="empty">Belum ada transisi tercatat.</li></ul>
+      <div class="jank">
+        <label for="jankToggle">Suntik jank +12 ms/frame</label>
+        <button class="switch" id="jankToggle" role="switch" aria-checked="false" aria-label="Suntik jank"></button>
+      </div>
+      <div class="rail-actions">
+        <button class="mini" id="copyBtn">Salin JSONL</button>
+        <button class="mini" id="dlBtn">Unduh</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <button class="detail-close" id="detailClose">Tutup ✕</button>
+  <div class="detail-kicker" id="detailKicker">Catatan</div>
+  <h2 id="detailTitle">Panel lahir dari kartu</h2>
+  <div class="detail-grid">
+    <div>
+      <p class="detail-line">Satu kartu diklik, satu panel lahir dari bentuknya. Titik awal diambil dari kotak kartu, lalu transform menuju layar penuh. Mata membaca ini sebagai <b>benda yang sama</b>, bukan dua layar terpisah.</p>
+      <p class="detail-line">Yang sering luput: panel yang sudah penuh tetap menggambar ulang tiap frame kalau ada efek di belakangnya. Di sini biaya frame diukur, bukan dirasakan, supaya penurunan kualitas kelihatan sebelum jadi keluhan.</p>
+      <p class="detail-line">Durasi 420 ms dipilih karena di bawah 300 ms gerak terasa terputus, di atas 500 ms terasa menunggu. Angka ini keluar dari trace, bukan dari selera.</p>
+    </div>
+    <dl class="detail-spec">
+      <div><dt>Durasi</dt><dd id="specDur">420 ms</dd></div>
+      <div><dt>Easing</dt><dd>flip</dd></div>
+      <div><dt>Frame</dt><dd id="specFrames">--</dd></div>
+      <div><dt>Jatuh</dt><dd id="specDrop">--</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grip" id="grip" aria-hidden="true"></div>
+  <h3 id="sheetTitle">Pilih musim</h3>
+  <p class="sub">pegas 460 ms · tarik ke bawah untuk menutup</p>
+  <div class="seasons">
+    <button class="season" data-season="Hujan"><b>Hujan</b><span>des · mar</span></button>
+    <button class="season" data-season="Kemarau"><b>Kemarau</b><span>apr · sep</span></button>
+    <button class="season" data-season="Peralihan"><b>Peralihan</b><span>okt · nov</span></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- alat ukur ---------- */
+  var ML = {
+    frames: [], entries: [], jank: false,
+    record: function(name, t0, t1, extra){
+      var win = this.frames.filter(function(f){ return f >= t0 && f <= t1; });
+      var gaps = [], i;
+      for (i = 1; i < win.length; i++) gaps.push(win[i] - win[i-1]);
+      var dropped = gaps.filter(function(g){ return g > 20; }).length;
+      var worst = gaps.length ? Math.max.apply(null, gaps) : 0;
+      var dur = Math.max(0, t1 - t0);
+      var e = {
+        type: 'transition',
+        name: name,
+        at: +t0.toFixed(1),
+        dur: +dur.toFixed(1),
+        frames: win.length,
+        fps: dur > 0 ? +(win.length / (dur/1000)).toFixed(1) : 0,
+        dropped: dropped,
+        worst: +worst.toFixed(1),
+        jank: this.jank,
+        extra: extra || null
+      };
+      this.entries.push(e);
+      render(e);
+      return e;
+    },
+    stats: function(){
+      var rows = this.entries.filter(function(e){ return !e.extra || !e.extra.sub; });
+      if (!rows.length) return null;
+      var drops = rows.reduce(function(a,b){ return a + b.dropped; }, 0);
+      return { count: rows.length, drops: drops, last: rows[rows.length-1] };
+    }
+  };
+  window.__ML = ML;
+
+  var rafId = null;
+  function loop(t){
+    ML.frames.push(t);
+    if (ML.frames.length > 1200) ML.frames.shift();
+    if (ML.jank) {
+      var stop = performance.now() + 12;
+      while (performance.now() < stop) { /* mensimulasikan kerja main-thread */ }
+    }
+    if (t % 6 < 1) updateFps(t);
+    rafId = requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  function currentFps(t){
+    var win = ML.frames.filter(function(f){ return f >= (t || performance.now()) - 1000; });
+    if (win.length < 2) return 0;
+    return Math.round((win.length - 1) * 1000 / (win[win.length-1] - win[0]));
+  }
+  function updateFps(){ var f = currentFps(); $('#fps').textContent = f ? f : '--'; $('#railMini').textContent = (f ? f : '--') + ' fps'; }
+
+  function animate(el, keyframes, options){
+    if (reduce) { el.animate(keyframes, {duration: 0, fill: 'both'}); return Promise.resolve(); }
+    var a = el.animate(keyframes, options);
+    return a.finished ? a.finished.catch(function(){}) : Promise.resolve();
+  }
+  function tracked(name, el, keyframes, options, extra){
+    var t0 = performance.now();
+    return animate(el, keyframes, options).then(function(){
+      return ML.record(name, t0, performance.now(), extra);
+    });
+  }
+
+  /* ---------- render HUD ---------- */
+  function render(e){
+    var log = $('#log'), rows = ML.entries.filter(function(x){ return !x.extra || !x.extra.sub; }).slice(-6);
+    log.innerHTML = '';
+    if (!rows.length) { log.innerHTML = '<li class="empty">Belum ada transisi tercatat.</li>'; return; }
+    rows.forEach(function(r){
+      var li = document.createElement('li');
+      if (r.dropped > 0) li.className = 'bad';
+      li.innerHTML = '<span class="nm" title="' + r.name + '">' + r.name + '</span>' +
+        '<span class="du">' + Math.round(r.dur) + 'ms</span>' +
+        '<span class="fp">' + r.fps + '</span>' +
+        '<span class="dr">' + r.dropped + '</span>';
+      log.appendChild(li);
+    });
+    var s = ML.stats();
+    if (s) {
+      var base = s.last.fps ? Math.round(1000 / s.last.fps) : 0;
+      $('#budget').textContent = s.count + ' transisi · ' + s.drops + ' frame jatuh total · terakhir ' + Math.round(s.last.dur) + ' ms @ ' + base + ' ms/frame';
+    }
+    if (e.name === 'kartu:buka') { $('#specDur').textContent = Math.round(e.dur) + ' ms'; $('#specFrames').textContent = e.frames; $('#specDrop').textContent = e.dropped; }
+  }
+
+  /* ---------- hero ---------- */
+  var words = $$('#heroTitle .w > span');
+  words.forEach(function(w, i){
+    w.style.opacity = reduce ? 1 : 0;
+    if (!reduce) {
+      w.animate([{opacity:0, transform:'translateY(26px)'},{opacity:1, transform:'translateY(0)'}],
+        {duration:620, delay: 90 + i*78, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
+    }
+  });
+
+  /* ---------- kartu → panel ---------- */
+  var detail = $('#detail'), lastCard = null, detailOpen = false;
+  function openDetail(card){
+    if (detailOpen) return;
+    detailOpen = true;
+    lastCard = card;
+    $('#detailKicker').textContent = card.dataset.kicker || 'Catatan';
+    $('#detailTitle').textContent = card.dataset.title || 'Panel';
+    detail.classList.add('on');
+    var tr = detail.getBoundingClientRect();
+    var fr = card.getBoundingClientRect();
+    var dx = fr.left - tr.left, dy = fr.top - tr.top;
+    var sx = fr.width / tr.width, sy = fr.height / tr.height;
+    detail.style.transformOrigin = 'top left';
+    tracked('kartu:buka', detail,
+      [{transform:'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')', borderRadius:'14px'},
+       {transform:'translate(0,0) scale(1,1)', borderRadius:'2px'}],
+      {duration:420, easing:'cubic-bezier(.2,.9,.16,1)', fill:'both'});
+    $$('.detail-line', detail).forEach(function(n, i){
+      if (reduce) { n.style.opacity = 1; return; }
+      tracked('isi:baris-' + (i+1), n,
+        [{opacity:0, transform:'translateY(16px)'},{opacity:1, transform:'translateY(0)'}],
+        {duration:420, delay: 150 + i*60, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'},
+        {sub:true});
+    });
+    $('#detailClose').focus({preventScroll:true});
+  }
+  function closeDetail(){
+    if (!detailOpen) return;
+    detailOpen = false;
+    var tr = detail.getBoundingClientRect();
+    var fr = lastCard ? lastCard.getBoundingClientRect() : {left:tr.left, top:tr.top, width:tr.width, height:tr.height};
+    var dx = fr.left - tr.left, dy = fr.top - tr.top;
+    var sx = fr.width / tr.width, sy = fr.height / tr.height;
+    tracked('kartu:tutup', detail,
+      [{transform:'translate(0,0) scale(1,1)', borderRadius:'2px'},
+       {transform:'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')', borderRadius:'14px'}],
+      {duration:300, easing:'cubic-bezier(.4,0,.2,1)', fill:'both'}).then(function(){
+        detail.classList.remove('on');
+        detail.style.transformOrigin = '';
+        if (lastCard) lastCard.focus({preventScroll:true});
+      });
+  }
+  $$('#cards .card').forEach(function(c){ c.addEventListener('click', function(){ openDetail(c); }); });
+  $('#detailClose').addEventListener('click', closeDetail);
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') { if (detailOpen) closeDetail(); else closeSheet(); } });
+
+  /* ---------- laci ---------- */
+  var sheet = $('#sheet'), scrim = $('#scrim'), sheetOpen = false, dragY = 0, dragT = 0, dragStart = 0, dragging = false, currentSeason = null;
+  function sheetTo(from, to, dur, easing, name, extra){
+    var t0 = performance.now();
+    sheet.style.transform = 'translateX(-50%) translateY(' + to + ')';
+    var a = sheet.animate(
+      [{transform:'translateX(-50%) translateY(' + from + ')'},
+       {transform:'translateX(-50%) translateY(' + to + ')'}],
+      {duration: dur, easing: easing, fill:'both'});
+    return a.finished.catch(function(){}).then(function(){
+      a.cancel();
+      ML.record(name, t0, performance.now(), extra);
+    });
+  }
+  function openSheet(){
+    if (sheetOpen) return;
+    sheetOpen = true; sheet.classList.add('on'); scrim.classList.add('on');
+    sheet.style.transform = 'translateX(-50%) translateY(100%)';
+    sheetTo('100%', '0%', 460, 'cubic-bezier(.16,1,.3,1)', 'laci:buka');
+    $('#grip').focus({preventScroll:true});
+  }
+  function closeSheet(){
+    if (!sheetOpen) return;
+    sheetOpen = false;
+    scrim.classList.remove('on');
+    sheetTo(dragY ? dragY + 'px' : '0%', '100%', 360, 'cubic-bezier(.4,0,.2,1)', 'laci:tutup').then(function(){
+      sheet.classList.remove('on');
+      sheet.style.transform = '';
+    });
+  }
+  $('#openSheet').addEventListener('click', openSheet);
+  scrim.addEventListener('click', closeSheet);
+  $$('.season').forEach(function(b){ b.addEventListener('click', function(){ currentSeason = b.dataset.season; closeSheet(); }); });
+  var grip = $('#grip');
+  grip.addEventListener('pointerdown', function(ev){
+    dragging = true; dragY = 0; dragT = ev.clientY; dragStart = performance.now(); grip.setPointerCapture(ev.pointerId);
+    sheet.style.animation = 'none';
+  });
+  grip.addEventListener('pointermove', function(ev){
+    if (!dragging) return;
+    dragY = Math.max(0, ev.clientY - dragT);
+    sheet.style.transform = 'translateX(-50%) translateY(' + dragY + 'px)';
+  });
+  grip.addEventListener('pointerup', function(){
+    if (!dragging) return;
+    dragging = false;
+    sheet.style.transform = '';
+    if (dragY > 110) { ML.record('laci:drag-tutup', dragStart, performance.now(), {sub:true, drag: Math.round(dragY)}); closeSheet(); }
+    else { tracked('laci:pulih', sheet,
+      [{transform:'translateX(-50%) translateY(' + dragY + 'px)'},{transform:'translateX(-50%) translateY(0)'}],
+      {duration:280, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'both'}, {sub:true}); }
+  });
+
+  /* ---------- tab ---------- */
+  var pill = $('#pill'), tabs = $$('.tab'), tabIndex = 0;
+  function selectTab(i){
+    tabs.forEach(function(t, k){ t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    $$('.panel').forEach(function(p, k){ p.classList.toggle('on', k === i); });
+    var from = tabIndex * 100;
+    tabIndex = i;
+    tracked('tab:geser', pill,
+      [{transform:'translateX(' + from + '%)'},{transform:'translateX(' + (i * 100) + '%)'}],
+      {duration:320, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'both'});
+  }
+  tabs.forEach(function(t, i){ t.addEventListener('click', function(){ selectTab(i); }); });
+  pill.style.transform = 'translateX(0)';
+
+  /* ---------- kontrol HUD ---------- */
+  $('#jankToggle').addEventListener('click', function(){
+    ML.jank = !ML.jank;
+    this.setAttribute('aria-checked', ML.jank ? 'true' : 'false');
+  });
+  $('#railToggle').addEventListener('click', function(){
+    var open = $('#rail').classList.toggle('open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  $('#railHead').addEventListener('click', function(){
+    var open = $('#rail').classList.toggle('open');
+    $('#railToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  function jsonl(){
+    var lines = ML.entries.map(function(e){ return JSON.stringify(e); });
+    lines.push(JSON.stringify({type:'frames', fps_now: currentFps(), jank: ML.jank, count: ML.frames.length}));
+    return lines.join('\n');
+  }
+  $('#copyBtn').addEventListener('click', function(){
+    var self = this, txt = jsonl();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){ self.textContent = 'Tersalin'; setTimeout(function(){ self.textContent = 'Salin JSONL'; }, 1400); });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); self.textContent = 'Tersalin'; } catch(err) { self.textContent = 'Gagal'; }
+      document.body.removeChild(ta);
+      setTimeout(function(){ self.textContent = 'Salin JSONL'; }, 1400);
+    }
+  });
+  $('#dlBtn').addEventListener('click', function(){
+    var blob = new Blob([jsonl()], {type:'application/x-ndjson'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'motion-trace.jsonl';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  });
+})();
+</script>
+</body>
+</html>
