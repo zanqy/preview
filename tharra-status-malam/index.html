@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id" data-s="maint">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tharra — Ruang baca ditutup</title>
+<meta name="theme-color" content="#14100B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#14100B; --night-2:#1B1610; --cream:#EDE5D3; --mute:#A79B85;
+  --line:rgba(237,229,211,.14); --line-2:rgba(237,229,211,.07);
+  --red:#DB5433; --amber:#C9A227; --green:#7E9A6E;
+  --fd:'Fraunces',Georgia,serif; --fs:'Spectral',Georgia,serif; --fm:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--night);overflow-x:clip}
+body{min-height:100dvh;background:var(--night);color:var(--cream);font-family:var(--fs);
+  -webkit-font-smoothing:antialiased;overflow-x:clip;display:flex;flex-direction:column}
+::selection{background:var(--red);color:var(--night)}
+:focus-visible{outline:2px dashed var(--red);outline-offset:3px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.055;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")}
+
+/* rail kiri */
+.rail{position:fixed;left:0;top:0;bottom:0;width:46px;border-right:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;z-index:5}
+.rail span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 7.6px var(--fm);
+  letter-spacing:.42em;text-transform:uppercase;color:rgba(237,229,211,.42)}
+@media(max-width:900px){.rail{display:none}}
+
+.shell{margin-left:46px;flex:1;display:flex;flex-direction:column;padding:0 clamp(18px,4.4vw,56px)}
+@media(max-width:900px){.shell{margin-left:0}}
+
+/* kepala */
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px 22px;flex-wrap:wrap;
+  padding:18px 0 16px;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--fd);font-weight:700;font-size:20px;letter-spacing:-.025em}
+.brand i{font-style:normal;color:var(--red)}
+.top .meta{display:flex;gap:18px;flex-wrap:wrap;font:500 8px/1.7 var(--fm);letter-spacing:.24em;
+  text-transform:uppercase;color:rgba(237,229,211,.5);text-align:right}
+.top .meta b{color:var(--cream);font-weight:500}
+.top .meta span+span::before{content:"·";margin-right:12px;color:rgba(237,229,211,.3)}
+
+/* panggung */
+main{flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(24px,4.6vh,64px) 0 clamp(26px,4.4vh,44px)}
+.st{display:none}
+html[data-s="maint"] .st[data-k="maint"],
+html[data-s="error"] .st[data-k="error"],
+html[data-s="404"]   .st[data-k="404"],
+html[data-s="off"]   .st[data-k="off"]{display:block}
+
+.grid{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.62fr);
+  gap:clamp(26px,5vw,64px);align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:1fr;gap:30px}}
+
+/* kolom kiri */
+.tag{display:inline-flex;align-items:center;gap:9px;font:500 8.6px var(--fm);letter-spacing:.3em;
+  text-transform:uppercase;color:rgba(237,229,211,.62)}
+.tag .dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none;
+  box-shadow:0 0 0 0 rgba(219,84,51,.55);animation:beat 2.6s ease-out infinite}
+.tag.ok .dot{background:var(--green);animation:none}
+.tag.off .dot{background:var(--mute);animation:none}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(219,84,51,.5)}70%{box-shadow:0 0 0 9px rgba(219,84,51,0)}100%{box-shadow:0 0 0 0 rgba(219,84,51,0)}}
+
+h1{position:relative;z-index:2;font-family:var(--fd);font-weight:300;
+  font-size:clamp(34px,8vw,80px);line-height:.98;letter-spacing:-.035em;
+  margin:16px 0 0;max-width:13ch;text-wrap:balance}
+h1 i{font-style:italic;font-weight:400;color:var(--red)}
+h1 em{font-style:italic;font-weight:400;color:rgba(237,229,211,.75)}
+.lede{margin:16px 0 0;font-family:var(--fs);font-size:clamp(15px,1.7vw,17.5px);line-height:1.68;
+  color:rgba(237,229,211,.68);max-width:44ch}
+.lede b{color:var(--cream);font-weight:400}
+
+/* hitung mundur */
+.clock{margin:20px 0 0;padding-top:15px;border-top:1px solid var(--line);max-width:330px}
+.clock .lbl{font:500 7.8px var(--fm);letter-spacing:.28em;text-transform:uppercase;color:rgba(237,229,211,.45)}
+.clock .v{margin-top:6px;font:400 clamp(30px,5.4vw,42px)/1 var(--fm);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;color:var(--cream)}
+.clock .v small{font-size:.5em;letter-spacing:.14em;color:rgba(237,229,211,.5);margin-left:8px}
+.clock .bar{margin-top:12px;height:2px;background:rgba(237,229,211,.14);position:relative;overflow:hidden}
+.clock .bar i{position:absolute;inset:0;background:var(--red);transform-origin:left;
+  animation:fill 12s cubic-bezier(.4,0,.3,1) infinite}
+@keyframes fill{0%{transform:scaleX(.32)}55%{transform:scaleX(.46)}100%{transform:scaleX(.32)}}
+
+/* detail galat */
+.trace{margin:18px 0 0;border:1px solid var(--line);background:rgba(237,229,211,.025);
+  padding:12px 13px;max-width:56ch;overflow-x:auto}
+.trace .h{font:500 7.4px var(--fm);letter-spacing:.24em;text-transform:uppercase;color:rgba(237,229,211,.42)}
+.trace pre{margin:7px 0 0;font:400 10.6px/1.75 var(--fm);color:rgba(237,229,211,.72);white-space:pre}
+
+/* tombol */
+.acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 19px;
+  border:1px solid var(--cream);background:var(--cream);color:#14100B;border-radius:1px;
+  font:500 9.4px var(--fm);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;
+  transition:background .18s,color .18s,border-color .18s,transform .18s}
+.btn:hover{background:#FFF9EA;border-color:#FFF9EA}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(237,229,211,.34)}
+.btn.ghost:hover{background:rgba(237,229,211,.06);border-color:rgba(237,229,211,.7)}
+.hint{margin:15px 0 0;font:400 9.2px/1.7 var(--fm);letter-spacing:.06em;color:rgba(237,229,211,.44);max-width:48ch}
+
+/* kolom kanan */
+.side{border-left:1px solid var(--line);padding-left:clamp(16px,2.4vw,22px)}
+@media(max-width:880px){.side{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}}
+.side .cap{font:500 7.6px var(--fm);letter-spacing:.28em;text-transform:uppercase;color:rgba(237,229,211,.42)}
+.log{list-style:none;margin:12px 0 0}
+.log li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-2);
+  font-size:12.4px;line-height:1.52;color:rgba(237,229,211,.66)}
+.log li:last-child{border-bottom:0}
+.log li b{font:500 9.6px var(--fm);letter-spacing:.04em;color:rgba(237,229,211,.5);padding-top:2px}
+.log li.on{color:var(--cream)}
+.log li.on b{color:var(--red)}
+.ruang{list-style:none;margin:14px 0 0}
+.ruang li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;
+  border-bottom:1px solid var(--line-2);font-size:12.6px;color:rgba(237,229,211,.78)}
+.ruang li:last-child{border-bottom:0}
+.ruang .s{display:inline-flex;align-items:center;gap:7px;font:500 7.8px var(--fm);
+  letter-spacing:.18em;text-transform:uppercase;color:rgba(237,229,211,.5);white-space:nowrap}
+.ruang .s::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mute)}
+.ruang .s.aktif{color:var(--green)}.ruang .s.aktif::before{background:var(--green)}
+.ruang .s.tutup{color:var(--red)}.ruang .s.tutup::before{background:var(--red)}
+.ruang .s.baca{color:var(--amber)}.ruang .s.baca::before{background:var(--amber)}
+.ruang a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(237,229,211,.22)}
+.ruang a:hover{color:var(--cream);border-color:var(--red)}
+
+/* watermark nomor galat */
+.wm{position:absolute;right:-.04em;top:-.28em;z-index:0;pointer-events:none;user-select:none;
+  font:900 clamp(130px,25vw,290px)/.8 var(--fd);letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1px rgba(237,229,211,.11)}
+@media(max-width:880px){.wm{font-size:clamp(120px,34vw,220px);top:-.2em;opacity:.8}}
+.lcol{position:relative}
+
+/* kaki */
+footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px 22px;flex-wrap:wrap;
+  padding:15px 0 18px;border-top:1px solid var(--line);
+  font:500 7.8px/1.8 var(--fm);letter-spacing:.22em;text-transform:uppercase;color:rgba(237,229,211,.42)}
+footer .lk{display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:rgba(237,229,211,.72);text-decoration:none;border-bottom:1px solid rgba(237,229,211,.2);padding-bottom:1px}
+footer a:hover{color:var(--cream);border-color:var(--red)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="rail"><span>Tharra · Edisi malam · 11 Des 2026</span></div>
+
+<div class="shell">
+  <header class="top">
+    <div class="brand">Tharra<i>.</i></div>
+    <div class="meta">
+      <span>Katakan <b>&amp;</b> Aksara</span>
+      <span id="tanggal">Kamis, 11 Desember 2026</span>
+      <span><b id="jam">13.42</b> WIB</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── perbaikan terjadwal ── -->
+    <section class="st" data-k="maint">
+      <div class="grid">
+        <div class="lcol">
+          <span class="tag"><span class="dot"></span>Gangguan terjadwal · 503</span>
+          <h1>Ruang baca ditutup sampai <i>pukul dua.</i></h1>
+          <p class="lede">Kami sedang memindahkan lemari arsip Katakan dan Aksara. <b>Sebelum 14.20 WIB</b> semuanya kembali seperti biasa, termasuk surat yang belum sempat dibaca.</p>
+          <div class="clock">
+            <div class="lbl">Sisa perkiraan</div>
+            <div class="v"><span id="sisa">00:38:11</span><small>WIB</small></div>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="acts">
+            <a class="btn" href="">Muat ulang halaman</a>
+            <a class="btn ghost" href="">Baca yang tersimpan</a>
+          </div>
+          <p class="hint">Tidak ada aspirasi yang dihapus. Halaman ini menyala sendiri saat perawatan selesai.</p>
+        </div>
+        <aside class="side">
+          <div class="cap">Catatan jaga</div>
+          <ul class="log">
+            <li><b>13.02</b><span>Katakan dan Aksara ditutup untuk perawatan.</span></li>
+            <li><b>13.05</b><span>Aspirasi masuk dialihkan ke antrean simpanan.</span></li>
+            <li class="on"><b>13.41</b><span>Arsip selesai dipindah, uji baca berjalan.</span></li>
+            <li><b>14.20</b><span>Perkiraan ruang baca dibuka kembali.</span></li>
+          </ul>
+          <div class="cap" style="margin-top:22px">Ruang</div>
+          <ul class="ruang">
+            <li>Beranda <span class="s aktif">Aktif</span></li>
+            <li>Katakan <span class="s tutup">Tutup</span></li>
+            <li>Aksara <span class="s tutup">Tutup</span></li>
+            <li>Lacak aspirasi <span class="s baca">Baca saja</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ── galat tak terduga ── -->
+    <section class="st" data-k="error">
+      <div class="grid">
+        <div class="lcol">
+          <div class="wm" aria-hidden="true">500</div>
+          <span class="tag"><span class="dot"></span>Kesalahan tak terduga · 500</span>
+          <h1>Mesin cetak berhenti <i>di tengah lembar.</i></h1>
+          <p class="lede">Halaman ini gagal dimuat. Laporan sudah terkirim ke Humas dengan kode jejak di bawah, <b>bukan karena koneksimu.</b></p>
+          <div class="trace">
+            <div class="h">Jejak a91f3c7 · 13.42 WIB</div>
+            <pre>TypeError: Cannot read properties of undefined (reading 'surat')
+  at app/aksara/page.tsx:84:19</pre>
+          </div>
+          <div class="acts">
+            <a class="btn" href="">Muat ulang</a>
+            <a class="btn ghost" href="mailto:humas@tharra.sch.id">Laporkan ke Humas</a>
+          </div>
+          <p class="hint">Kalau kamu tadi mengirim aspirasi, isian masih ada di kolom. Jangan tutup tab dulu.</p>
+        </div>
+        <aside class="side">
+          <div class="cap">Yang terdampak</div>
+          <ul class="ruang">
+            <li>Beranda <span class="s aktif">Aktif</span></li>
+            <li>Katakan <span class="s aktif">Aktif</span></li>
+            <li>Aksara <span class="s tutup">Gagal</span></li>
+            <li>Lacak aspirasi <span class="s baca">Baca saja</span></li>
+          </ul>
+          <div class="cap" style="margin-top:22px">Catatan</div>
+          <ul class="log">
+            <li class="on"><b>13.42</b><span>Galat 500 pada komponen surat Aksara.</span></li>
+            <li><b>13.42</b><span>Laporan otomatis diterima dashboard Humas.</span></li>
+            <li><b>13.43</b><span>Humas memeriksa, perbaikan dijadwalkan.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ── alamat tidak ada ── -->
+    <section class="st" data-k="404">
+      <div class="grid">
+        <div class="lcol">
+          <div class="wm" aria-hidden="true">404</div>
+          <span class="tag"><span class="dot"></span>Alamat tidak dikenali · 404</span>
+          <h1>Tidak ada lembar <i>dengan alamat itu.</i></h1>
+          <p class="lede">Alamat <b>/katakan/abc</b> tidak ada di arsip Tharra. Mungkin salah ketik, atau halamannya sudah dipindah ke ruang lain.</p>
+          <div class="acts">
+            <a class="btn" href="https://tharra.vercel.app/">Kembali ke beranda</a>
+            <a class="btn ghost" href="https://tharra.vercel.app/cek-aspirasi">Lacak aspirasi</a>
+          </div>
+          <p class="hint">Alamat yang salah tidak menyimpan, mengubah, atau menghapus data apa pun.</p>
+        </div>
+        <aside class="side">
+          <div class="cap">Alamat yang ada</div>
+          <ul class="ruang">
+            <li><a href="https://tharra.vercel.app/">Beranda</a><span class="s aktif">Ada</span></li>
+            <li><a href="https://tharra.vercel.app/katakan">Katakan</a><span class="s aktif">Ada</span></li>
+            <li><a href="https://tharra.vercel.app/aksara">Aksara</a><span class="s aktif">Ada</span></li>
+            <li><a href="https://tharra.vercel.app/cek-aspirasi">Lacak aspirasi</a><span class="s aktif">Ada</span></li>
+          </ul>
+          <div class="cap" style="margin-top:22px">Edisi terakhir</div>
+          <ul class="log">
+            <li><b>11.12</b><span>Pemberitahuan perawatan diterbitkan.</span></li>
+            <li><b>09.20</b><span>Aksara: 34 surat baru masuk mading.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ── tanpa jaringan ── -->
+    <section class="st" data-k="off">
+      <div class="grid">
+        <div class="lcol">
+          <span class="tag off"><span class="dot"></span>Luar jaringan · offline</span>
+          <h1>Kamu sedang <i>di luar jangkauan.</i></h1>
+          <p class="lede">Halaman yang pernah dibuka tetap terbaca dari simpanan perangkat. <b>Tiga halaman</b> tersedia, sisanya menunggu sinyal.</p>
+          <div class="clock">
+            <div class="lbl">Terakhir tersambung</div>
+            <div class="v">12.58<small>WIB</small></div>
+          </div>
+          <div class="acts">
+            <a class="btn" href="">Coba sambung lagi</a>
+            <a class="btn ghost" href="">Baca yang tersimpan</a>
+          </div>
+          <p class="hint">Draf aspirasi disimpan di perangkat ini sampai kamu menekan kirim setelah sinyal kembali.</p>
+        </div>
+        <aside class="side">
+          <div class="cap">Tersimpan di perangkat</div>
+          <ul class="ruang">
+            <li>Beranda <span class="s baca">12.58</span></li>
+            <li>Katakan <span class="s baca">12.57</span></li>
+            <li>Aksara <span class="s baca">12.51</span></li>
+          </ul>
+          <div class="cap" style="margin-top:22px">Catatan</div>
+          <ul class="log">
+            <li class="on"><b>12.58</b><span>Koneksi terputus saat membuka mading.</span></li>
+            <li><b>12.58</b><span>Mode simpanan aktif, 3 halaman tersedia.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Diperbarui otomatis · <span id="jam2">13.42</span> WIB</span>
+    <span class="lk"><a href="https://tharra.vercel.app/">Beranda</a><a href="https://tharra.vercel.app/katakan">Katakan</a><a href="https://tharra.vercel.app/aksara">Aksara</a><a href="mailto:humas@tharra.sch.id">Humas</a></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var ok=['maint','error','404','off'];
+  var s=new URLSearchParams(location.search).get('s');
+  if(ok.indexOf(s)>=0) document.documentElement.setAttribute('data-s',s);
+  var jd={maint:'Ruang baca ditutup',error:'Halaman gagal dimuat','404':'Alamat tidak dikenali',off:'Luar jaringan'};
+  document.title='Tharra — '+(jd[document.documentElement.getAttribute('data-s')]||jd.maint);
+
+  function dua(n){return String(n).padStart(2,'0')}
+  function wib(){return new Date(Date.now()+(new Date().getTimezoneOffset()*60000)+7*3600000)}
+  // jam demo dimulai 13.42 WIB supaya catatan jaga dan hitung mundur nyambung
+  var BASE=(function(){var d=wib(); d.setHours(13,42,0,0); return d.getTime()})();
+  var T0=Date.now();
+  function kini(){return new Date(BASE+(Date.now()-T0))}
+  function jam(){
+    var d=kini(), a=document.getElementById('jam'), b=document.getElementById('jam2');
+    var t=dua(d.getHours())+'.'+dua(d.getMinutes());
+    if(a)a.textContent=t; if(b)b.textContent=t;
+    var td=document.getElementById('tanggal');
+    if(td){var hr=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()];
+      var bl=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][d.getMonth()];
+      td.textContent=hr+', '+d.getDate()+' '+bl+' '+d.getFullYear();}
+  }
+  jam(); setInterval(jam,20000);
+
+  var el=document.getElementById('sisa');
+  function tick(){
+    if(!el)return;
+    var d=kini(), t=new Date(d); t.setHours(14,20,0,0);
+    var ms=t-d; if(ms<0) ms=0;
+    el.textContent=dua(Math.floor(ms/3600000))+':'+dua(Math.floor(ms%3600000/60000))+':'+dua(Math.floor(ms%60000/1000));
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
