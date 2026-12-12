@@ -99,8 +99,8 @@ button{cursor:pointer;background:none;border:0}
 .panel p{color:var(--muted);font-size:.9rem;line-height:1.7;max-width:60ch}
 .panel p b{color:var(--ink);font-weight:500}
 
-.detail{display:none;position:fixed;inset:clamp(10px,2.4vw,26px);z-index:80;overflow:auto;background:#0B0B0F;border:1px solid var(--line-2);border-radius:2px;padding:clamp(22px,4.4vw,54px);will-change:transform}
-.detail.on{display:block}
+.detail{display:block;visibility:hidden;opacity:0;pointer-events:none;position:fixed;inset:clamp(10px,2.4vw,26px);z-index:80;overflow:auto;background:#0B0B0F;border:1px solid var(--line-2);border-radius:2px;padding:clamp(22px,4.4vw,54px);will-change:transform}
+.detail.on{visibility:visible;opacity:1;pointer-events:auto}
 .detail-close{position:sticky;top:0;margin-left:auto;display:flex;align-items:center;gap:8px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:8px 0 16px 18px;background:linear-gradient(to bottom,#0B0B0F 62%,transparent);z-index:2}
 .detail-close:hover{color:var(--acid)}
 .detail-kicker{font:500 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--acid);margin-bottom:16px}
@@ -779,21 +779,24 @@ td.bad{color:var(--fail)}
     if (!ML.history.length){ box.innerHTML = '<div class="empty">Belum ada riwayat. Jalankan skenario.</div>'; return; }
     box.innerHTML = '';
     var prev = null;
-    ML.history.slice().reverse().forEach(function(h){
+    var rows = ML.history.map(function(h){
+      var d = prev ? round(h.p95 - prev.p95) : null;
+      prev = h;
+      return { h:h, d:d };
+    });
+    rows.reverse().forEach(function(item){
+      var h = item.h, d = item.d;
       var row = document.createElement('div'); row.className='hrow';
       var when = document.createElement('div'); when.className='when';
       when.textContent = new Date(h.ts).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
       var sum = document.createElement('div'); sum.className='sum';
       sum.innerHTML = h.reps + '× · ' + (h.jank ? 'jank' : 'normal') + ' · <span class="badge ' + h.verdict.toLowerCase() + '">' + h.verdict + '</span>';
       var delta = document.createElement('div'); delta.className='delta';
-      if (prev){
-        var d = round(h.p95 - prev.p95);
+      if (d === null){ delta.textContent = '—'; delta.className = 'delta flat'; }
+      else {
         delta.textContent = (d > 0 ? '+' : '') + d + ' ms';
         delta.className = 'delta ' + (d > 0 ? 'up' : d < 0 ? 'down' : 'flat');
-      } else {
-        delta.textContent = '—'; delta.className = 'delta flat';
       }
-      prev = h;
       row.appendChild(when); row.appendChild(sum); row.appendChild(delta);
       box.appendChild(row);
     });
