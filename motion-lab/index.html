@@ -155,6 +155,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stat b{font-family:var(--display);font-weight:700;font-size:2.4rem;letter-spacing:-.04em;line-height:1}
 .stat span{font:500 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .rail-note{font:400 9.5px/1.6 var(--mono);letter-spacing:.06em;color:var(--dim);margin:10px 0 16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.log-head{display:grid;grid-template-columns:minmax(0,1fr) 46px 40px 28px;gap:8px;font:500 8.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.log-head span:nth-child(n+2){text-align:right}
 .log{list-style:none;display:grid;gap:0;margin-bottom:14px}
 .log li{display:grid;grid-template-columns:minmax(0,1fr) 46px 40px 28px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(245,244,239,.06);font:400 9.5px/1.3 var(--mono);letter-spacing:.02em}
 .log li:last-child{border-bottom:0}
@@ -308,6 +310,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="rail-body">
       <div class="stat"><b id="fps">--</b><span>fps sekarang</span></div>
       <p class="rail-note" id="budget">Menunggu gerakan pertama. Angka muncul setelah transisi dijalankan.</p>
+      <div class="log-head" aria-hidden="true"><span>transisi</span><span>ms</span><span>fps</span><span>jatuh</span></div>
       <ul class="log" id="log"><li class="empty">Belum ada transisi tercatat.</li></ul>
       <div class="jank">
         <label for="jankToggle">Suntik jank 45 ms / 3 frame</label>
