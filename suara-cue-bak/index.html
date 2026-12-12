@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suara — BAK (pratinjau)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0D0B;--surface:#171B17;--surface-2:#1D221D;--ink:#F3F0E7;--muted:#AEB8AC;--line:#333B33;--coral:#FF7654;--amber:#F3C45C;--mint:#7CE0B4;--danger:#FF5F56;
+  --chrome:#0E110E;--cardair:#211914;--inset:#121612;--track:#2A332A;--track-hi:#354035;--slot:#1A1412;
+  --oncoral:#180B07;--toastbg:#101A12;--toastfg:#7CE0B4;--bakbg:#101310;--bakline:#3A433A;--tb:96px}
+body.light{--bg:#F2EFE6;--surface:#FFFCF4;--surface-2:#F7F2E7;--ink:#1B1813;--muted:#655C4E;--line:#D7D0C1;
+  --coral:#C64A2B;--amber:#9A6A12;--mint:#2E8A62;--danger:#C33A2E;
+  --chrome:#FAF7EE;--cardair:#FFF1E8;--inset:#F4EFE3;--track:#E2DBCD;--track-hi:#D6CDBB;--slot:#FFF6ED;
+  --oncoral:#FFF9F0;--toastbg:#EAF5EE;--toastfg:#1E6B4A;--bakbg:#FBF7EC;--bakline:#CFC7B6}
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.topbar{display:flex;align-items:center;gap:18px;padding:18px 30px 16px;border-bottom:1px solid var(--line);background:var(--chrome);flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:14px}.brand h1{font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.brand .tag{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.24em;color:var(--muted)}
+.status{display:flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--muted);background:var(--surface);min-width:180px}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px rgba(124,224,180,.55);flex:none}
+.status.live{color:var(--coral);border-color:rgba(255,118,84,.45)}.status.live .dot{background:var(--coral);box-shadow:0 0 12px rgba(255,118,84,.7)}
+.top-spacer{flex:1}
+.clock{font:500 12px 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.1em}
+.lock-btn{position:relative;display:flex;align-items:center;gap:9px;overflow:hidden;padding:10px 15px;border:1px solid var(--line);border-radius:8px;color:var(--muted);background:var(--surface);font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;white-space:nowrap;user-select:none;touch-action:none;transition:all .18s}
+.lock-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lock-btn .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--coral)}
+.lock-btn.holding{color:var(--coral);border-color:var(--coral)}
+.lock-btn.holding .bar{animation:charge .85s linear forwards}
+@keyframes charge{from{width:0}to{width:100%}}
+body.unlocked .lock-btn{background:var(--coral);border-color:var(--coral);color:var(--oncoral)}
+body.unlocked .lock-btn .bar{width:100%;background:var(--oncoral)}
+.theme-btn{padding:10px 13px;border:1px solid var(--line);border-radius:8px;color:var(--muted);background:var(--surface);font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em}
+.theme-btn:hover{border-color:var(--mint);color:var(--mint)}
+main{flex:1;padding:18px 30px 138px}
+.palets{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:4px 0 13px;margin-bottom:14px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.palet{display:flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--muted);font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;white-space:nowrap;flex:none;transition:all .16s}
+.palet.on{border-color:var(--coral);color:var(--ink);background:var(--cardair)}
+.palet .live-dot{width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 9px rgba(255,118,84,.8);flex:none}
+.palet .pc{min-width:16px;padding:1px 5px;border-radius:999px;background:var(--track);font-size:9px;text-align:center;color:var(--muted)}
+.palet.new{border-style:dashed;color:var(--mint);border-color:rgba(124,224,180,.45)}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.sec-head h2{font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase}
+.sec-head p{font:400 10px 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.06em}
+.add{padding:10px 15px;border:1px solid var(--mint);border-radius:8px;color:var(--mint);font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.1em}
+.add:hover{background:rgba(124,224,180,.12)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 15px 13px;min-height:300px;display:flex;flex-direction:column;transition:border-color .18s,background .18s,transform .18s}
+.card:hover{border-color:#556150;background:var(--surface-2);transform:translateY(-2px)}
+.card.onair{border-color:var(--coral);background:var(--cardair);box-shadow:0 0 0 1px rgba(255,118,84,.25),0 12px 34px rgba(255,118,84,.09)}
+.card-top{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.num{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em}.card.onair .num{color:var(--coral)}
+.badge{font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 7px}
+.dur{margin-left:auto;font:500 10px 'IBM Plex Mono',monospace;color:var(--muted)}
+.park{width:24px;height:24px;display:grid;place-items:center;color:var(--muted);font:600 15px 'IBM Plex Mono',monospace;line-height:1;border:1px solid var(--line);border-radius:6px}
+.park:hover{color:var(--amber);border-color:var(--amber);background:rgba(243,196,92,.12)}
+.title{font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:600;line-height:1.15;letter-spacing:-.02em;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.artist{font:400 11px 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wave{height:20px;margin:10px 0 8px;display:flex;align-items:center;gap:2px;opacity:.55;overflow:hidden}
+.wave i{display:block;width:3px;min-width:1px;flex:1 1 0;background:var(--muted);border-radius:2px;opacity:.5}
+.card.onair .wave i{background:var(--coral);opacity:.85}
+.seek{height:6px;touch-action:none;margin-top:8px;border-radius:3px;background:var(--track);overflow:hidden}
+.seek-fill{height:100%;width:0;background:var(--mint);border-radius:3px;transition:width .1s linear}
+.card.onair .seek-fill{background:var(--coral)}
+.time-row{display:flex;justify-content:space-between;gap:8px;margin:4px 0 0;font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--muted)}
+.time-row b{color:var(--ink);font-weight:600}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px}
+.card-state{font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--muted)}
+.card.onair .card-state{color:var(--coral)}
+.play{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:8px;padding:9px 12px;font:700 11px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+.play:hover{background:var(--mint)}.card.onair .play{background:var(--coral);color:var(--oncoral)}
+kbd{font:600 9px 'IBM Plex Mono',monospace;border:1px solid currentColor;border-radius:3px;padding:1px 4px;opacity:.65}
+.level{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--track);border-radius:0 0 13px 13px;overflow:hidden}
+.level span{display:block;height:100%;width:0;background:var(--coral);transition:width .06s linear}
+
+/* ---------- BAK: lembar bawah ---------- */
+.bak-sheet{position:fixed;left:30px;bottom:calc(var(--tb) + 14px);z-index:65;width:min(560px,calc(100vw - 32px));border:1px solid var(--bakline);border-radius:14px;background:var(--bakbg);box-shadow:0 26px 70px rgba(0,0,0,.5);display:none;overflow:hidden}
+.bak-backdrop{position:fixed;inset:0;z-index:64;background:rgba(4,6,4,.44);backdrop-filter:blur(1.5px);display:none;animation:fadeIn .18s ease both}
+body.bak-open .bak-backdrop{display:block}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.bak-sheet.open{display:block;animation:sheetIn .22s cubic-bezier(.2,.9,.3,1) both}
+@keyframes sheetIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.bak-head{display:flex;align-items:center;gap:11px;padding:14px 16px;border-bottom:1px solid var(--bakline)}
+.bak-ico{width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--bakline);border-radius:7px;color:var(--muted);flex:none}
+.bak-ico svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bak-t{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.2em}
+.bak-sub{font:400 10px 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.05em}
+.bak-x{margin-left:auto;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--bakline);border-radius:7px;color:var(--muted);font:600 13px 'IBM Plex Mono',monospace;flex:none}
+.bak-x:hover{color:var(--coral);border-color:var(--coral)}
+.bak-list{max-height:min(46vh,340px);overflow:auto}
+.bak-empty{padding:20px 16px;font:400 10px 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.06em;line-height:1.7}
+.brow{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--bakline);cursor:not-allowed;transition:background .18s}
+.brow:last-child{border-bottom:0}
+.brow:hover{background:rgba(255,255,255,.03)}
+.brow .lk{width:18px;height:18px;display:grid;place-items:center;color:var(--muted);flex:none}
+.brow .lk svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7}
+.brow .bn{flex:1 1 auto;min-width:0;font:500 12px 'DM Sans',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(174,184,172,.45);text-decoration-thickness:1px}
+.brow .chip{flex:none;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--amber);border:1px solid rgba(243,196,92,.42);border-radius:4px;padding:2px 6px}
+.brow .bd{flex:none;font:500 9px 'IBM Plex Mono',monospace;color:var(--muted);white-space:nowrap}
+.brow .act{display:flex;gap:6px;flex:none}
+.brow .act button{padding:6px 9px;border:1px solid var(--bakline);border-radius:6px;color:var(--ink);font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.08em;transition:all .15s}
+.brow .act .back:hover{color:var(--mint);border-color:var(--mint);background:rgba(124,224,180,.1)}
+.brow .act .kill:hover{color:var(--danger);border-color:var(--danger);background:rgba(255,95,86,.1)}
+.brow.shake{animation:shake .38s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.bak-btn{display:flex;align-items:center;gap:8px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.1em}
+.bak-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bak-btn b{min-width:18px;padding:1px 5px;border-radius:999px;background:var(--track);color:var(--ink);font-size:10px;text-align:center}
+.bak-btn.has{color:var(--amber);border-color:rgba(243,196,92,.5)}
+.bak-btn.has b{background:var(--amber);color:var(--oncoral)}
+.bak-btn.on{background:var(--amber);border-color:var(--amber);color:var(--oncoral)}
+.bak-btn.on b{background:rgba(0,0,0,.22);color:var(--oncoral)}
+
+/* ---------- zona lepas + toast ---------- */
+.dropzone{position:fixed;left:50%;bottom:calc(var(--tb) + 14px);transform:translate(-50%,14px);z-index:66;display:none;align-items:center;gap:10px;padding:13px 18px;border-radius:12px;border:1px dashed rgba(243,196,92,.7);background:rgba(16,19,16,.94);color:var(--amber);font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;white-space:nowrap;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s,border-color .15s,background .15s}
+body.unlocked .dropzone{display:flex;opacity:1;transform:translate(-50%,0)}
+.dropzone svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dropzone.over{border-style:solid;background:rgba(243,196,92,.22);box-shadow:0 0 0 1px rgba(243,196,92,.5),0 18px 44px rgba(0,0,0,.45)}
+.drag-ghost{position:fixed;z-index:120;pointer-events:none;border-radius:12px;border:1px solid var(--amber);background:var(--surface);box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden;opacity:.97}
+.drag-ghost .ttl{padding:11px 13px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flyer{position:fixed;z-index:120;pointer-events:none;border-radius:12px;border:1px solid var(--amber);background:var(--surface);box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;transition:transform .42s cubic-bezier(.3,.9,.2,1),opacity .42s ease;transform-origin:top left}
+.flyer .ttl{padding:10px 12px;font:600 12px 'DM Sans',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-12px) scale(.96);padding:11px 19px;border:1px solid var(--mint);border-radius:999px;background:var(--toastbg);color:var(--toastfg);font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.16em;opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.2,1.3,.4,1);z-index:90;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.toast.warn{border-color:var(--amber);background:rgba(243,196,92,.12);color:var(--amber)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.hint{display:none;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border:1px dashed rgba(255,118,84,.55);border-radius:9px;background:rgba(255,118,84,.06);color:var(--coral);font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+body.unlocked .hint{display:flex}
+body.unlocked .card{border-style:dashed;border-color:rgba(255,118,84,.55);background:var(--slot);cursor:grab;touch-action:none}
+body.unlocked .card .seek,body.unlocked .card .play,body.unlocked .card .park{opacity:.3;pointer-events:none}
+.card.source{opacity:.2;filter:grayscale(.5)}
+.card.settled{animation:settle .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes settle{0%{transform:scale(1.05)}60%{transform:scale(.98)}100%{transform:scale(1)}}
+.transport{position:fixed;left:0;right:0;bottom:0;z-index:75;background:var(--chrome);border-top:1px solid var(--line);padding:14px 30px 18px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;box-shadow:0 -18px 40px rgba(0,0,0,.45)}
+.now{min-width:250px;max-width:320px;flex:1}
+.now .lbl{font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:var(--muted);margin-bottom:6px}
+.now .nm{font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now .ar{font:400 10px 'IBM Plex Mono',monospace;color:var(--muted);margin-top:3px}
+.meter{height:5px;background:var(--track);border-radius:3px;margin-top:10px;overflow:hidden}.meter span{display:block;height:100%;width:0;background:var(--coral);transition:width .06s linear}
+.ctl{display:flex;align-items:center;gap:10px}
+.tbtn{display:flex;align-items:center;gap:9px;padding:14px 17px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.1em}
+.tbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tbtn.vol{color:var(--mint);border-color:rgba(124,224,180,.35)}
+.master{display:flex;align-items:center;gap:12px;margin-left:auto}
+.pct{font:600 22px 'IBM Plex Mono',monospace;min-width:64px;text-align:right}
+.tagprev{position:fixed;left:30px;bottom:calc(var(--tb) + 76px);z-index:40;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--chrome);color:var(--muted);font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.18em;pointer-events:none}
+body.bak-open .tagprev{display:none}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  main{padding:12px 16px 160px}
+  .topbar{padding:10px 16px;gap:10px}
+  .sec-head p{display:none}
+  .transport{padding:10px 16px 12px;gap:8px 12px;display:grid;grid-template-columns:1fr auto;align-items:center}
+  .now{min-width:0;max-width:none;grid-column:1/-1}.now .nm{font-size:16px}
+  .ctl{grid-column:1;gap:6px}.tbtn{padding:10px 11px;font-size:9px}
+  .master{grid-column:2;margin-left:0;gap:8px}
+  .bak-btn{padding:10px 11px;font-size:9px}
+  .pct{font-size:15px;min-width:40px}
+  .card{min-height:262px}
+  .bak-sheet{left:8px;right:8px;width:auto}
+  .bak-sub{display:none}
+  .brow{flex-wrap:wrap;gap:6px 8px;padding:12px 13px}
+  .brow .bn{flex:1 1 48%}
+  .brow .act{margin-left:auto}
+  .toast{top:auto;bottom:calc(var(--tb) + 16px);transform:translate(-50%,16px) scale(.96);font-size:9px;letter-spacing:.1em}
+  .toast.show{transform:translate(-50%,0) scale(1)}
+  .tagprev{display:none}
+}
+@media(max-width:600px){.status{display:none}.brand .tag{display:none}.brand h1{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><h1>Suara.</h1><span class="tag">CUE DESK</span></div>
+  <div class="status" id="status"><span class="dot"></span><span id="statusText">SIAP</span></div>
+  <button class="lock-btn" id="lockBtn"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span id="lockLabel">KUNCI</span><span class="bar"></span></button>
+  <button class="theme-btn" id="themeBtn">TERANG</button>
+  <div class="top-spacer"></div>
+  <div class="clock" id="clock">00:00:00</div>
+</header>
+<main>
+  <div class="palets" id="palets"></div>
+  <div class="hint" id="hint">TARIK KARTU KE ZONA BAK · ATAU TEKAN ⌄ DI KARTU · BAK TIDAK BISA DIPUTAR</div>
+  <div class="sec-head">
+    <h2 id="paletTitle">Papan Lagu</h2>
+    <p>1–8 PILIH · X JEDA · ⌄ SIMPAN KE BAK</p>
+    <button class="add" id="addBtn">+ TAMBAH LAGU</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="bak-backdrop" id="bakBackdrop"></div>
+<aside class="bak-sheet" id="bak" aria-label="Bak lagu tersimpan">
+  <div class="bak-head">
+    <span class="bak-ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></span>
+    <span class="bak-t">BAK</span>
+    <span class="bak-sub" id="bakSub">lagu tersimpan · tidak bisa diputar</span>
+    <span class="bak-count" id="bakCount" style="margin-left:auto;min-width:24px;padding:2px 7px;border-radius:999px;background:var(--track);font:600 10px 'IBM Plex Mono',monospace;text-align:center">0</span>
+    <button class="bak-x" id="bakClose" aria-label="Tutup bak">✕</button>
+  </div>
+  <div class="bak-list" id="bakList"></div>
+</aside>
+
+<footer class="transport" id="transport">
+  <div class="now">
+    <div class="lbl">ON AIR</div>
+    <div class="nm" id="nowTitle">— belum ada lagu —</div>
+    <div class="ar" id="nowArtist">pilih kartu untuk memulai</div>
+    <div class="meter"><span id="meterFill"></span></div>
+  </div>
+  <div class="ctl">
+    <button class="tbtn vol" id="volDown"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5ZM16 9l5 6M21 9l-5 6"/></svg>VOL −</button>
+    <button class="tbtn vol" id="volUp"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5ZM16 9l5 6M16 15l5-6"/></svg>VOL +</button>
+  </div>
+  <div class="master">
+    <button class="bak-btn" id="bakBtn" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>BAK <b id="bakBadge">0</b></button>
+    <div class="pct" id="pct">0%</div>
+  </div>
+</footer>
+<div class="dropzone" id="dropzone"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>LEPAS KARTU DI SINI → BAK</div>
+<div class="tagprev">PRATINJAU · BAK</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const grid=$('grid'), bak=$('bak'), bakList=$('bakList'), bakBadge=$('bakBadge');
+  const bakBtn=$('bakBtn'), toast=$('toast'), dz=$('dropzone');
+  const SEED=[
+    {t:'Upacara Bendera', f:'01 Upacara Bendera.mp3', d:212},
+    {t:'Mars Sekolah', f:'02 Mars Sekolah.mp3', d:174},
+    {t:'Bel Masuk', f:'03 Bel Masuk.wav', d:38},
+    {t:'Indonesia Raya', f:'04 Indonesia Raya.mp3', d:106},
+    {t:'Doa Bersama', f:'05 Doa Bersama.mp3', d:148},
+    {t:'Tepuk Semangat', f:'06 Tepuk Semangat.mp3', d:64}
+  ];
+  let cards = SEED.map((s,i)=>({id:'c'+i, title:s.t, file:s.f, dur:s.d, bak:false, palette:'u', vol:80, pos:0}));
+  let cur='u', activeId=null, unlocked=false, volume=80;
+  const PAL=[{id:'u',name:'UTAMA'},{id:'p',name:'UPACARA'}];
+  cards[4].palette='p'; cards[5].palette='p';
+  cards[3].bak=true; // satu lagu sudah tersimpan, biar keadaan bak langsung kelihatan
+
+  const fmt = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+  function bars(seed){let s=seed,o='';for(let i=0;i<40;i++){s=(s*1103515245+12345)&0x7fffffff;o+='<i style="height:'+(12+((s>>7)%68))+'%"></i>';}return o;}
+  const vis = () => cards.filter(c=>c.palette===cur && !c.bak);
+  const inBak = () => cards.filter(c=>c.palette===cur && c.bak);
+  function toastMsg(msg,warn){toast.textContent=msg;toast.className='toast show'+(warn?' warn':'');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.className='toast'+(warn?' warn':''),1900);}
+  function syncCount(){
+    const n=inBak().length;
+    bakBadge.textContent=String(n);
+    $('bakCount').textContent=String(n);
+    bakBtn.classList.toggle('has',n>0);
+    const per=cards.filter(c=>c.palette===cur&&c.bak).length;
+    $('bakSub').textContent=(per?per+' lagu di palet ini · ':'')+'tidak bisa diputar';
+  }
+  function setSheet(open){
+    bak.classList.toggle('open',open);
+    bakBtn.classList.toggle('on',open);
+    bakBtn.setAttribute('aria-expanded',String(open));
+    document.body.classList.toggle('bak-open',open);
+  }
+  function renderPalets(){
+    $('palets').innerHTML='';
+    PAL.forEach(p=>{
+      const b=document.createElement('button');
+      b.className='palet'+(p.id===cur?' on':'');
+      const live=cards.some(c=>c.palette===p.id&&!c.bak&&c.id===activeId);
+      const nb=cards.filter(c=>c.palette===p.id&&c.bak).length;
+      b.innerHTML=(live?'<span class="live-dot"></span>':'')+p.name+(nb?' <span class="pc">'+nb+'</span>':'');
+      b.onclick=()=>{cur=p.id;render();};
+      $('palets').appendChild(b);
+    });
+    const add=document.createElement('button');add.className='palet new';add.textContent='+ PALET';
+    add.onclick=()=>toastMsg('PALET BARU · DI PRATINJAU SAJA',true);$('palets').appendChild(add);
+    $('paletTitle').textContent='Papan Lagu — '+(PAL.find(p=>p.id===cur)||{}).name;
+  }
+  function render(){
+    renderPalets();
+    grid.innerHTML='';
+    const list=vis();
+    if(!list.length){
+      grid.innerHTML='<div style="grid-column:1/-1;padding:46px 0;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font:500 11px IBM Plex Mono,monospace;letter-spacing:.1em;line-height:2">PAPAN KOSONG<br><span style="opacity:.6">semua lagu palet ini ada di bak</span></div>';
+    }
+    list.forEach((c,i)=>{
+      const art=document.createElement('article');
+      art.className='card'+(c.id===activeId?' onair':'');
+      art.dataset.id=c.id;
+      art.innerHTML=`
+        <div class="card-top"><span class="num">${String(i+1).padStart(2,'0')}</span>
+          <span class="badge">${c.file.toLowerCase().endsWith('.wav')?'WAV':'AUDIO'}</span>
+          <span class="dur">${fmt(c.dur)}</span>
+          <button class="park" data-park="${c.id}" title="Simpan ke bak" aria-label="Simpan ${c.t} ke bak">⌄</button>
+        </div>
+        <div class="title">${c.title}</div>
+        <div class="artist">${c.file}</div>
+        <div class="wave" aria-hidden="true">${bars(c.id.charCodeAt(1)*97+c.dur)}</div>
+        <div class="seek"><div class="seek-fill" style="width:${Math.min(100,c.pos/c.dur*100)}%"></div></div>
+        <div class="time-row"><span>POS <b class="pos">${fmt(c.pos)}</b> / <b>${fmt(c.dur)}</b></span><span>${c.id===activeId?'ON AIR':'SIAP'}</span></div>
+        <div class="card-foot"><span class="card-state">${c.id===activeId?'ON AIR':'SIAP'}</span>
+          <button class="play" data-play="${c.id}">${c.id===activeId?'JEDA':'PUTAR'} <kbd>${i+1}</kbd></button></div>
+        <div class="level"><span style="width:${c.id===activeId?volume:0}%"></span></div>`;
+      grid.appendChild(art);
+    });
+    renderBak(); syncCount();
+  }
+  function renderBak(){
+    const list=inBak();
+    bakList.innerHTML='';
+    if(!list.length){
+      bakList.innerHTML='<div class="bak-empty">BAK KOSONG — LAGU YANG DISIMPAN KE SINI TIDAK BISA DIPUTAR.<br>TARIK KARTU KE ZONA BAK SAAT KUNCI TERBUKA, ATAU TEKAN ⌄ DI KARTU.</div>';
+      return;
+    }
+    list.forEach(c=>{
+      const row=document.createElement('div');
+      row.className='brow';row.dataset.id=c.id;
+      row.innerHTML=`<span class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span>
+        <span class="bn">${c.title}</span><span class="chip">DI BAK</span><span class="bd">${fmt(c.dur)}</span>
+        <span class="act"><button class="back" data-back="${c.id}">KEMBALIKAN</button><button class="kill" data-kill="${c.id}">HAPUS</button></span>`;
+      bakList.appendChild(row);
+    });
+  }
+  function fly(fromEl,toEl,label,done){
+    if(!fromEl||!toEl){done&&done();return;}
+    const a=fromEl.getBoundingClientRect(), b=toEl.getBoundingClientRect();
+    const f=document.createElement('div');f.className='flyer';
+    f.style.left=a.left+'px';f.style.top=a.top+'px';f.style.width=a.width+'px';f.style.height='46px';
+    f.innerHTML='<div class="ttl">'+label+'</div>';
+    document.body.appendChild(f);
+    requestAnimationFrame(()=>{
+      const sx=Math.max(.3,Math.min(1,b.width/a.width));
+      const dx=(b.left+b.width/2)-(a.left+a.width/2), dy=(b.top+b.height/2)-(a.top+23);
+      f.style.transform='translate('+dx+'px,'+dy+'px) scale('+sx+','+Math.min(.62,46/Math.max(46,a.height))+')';
+      f.style.opacity='.12';
+    });
+    setTimeout(()=>{f.remove();done&&done();},430);
+  }
+  function park(id,fromEl){
+    const c=cards.find(x=>x.id===id); if(!c||c.bak) return;
+    if(c.id===activeId){stopAll();}
+    fly(fromEl,bakBtn,c.title,()=>{
+      c.bak=true;c.pos=0;render();setSheet(true);
+      bakBadge.animate([{transform:'scale(1)'},{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
+      toastMsg('DISIMPAN KE BAK · TIDAK BISA DIPUTAR');
+    });
+  }
+  function restore(id,rowEl){
+    const c=cards.find(x=>x.id===id); if(!c||!c.bak) return;
+    fly(rowEl,grid,c.title,()=>{
+      c.bak=false;render();
+      const el=grid.querySelector('.card[data-id="'+id+'"]');
+      if(el){el.classList.add('settled');setTimeout(()=>el.classList.remove('settled'),500);}
+      if(!inBak().length) setSheet(false);
+      toastMsg('KEMBALI KE PAPAN · BISA DIPUTAR LAGI');
+    });
+  }
+  function kill(id){
+    const c=cards.find(x=>x.id===id); if(!c) return;
+    cards=cards.filter(x=>x.id!==id);render();
+    toastMsg('DIHAPUS PERMANEN DARI BAK',true);
+  }
+  function stopAll(){
+    activeId=null;$('nowTitle').textContent='— belum ada lagu —';$('nowArtist').textContent='pilih kartu untuk memulai';
+    $('meterFill').style.width='0%';$('pct').textContent='0%';$('statusText').textContent='SIAP';$('status').className='status';
+  }
+  function play(id){
+    const c=cards.find(x=>x.id===id); if(!c) return;
+    if(c.bak){toastMsg('DI BAK · TIDAK BISA DIPUTAR',true);return;}
+    activeId = activeId===id?null:id;
+    if(activeId){c.pos=0;}
+    render();
+    $('nowTitle').textContent = activeId?c.title:'— belum ada lagu —';
+    $('nowArtist').textContent = activeId?'UTAMA · volume '+volume+'%':'pilih kartu untuk memulai';
+    $('meterFill').style.width=(activeId?volume:0)+'%';
+    $('pct').textContent=(activeId?volume:0)+'%';
+    $('statusText').textContent=activeId?'ON AIR':'SIAP';
+    $('status').className='status'+(activeId?' live':'');
+  }
+  function bump(v){
+    volume=Math.max(0,Math.min(100,volume+v));
+    const lv=grid.querySelector('.card.onair .level span');if(lv)lv.style.width=volume+'%';
+    $('meterFill').style.width=(activeId?volume:0)+'%';$('pct').textContent=(activeId?volume:0)+'%';
+    if(activeId)$('nowArtist').textContent='UTAMA · volume '+volume+'%';
+  }
+
+  grid.addEventListener('click',e=>{
+    const p=e.target.closest('[data-park]');
+    if(p){park(p.dataset.park,p.closest('.card'));return;}
+    const b=e.target.closest('[data-play]');
+    if(b){play(b.dataset.play);return;}
+  });
+  bakBtn.addEventListener('click',()=>setSheet(!bak.classList.contains('open')));
+  $('bakClose').addEventListener('click',()=>setSheet(false));
+  bakList.addEventListener('click',e=>{
+    const back=e.target.closest('[data-back]'), killBtn=e.target.closest('[data-kill]');
+    if(back){restore(back.dataset.back,back.closest('.brow'));return;}
+    if(killBtn){kill(killBtn.dataset.kill);return;}
+    const row=e.target.closest('.brow');
+    if(row){row.classList.add('shake');setTimeout(()=>row.classList.remove('shake'),400);toastMsg('DI BAK · TIDAK BISA DIPUTAR',true);}
+  });
+  $('addBtn').onclick=()=>{
+    const n=cards.length+1;
+    cards.push({id:'c'+Date.now(),title:'Lagu Baru '+n,file:'07 Lagu Baru '+n+'.mp3',dur:120+n*7,bak:false,palette:cur,vol:80,pos:0});
+    render();toastMsg('LAGU DITAMBAH KE PAPAN');
+  };
+  $('volDown').onclick=()=>bump(-5);
+  $('volUp').onclick=()=>bump(5);
+
+  // kunci: tahan 0,85 detik
+  let holdT=0;
+  $('lockBtn').addEventListener('pointerdown',e=>{
+    const btn=$('lockBtn');btn.classList.add('holding');
+    holdT=setTimeout(()=>{btn.classList.remove('holding');unlocked=!unlocked;document.body.classList.toggle('unlocked',unlocked);$('lockLabel').textContent=unlocked?'TERBUKA':'KUNCI';if(unlocked)setSheet(false);},850);
+    try{btn.setPointerCapture(e.pointerId);}catch(_){}
+    e.preventDefault();
+  });
+  ['pointerup','pointercancel'].forEach(ev=>$('lockBtn').addEventListener(ev,()=>{clearTimeout(holdT);$('lockBtn').classList.remove('holding');}));
+
+  // tarik kartu -> bak
+  let drag=null, ghost=null, startX=0, startY=0;
+  grid.addEventListener('pointerdown',e=>{
+    if(!unlocked||drag) return;
+    const card=e.target.closest('.card'); if(!card) return;
+    if(e.target.closest('button')) return;
+    drag={card,id:card.dataset.id};startX=e.clientX;startY=e.clientY;
+    try{grid.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  grid.addEventListener('pointermove',e=>{
+    if(!drag) return;
+    if(!ghost){
+      if(Math.hypot(e.clientX-startX,e.clientY-startY)<10) return;
+      const r=drag.card.getBoundingClientRect();
+      ghost=document.createElement('div');ghost.className='drag-ghost';
+      ghost.style.width=r.width+'px';ghost.style.left=r.left+'px';ghost.style.top=r.top+'px';
+      ghost.innerHTML='<div class="ttl">'+drag.card.querySelector('.title').textContent+'</div>';
+      document.body.appendChild(ghost);drag.card.classList.add('source');
+      document.body.style.touchAction='none';setSheet(false);
+    }
+    ghost.style.transform='translate('+(e.clientX-startX)+'px,'+(e.clientY-startY)+'px) rotate(-1deg)';
+    const b=dz.getBoundingClientRect();
+    dz.classList.toggle('over', e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top-16&&e.clientY<b.bottom+16);
+    e.preventDefault();
+  });
+  function endDrag(){
+    if(!drag) return;
+    const over=dz.classList.contains('over');
+    if(ghost)ghost.remove();
+    drag.card.classList.remove('source');
+    document.body.style.touchAction='';
+    dz.classList.remove('over');
+    const id=drag.id; drag=null; ghost=null;
+    if(over) park(id,null);
+  }
+  grid.addEventListener('pointerup',endDrag);
+  grid.addEventListener('pointercancel',endDrag);
+  window.addEventListener('pointerup',endDrag);
+
+  document.addEventListener('click',e=>{
+    if(!bak.classList.contains('open')) return;
+    if(bak.contains(e.target)||bakBtn.contains(e.target)) return;
+    setSheet(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){setSheet(false);return;}
+    if(/^[1-8]$/.test(e.key)){const v=vis()[Number(e.key)-1];if(v)play(v.id);}
+    else if(e.key.toLowerCase()==='x'&&activeId){play(activeId);}
+  });
+  $('themeBtn').onclick=()=>{
+    const light=document.body.classList.toggle('light');
+    $('themeBtn').textContent=light?'GELAP':'TERANG';
+  };
+  function measure(){document.body.style.setProperty('--tb', $('transport').offsetHeight+'px');}
+  new ResizeObserver(measure).observe($('transport'));measure();
+  setInterval(()=>{$('clock').textContent=new Date().toLocaleTimeString('id-ID',{hour12:false});},1000);
+  $('clock').textContent=new Date().toLocaleTimeString('id-ID',{hour12:false});
+  render();
+})();
+</script>
+</body>
+</html>
