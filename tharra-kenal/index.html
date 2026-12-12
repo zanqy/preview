@@ -495,6 +495,7 @@ html.intro-run .aboutcard{opacity:0}
   font-size:10.5px;letter-spacing:.08em;color:var(--faint);grid-column:1/-1}
 .fig b{color:var(--faint)}
 </style>
+<script>try{sessionStorage.setItem("tharra-typeset","1")}catch(e){}</script>
 <script>
   /* Kunci tampilan sebelum body dilukis: kalau intro akan jalan, mulai dari kertas kosong. */
   (function () {
@@ -508,7 +509,7 @@ html.intro-run .aboutcard{opacity:0}
 </script>
 
 <style id="kenal-css">
-/* ---------- perkenalan: kartu nama Tharra ---------- */
+/* ---------- 1. kartu nama ---------- */
 .kn{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;
   background:var(--paper);
   background-image:radial-gradient(rgba(60,44,18,.055) 1px,transparent 1px);background-size:6px 6px;
@@ -537,7 +538,6 @@ html.intro-run .aboutcard{opacity:0}
   border:1.5px solid rgba(180,49,31,.55);color:var(--red);font-family:var(--fd);font-weight:900;
   font-size:28px;line-height:1;letter-spacing:-.02em}
 .kn-backk{font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
-
 .kn-face{padding:20px 21px 15px}
 .kn-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
   font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);
@@ -553,11 +553,11 @@ html.intro-run .aboutcard{opacity:0}
 .kn-meta dt{font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
 .kn-meta dd{margin:0;font-family:var(--fd);font-size:12.5px;color:var(--ink)}
 .kn-aksi{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
-.kn-go{min-height:46px;padding:0 20px;border:1px solid var(--red);border-radius:2px;background:var(--red);
+.kn-go{min-height:46px;padding:0 18px;border:1px solid var(--red);border-radius:2px;background:var(--red);
   color:#FBF6E7;font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
 .kn-go:hover{background:#9E2A1A;border-color:#9E2A1A}
 .kn-alt{font-family:var(--fm);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);
-  text-decoration:none;border-bottom:1px solid rgba(87,75,57,.35);padding-bottom:3px}
+  background:none;border:none;border-bottom:1px solid rgba(87,75,57,.35);padding:0 0 3px;cursor:pointer}
 .kn-alt:hover{color:var(--red);border-color:var(--red)}
 .kn-hint{margin:12px 0 0;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .kn-rev{opacity:0;transform:translateY(9px);transition:opacity .5s ease,transform .55s cubic-bezier(.22,1,.34,1)}
@@ -568,7 +568,6 @@ html.intro-run .aboutcard{opacity:0}
 .kn-card.flip .kn-meta{transition-delay:.44s}
 .kn-card.flip .kn-aksi{transition-delay:.54s}
 .kn-card.flip .kn-hint{transition-delay:.66s}
-
 .kn.out{opacity:0;pointer-events:none}
 .kn.out .kn-card{transform:translate(8px,-24px) rotate(-2.2deg) scale(.975);opacity:0;
   transition:transform .52s cubic-bezier(.4,0,.7,1),opacity .42s ease}
@@ -576,11 +575,57 @@ body.kn-lock{overflow:hidden}
 body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
 @keyframes knPage{from{opacity:.4;transform:translateY(9px)}to{opacity:1;transform:none}}
 
+/* ---------- 2. panduan bertahap ---------- */
+.tr{position:fixed;inset:0;z-index:130}
+.tr[hidden]{display:none}
+.tr-scrim{position:fixed;inset:0;background:transparent}
+.tr-spot{position:fixed;border-radius:2px;pointer-events:none;
+  box-shadow:0 0 0 3px rgba(246,240,223,.94),0 0 0 5px rgba(180,49,31,.82),
+             0 0 0 100vmax rgba(33,27,19,.52)}
+.tr-mark{position:fixed;pointer-events:none;font-family:var(--fm);font-size:8px;letter-spacing:.16em;
+  text-transform:uppercase;color:#FBF6E7;background:var(--red);padding:2px 6px;border-radius:1px;z-index:2}
+.tr-card{position:fixed;width:min(344px,calc(100vw - 24px));background:var(--card);
+  border:1px solid var(--line);border-radius:1px;padding:13px 14px 12px;z-index:3;
+  box-shadow:0 26px 44px -30px rgba(40,26,8,.95),0 1px 0 rgba(255,255,255,.6) inset;
+  animation:trIn .34s cubic-bezier(.22,1.2,.36,1) both}
+@keyframes trIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.tr.dim .tr-scrim{background:rgba(33,27,19,.52)}
+.tr-fin{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.tr-fin[hidden]{display:none}
+.tr-cta{min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--red);
+  background:var(--red);color:#FBF6E7;text-decoration:none;font-family:var(--fm);font-size:9.5px;
+  letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
+.tr-cta:hover{background:#9E2A1A;border-color:#9E2A1A}
+.tr-cta.alt{background:transparent;color:var(--soft);border-color:var(--line)}
+.tr-cta.alt:hover{background:#F3E9D2;color:var(--ink);border-color:var(--line)}
+.tr-top{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  border-bottom:1px solid rgba(213,196,162,.9);padding-bottom:8px}
+.tr-k{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.tr-x{width:26px;height:26px;flex:none;border:1px solid var(--line);background:transparent;border-radius:50%;
+  color:var(--soft);font-size:14px;line-height:1;cursor:pointer}
+.tr-x:hover{background:#F3E9D2;color:var(--ink)}
+.tr-title{margin:10px 0 0;font-family:var(--fd);font-weight:800;font-size:18px;line-height:1.15;
+  letter-spacing:-.02em}
+.tr-body{margin:6px 0 0;font-family:var(--fd);font-size:13px;line-height:1.56;color:var(--soft)}
+.tr-body b{color:var(--ink);font-weight:600}
+.tr-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}
+.tr-dots{display:flex;gap:4px}
+.tr-dots i{display:block;width:13px;height:2px;background:rgba(213,196,162,1)}
+.tr-dots i.on{background:var(--red)}
+.tr-act{display:flex;align-items:center;gap:10px}
+.tr-act[hidden]{display:none}
+.tr-next{min-height:38px;padding:0 13px;border:1px solid var(--red);border-radius:2px;background:var(--red);
+  color:#FBF6E7;font-family:var(--fm);font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tr-next:hover{background:#9E2A1A;border-color:#9E2A1A}
+.tr-skip{background:none;border:none;padding:0;font-family:var(--fm);font-size:9px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--faint);cursor:pointer;border-bottom:1px solid rgba(110,95,69,.4)}
+.tr-skip:hover{color:var(--soft)}
 @media(max-width:560px){
   .kn-face{padding:17px 17px 13px}
   .kn-desc{font-size:13.5px}
   .kn-meta{gap:16px}
   .kn-go{flex:1 1 auto;justify-content:center}
+  .tr-card{left:12px !important;width:calc(100vw - 24px)}
 }
 @media(prefers-reduced-motion:reduce){
   .kn-card{animation:none;transform:none}
@@ -588,6 +633,8 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   .kn-rev{opacity:1;transform:none;transition:none}
   .kn.out .kn-card{transition:none}
   body.kn-reveal .wrap{animation:none}
+  .tr-card{animation:none}
+  .tr-spot{transition:none}
 }
 </style>
 </head>
@@ -1366,44 +1413,242 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
           <div><dt>Dibaca</dt><dd>Senin &amp; Kamis</dd></div>
         </dl>
         <div class="kn-aksi kn-rev">
-          <button class="kn-go" id="knGo" type="button">Masuk beranda</button>
-          <a class="kn-alt" href="https://tharra.vercel.app/katakan">Tulis aspirasi →</a>
+          <button class="kn-go" id="knGo" type="button">Tunjukkan caranya →</button>
+          <button class="kn-alt" id="knSkip" type="button">Saya sudah tahu</button>
         </div>
         <p class="kn-hint kn-rev">Tekan Esc untuk lewat</p>
       </div>
     </div>
   </div>
 </div>
-<script>
-/* Kartu perkenalan: kartu mendarat, berbalik, lalu beri jalan ke beranda. */
-(function () {
-  var el = document.getElementById('kenal');
-  var card = document.getElementById('knCard');
-  if (!el || !card) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.hidden = false;
-  document.body.classList.add('kn-lock');
-  if (reduce) card.classList.add('flip');
-  else window.setTimeout(function () { card.classList.add('flip'); }, 900);
-  var go = document.getElementById('knGo');
-  window.setTimeout(function () {
-    try { go.focus({ preventScroll: true }); } catch (e) {}
-  }, reduce ? 120 : 1800);
 
-  var closed = false;
-  function close() {
-    if (closed) return;
-    closed = true;
-    el.classList.add('out');
-    document.body.classList.remove('kn-lock');
-    document.body.classList.add('kn-reveal');
-    document.documentElement.classList.remove('pond');
-    window.setTimeout(function () { el.hidden = true; }, 520);
+<div class="tr" id="tour" role="dialog" aria-modal="true" aria-label="Panduan memakai Tharra" hidden>
+  <div class="tr-scrim"></div>
+  <div class="tr-spot" id="trSpot"></div>
+  <span class="tr-mark" id="trMark">Tekan di sini</span>
+  <div class="tr-card" id="trCard">
+    <div class="tr-top"><span class="tr-k" id="trStep">Langkah 01 / 06</span>
+      <button class="tr-x" id="trClose" type="button" aria-label="Tutup panduan">×</button></div>
+    <h3 class="tr-title" id="trTitle"></h3>
+    <p class="tr-body" id="trBody"></p>
+    <div class="tr-fin" id="trFin" hidden>
+      <a class="tr-cta" href="https://tharra.vercel.app/katakan">Tulis aspirasi →</a>
+      <a class="tr-cta alt" href="https://tharra.vercel.app/aksara">Buka mading →</a>
+    </div>
+    <div class="tr-foot">
+      <div class="tr-dots" id="trDots" aria-hidden="true"></div>
+      <div class="tr-act">
+        <button class="tr-next" id="trNext" type="button">Lanjut →</button>
+        <button class="tr-skip" id="trSkip" type="button">Lewati</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Perkenalan + panduan: kartu nama dulu, lalu halaman ditunjuk satu per satu. */
+(function () {
+  var kenal = document.getElementById('kenal');
+  var card = document.getElementById('knCard');
+  var tour = document.getElementById('tour');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- kartu nama ---------- */
+  if (kenal && card) {
+    kenal.hidden = false;
+    document.body.classList.add('kn-lock');
+    if (reduce) card.classList.add('flip');
+    else window.setTimeout(function () { card.classList.add('flip'); }, 900);
+    var go = document.getElementById('knGo');
+    var skip = document.getElementById('knSkip');
+    window.setTimeout(function () {
+      try { go.focus({ preventScroll: true }); } catch (e) {}
+    }, reduce ? 120 : 1800);
+
+    var closed = false;
+    function tutupKartu(mulaiTour) {
+      if (closed) return;
+      closed = true;
+      kenal.classList.add('out');
+      document.body.classList.remove('kn-lock');
+      document.body.classList.add('kn-reveal');
+      document.documentElement.classList.remove('pond');
+      window.setTimeout(function () { kenal.hidden = true; }, 520);
+      if (mulaiTour) window.setTimeout(startTour, 620);
+    }
+    go.addEventListener('click', function () { tutupKartu(true); });
+    skip.addEventListener('click', function () { tutupKartu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.key === 'Esc') tutupKartu(false);
+    });
   }
-  go.addEventListener('click', close);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' || e.key === 'Esc') close();
+
+  /* ---------- panduan bertahap ---------- */
+  var STEPS = [
+    { sel: ['.nav .links'], mark: 'peta halaman',
+      title: 'Peta halaman', body: 'Tujuh tautan ini isi Tharra. <b>Katakan</b> dan <b>Aksara</b> ruang untuk siswa, <b>Lacak aspirasi</b> untuk membaca balasan, <b>Dashboard</b> untuk pengurus.' },
+    { sel: ['.nav .navcta'], mark: 'paling cepat',
+      title: 'Jalan tercepat', body: 'Kalau sudah tahu mau menulis, tombol ini langsung membuka formulir. Tanpa akun, sekitar dua menit.' },
+    { sel: ['.ruang.a'], mark: 'ruang 01',
+      title: 'Katakan · anonim', body: 'Tempat menulis yang sulit diucapkan. Nama tidak diminta, setiap kiriman dapat kode tiket. Tombolnya <b>Tulis aspirasi →</b> di bawah.' },
+    { sel: ['.ruang.b'], mark: 'ruang 02',
+      title: 'Aksara · perlu akun', body: 'Mading sekolah dan surat untuk kelas. Tombolnya <b>Buka mading →</b>. Perlu akun sekolah untuk menulis.' },
+    { sel: ['.howto'], mark: 'alurnya',
+      title: 'Alurnya tiga langkah', body: 'Pilih ruang, tulis satu paragraf, simpan kode balasan. Kode itu satu-satunya cara membaca jawaban tanpa menyebut nama.' },
+    { final: true, mark: '',
+      title: 'Dua pintu, tinggal pilih', body: '<b>Katakan</b> untuk menulis tanpa nama. <b>Aksara</b> untuk mading dan surat, perlu akun sekolah. Panduan ini muncul sekali, saat pertama membuka Tharra.' }
+  ];
+
+  var spot = document.getElementById('trSpot');
+  var mark = document.getElementById('trMark');
+  var tc = document.getElementById('trCard');
+  var elStep = document.getElementById('trStep');
+  var elTitle = document.getElementById('trTitle');
+  var elBody = document.getElementById('trBody');
+  var elDots = document.getElementById('trDots');
+  var btnNext = document.getElementById('trNext');
+  var btnSkip = document.getElementById('trSkip');
+  var btnClose = document.getElementById('trClose');
+  var trFin = document.getElementById('trFin');
+  var trAct = document.querySelector('.tr-act');
+  var idx = 0, aktif = false;
+
+  STEPS.forEach(function () { elDots.appendChild(document.createElement('i')); });
+
+  function visible(el) {
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 4 && r.height > 4;
+  }
+
+  function pick() {
+    var list = STEPS[idx].sel;
+    if (typeof list === 'string') list = [list];
+    for (var i = 0; i < list.length; i++) {
+      var el = document.querySelector(list[i]);
+      if (visible(el)) return el;
+    }
+    return null;
+  }
+
+  function place() {
+    if (!aktif) return;
+    var el = pick();
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    var pad = 5;
+    var w = r.width + pad * 2, h = r.height + pad * 2;
+    var top = r.top - pad, left = r.left - pad;
+    spot.style.width = w + 'px';
+    spot.style.height = h + 'px';
+    spot.style.top = top + 'px';
+    spot.style.left = left + 'px';
+
+    var cw = tc.offsetWidth, ch = tc.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight, m = 12;
+    var gap = 16;
+    var spaceRight = vw - (left + w), spaceLeft = left;
+    var ctop, cleft;
+
+    if (vw >= 900 && spaceRight >= cw + gap) {
+      cleft = left + w + gap;
+      ctop = Math.min(Math.max(m, top + (h - ch) / 2), vh - ch - m);
+    } else if (vw >= 900 && spaceLeft >= cw + gap) {
+      cleft = left - cw - gap;
+      ctop = Math.min(Math.max(m, top + (h - ch) / 2), vh - ch - m);
+    } else if (top + h + ch + m + 8 <= vh) {
+      cleft = Math.min(Math.max(m, left), vw - cw - m);
+      ctop = top + h + 8;
+    } else if (top - ch - 8 >= m) {
+      cleft = Math.min(Math.max(m, left), vw - cw - m);
+      ctop = top - ch - 8;
+    } else {
+      cleft = Math.min(Math.max(m, left), vw - cw - m);
+      ctop = vh - ch - m;
+    }
+    tc.style.top = Math.round(ctop) + 'px';
+    tc.style.left = Math.round(cleft) + 'px';
+
+    var mTop = top - 15;
+    if (mTop < 6) mTop = top + h - 6;
+    var mLeft = Math.min(Math.max(6, left), vw - mark.offsetWidth - 6);
+    mark.style.top = Math.round(mTop) + 'px';
+    mark.style.left = Math.round(mLeft) + 'px';
+  }
+
+  function show(i) {
+    if (i >= STEPS.length) { endTour(); return; }
+    idx = Math.max(0, i);
+    var step = STEPS[idx];
+    var isFinal = !!step.final;
+    var el = isFinal ? null : pick();
+    if (!isFinal && !el) { show(idx + 1); return; }
+    if (el) {
+      var r0 = el.getBoundingClientRect();
+      el.scrollIntoView({ block: r0.height > window.innerHeight * 0.55 ? 'start' : 'center', inline: 'nearest', behavior: 'auto' });
+      window.scrollBy(0, -18);
+    }
+    tour.classList.toggle('dim', isFinal);
+    spot.style.display = isFinal ? 'none' : '';
+    trFin.hidden = !isFinal;
+    trAct.hidden = isFinal;
+    elStep.textContent = 'Langkah ' + String(idx + 1).padStart(2, '0') + ' / ' + String(STEPS.length).padStart(2, '0');
+    elTitle.textContent = step.title;
+    elBody.innerHTML = step.body;
+    mark.textContent = step.mark || '';
+    mark.hidden = !step.mark;
+    Array.prototype.forEach.call(elDots.children, function (d, n) { d.className = n === idx ? 'on' : ''; });
+    btnNext.textContent = 'Lanjut →';
+    if (isFinal) {
+      var cw = tc.offsetWidth, ch = tc.offsetHeight;
+      tc.style.left = Math.round(Math.max(12, (window.innerWidth - cw) / 2)) + 'px';
+      tc.style.top = Math.round(Math.max(12, (window.innerHeight - ch) / 2)) + 'px';
+      mark.hidden = true;
+      try { trFin.querySelector('.tr-cta').focus({ preventScroll: true }); } catch (e) {}
+    } else {
+      place();
+      try { btnNext.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function startTour() {
+    if (!tour || aktif) return;
+    aktif = true;
+    tour.hidden = false;
+    show(0);
+  }
+
+  function endTour() {
+    if (!aktif) return;
+    aktif = false;
+    tour.hidden = true;
+    tour.classList.remove('dim');
+    spot.style.display = '';
+    trFin.hidden = true;
+    trAct.hidden = false;
+  }
+
+  btnNext.addEventListener('click', function () {
+    if (idx === STEPS.length - 1) endTour();
+    else show(idx + 1);
   });
+  btnSkip.addEventListener('click', endTour);
+  btnClose.addEventListener('click', endTour);
+  window.addEventListener('keydown', function (e) {
+    if (!aktif) return;
+    if (e.key === 'Escape' || e.key === 'Esc') endTour();
+    else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); btnNext.click(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+  });
+  window.addEventListener('resize', place);
+  window.addEventListener('scroll', place, { passive: true });
+
+  /* putar ulang panduan tanpa kartu: ?tour=1 */
+  if (/[?&]tour=1/.test(location.search)) {
+    if (kenal) { kenal.hidden = true; kenal.classList.add('out'); }
+    document.body.classList.remove('kn-lock');
+    window.setTimeout(startTour, 260);
+  }
 })();
 </script>
 </body>
