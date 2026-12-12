@@ -46,8 +46,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .brand span{color:var(--acid)}
 .top-meta{font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
 .live{display:flex;align-items:center;gap:8px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.live i{width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 0 0 rgba(216,255,62,.5);animation:pulse 2.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(216,255,62,.42)}70%{box-shadow:0 0 0 9px rgba(216,255,62,0)}100%{box-shadow:0 0 0 0 rgba(216,255,62,0)}}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--acid);position:relative}
+.live i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1px solid rgba(216,255,62,.55);animation:ping 2.4s cubic-bezier(.2,.8,.3,1) infinite;will-change:transform,opacity}
+@keyframes ping{0%{transform:scale(.55);opacity:.85}70%,100%{transform:scale(2.4);opacity:0}}
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(56px,9vw,116px) 0 clamp(40px,6vw,72px)}
