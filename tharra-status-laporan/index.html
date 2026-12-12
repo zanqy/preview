@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id" data-s="403">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tharra — Laporan mesin</title>
+<meta name="theme-color" content="#F2ECDE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2ECDE; --sheet:#F8F2E2; --ink:#221D15; --soft:#413828;
+  --faint:rgba(34,29,21,.58); --line:rgba(34,29,21,.26); --line-2:rgba(34,29,21,.12);
+  --red:#A82C18; --green:#3E5A3A;
+  --fm:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--paper);overflow-x:clip}
+body{min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);
+  font-family:var(--fm);-webkit-font-smoothing:antialiased;overflow-x:clip;
+  background-image:radial-gradient(rgba(60,44,18,.055) 1px,transparent 1px);background-size:6px 6px}
+::selection{background:var(--ink);color:var(--sheet)}
+:focus-visible{outline:2px dashed var(--red);outline-offset:3px}
+
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap;
+  padding:11px clamp(14px,4vw,28px);border-bottom:1px solid rgba(34,29,21,.2);
+  font:500 8px/1.7 var(--fm);letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.topbar b{color:var(--ink);font-weight:500}
+.topbar .r{display:flex;gap:14px;flex-wrap:wrap}
+.topbar .r span+span::before{content:"/";margin-right:10px;color:rgba(34,29,21,.35)}
+
+main{flex:1;display:grid;place-items:center;padding:clamp(20px,4vw,46px) clamp(11px,3vw,24px)}
+
+/* ---- laporan ---- */
+.report{position:relative;width:min(880px,100%);background:var(--sheet);border:1px solid rgba(34,29,21,.55);
+  box-shadow:0 26px 50px -46px rgba(40,26,8,.9),0 8px 16px -14px rgba(40,26,8,.5)}
+.report::before{content:"";position:absolute;inset:5px;border:1px solid rgba(34,29,21,.13);pointer-events:none}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 14px;flex-wrap:wrap;
+  background:var(--ink);color:#F3ECDB;padding:8px clamp(14px,3vw,20px);
+  font:500 7.6px/1.6 var(--fm);letter-spacing:.22em;text-transform:uppercase}
+.rhead .l{display:flex;align-items:center;gap:8px}
+.rhead .lamp{width:6px;height:6px;border-radius:50%;background:#D9542F;flex:none}
+
+.rbody{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:clamp(16px,3vw,28px);
+  padding:clamp(16px,3.4vw,26px)}
+@media(max-width:720px){.rbody{grid-template-columns:1fr}}
+
+.st{display:none}
+html[data-s="403"] .st[data-k="403"],
+html[data-s="401"] .st[data-k="401"],
+html[data-s="429"] .st[data-k="429"],
+html[data-s="413"] .st[data-k="413"],
+html[data-s="502"] .st[data-k="502"],
+html[data-s="409"] .st[data-k="409"]{display:block}
+
+.codeline{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.code{font:700 clamp(44px,10vw,68px)/.78 var(--fm);letter-spacing:-.03em}
+.code span{display:block;font:500 7.4px/1.6 var(--fm);letter-spacing:.24em;color:var(--faint);margin-top:9px}
+.kode-teks{font:500 8px/1.9 var(--fm);letter-spacing:.22em;text-transform:uppercase;color:var(--red);
+  padding-bottom:3px;border-bottom:2px solid rgba(168,44,24,.45)}
+h1{font:500 clamp(16px,3.4vw,21px)/1.45 var(--fm);letter-spacing:.005em;text-transform:uppercase;
+  margin:14px 0 0;max-width:38ch}
+.lead{margin:9px 0 0;font:400 12.3px/1.95 var(--fm);color:var(--soft);max-width:62ch}
+.lead b{font-weight:500;color:var(--ink);background:rgba(168,44,24,.09)}
+
+.kv{margin:16px 0 0;border-top:1px solid rgba(34,29,21,.35)}
+.kv div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:5px 0;
+  border-bottom:1px dotted rgba(34,29,21,.28)}
+.kv dt{font:400 8.4px/1.7 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.kv dd{font:400 10.4px/1.7 var(--fm);color:var(--ink);overflow-wrap:anywhere}
+
+.langkah{list-style:none;margin:14px 0 0}
+.langkah li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;padding:3px 0;
+  font:400 10.8px/1.75 var(--fm);color:var(--soft)}
+.langkah .n{color:var(--red);font-weight:500}
+
+.acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(34,29,21,.3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;
+  border:1px solid var(--ink);background:var(--ink);color:#F7F1E1;
+  font:500 8.8px var(--fm);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  transition:background .16s,color .16s}
+.btn:hover{background:#3A3223;border-color:#3A3223}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(34,29,21,.45)}
+.btn.ghost:hover{background:rgba(34,29,21,.06)}
+.btn.mati{background:transparent;color:rgba(34,29,21,.48);border-color:rgba(34,29,21,.22);cursor:default;
+  font-variant-numeric:tabular-nums}
+.hint{margin:12px 0 0;font:400 8.2px/1.8 var(--fm);letter-spacing:.03em;color:var(--faint)}
+
+/* kolom jejak */
+.jejak{border-left:1px solid rgba(34,29,21,.22);padding-left:clamp(12px,2vw,18px)}
+@media(max-width:720px){.jejak{border-left:0;border-top:1px solid rgba(34,29,21,.22);padding:14px 0 0}}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  font:500 7.4px/1.7 var(--fm);letter-spacing:.22em;text-transform:uppercase;color:var(--faint);
+  padding-bottom:6px;border-bottom:1px solid rgba(34,29,21,.22)}
+.log{list-style:none;margin:10px 0 0}
+.log li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;padding:6px 0;
+  border-bottom:1px dotted rgba(34,29,21,.22);font:400 9.6px/1.6 var(--fm);color:var(--soft)}
+.log li:last-child{border-bottom:0}
+.log b{font-weight:500;color:var(--faint);letter-spacing:.02em}
+.log li.on{color:var(--ink)}
+.log li.on b{color:var(--red)}
+.meta2{margin-top:14px}
+.barcode{width:100%;height:26px;margin-top:10px;
+  background-image:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 4px,transparent 4px 7px,var(--ink) 7px 10px,transparent 10px 12px);
+  opacity:.75}
+.serial{margin-top:6px;font:400 7.4px/1.6 var(--fm);letter-spacing:.2em;color:var(--faint);text-align:right}
+
+footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap;
+  padding:11px clamp(14px,4vw,28px) 14px;border-top:1px solid rgba(34,29,21,.2);
+  font:500 7.8px/1.8 var(--fm);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+footer .lk{display:flex;gap:14px;flex-wrap:wrap}
+footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(34,29,21,.25);padding-bottom:1px}
+footer a:hover{color:var(--red);border-color:var(--red)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span><b>Tharra</b> / laporan mesin</span>
+  <span class="r"><span id="no">TH-403-1226</span><span id="jam">13.42 WIB</span></span>
+</div>
+
+<main>
+  <article class="report">
+    <div class="rhead">
+      <span class="l"><span class="lamp"></span>Tharra · Katakan &amp; Aksara</span>
+      <span id="rhead-kanan">Laporan galat · kode 403</span>
+    </div>
+
+    <!-- 403 -->
+    <section class="st" data-k="403">
+      <div class="rbody">
+        <div>
+          <div class="codeline">
+            <div class="code">403<span>kode galat</span></div>
+            <div class="kode-teks">Akses ditolak</div>
+          </div>
+          <h1>Ruang ini hanya untuk anggota OSIS.</h1>
+          <p class="lead">Halaman Aksara butuh akun yang terdaftar. Akun <b>siswa@sekolah.id</b> belum punya izin masuk ke ruang ini.</p>
+          <dl class="kv">
+            <div><dt>terjadi</dt><dd>13.42 WIB · 11 Des 2026</dd></div>
+            <div><dt>akun</dt><dd>siswa@sekolah.id</dd></div>
+            <div><dt>ruang</dt><dd>/aksara</dd></div>
+            <div><dt>izin</dt><dd>tidak ditemukan di daftar anggota</dd></div>
+          </dl>
+          <ul class="langkah">
+            <li><span class="n">01</span><span>Masuk pakai akun sekolah yang terdaftar di daftar anggota.</span></li>
+            <li><span class="n">02</span><span>Kalau kamu pengurus, kirim nama dan kelas ke Humas untuk ditambahkan.</span></li>
+          </ul>
+          <div class="acts">
+            <a class="btn" href="https://tharra.vercel.app/aksara/masuk">Masuk dengan akun sekolah</a>
+            <a class="btn ghost" href="https://tharra.vercel.app/">Beranda</a>
+          </div>
+          <p class="hint">// tidak ada surat yang dibaca, diubah, atau dihapus selama penolakan ini</p>
+        </div>
+        <aside class="jejak">
+          <div class="cap"><span>jejak</span><span>4 baris</span></div>
+          <ul class="log">
+            <li class="on"><b>13.42</b><span>GET /aksara ditolak di gerbang izin</span></li>
+            <li><b>13.42</b><span>sesi dibaca, klaim anggota kosong</span></li>
+            <li><b>13.42</b><span>dialihkan ke halaman 403</span></li>
+            <li><b>13.42</b><span>laporan disimpan di arsip mesin</span></li>
+          </ul>
+          <div class="meta2">
+            <div class="cap"><span>tanda</span><span>mesin</span></div>
+            <div class="barcode"></div>
+            <div class="serial" id="serial">TH-403-1226-A91F</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 401 -->
+    <section class="st" data-k="401">
+      <div class="rbody">
+        <div>
+          <div class="codeline">
+            <div class="code">401<span>kode galat</span></div>
+            <div class="kode-teks">Sesi berakhir</div>
+          </div>
+          <h1>Waktu dudukmu di meja sudah habis.</h1>
+          <p class="lead">Sesi ditutup setelah 30 menit tanpa ketukan. Draf surat <b>masih tersimpan</b> di perangkat ini, tidak ikut hilang.</p>
+          <dl class="kv">
+            <div><dt>terjadi</dt><dd>13.42 WIB · 11 Des 2026</dd></div>
+            <div><dt>terakhir aktif</dt><dd>13.10 WIB</dd></div>
+            <div><dt>draf</dt><dd>1 surat · belum terkirim</dd></div>
+            <div><dt>akun</dt><dd>petugas.humas@sekolah.id</dd></div>
+          </dl>
+          <ul class="langkah">
+            <li><span class="n">01</span><span>Masuk lagi dengan akun yang sama, jangan akun lain.</span></li>
+            <li><span class="n">02</span><span>Buka draf dari kotak masuk, lalu kirim ulang.</span></li>
+          </ul>
+          <div class="acts">
+            <a class="btn" href="https://tharra.vercel.app/dashboard/login">Masuk lagi</a>
+            <a class="btn ghost" href="https://tharra.vercel.app/">Beranda</a>
+          </div>
+          <p class="hint">// draf disimpan 24 jam, lalu dibuang sendiri supaya tidak menumpuk</p>
+        </div>
+        <aside class="jejak">
+          <div class="cap"><span>jejak</span><span>3 baris</span></div>
+          <ul class="log">
+            <li><b>13.10</b><span>ketukan terakhir di halaman urusan</span></li>
+            <li class="on"><b>13.42</b><span>token kedaluwarsa, sesi ditutup</span></li>
+            <li><b>13.42</b><span>draf disalin ke simpanan perangkat</span></li>
+          </ul>
+          <div class="meta2">
+            <div class="cap"><span>tanda</span><span>mesin</span></div>
+            <div class="barcode"></div>
+            <div class="serial" id="serial2">TH-401-1226-7C2E</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 429 -->
+    <section class="st" data-k="429">
+      <div class="rbody">
+        <div>
+          <div class="codeline">
+            <div class="code">429<span>kode galat</span></div>
+            <div class="kode-teks">Terlalu sering</div>
+          </div>
+          <h1>Kotak masih penuh, tunggu sebentar.</h1>
+          <p class="lead">Lima surat dalam sepuluh menit. Batasnya <b>3 surat per 10 menit</b> supaya kotak tidak meluap dan Humas sempat membaca.</p>
+          <dl class="kv">
+            <div><dt>terkirim</dt><dd>5 surat · batas 3</dd></div>
+            <div><dt>coba lagi</dt><dd id="tunggu">dalam 01:58</dd></div>
+            <div><dt>jendela</dt><dd>10 menit bergulir</dd></div>
+            <div><dt>akun</dt><dd>siswa@sekolah.id</dd></div>
+          </dl>
+          <ul class="langkah">
+            <li><span class="n">01</span><span>Tunggu hitungan habis. Buka tab baru tidak mempercepat.</span></li>
+            <li><span class="n">02</span><span>Gabungkan aspirasi sejenis jadi satu surat, lebih cepat ditindak.</span></li>
+          </ul>
+          <div class="acts">
+            <span class="btn mati" id="cobaLagi">Coba lagi 01:58</span>
+            <a class="btn ghost" href="https://tharra.vercel.app/">Baca panduan</a>
+          </div>
+          <p class="hint">// batas dihitung per akun dan per jaringan, bukan per perangkat</p>
+        </div>
+        <aside class="jejak">
+          <div class="cap"><span>jejak</span><span>5 baris</span></div>
+          <ul class="log">
+            <li><b>13.31</b><span>surat 1 · diterima</span></li>
+            <li><b>13.34</b><span>surat 2 · diterima</span></li>
+            <li><b>13.37</b><span>surat 3 · diterima</span></li>
+            <li class="on"><b>13.42</b><span>surat 4 dan 5 · ditahan</span></li>
+            <li><b>13.42</b><span>jendela habis 13.47</span></li>
+          </ul>
+          <div class="meta2">
+            <div class="cap"><span>tanda</span><span>mesin</span></div>
+            <div class="barcode"></div>
+            <div class="serial" id="serial3">TH-429-1226-2B6D</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 413 -->
+    <section class="st" data-k="413">
+      <div class="rbody">
+        <div>
+          <div class="codeline">
+            <div class="code">413<span>kode galat</span></div>
+            <div class="kode-teks">Lampiran kebesaran</div>
+          </div>
+          <h1>Fotonya melewati batas kirim.</h1>
+          <p class="lead">Berkas 12,4 MB, batas satu lampiran <b>5 MB</b>. Suratnya belum terkirim, teks yang kamu tulis masih utuh.</p>
+          <dl class="kv">
+            <div><dt>berkas</dt><dd>IMG_20261211.jpg</dd></div>
+            <div><dt>ukuran</dt><dd>12,4 MB · batas 5 MB</dd></div>
+            <div><dt>teks surat</dt><dd>utuh · belum terkirim</dd></div>
+            <div><dt>lampiran</dt><dd>1 dari maksimal 2</dd></div>
+          </dl>
+          <ul class="langkah">
+            <li><span class="n">01</span><span>Pilih foto lain, atau kecilkan dulu sampai bawah 5 MB.</span></li>
+            <li><span class="n">02</span><span>Kalau fotonya tidak penting, kirim surat tanpa lampiran.</span></li>
+          </ul>
+          <div class="acts">
+            <a class="btn" href="">Pilih berkas lain</a>
+            <a class="btn ghost" href="">Kirim tanpa lampiran</a>
+          </div>
+          <p class="hint">// lampiran hanya dibaca Humas sebagai bukti, tidak tampil di mading</p>
+        </div>
+        <aside class="jejak">
+          <div class="cap"><span>jejak</span><span>3 baris</span></div>
+          <ul class="log">
+            <li><b>13.41</b><span>berkas dibaca 12,4 MB</span></li>
+            <li class="on"><b>13.42</b><span>ditolak sebelum dikirim ke penyimpanan</span></li>
+            <li><b>13.42</b><span>teks surat dipertahankan di kolom</span></li>
+          </ul>
+          <div class="meta2">
+            <div class="cap"><span>tanda</span><span>mesin</span></div>
+            <div class="barcode"></div>
+            <div class="serial" id="serial4">TH-413-1226-C40A</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 502 -->
+    <section class="st" data-k="502">
+      <div class="rbody">
+        <div>
+          <div class="codeline">
+            <div class="code">502<span>kode galat</span></div>
+            <div class="kode-teks">Gerbang waktu</div>
+          </div>
+          <h1>Humas tidak menjawab dalam sepuluh detik.</h1>
+          <p class="lead">Penyimpanan diam terlalu lama, jadi sambungan ditutup. <b>Bukan isianmu yang salah</b>, suratnya belum tercatat.</p>
+          <dl class="kv">
+            <div><dt>terjadi</dt><dd>13.42 WIB · 11 Des 2026</dd></div>
+            <div><dt>menunggu</dt><dd>10,0 detik · putus</dd></div>
+            <div><dt>percobaan</dt><dd>2 dari 3</dd></div>
+            <div><dt>tujuan</dt><dd>/api/aspirasi</dd></div>
+          </dl>
+          <ul class="langkah">
+            <li><span class="n">01</span><span>Muat ulang sekali dalam satu menit, jangan berkali-kali.</span></li>
+            <li><span class="n">02</span><span>Kalau tetap putus, laporkan kode acara TH-502 ke Humas.</span></li>
+          </ul>
+          <div class="acts">
+            <a class="btn" href="">Muat ulang</a>
+            <a class="btn ghost" href="mailto:humas@tharra.sch.id">Laporkan ke Humas</a>
+          </div>
+          <p class="hint">// kode acara membawa catatan waktu dan rute yang gagal, tanpa isi surat</p>
+        </div>
+        <aside class="jejak">
+          <div class="cap"><span>jejak</span><span>4 baris</span></div>
+          <ul class="log">
+            <li><b>13.42</b><span>POST /api/aspirasi dikirim</span></li>
+            <li><b>13.42</b><span>tidak ada jawaban dalam 10 detik</span></li>
+            <li class="on"><b>13.42</b><span>sambungan ditutup, surat tidak tercatat</span></li>
+            <li><b>13.42</b><span>halaman 502 disajikan</span></li>
+          </ul>
+          <div class="meta2">
+            <div class="cap"><span>tanda</span><span>mesin</span></div>
+            <div class="barcode"></div>
+            <div class="serial" id="serial5">TH-502-1226-88D1</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 409 -->
+    <section class="st" data-k="409">
+      <div class="rbody">
+        <div>
+          <div class="codeline">
+            <div class="code">409<span>kode galat</span></div>
+            <div class="kode-teks">Duplikat</div>
+          </div>
+          <h1>Surat yang sama sudah masuk empat menit lalu.</h1>
+          <p class="lead">Kami menemukan isi yang hampir sama di kotak. Dua salinan tidak disimpan, jadi yang ini <b>tidak dikirim</b>.</p>
+          <dl class="kv">
+            <div><dt>tiket lama</dt><dd>ASP-4K7Q2M</dd></div>
+            <div><dt>dikirim</dt><dd>13.38 WIB · 11 Des 2026</dd></div>
+            <div><dt>status</dt><dd>menunggu Humas</dd></div>
+            <div><dt>kemiripan</dt><dd>94% · 3 paragraf sama</dd></div>
+          </dl>
+          <ul class="langkah">
+            <li><span class="n">01</span><span>Buka tiket lama untuk melihat balasan Humas.</span></li>
+            <li><span class="n">02</span><span>Kirim surat baru hanya kalau isinya memang berbeda.</span></li>
+          </ul>
+          <div class="acts">
+            <a class="btn" href="https://tharra.vercel.app/cek-aspirasi">Buka tiket ASP-4K7Q2M</a>
+            <a class="btn ghost" href="">Kirim yang baru</a>
+          </div>
+          <p class="hint">// duplikat tidak mengurangi jatah 3 surat per 10 menit</p>
+        </div>
+        <aside class="jejak">
+          <div class="cap"><span>jejak</span><span>3 baris</span></div>
+          <ul class="log">
+            <li><b>13.38</b><span>surat ASP-4K7Q2M tercatat</span></li>
+            <li class="on"><b>13.42</b><span>isi baru mirip 94% · ditahan</span></li>
+            <li><b>13.42</b><span>pengirim diarahkan ke tiket lama</span></li>
+          </ul>
+          <div class="meta2">
+            <div class="cap"><span>tanda</span><span>mesin</span></div>
+            <div class="barcode"></div>
+            <div class="serial" id="serial6">TH-409-1226-5E37</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <span>Tharra / laporan mesin</span>
+  <span class="lk"><a href="https://tharra.vercel.app/">Beranda</a><a href="https://tharra.vercel.app/cek-aspirasi">Lacak aspirasi</a><a href="mailto:humas@tharra.sch.id">Humas</a></span>
+</footer>
+
+<script>
+(function(){
+  var ok=['403','401','429','413','502','409'];
+  var s=new URLSearchParams(location.search).get('s');
+  if(ok.indexOf(s)>=0) document.documentElement.setAttribute('data-s',s);
+  var kode=document.documentElement.getAttribute('data-s')||'403';
+  var jd={'403':'Akses ditolak','401':'Sesi berakhir','429':'Terlalu sering','413':'Lampiran besar','502':'Gerbang waktu','409':'Duplikat'};
+  document.title='Tharra — '+(jd[kode]||'Galat');
+  var rh=document.getElementById('rhead-kanan'); if(rh) rh.textContent='Laporan galat · kode '+kode;
+  var no=document.getElementById('no'); if(no) no.textContent='TH-'+kode+'-1226';
+
+  function dua(n){return String(n).padStart(2,'0')}
+  function wib(){return new Date(Date.now()+(new Date().getTimezoneOffset()*60000)+7*3600000)}
+  var BASE=(function(){var d=wib(); d.setHours(13,42,0,0); return d.getTime()})();
+  var T0=Date.now();
+  function kini(){return new Date(BASE+(Date.now()-T0))}
+  function jam(){
+    var d=kini(), el=document.getElementById('jam');
+    if(el) el.textContent=dua(d.getHours())+'.'+dua(d.getMinutes())+' WIB';
+  }
+  jam(); setInterval(jam,20000);
+
+  var tunggu=document.getElementById('tunggu'), btn=document.getElementById('cobaLagi');
+  if(tunggu){
+    var sisa=118;
+    function tick(){
+      if(sisa<0) return;
+      var t=dua(Math.floor(sisa/60))+':'+dua(sisa%60);
+      tunggu.textContent='dalam '+t;
+      if(btn) btn.textContent='Coba lagi '+t;
+      sisa--;
+    }
+    tick(); setInterval(tick,1000);
+  }
+})();
+</script>
+</body>
+</html>
