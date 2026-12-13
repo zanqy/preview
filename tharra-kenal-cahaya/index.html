@@ -1477,6 +1477,24 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fokusTerakhir = null;
 
+  /* ---------- penanda "sudah pernah lihat" (bertahan antar kunjungan) ---------- */
+  var KUNCI = 'tharra-perkenalan-v1';
+  var paksa = /[?&]tour=1/.test(location.search);      /* putar ulang panduan saja */
+  var paksaKenal = /[?&]kenal=1/.test(location.search); /* paksa kartu perkenalan */
+  var reset = /[?&]reset=1/.test(location.search);      /* hapus penanda */
+
+  function baca() {
+    try { return localStorage.getItem(KUNCI); } catch (e) { return null; }
+  }
+  function tandai() {
+    try { localStorage.setItem(KUNCI, '1'); } catch (e) {}
+  }
+  function hapusTanda() {
+    try { localStorage.removeItem(KUNCI); } catch (e) {}
+  }
+  if (reset) hapusTanda();
+  var sudahPernah = !!baca() && !reset && !paksa && !paksaKenal;
+
   function kunciLatar(on) {
     if (!wrap) return;
     if (on) { wrap.setAttribute('inert', ''); wrap.setAttribute('aria-hidden', 'true'); }
@@ -1496,7 +1514,13 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     else if (!e.shiftKey && (document.activeElement === last || !kotak.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
   }
 
-  if (kenal && card) {
+  if (kenal && card && sudahPernah) {
+    /* sudah pernah lihat: jangan tampilkan apa-apa, halaman langsung bisa dipakai */
+    kenal.hidden = true;
+    kenal.classList.add('out');
+    document.body.classList.remove('kn-lock');
+    document.body.classList.remove('kn-reveal');
+  } else if (kenal && card) {
     fokusTerakhir = document.activeElement;
     kenal.hidden = false;
     document.body.classList.add('kn-lock');
@@ -1511,6 +1535,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     function tutupKartu(mulaiTour) {
       if (closed) return;
       closed = true;
+      tandai();
       kenal.classList.add('out');
       document.body.classList.remove('kn-lock');
       document.body.classList.add('kn-reveal');
@@ -1567,7 +1592,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   var btnPrev = document.getElementById('trPrev');
   var trFin = document.getElementById('trFin');
   var trAct = document.querySelector('.tr-act');
-  var idx = 0, aktif = false, scrollT = 0, isiT = 0, reflowT = 0, syncT = 0, pending = null;
+  var idx = 0, aktif = false, scrollT = 0, isiT = 0, reflowT = 0, pending = null;
 
   STEPS.forEach(function () { elDots.appendChild(document.createElement('i')); });
 
@@ -1631,14 +1656,6 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       x1 + 'px ' + y0 + 'px,' + x0 + 'px ' + y0 + 'px)';
   }
   function tutupLubang() { dim.style.clipPath = 'none'; }
-
-  function syncRing() {
-    place(false);
-    window.clearTimeout(syncT);
-    syncT = window.setTimeout(function () {
-      if (aktif && !(STEPS[idx] && STEPS[idx].final)) place(false);
-    }, 260);
-  }
 
   function wantScroll(el) {
     var r = el.getBoundingClientRect();
@@ -1761,7 +1778,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     tc.style.opacity = '0';
     window.scrollTo({ top: desired, behavior: 'smooth' });
     pending = function () {
-      syncRing();
+      place(false);
       tour.classList.remove('scrolling');
       tc.style.opacity = '1';
       try { btnNext.focus({ preventScroll: true }); } catch (e) {}
@@ -1784,6 +1801,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
 
   function endTour() {
     if (!aktif) return;
+    tandai();
     aktif = false;
     pending = null;
     window.clearTimeout(scrollT); window.clearTimeout(isiT); window.clearTimeout(reflowT);
@@ -1837,12 +1855,12 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     window.clearTimeout(scrollT);
     scrollT = window.setTimeout(function () {
       if (pending) { var p = pending; pending = null; p(); return; }
-      syncRing();
+      place(false);
       tour.classList.remove('scrolling');
     }, 140);
   }, { passive: true });
 
-  if (/[?&]tour=1/.test(location.search)) {
+  if (paksa) {
     if (kenal) { kenal.hidden = true; kenal.classList.add('out'); kunciLatar(false); }
     document.body.classList.remove('kn-lock');
     window.setTimeout(startTour, 260);
