@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Matriks sorotan</title>
+<style>
+  :root{--red:#B4311F;--ink:#2A2318;--card:#FCF9F2;--line:#D9CFBB}
+  *{box-sizing:border-box}
+  body{margin:0;background:#EDE6D6;color:var(--ink);font:13px/1.4 ui-monospace,Menlo,monospace;padding:16px}
+  h1{font:600 16px/1.2 system-ui;margin:0 0 10px}
+  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  button{font:600 11px system-ui;padding:6px 10px;border:1px solid var(--line);background:var(--card);cursor:pointer;border-radius:2px}
+  button.on{background:var(--red);color:#FBF6E7;border-color:var(--red)}
+  #grid{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+  .tile{background:var(--card);border:1px solid var(--line);padding:6px;position:relative}
+  .tile b{display:block;font:600 10px system-ui;letter-spacing:.04em;margin-bottom:4px}
+  .frame{position:relative;overflow:hidden;background:#fff}
+  iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}
+  #out{margin-top:14px;white-space:pre;font-size:11px;background:#FCF9F2;border:1px solid var(--line);padding:10px;max-height:340px;overflow:auto}
+  .bad{color:#B4311F;font-weight:700}
+</style>
+</head>
+<body>
+<h1>Matriks sorotan — semua ukuran, satu halaman</h1>
+<div class="bar" id="bar">
+  <span>Langkah:</span>
+  <button data-s="1" class="on">1</button><button data-s="2">2</button><button data-s="3">3</button>
+  <button data-s="4">4</button><button data-s="5">5</button><button data-s="6">6</button>
+  <button id="ukur">Ukur</button>
+  <span id="stat"></span>
+</div>
+<div id="grid"></div>
+<pre id="out"></pre>
+<script>
+var BASE = new URLSearchParams(location.search).get('base') || '/_dev/fix/';
+var SIZES = [[320,480],[360,640],[375,667],[390,844],[412,915],[430,932],
+             [768,1024],[1024,768],[1280,800],[1440,900],[667,375],[844,390]];
+var SEL = [['.navwrap','.nav .links'],['.nav .navcta'],['.ruang.a'],['.ruang.b'],['.howto'],null];
+var MAXW = 236, MAXH = 300;
+var frames = [], step = 1;
+
+function build(){
+  var grid = document.getElementById('grid');
+  SIZES.forEach(function(sz){
+    var w = sz[0], h = sz[1];
+    var k = Math.min(MAXW / w, MAXH / h, 1);
+    var tile = document.createElement('div'); tile.className = 'tile';
+    tile.innerHTML = '<b>' + w + '×' + h + ' · ' + Math.round(k*100) + '%</b>';
+    var fr = document.createElement('div'); fr.className = 'frame';
+    fr.style.width = Math.round(w*k) + 'px'; fr.style.height = Math.round(h*k) + 'px';
+    var ifr = document.createElement('iframe');
+    ifr.width = w; ifr.height = h;
+    ifr.style.width = w + 'px'; ifr.style.height = h + 'px';
+    ifr.style.transform = 'scale(' + k + ')';
+    ifr.src = BASE + '?tour=1&v=m' + w + 'x' + h;
+    fr.appendChild(ifr); tile.appendChild(fr); grid.appendChild(tile);
+    frames.push({w:w, h:h, el:ifr, ready:false, k:k});
+  });
+}
+
+function ready(f){
+  try{
+    var d = f.el.contentDocument;
+    if (!d || d.readyState !== 'complete') return false;
+    var dots = d.getElementById('trDots');
+    var tour = d.getElementById('tour');
+    return !!(dots && dots.children.length === 6 && tour && !tour.hidden && tour.classList.contains('on'));
+  }catch(e){ return false; }
+}
+
+function allReady(){
+  return frames.every(ready);
+}
+
+function tunggu(cb){
+  var t0 = Date.now();
+  (function loop(){
+    if (allReady() || Date.now() - t0 > 20000) return cb(allReady());
+    setTimeout(loop, 120);
+  })();
+}
+
+function ke(n){
+  step = n;
+  Array.prototype.forEach.call(document.querySelectorAll('#bar button[data-s]'), function(b){
+    b.className = (+b.dataset.s === n) ? 'on' : '';
+  });
+  frames.forEach(function(f, i){
+    try{
+      var d = f.el.contentDocument;
+      var cur = parseInt((d.getElementById('trStep').textContent.match(/(\d+)\s*\/\s*6/) || [0, 1])[1], 10);
+      var guard = 0;
+      (function maju(){
+        var now = parseInt((d.getElementById('trStep').textContent.match(/(\d+)\s*\/\s*6/) || [0, 1])[1], 10);
+        if (now === n || guard++ > 12) return;
+        d.getElementById('trNext').click();
+        setTimeout(maju, 420);
+      })();
+    }catch(e){}
+  });
+  setTimeout(function(){ document.getElementById('stat').textContent = 'langkah ' + n; }, 300);
+}
+
+function rect(d, el){ var r = el.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }
+
+function ukur(){
+  var rows = [], bad = 0;
+  frames.forEach(function(f){
+    var o = {size: f.w + 'x' + f.h};
+    try{
+      var d = f.el.contentDocument;
+      var R = rect(d, d.getElementById('trRing'));
+      var C = rect(d, d.getElementById('trCard'));
+      var fin = !d.getElementById('trFin').hidden;
+      var clip = d.getElementById('trDim').style.clipPath;
+      var T = null, tsel = null;
+      var grup = SEL[Math.min(step - 1, 4)] || [];
+      for (var i = 0; i < grup.length; i++){
+        var el = d.querySelector(grup[i]);
+        if (el){ var r = rect(d, el); if (r[2] > 4 && r[3] > 4){ T = r; tsel = grup[i]; break; } }
+      }
+      var pas = null, potong = null;
+      if (T){
+        pas = Math.max(Math.abs(T[0] - (R[0] + 2)), Math.abs(T[1] - (R[1] + 2)),
+                       Math.abs((T[2] + 4) - R[2]), Math.abs((T[3] + 4) - R[3]));
+        potong = (T[3] + 4) - R[3];
+      }
+      var over = (C[0] < R[0] + R[2] && C[0] + C[2] > R[0] && C[1] < R[1] + R[3] && C[1] + C[3] > R[1]);
+      var ofl = d.documentElement.scrollWidth > d.defaultView.innerWidth + 1;
+      var keluar = R[0] < -1 || R[1] < -1 || R[0] + R[2] > f.w + 1 || R[1] + R[3] > f.h + 1;
+      var kartuKeluar = C[0] < -1 || C[1] < -1 || C[0] + C[2] > f.w + 1 || C[1] + C[3] > f.h + 1;
+      var garis = /polygon/.test(clip || '');
+      o.info = {tsel: tsel, ring: R.map(Math.round), card: C.map(Math.round), fin: fin,
+                pas: pas === null ? null : Math.round(pas * 10) / 10,
+                potong: potong === null ? null : Math.round(potong * 10) / 10,
+                cardOver: over, overflow: ofl, ringKeluar: keluar, kartuKeluar: kartuKeluar, lubang: garis};
+      var v = [];
+      if (!fin){
+        if (potong !== null && potong > 3) v.push('cincin dipotong ' + Math.round(potong) + 'px');
+        if (pas !== null && pas > 2) v.push('cincin geser ' + Math.round(pas) + 'px');
+        if (!garis) v.push('lubang tertutup');
+        if (keluar) v.push('cincin keluar layar');
+      } else if (kartuKeluar) v.push('kartu keluar');
+      if (kartuKeluar) v.push('kartu keluar layar');
+      if (ofl) v.push('overflow-x');
+      o.masalah = v;
+      if (v.length) bad++;
+      rows.push(o);
+    }catch(e){ rows.push({size: o.size, masalah: ['error: ' + e.message]}); bad++; }
+  });
+  var txt = rows.map(function(o){
+    var i = o.info || {};
+    return (o.size + '      ').slice(0, 10) +
+      (o.masalah.length ? 'MASALAH  ' + o.masalah.join(', ') : 'bersih') +
+      (i.potong !== null && i.potong !== undefined ? '   [potong ' + i.potong + ' | geser ' + i.pas + ' | kartu ' + (i.cardOver ? 'numpuk' : 'lepas') + ']' : '');
+  }).join('\n');
+  document.getElementById('out').textContent = 'LANGKAH ' + step + ' — ' + (rows.length - bad) + '/' + rows.length + ' bersih\n\n' + txt;
+  window.__hasil = rows;
+  return {bad: bad, total: rows.length, rows: rows};
+}
+
+build();
+window.__siap = false;
+tunggu(function(ok){ window.__siap = ok; document.getElementById('stat').textContent = ok ? 'siap · 12 ukuran' : 'sebagian gagal muat'; });
+document.getElementById('ukur').onclick = ukur;
+Array.prototype.forEach.call(document.querySelectorAll('#bar button[data-s]'), function(b){
+  b.onclick = function(){ if (window.__siap) ke(+b.dataset.s); };
+});
+</script>
+</body>
+</html>

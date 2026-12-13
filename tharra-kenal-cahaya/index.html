@@ -1660,11 +1660,6 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
 
     if (vw < 900) {
       ctop = Math.round(vh - ch - m); cleft = m;
-      var batas = ctop - 10;
-      if (rt + rh > batas) {
-        if (rt < batas - 40) rh = batas - rt;
-        else { rt = Math.max(m, batas - 64); rh = Math.max(28, batas - rt); }
-      }
     } else {
       var spaceRight = vw - (rl + rw), spaceLeft = rl;
       if (spaceRight >= cw + gap) { cleft = rl + rw + gap; ctop = Math.min(Math.max(m, rt + (rh - ch) / 2), vh - ch - m); }
@@ -1672,20 +1667,6 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       else if (rt + rh + ch + m + 8 <= vh) { cleft = Math.min(Math.max(m, rl), vw - cw - m); ctop = rt + rh + 8; }
       else if (rt - ch - 8 >= m) { cleft = Math.min(Math.max(m, rl), vw - cw - m); ctop = rt - ch - 8; }
       else { cleft = Math.min(Math.max(m, rl), vw - cw - m); ctop = vh - ch - m; }
-    }
-
-    /* di layar lebar tapi pendek, kartu bisa tetap menimpa sorotan:
-       kecilkan cincin ke ruang yang tidak tertutup kartu */
-    var tabrakX = rl < cleft + cw && rl + rw > cleft;
-    var tabrakY = !(ctop + ch <= rt || ctop >= rt + rh);
-    if (tabrakX && tabrakY) {
-      if (ctop >= rt) {
-        var batasB = Math.max(rt + 28, ctop - 10);
-        if (rt + rh > batasB) rh = batasB - rt;
-      } else {
-        var batasA = Math.min(rt + rh - 28, ctop + ch + 10);
-        if (rt < batasA) { rh = rh - (batasA - rt); rt = batasA; }
-      }
     }
 
     geserKe({ l: rl, t: rt, w: rw, h: rh }, !!animate);
