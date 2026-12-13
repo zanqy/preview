@@ -1571,6 +1571,16 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
 
   STEPS.forEach(function () { elDots.appendChild(document.createElement('i')); });
 
+  /* tinggi kartu bisa berubah setelah teks/font selesai: hitung ulang posisi */
+  if (window.ResizeObserver) {
+    var roT = 0;
+    new ResizeObserver(function () {
+      if (!aktif) return;
+      window.clearTimeout(roT);
+      roT = window.setTimeout(function () { place(false); }, 40);
+    }).observe(tc);
+  }
+
   function visible(el) { if (!el) return false; var r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4; }
   function pick() {
     var list = STEPS[idx].sel || [];
@@ -1595,9 +1605,12 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     ring.style.height = Math.max(10, r.h) + 'px';
     setHole(r.l, r.t, Math.max(10, r.w), Math.max(10, r.h));
   }
+  function bulat(r) {
+    return { l: Math.round(r.l), t: Math.round(r.t), w: Math.round(r.w), h: Math.round(r.h) };
+  }
   function geserKe(to, animate) {
     window.cancelAnimationFrame(animT);
-    if (!animate || reduce || !punyaRect) { pakaiRect(to); punyaRect = true; return; }
+    if (!animate || reduce || !punyaRect) { pakaiRect(bulat(to)); punyaRect = true; return; }
     var from = rectSekarang(), t0 = performance.now(), dur = 300;
     function step(now) {
       var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
@@ -1606,6 +1619,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
         w: from.w + (to.w - from.w) * e, h: from.h + (to.h - from.h) * e
       });
       if (k < 1) animT = window.requestAnimationFrame(step);
+      else pakaiRect(bulat(to));   /* hentikan di angka bulat: tidak ada sisa subpiksel */
     }
     animT = window.requestAnimationFrame(step);
   }
@@ -1658,6 +1672,20 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       else if (rt + rh + ch + m + 8 <= vh) { cleft = Math.min(Math.max(m, rl), vw - cw - m); ctop = rt + rh + 8; }
       else if (rt - ch - 8 >= m) { cleft = Math.min(Math.max(m, rl), vw - cw - m); ctop = rt - ch - 8; }
       else { cleft = Math.min(Math.max(m, rl), vw - cw - m); ctop = vh - ch - m; }
+    }
+
+    /* di layar lebar tapi pendek, kartu bisa tetap menimpa sorotan:
+       kecilkan cincin ke ruang yang tidak tertutup kartu */
+    var tabrakX = rl < cleft + cw && rl + rw > cleft;
+    var tabrakY = !(ctop + ch <= rt || ctop >= rt + rh);
+    if (tabrakX && tabrakY) {
+      if (ctop >= rt) {
+        var batasB = Math.max(rt + 28, ctop - 10);
+        if (rt + rh > batasB) rh = batasB - rt;
+      } else {
+        var batasA = Math.min(rt + rh - 28, ctop + ch + 10);
+        if (rt < batasA) { rh = rh - (batasA - rt); rt = batasA; }
+      }
     }
 
     geserKe({ l: rl, t: rt, w: rw, h: rh }, !!animate);
