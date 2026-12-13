@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idle Miner Tycoon 5.71.0 — teardown APK</title>
+<style>
+:root{
+  --paper:#F2ECDE; --paper-2:#EAE2D1; --ink:#221D15; --ink-70:rgba(34,29,21,.72);
+  --ink-50:rgba(34,29,21,.5); --line:rgba(34,29,21,.16); --red:#C03B21; --green:#2F6B4F;
+  --mono:'Courier New',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font:16px/1.62 Georgia,'Times New Roman',serif;
+  padding:clamp(20px,5vw,64px) clamp(16px,5vw,64px) 72px;
+  background-image:radial-gradient(rgba(34,29,21,.055) 1px,transparent 1px);
+  background-size:5px 5px;
+}
+.wrap{max-width:900px;margin:0 auto}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.02;letter-spacing:-.02em;font-weight:600;margin:10px 0 0}
+h1 em{font-style:normal;color:var(--red)}
+.sub{margin-top:12px;color:var(--ink-70);font-style:italic;max-width:56ch}
+.meta{
+  margin-top:22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;
+}
+.meta div{padding:11px 12px 11px 0;border-right:1px solid var(--line)}
+.meta div:last-child{border-right:0}
+.meta b{display:block;font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-50);margin-bottom:5px}
+.meta span{font:13px/1.3 var(--mono);word-break:break-word}
+section{margin-top:42px}
+h2{
+  font:600 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;
+  padding-bottom:8px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;gap:12px
+}
+h2 i{font-style:normal;color:var(--ink-50);letter-spacing:.06em;font-weight:400;text-transform:none;font-size:11px}
+h3{font-size:1.02rem;margin:20px 0 8px;letter-spacing:-.01em}
+p{margin:12px 0;color:var(--ink-70)}
+p.lead{color:var(--ink);font-size:1.06rem}
+ul.plain{list-style:none;margin:12px 0}
+ul.plain li{padding:9px 0 9px 22px;border-bottom:1px solid var(--line);position:relative;font-size:.95rem}
+ul.plain li:before{content:"▸";position:absolute;left:2px;color:var(--red);font-size:.8rem;top:11px}
+code,.mono{font-family:var(--mono);font-size:.86em;background:rgba(34,29,21,.06);padding:1px 5px;border-radius:3px;word-break:break-word}
+.block{
+  font:12.5px/1.65 var(--mono);background:var(--paper-2);border-left:3px solid var(--ink);
+  padding:14px 16px;margin:16px 0;white-space:pre-wrap;word-break:break-word;overflow-x:auto
+}
+.block b{color:var(--red);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:16px 0}
+.card{background:var(--paper);padding:14px 15px}
+.card h4{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:7px}
+.card p{margin:0;font-size:.88rem;color:var(--ink-70)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin:18px 0 6px}
+.nums div{border-top:1px solid var(--ink);padding-top:8px}
+.nums b{display:block;font:600 clamp(1.3rem,4vw,1.7rem)/1 Georgia,serif;letter-spacing:-.02em}
+.nums span{font:600 9.5px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink-50);display:block;margin-top:5px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.88rem}
+th{text-align:left;font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-50);padding:0 10px 7px 0;border-bottom:1px solid var(--ink)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.m{font-family:var(--mono);font-size:11.5px;word-break:break-word}
+td:last-child,th:last-child{padding-right:0}
+.flag{display:inline-block;font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border:1px solid;border-radius:2px;color:var(--red)}
+.flag.ok{color:var(--green);border-color:var(--green)}
+.note{border:1px solid var(--line);border-left:4px solid var(--red);padding:14px 16px;margin:18px 0;background:rgba(192,59,33,.04)}
+.note p{margin:0;font-size:.92rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0}
+.gallery figure{background:var(--paper-2);padding:12px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:flex-end}
+.gallery img{max-width:100%;height:120px;object-fit:contain;image-rendering:auto}
+.gallery figcaption{font:10px/1.35 var(--mono);color:var(--ink-50);text-align:center;letter-spacing:.02em}
+.bars{margin:18px 0}
+.bars div{display:grid;grid-template-columns:128px 1fr 62px;gap:10px;align-items:center;padding:5px 0;font:11.5px/1.2 var(--mono)}
+.bars i{display:block;height:9px;background:var(--red);opacity:.82}
+.bars em{font-style:normal;color:var(--ink-50);text-align:right}
+footer{margin-top:56px;border-top:2px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-50)}
+@media(max-width:520px){
+  .meta{grid-template-columns:1fr 1fr}
+  .meta div{border-right:0;border-bottom:1px solid var(--line)}
+  body{font-size:15.5px}
+  .bars div{grid-template-columns:96px 1fr 48px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Teardown APK · statis · game tidak dijalankan</div>
+  <h1>Idle Miner Tycoon<em>.</em><br>dibongkar sampai mesinnya</h1>
+  <p class="sub">Build Play Store 5.71.0 milik Kolibri Games (dulu Fluffy Fairy Games). XAPK 251 MiB, Unity 2022 + IL2CPP. Yang keluar: seluruh tabel ekonomi, 3.936 gambar, 498 file konfigurasi, dan daftar panel debug yang ikut terkirim ke pemain.</p>
+
+  <div class="meta">
+    <div><b>Paket</b><span>com.fluffyfairygames.idleminertycoon</span></div>
+    <div><b>Versi</b><span>5.71.0 · vc 99094</span></div>
+    <div><b>Ukuran XAPK</b><span>263.557.213 B · 251,3 MiB</span></div>
+    <div><b>SDK</b><span>min 24 · target 36</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>01 · Asal file &amp; keaslian <i>hash dan sertifikat, bukan asumsi</i></h2>
+  <p class="lead">Diambil dari mirror APKPure lewat endpoint unduh resminya (<code>d.apkpure.net</code> → <code>data.winudf.com</code>), lalu diperiksa tanpa membuka game sama sekali.</p>
+  <div class="block">sha256 xapk   3c6e33af37210145efed3f87c78201aed26e51c3751044dcae7e24850b682ae5
+sha256 base   d2efe5974445e9e5ab4388a631197dcd2a0b5d275540d01050276a9cc5d81ab7
+signer        C=GER, O=Fluffy Fairy Games UG, CN=Janosch Sadowski
+cert sha-256  e4e0f6ef00bcbe46c939f6d793d17b66beb88d46afa2b3eba785f38886f74f48
+source stamp  CN=Android, O=Google Inc. (Play App Signing)</div>
+  <p>Tanda tangan kuncinya masih milik Fluffy Fairy Games, dan ada <b>source stamp Google Play</b> di dalamnya. Kombinasi itu artinya file ini build yang benar-benar didistribusikan lewat Play, bukan repack dari situs mod. Isi XAPK: <code>base</code> 208,7 MiB, <code>config.arm64_v8a</code> 42,4 MiB, <code>manifest.json</code>, <code>icon.png</code>.</p>
+</section>
+
+<section>
+  <h2>02 · Anatomi paket <i>ke mana 251 MiB itu pergi</i></h2>
+  <div class="nums">
+    <div><b>218,9 MB</b><span>base apk</span></div>
+    <div><b>10</b><span>dex di root</span></div>
+    <div><b>94</b><span>asset bundle</span></div>
+    <div><b>129 MiB</b><span>libil2cpp.so</span></div>
+    <div><b>25,3 MiB</b><span>global-metadata</span></div>
+  </div>
+  <div class="block">assets/Addressables        93,9 MB    (92 bundle, isi game)
+assets/bin                 60,0 MB    (player data, 1.748 file)
+classes*.dex (10 file)     80,9 MB    (mayoritas SDK iklan)
+assets/aa                   8,4 MB    (catalog + 2 bundle atlas)
+lib/arm64-v8a/libil2cpp.so 129,4 MiB  (kode C# hasil IL2CPP)
+lib/arm64-v8a/libunity.so   18,1 MiB
+Data/Managed/Metadata/global-metadata.dat  25,3 MiB</div>
+  <p>Yang menipu: <b>80 MB dex itu bukan logika game</b>. Game-nya Unity IL2CPP, jadi semua kode C# (ekonomi, manager, prestige, IAP) dikompilasi ke <code>libil2cpp.so</code>, dan dex cuma berisi lapisan Android + SDK pihak ketiga. Ada juga <code>assets/audience_network.dex</code> 4,8 MB, dex selundupan milik Meta Audience Network yang dimuat manual.</p>
+</section>
+
+<section>
+  <h2>03 · Mesin &amp; arsitektur <i>dari string dan struktur bundle</i></h2>
+  <p>Versi engine terbaca langsung dari <code>globalgamemanagers</code>: <b>Unity 2022.3.62f2</b>. Isinya bukan cuma satu scene besar, tapi sistem Addressables dengan catalog 2,9 MB: <b>7.583 internal id</b> dan <b>15.047 key</b> aset. Semua konten (mine, manager, familiar, event) diunduh sebagai bundle terpisah, itu sebabnya base APK tetap 209 MB walau kontennya terus nambah.</p>
+  <div class="bars">
+    <div><span>MonoBehaviour</span><i style="width:100%"></i><em>55.532</em></div>
+    <div><span>GameObject</span><i style="width:66%"></i><em>36.783</em></div>
+    <div><span>RectTransform</span><i style="width:61%"></i><em>33.897</em></div>
+    <div><span>CanvasRenderer</span><i style="width:46%"></i><em>25.486</em></div>
+    <div><span>Sprite</span><i style="width:9%"></i><em>4.712</em></div>
+    <div><span>Texture2D</span><i style="width:6%"></i><em>3.020</em></div>
+    <div><span>MonoScript</span><i style="width:5%"></i><em>2.530</em></div>
+    <div><span>TextAsset</span><i style="width:1%"></i><em>508</em></div>
+    <div><span>Shader</span><i style="width:.5%"></i><em>208</em></div>
+    <div><span>AudioClip</span><i style="width:.3%"></i><em>110</em></div>
+  </div>
+  <p class="mono" style="font-size:11.5px;color:var(--ink-50)">jumlah objek dari 94 bundle yang dibaca semua, 0 gagal</p>
+  <table>
+    <tr><th>Tanda di dalam</th><th>Artinya</th></tr>
+    <tr><td class="m">Zenject / Extenject</td><td>Dependency injection, arsitektur service per fitur</td></tr>
+    <tr><td class="m">Unity.Addressables</td><td>Konten modular, unduh per bundle, bisa update tanpa rilis APK</td></tr>
+    <tr><td class="m">Spine (.skel + .atlas)</td><td>Animasi 2D karakter, manager, familiar</td></tr>
+    <tr><td class="m">TextMeshPro, 2DxFX, ParticleSystem</td><td>Teks resolusi tinggi dan efek partikel</td></tr>
+    <tr><td class="m">PlayFab + IZodiac + Telescope + Capsule</td><td>Login, backend data, remote config, A/B test</td></tr>
+    <tr><td class="m">CodeStage Anti-Cheat Toolkit</td><td>Proteksi nilai (obscured types) dan deteksi kecurangan</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>04 · Isi asetnya <i>gambar yang benar-benar keluar</i></h2>
+  <p>Semua 94 bundle dibuka pakai UnityPy. Hasilnya <b>3.936 PNG</b> dan <b>498 TextAsset</b> tertulis ke disk, dari sprite UI sampai potret super manager. Ini contoh yang kebetulan enak dilihat:</p>
+  <div class="gallery">
+    <figure><img src="img/icon.webp" alt="Ikon aplikasi"><figcaption>icon.png, ikon resmi</figcaption></figure>
+    <figure><img src="img/hero.webp" alt="Karakter header main land"><figcaption>MainlandInterstitialHeaderCharacter</figcaption></figure>
+    <figure><img src="img/sm29.webp" alt="Super manager 29"><figcaption>SuperManagerFullBody_29</figcaption></figure>
+    <figure><img src="img/sm47.webp" alt="Super manager 47"><figcaption>SuperManagerFullBody_47</figcaption></figure>
+    <figure><img src="img/dawn.webp" alt="Benua Dawn"><figcaption>DawnContinent, peta benua</figcaption></figure>
+    <figure><img src="img/shaft.webp" alt="Latar shaft"><figcaption>ShaftBG, latar tambang</figcaption></figure>
+    <figure><img src="img/cart.webp" alt="Kereta tambang"><figcaption>Minecart01</figcaption></figure>
+    <figure><img src="img/artifact.webp" alt="Ikon artefak"><figcaption>ArtifactLuckyWheel2</figcaption></figure>
+    <figure><img src="img/avatar.webp" alt="Avatar event"><figcaption>AvatarSpecialEventSeason70</figcaption></figure>
+  </div>
+  <p>Dari 1.508 path <code>.asset</code> di catalog, kelompok terbesar: <b>GeneralAssets 4.153</b> aset, <b>ConfigFiles 862</b>, LuckyWheelSpecial 288, Familiars 205, SuperManagers 64, CompetitiveElementalMine 52, ScalableMines 45, Tesseract 35. Nama-namanya lugas: <code>AncientMineshatsUpgradeCost</code>, <code>AllUpgradeCostConfig</code>, <code>ManagerStatViewConfig</code>.</p>
+</section>
+
+<section>
+  <h2>05 · Tabel ekonomi, kebuka <i>angka asli dari config bawaan</i></h2>
+  <p class="lead">Bagian paling berharga dari teardown ini: file fallback config tersimpan sebagai TextAsset JSON di dalam bundle, bukan dienkripsi.</p>
+
+  <h3>Benua dan biaya bukanya</h3>
+  <table>
+    <tr><th>Benua</th><th>Unlock cost</th><th>Syarat prestige</th><th>Reward prestige</th></tr>
+    <tr><td>Ice</td><td class="m">3,68e+29</td><td class="m">0</td><td class="m">3</td></tr>
+    <tr><td>Fire</td><td class="m">1,59252e+38</td><td class="m">1</td><td class="m">10</td></tr>
+    <tr><td>Dawn</td><td class="m">2,76e+38</td><td class="m">5</td><td class="m">20</td></tr>
+    <tr><td>Dusk</td><td class="m">1,085e+40</td><td class="m">12</td><td class="m">40</td></tr>
+    <tr><td>Ancient</td><td class="m">1,2e+49</td><td class="m">21</td><td class="m">70</td></tr>
+    <tr><td>LostDesert</td><td class="m">4,675e+51</td><td class="m">35</td><td class="m">115</td></tr>
+    <tr><td>Underwater</td><td class="m">5,3e+54</td><td class="m">60</td><td class="m">170</td></tr>
+    <tr><td>ElementalIce</td><td class="m">9,3728e+92</td><td class="m">8</td><td class="m">12</td></tr>
+    <tr><td>ElementalFire</td><td class="m">4,6864e+93</td><td class="m">20</td><td class="m">30</td></tr>
+    <tr><td>ElementalLight</td><td class="m">4,88792e+93</td><td class="m">35</td><td class="m">50</td></tr>
+  </table>
+  <p>Lompatan dari <code>5,3e+54</code> ke <code>9,3e+92</code> itu bukan salah ketik: tiga benua elemental memang rekor akhir, dengan syarat prestige jauh lebih rendah (8/20/35) tapi biaya cash 38 orde lipat lebih besar.</p>
+
+  <h3>Hadiah mainland: 240 mine × 10 tier</h3>
+  <p><code>remote_mine_mainland_fallback.json</code> berisi <b>2.400 baris</b> hadiah, plus 16 blok peta (Coast, River, Valley, Trail, Stream, Checkpoint, Mountains, Peak, Glacier, Tundra, Prairie, MysticCanyon, AzureWaterfall, DesertCitadel, DesertSanctuary, MushroomForest). Contoh mine pertama:</p>
+  <table>
+    <tr><th>Mine</th><th>Tier</th><th>Green gems</th><th>Blue</th><th>Red</th><th>Shaft</th></tr>
+    <tr><td class="m">10001</td><td class="m">1</td><td class="m">2</td><td class="m">0</td><td class="m">0</td><td class="m">6</td></tr>
+    <tr><td class="m">10001</td><td class="m">2</td><td class="m">2</td><td class="m">0</td><td class="m">0</td><td class="m">11</td></tr>
+    <tr><td class="m">10001</td><td class="m">3</td><td class="m">4</td><td class="m">0</td><td class="m">0</td><td class="m">16</td></tr>
+    <tr><td class="m">10001</td><td class="m">4</td><td class="m">7</td><td class="m">0</td><td class="m">0</td><td class="m">21</td></tr>
+    <tr><td class="m">10001</td><td class="m">5</td><td class="m">10</td><td class="m">0</td><td class="m">0</td><td class="m">26</td></tr>
+  </table>
+
+  <h3>Prestige, familiar, dan kalender</h3>
+  <div class="cards">
+    <div class="card"><h4>Prestige modifiers</h4><p>240 baris, satu per mine. Tiap baris menyimpan <code>UnlockCost</code>, <code>GeneralGainFactor</code>, <code>GeneralCostFactor</code>, <code>MaxMineshafts</code>, dan <code>BarriersTimerFactor</code>. Di prestige 0, mine 10001 masih 1 shaft.</p></div>
+    <div class="card"><h4>Familiar</h4><p>21 entri, 9 spesies: Hamster, Goat, Cat, Dog, Unicorn, Lion, Griffin, Kitsune, Frog. Sebaran rarity: 8 Common, 6 Rare, 4 Epic, 3 Legendary. Cooldown ditentukan rarity, bukan per familiar.</p></div>
+    <div class="card"><h4>Daily reward</h4><p>Kalender 30 hari, item ID dan jumlahnya eksplisit, hari ke-7 ditandai <code>IsBigReward</code>.</p></div>
+    <div class="card"><h4>Mine elemental</h4><p>6 konfigurasi mine (5001 sampai 5006), plus matriks korelasi elemen dan bobot skill aktif/pasif. Butuh 15 prestige untuk buka.</p></div>
+  </div>
+  <div class="note"><p><b>Penting:</b> ini angka <b>fallback</b> yang ditanam di APK. Angka yang benar-benar dipakai saat main datang dari remote config (Telescope/LiveTune) di server, jadi balancing live bisa beda dari tabel ini. Yang ketemu di sini adalah nilai cadangan kalau server tidak terjangkau.</p></div>
+</section>
+
+<section>
+  <h2>06 · Backend &amp; jaringan <i>ke mana datanya pergi</i></h2>
+  <p>Endpoint ini bukan dugaan, semuanya string utuh di dalam <code>global-metadata.dat</code> dan dex:</p>
+  <div class="block">zodiac.kolibrigames.com          backend data utama (IZodiacService)
+telescope.kolibrigames.com       remote config (LiveTune)
+telescope-staging.kolibrigames.com   versi staging, ikut terkirim
+capsule-testing.kolibrigames.com     A/B test
+transit.cdn-kolibrigames.com     CDN aset (bundle Addressables)
+3b0h2link.imt.kolibrigames.com   link pendek / deep link
+imt-game-cs.azurewebsites.net    service game di Azure
+idleminertycoon.com              situs resmi
+playfabapi.com                   PlayFab (login + leaderboard)</div>
+  <p>Stack pendukungnya: Firebase (Analytics, Crashlytics, Remote Config, FCM, Firebase C++ SDK 12.10.1), AppsFlyer untuk atribusi, Helpshift untuk dukungan dalam game, dan Usercentrics untuk consent GDPR. Savegame disimpan lokal sebagai file di <code>Application.persistentDataPath</code> dengan validasi + fallback, lalu disinkronkan ke CloudSave; ada UI konflik "local vs cloud" yang lengkap.</p>
+  <p><span class="flag">catatan</span> Endpoint staging dan testing ikut ke-build ke versi produksi. Bukan celah yang bisa dieksploitasi dari sini, tapi ini kebersihan rilis yang gampang dibereskan.</p>
+</section>
+
+<section>
+  <h2>07 · Iklan &amp; monetisasi <i>12 jaringan di satu mediator</i></h2>
+  <table>
+    <tr><th>Peran</th><th>Yang terpasang</th></tr>
+    <tr><td>Mediator</td><td class="m">AppLovin MAX (termasuk 15 activity debugger MAX)</td></tr>
+    <tr><td>Jaringan iklan</td><td class="m">ByteDance Pangle · Mintegral (MBridge) · Moloco · Fyber/Inner-active · Chartboost · ironSource · BidMachine · Vungle · Unity Ads · Meta Audience Network · Google AdMob</td></tr>
+    <tr><td>Pembelian</td><td class="m">Play Billing lewat Unity IAP, adapter <code>UnityIapSdkAdapter</code></td></tr>
+    <tr><td>Bukti native</td><td class="m">libpglarmor.so, libtt_ugen_layout.so (Pangle), libapplovin-native-crash-reporter.so</td></tr>
+  </table>
+  <p>Izin yang diminta cuma 18, dan semuanya wajar untuk game online: <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>WAKE_LOCK</code>, <code>VIBRATE</code>, <code>POST_NOTIFICATIONS</code>, <code>BILLING</code>, <code>CHECK_LICENSE</code>, <code>AD_ID</code> + tiga izin Privacy Sandbox, plus izin khas Samsung dan Huawei untuk pelacakan instal dari toko mereka. Tidak ada akses kamera, kontak, lokasi, atau file pengguna.</p>
+</section>
+
+<section>
+  <h2>08 · Anti-cheat &amp; panel debug <i>yang ikut dikirim ke pemain</i></h2>
+  <p>Ini temuan yang paling sering kelewat. Karena nama class C# tidak diobfuscate, isi IL2CPP terbaca jelas dari metadata:</p>
+  <ul class="plain">
+    <li><b>CodeStage Anti-Cheat Toolkit</b>: <code>ObscuredInt/String/Double</code>, <code>SpeedHackDetector</code>, <code>TimeCheatingDetector</code>, <code>InjectionDetector</code>, <code>WallHackDetector</code>, <code>CodeHashGenerator</code>. Nilai mata uang dibungkus tipe obscured, bukan int biasa.</li>
+    <li><b>Play Integrity</b>: <code>integrity.properties</code> (client 1.3.0) ikut ter-package, jadi ada pemeriksaan integritas perangkat.</li>
+    <li><b>SRDebugger tetap aktif</b>: panel debug runtime dari StompyRobot ikut build, lengkap dengan <code>SRCheatInstaller</code>, <code>CheatInstallerProjectContext</code>, <code>SavegameCheatPanelController</code>, dan belasan interface <code>ICheat*</code> (cash, upgrade mineshaft, super manager, quest rotation, artifact, discount).</li>
+    <li><b>TestAutomationSdk</b>: jembatan otomasi QA dengan perintah <code>livetune.apply</code>, baca cache remote config, paksa CloudStorage, dan buka MAX Mediation Debugger. Ada flag <code>IsForcingProductionWithCheat</code> yang memisahkan build produksi dari mode ini.</li>
+    <li><b>libnms.so dan libpglarmor.so</b>: proteksi native bawaan Pangle, bukan buatan Kolibri.</li>
+  </ul>
+  <div class="note"><p><b>Batas laporan ini:</b> panel dan flag di atas saya laporkan sebagai temuan arsitektur. Tidak ada instruksi membuka cheat, memodifikasi savegame, atau memalsukan pembelian di halaman ini, dan teardown berhenti di pembacaan file. Kalau tujuannya audit keamanan, langkah berikutnya adalah melihat bagaimana flag itu dievaluasi di build produksi, bukan mencoba membukanya di HP.</p></div>
+</section>
+
+<section>
+  <h2>09 · Yang tidak bisa dibongkar <i>jujur soal batas</i></h2>
+  <ul class="plain">
+    <li><b>Isi method IL2CPP.</b> Metadata memberi nama class dan method, tapi badan fungsinya ada di <code>libil2cpp.so</code> 129 MiB. Untuk membaca logika sebenarnya butuh Il2CppDumper atau Ghidra, dan itu kerja berjam-jam, bukan satu perintah.</li>
+    <li><b>ScriptableObject config.</b> File <code>.asset</code> di bundle disimpan sebagai MonoBehaviour tanpa typetree, jadi UnityPy bisa melihat objeknya tapi tidak bisa mengurai field-nya tanpa struktur class. Teks JSON fallback yang jadi jalan masuknya.</li>
+    <li><b>Angka live.</b> Balance yang berjalan sekarang diambil dari Telescope/LiveTune di server, tidak ada di APK.</li>
+    <li><b>Aset event musiman.</b> Diunduh dari <code>transit.cdn-kolibrigames.com</code> saat event jalan, jadi tidak kelihatan di build ini.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>10 · Metode <i>perintah yang benar-benar dipakai</i></h2>
+  <div class="block">aapt dump badging base.apk            # paket, SDK, izin, 95 activity
+apktool d -f -s base.apk              # manifest &amp; resource, dex dibiarkan utuh
+unzip -l base.apk                     # inventaris 7.583 entry
+strings -n 8 classes*.dex             # domain SDK, pemetaan jaringan iklan
+strings global-metadata.dat           # nama class C#, endpoint, flag cheat
+python3 + UnityPy 1.25.4              # 94 bundle: 3.936 PNG, 498 TextAsset
+python3 catalog.json                  # 15.047 key Addressables</div>
+  <p>Semua langkah baca-saja. Tidak ada APK yang di-patch, di-resign, atau dijalankan. File kerja (251 MiB XAPK, hasil ekstrak, ribuan PNG) ada di <code>/mnt/gudang/re-apk</code>.</p>
+</section>
+
+<footer>
+  <span>Idle Miner Tycoon 5.71.0 · teardown statis</span>
+  <span>13 Des 2026 · 94 bundle · 0 gagal</span>
+</footer>
+
+</div>
+</body>
+</html>
