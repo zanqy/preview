@@ -50,7 +50,7 @@ nav .none{display:none}
 .sbfoot{padding:12px 20px;border-top:1px solid var(--line);font:10.5px/1.5 var(--mono);color:var(--dim)}
 
 /* layout */
-main{margin-left:var(--sb);max-width:1010px;padding:0 clamp(18px,4vw,54px) 80px}
+main{margin-left:var(--sb);max-width:1010px;padding:0 clamp(18px,4vw,54px) 120px}
 .topbar{position:sticky;top:0;z-index:60;margin:0 calc(-1*clamp(18px,4vw,54px));padding:10px clamp(18px,4vw,54px);
   display:flex;align-items:center;gap:14px;background:rgba(11,14,18,.82);backdrop-filter:blur(12px);
   border-bottom:1px solid rgba(35,44,55,.75);font:11px var(--mono);color:var(--dim)}
@@ -127,9 +127,9 @@ tr:hover td{background:rgba(255,255,255,.018)}
 .tag.i{color:#1a1207;background:var(--acc)}
 hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 footer{margin-left:var(--sb);max-width:1010px;padding:0 clamp(18px,4vw,54px) 60px;color:var(--dim);font:11px/1.7 var(--mono)}
-#top{position:fixed;right:20px;bottom:20px;z-index:80;width:40px;height:40px;border-radius:50%;
-  background:var(--panel2);border:1px solid var(--line2);color:var(--mut);display:grid;place-items:center;
-  opacity:0;pointer-events:none;transition:.2s;text-decoration:none}
+#top{position:fixed;right:16px;bottom:16px;z-index:80;width:36px;height:36px;border-radius:50%;
+  background:rgba(22,28,36,.9);border:1px solid var(--line2);color:var(--mut);display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:.2s;text-decoration:none;font-size:14px}
 #top.show{opacity:1;pointer-events:auto}
 #top:hover{color:var(--acc);border-color:var(--acc);text-decoration:none}
 #veil{display:none;position:fixed;inset:0;background:rgba(3,5,8,.6);z-index:105;backdrop-filter:blur(2px)}
@@ -282,9 +282,9 @@ footer{margin-left:var(--sb);max-width:1010px;padding:0 clamp(18px,4vw,54px) 60p
 Dokumen ini memetakan seluruh modul, alur kerja, model data, dan mekanisme internal aplikasi Kasgo F&amp;B - POS restoran/kafe berbasis Android.</p>
 <blockquote>
 <p><strong>Cara membaca:</strong> setiap klaim ditandai sumbernya.
-<code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code> = terbaca langsung dari source hasil decompile (string, DDL, interface API, konstanta).
-<code><span class="tag i" title="Kesimpulan dari rangkaian bukti">INFERENSI</span></code> = kesimpulan dari rangkaian bukti, tapi bagian dalam method-nya tidak terbaca utuh karena obfuscation R8.
-Kalau ragu, anggap <code><span class="tag i" title="Kesimpulan dari rangkaian bukti">INFERENSI</span></code>.</p>
+<span class="tag k" title="Terbaca langsung dari source">KODE</span> = terbaca langsung dari source hasil decompile (string, DDL, interface API, konstanta).
+<span class="tag i" title="Kesimpulan dari rangkaian bukti">INFERENSI</span> = kesimpulan dari rangkaian bukti, tapi bagian dalam method-nya tidak terbaca utuh karena obfuscation R8.
+Kalau ragu, anggap <span class="tag i" title="Kesimpulan dari rangkaian bukti">INFERENSI</span>.</p>
 </blockquote>
 <hr />
 <h2 id="0-kartu-identitas-aplikasi">0. Kartu identitas aplikasi<a class="anc" href="#0-kartu-identitas-aplikasi" aria-label="Tautan bagian">#</a></h2>
@@ -379,7 +379,7 @@ Kalau ragu, anggap <code><span class="tag i" title="Kesimpulan dari rangkaian bu
 </tr>
 </tbody>
 </table></div>
-<p>Aplikasi ini bagian dari <strong>suite Kasgo</strong>: manifest mendeklarasikan query ke <code>id.kasgo.pos</code>, <code>id.kasgo.care</code>, <code>id.kasgo.laundry</code>, <code>id.kasgo.bengkel</code>, <code>id.kasgo.cell</code>, <code>id.kasgo.rent</code> - dipakai fitur deteksi/ migrasi antar aplikasi Kasgo. <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p>Aplikasi ini bagian dari <strong>suite Kasgo</strong>: manifest mendeklarasikan query ke <code>id.kasgo.pos</code>, <code>id.kasgo.care</code>, <code>id.kasgo.laundry</code>, <code>id.kasgo.bengkel</code>, <code>id.kasgo.cell</code>, <code>id.kasgo.rent</code> - dipakai fitur deteksi/ migrasi antar aplikasi Kasgo. <span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <hr />
 <h2 id="1-tech-stack-dan-arsitektur">1. Tech stack dan arsitektur<a class="anc" href="#1-tech-stack-dan-arsitektur" aria-label="Tautan bagian">#</a></h2>
 <h3 id="11-stack">1.1 Stack<a class="anc" href="#11-stack" aria-label="Tautan bagian">#</a></h3>
@@ -395,7 +395,7 @@ Kalau ragu, anggap <code><span class="tag i" title="Kesimpulan dari rangkaian bu
 <tr>
 <td>UI</td>
 <td>Kotlin + Jetpack Compose (Material 3)</td>
-<td>29 layar Compose, <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></td>
+<td>29 layar Compose, <span class="tag k" title="Terbaca langsung dari source">KODE</span></td>
 </tr>
 <tr>
 <td>Arsitektur</td>
@@ -455,7 +455,7 @@ Kalau ragu, anggap <code><span class="tag i" title="Kesimpulan dari rangkaian bu
 </tbody>
 </table></div>
 <h3 id="12-pola-arsitektur">1.2 Pola arsitektur<a class="anc" href="#12-pola-arsitektur" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag i" title="Kesimpulan dari rangkaian bukti">INFERENSI</span></code></p>
+<p><span class="tag i" title="Kesimpulan dari rangkaian bukti">INFERENSI</span></p>
 <pre class="code" data-lang="text"><code>Compose Screen  ──state──►  ViewModel (StateFlow)  ──►  Repository  ──►  DAO (Room)
       ▲                                                        │
       └──────────────── observe Flow ◄──────────────────────────┘
@@ -470,8 +470,8 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <ol>
 <li><strong>Offline-first.</strong> Semua transaksi ditulis ke SQLite lokal dulu; tidak ada panggilan API saat jualan. Server hanya dipakai untuk lisensi, sync, update, dan pengumuman.</li>
 <li><strong>Single source of truth.</strong> Laporan dan dashboard membaca Room (<code>Flow</code>), bukan cache memori.</li>
-<li><strong>Event ledger untuk stok.</strong> Nilai <code>products.stock</code>/<code>ingredients.stock</code> direkonsiliasi dari <code>stock_history</code> (<code>UPDATE products SET stock = (SELECT SUM(quantityAdded) ...)</code>) - bukan satu-satunya tempat menyimpan stok, tapi hasil akhirnya dihitung ulang dari riwayat. <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></li>
-<li><strong>ID anti-bentrok antar HP.</strong> Saat pairing cloud, tiap perangkat dapat <code>deviceNo</code>; <code>sqlite_sequence</code> tiap tabel digeser ke <code>deviceNo × 1.000.000.000.000</code>, jadi ID dari HP berbeda tidak akan tabrakan. <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></li>
+<li><strong>Event ledger untuk stok.</strong> Nilai <code>products.stock</code>/<code>ingredients.stock</code> direkonsiliasi dari <code>stock_history</code> (<code>UPDATE products SET stock = (SELECT SUM(quantityAdded) ...)</code>) - bukan satu-satunya tempat menyimpan stok, tapi hasil akhirnya dihitung ulang dari riwayat. <span class="tag k" title="Terbaca langsung dari source">KODE</span></li>
+<li><strong>ID anti-bentrok antar HP.</strong> Saat pairing cloud, tiap perangkat dapat <code>deviceNo</code>; <code>sqlite_sequence</code> tiap tabel digeser ke <code>deviceNo × 1.000.000.000.000</code>, jadi ID dari HP berbeda tidak akan tabrakan. <span class="tag k" title="Terbaca langsung dari source">KODE</span></li>
 <li><strong>Semua perubahan bisa disinkronkan.</strong> Tabel <code>sync_outbox</code> diisi trigger untuk setiap INSERT/UPDATE/DELETE; sync mengirim outbox per-baris (payload JSON), bukan dump DB.</li>
 </ol>
 <h3 id="13-struktur-paket-source">1.3 Struktur paket source<a class="anc" href="#13-struktur-paket-source" aria-label="Tautan bagian">#</a></h3>
@@ -498,7 +498,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 </code></pre>
 <hr />
 <h2 id="2-alur-start-aplikasi-cold-start">2. Alur start aplikasi (cold start)<a class="anc" href="#2-alur-start-aplikasi-cold-start" aria-label="Tautan bagian">#</a></h2>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code> dari <code>KasgoApplication.onCreate</code> dan <code>MainActivity.onCreate</code>:</p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span> dari <code>KasgoApplication.onCreate</code> dan <code>MainActivity.onCreate</code>:</p>
 <pre class="code" data-lang="text"><code>1. Application.onCreate()
    ├─ cek Google Play Services (wa4.d)
    │   ├─ tersedia  → Firebase Crashlytics aktif + set custom key device_id/device_name
@@ -516,7 +516,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
    ├─ tangani intent VIEW file .kasgo → PendingRestoreFile (restore backup saat app dibuka dari file manager)
    └─ ScannerInputManager: semua KeyEvent dicegat dulu → input barcode gun/Bluetooth tanpa fokus field
 </code></pre>
-<p><strong>Proteksi downgrade</strong>: kalau <code>Data v&lt;N&gt;</code> di SharedPreferences lebih tinggi daripada versi aplikasi, database tidak dibuka dan aplikasi menampilkan layar perawatan. Ini mencegah data versi baru dirusak versi lama. <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><strong>Proteksi downgrade</strong>: kalau <code>Data v&lt;N&gt;</code> di SharedPreferences lebih tinggi daripada versi aplikasi, database tidak dibuka dan aplikasi menampilkan layar perawatan. Ini mencegah data versi baru dirusak versi lama. <span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <p><strong>Gerbang lisensi</strong> terjadi setelah UI hidup (bukan sebelum DB): layar <code>activation</code> / <code>login</code> / <code>setup_owner</code> ditentukan oleh status sesi dan lisensi. Detail di §8.</p>
 <hr />
 <h2 id="3-login-peran-dan-sistem-izin">3. Login, peran, dan sistem izin<a class="anc" href="#3-login-peran-dan-sistem-izin" aria-label="Tautan bagian">#</a></h2>
@@ -555,7 +555,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 </tr>
 </tbody>
 </table></div>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code> untuk semua baris di tabel.</p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span> untuk semua baris di tabel.</p>
 <h3 id="32-izin-menu-dua-lapis">3.2 Izin menu (dua lapis)<a class="anc" href="#32-izin-menu-dua-lapis" aria-label="Tautan bagian">#</a></h3>
 <ol>
 <li><strong>Menu utama</strong> - tabel <code>menu_permissions</code> dengan matriks CRUD per peran. Daftar menu default (<code>MenuList.ALL_MENUS</code>):
@@ -566,10 +566,10 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
    - <code>ingredient_menu.view_cost</code> - "Lihat Harga Modal" default <code>false</code> untuk kasir.
    - <code>settings.backup_restore</code> default <code>false</code> untuk kasir; <code>settings.payment_methods</code>, <code>receipt_settings</code>, <code>bluetooth_printer</code> default <code>true</code>.</li>
 </ol>
-<p>Default permission di-seed dari <code>MenuList.a()</code> dan <code>SubMenuList.a()</code> saat database dibuat/di-migrasi. <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
-<p><strong>Efeknya:</strong> menu yang tidak diizinkan tetap ada route-nya tetapi tidak dirender; aksi dicek lagi di ViewModel (<code>Akses Ditolak</code> ditemukan di source manajemen user). <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p>Default permission di-seed dari <code>MenuList.a()</code> dan <code>SubMenuList.a()</code> saat database dibuat/di-migrasi. <span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
+<p><strong>Efeknya:</strong> menu yang tidak diizinkan tetap ada route-nya tetapi tidak dirender; aksi dicek lagi di ViewModel (<code>Akses Ditolak</code> ditemukan di source manajemen user). <span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <h3 id="33-feature-flags-bukan-izin-tapi-saklar-fitur">3.3 Feature flags (bukan izin, tapi saklar fitur)<a class="anc" href="#33-feature-flags-bukan-izin-tapi-saklar-fitur" aria-label="Tautan bagian">#</a></h3>
-<p>SharedPreferences <code>kasgo_feature_flags</code> <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code>:</p>
+<p>SharedPreferences <code>kasgo_feature_flags</code> <span class="tag k" title="Terbaca langsung dari source">KODE:</span></p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -656,10 +656,10 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <li><strong>Cetak.</strong> Struk ke printer (auto-print mengikuti setting), <strong>KOT</strong> ke printer dapur (hanya item baru - <code>printedQuantity</code>/<code>lastPrintedAt</code>), label stiker bila diminta, dan buka laci kas (<code>openCashDrawer</code>).</li>
 <li><strong>Selesai.</strong> Struk bisa dipratinjau, dibagikan PDF/WhatsApp, atau dicetak ulang. Transaksi masuk outbox sync.</li>
 </ol>
-<p><strong>Setting yang mengubah perilaku kasir</strong> <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code>:
+<p><strong>Setting yang mengubah perilaku kasir</strong> <span class="tag k" title="Terbaca langsung dari source">KODE:</span>
 <code>require_shift_for_kasir</code> (wajib buka shift sebelum transaksi), <code>payment_confirm_enabled</code> (konfirmasi sebelum bayar), <code>receipt_auto_print</code>, <code>receipt_show_cashier</code>, <code>receipt_show_loyalty_points</code>, <code>pay_outside_drawer</code> (sumber dana di luar laci, izin terpisah).</p>
 <h3 id="52-open-bill-meja-berjalan">5.2 Open Bill (meja berjalan)<a class="anc" href="#52-open-bill-meja-berjalan" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <ul>
 <li>Meja dibuka → <code>open_orders</code> (tableNumber, orderType, customer opsional, queueNumber, diskon, pajak, fee, pembulatan, <code>createdByUserId</code>).</li>
 <li>Item ditambahkan bertahap ke <code>open_order_items</code> (33 kolom, termasuk <code>printedQuantity</code>, <code>bundleComponentsJson</code>, <code>modifiersJson</code>), sehingga <strong>KOT bisa dicetak per batch</strong> tanpa mencetak ulang item lama.</li>
@@ -668,7 +668,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <li>Laporan <code>report/cancelled_open_orders</code> menghitung bill batal (siapa, alasan, nilai).</li>
 </ul>
 <h3 id="53-pre-order-pesanan-ambil-di-muka">5.3 Pre-Order (pesanan ambil di muka)<a class="anc" href="#53-pre-order-pesanan-ambil-di-muka" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <ul>
 <li><code>customer_orders</code> menyimpan: nomor <code>PRE-xxxx</code>, pelanggan + telepon, <code>pickupDate</code>, status, subtotal, diskon, pajak, fee, ongkir, total, <code>paidAmount</code> (DP), <code>remainingAmount</code>, <code>paymentStatus</code>, <code>reminderSent</code>, <code>transactionId</code>.</li>
 <li>Pembayaran DP dicatat di <code>customer_order_payments</code> (bisa multi pembayaran; <code>shiftId</code> mengikat ke shift).</li>
@@ -677,7 +677,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <li>Nomor dokumen memakai counter <code>PRE</code>.</li>
 </ul>
 <h3 id="54-reservasi-meja">5.4 Reservasi &amp; meja<a class="anc" href="#54-reservasi-meja" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <ul>
 <li><code>restaurant_tables</code>: nomor meja, area, kapasitas, status.</li>
 <li><code>reservations</code>: tanggal/jam, jumlah tamu, nama &amp; telepon, meja, status, catatan, tautan ke <code>openOrderId</code> bila tamu sudah datang.</li>
@@ -685,7 +685,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <li>Flag <code>enable_table_reservation</code> bisa mematikan seluruh modul.</li>
 </ul>
 <h3 id="55-produk-varian-satuan-harga">5.5 Produk, varian, satuan, harga<a class="anc" href="#55-produk-varian-satuan-harga" aria-label="Tautan bagian">#</a></h3>
-<p><strong>Data produk</strong> (<code>products</code>, 26 kolom) <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code>:
+<p><strong>Data produk</strong> (<code>products</code>, 26 kolom) <span class="tag k" title="Terbaca langsung dari source">KODE:</span>
 <code>name, price, purchasePrice, creditPrice, stock, minStock, unit, categoryId, barcode, photoPath, description, isFavorite, isStockTracked, allowDecimalQuantity, hasVariants, hasModifiers, isActive, batchYield, recipeMode, autoSyncHppFromRecipe, markupType, markupValue, deviceId</code>.</p>
 <ul>
 <li><strong>Varian</strong> (<code>product_variants</code>): SKU, barcode sendiri, 2 level varian, harga/HPP/kredit sendiri, stok sendiri, <code>batchYield</code>, <code>recipeMode</code>.</li>
@@ -700,19 +700,19 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 </ul>
 <p><strong>Operasi massal:</strong> import produk dari Excel/CSV (<code>product_import</code>), termasuk aturan varian (baris pertama = produk utama, baris berikutnya = varian dengan barcode berbeda; barcode minimal 8 karakter), kolom batch/expired, dan validasi per baris dengan pesan error. Bulk edit: harga, kategori, min stok, status aktif. Cetak barcode (<code>barcode_print</code>) ke label printer atau PDF.</p>
 <h3 id="56-stok-batch-dan-ledger">5.6 Stok, batch, dan ledger<a class="anc" href="#56-stok-batch-dan-ledger" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <p>Semua pergerakan stok dicatat di <code>stock_history</code>:
 <code>productId/variantId</code> atau <code>ingredientId</code>, <code>operationType</code>, <code>referenceType/referenceId</code>, <code>quantityAdded</code>, <code>previousStock</code>, <code>newStock</code>, <code>batchId</code>, <code>costPrice</code>, <code>notes</code>, <code>deviceId</code>.</p>
 <p>Nilai <code>operationType</code> yang terbaca: <code>SALE</code>, <code>REFUND</code>, <code>PURCHASE</code>, <code>PURCHASE_ORDER</code>, <code>CONSIGNMENT</code>, <code>ADJUSTMENT</code>, <code>STOCK_OPNAME</code>, <code>DAMAGED</code>, <code>EXPIRED</code>.</p>
 <ul>
-<li><strong>Stok produk = hasil rekonsiliasi ledger.</strong> Query pemeliharaan: <code>UPDATE products SET stock = (SELECT COALESCE(SUM(quantityAdded),0) FROM stock_history WHERE productId = ?)</code>. Sama untuk varian &amp; bahan. <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></li>
-<li><strong>FEFO:</strong> pemotongan batch mengurutkan <code>expiryDate IS NULL, expiryDate, receivedDate</code> dan hanya batch <code>isActive = 1</code> dengan qty &gt; 0. <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></li>
+<li><strong>Stok produk = hasil rekonsiliasi ledger.</strong> Query pemeliharaan: <code>UPDATE products SET stock = (SELECT COALESCE(SUM(quantityAdded),0) FROM stock_history WHERE productId = ?)</code>. Sama untuk varian &amp; bahan. <span class="tag k" title="Terbaca langsung dari source">KODE</span></li>
+<li><strong>FEFO:</strong> pemotongan batch mengurutkan <code>expiryDate IS NULL, expiryDate, receivedDate</code> dan hanya batch <code>isActive = 1</code> dengan qty &gt; 0. <span class="tag k" title="Terbaca langsung dari source">KODE</span></li>
 <li><strong>Stock adjustment / opname:</strong> form penyesuaian dengan alasan (rusak, expired, salah hitung), menghasilkan baris ledger baru, bukan menimpa stok.</li>
 <li><strong>Peringatan:</strong> daftar <code>low_stock</code>, <code>expiring_products</code>, <code>ingredient_low_stock</code>, <code>ingredient_out_of_stock</code>; laporan <code>stock_status</code>, <code>batch_expiry</code>.</li>
 <li><strong>Kartu stok:</strong> <code>product_stock_report/{productId}</code> dan <code>stock_history</code> menampilkan riwayat per produk/bahan.</li>
 </ul>
 <h3 id="57-bahan-baku-resep-dan-hpp">5.7 Bahan baku, resep, dan HPP<a class="anc" href="#57-bahan-baku-resep-dan-hpp" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <ul>
 <li><code>ingredients</code>: nama, stok, min stok, satuan, harga pokok (<code>costPrice</code>), kategori, barcode, foto, <code>packSize</code>/<code>packUnit</code> (mis. 1 dus = 24 pcs), tipe.</li>
 <li><strong>Resep produk</strong> (<code>recipe_ingredients</code>): produk/varian → bahan + qty. <strong>Mix recipe</strong> (<code>mix_recipe_ingredients</code>): bahan setengah jadi yang punya resep sendiri.</li>
@@ -723,7 +723,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <li><code>transaction_ingredient_exports</code>/<code>TransactionIngredientExport</code> menyediakan export bahan per transaksi (Excel/CSV).</li>
 </ul>
 <h3 id="58-pembelian-po-terima-barang-hutang-retur-konsinyasi">5.8 Pembelian: PO → terima barang → hutang → retur → konsinyasi<a class="anc" href="#58-pembelian-po-terima-barang-hutang-retur-konsinyasi" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <p><strong>Alur reguler:</strong></p>
 <ol>
 <li><strong>PO</strong> (<code>purchase_orders</code>): nomor <code>PO</code>, supplier, tanggal, <code>expectedDate</code>, total, status <code>DRAFT → SUBMITTED → PARTIAL → COMPLETED</code> (atau <code>CANCELLED</code>), <code>type</code>.</li>
@@ -740,7 +740,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 </ol>
 <p>Semua dokumen memakai penomoran otomatis: <code>PO</code>, <code>GR</code>, <code>SUP</code> (pembayaran supplier), <code>DBT</code> (hutang pelanggan), <code>EXP</code>, <code>TRX</code>, <code>PRE</code>, <code>CUST</code>.</p>
 <h3 id="59-pelanggan-piutang-harga-khusus-loyalitas">5.9 Pelanggan: piutang, harga khusus, loyalitas<a class="anc" href="#59-pelanggan-piutang-harga-khusus-loyalitas" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <ul>
 <li><code>customers</code>: identitas + <code>creditLimit</code>, <code>currentDebt</code>, <code>totalPurchases</code>, <code>totalTransactions</code>, <code>lastTransactionDate</code>, <code>loyaltyPoints</code>, <code>code</code>, <code>notes</code>.</li>
 <li><strong>Piutang</strong> (<code>customer_debts</code>): per transaksi, <code>debtAmount/paidAmount/remainingAmount</code>, jatuh tempo, nomor <code>DBT</code>, pembayaran (<code>customer_debt_payments</code>) terikat shift; daftar <code>overdue_debts</code>, laporan piutang &amp; riwayat pembayaran.</li>
@@ -750,14 +750,14 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <li><strong>Import pelanggan</strong> dari Excel/CSV: nama, telepon, email, alamat, perusahaan, NPWP, limit kredit, catatan; validasi kolom wajib &amp; per baris.</li>
 </ul>
 <h3 id="510-pengeluaran-kas-kecil">5.10 Pengeluaran &amp; kas kecil<a class="anc" href="#510-pengeluaran-kas-kecil" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <ul>
 <li><code>expenses</code>: tanggal, nama, catatan, jumlah, kategori (kategori bersama tipe <code>expense</code>), user, nomor <code>EXP</code>, <code>isNonCash</code>, <code>receiptPath</code> (foto struk), <code>paymentMethodId</code>, <code>shiftId</code>.</li>
 <li>Pengeluaran <strong>tunai</strong> mengurangi kas shift; <strong>non-tunai</strong> tidak.</li>
 <li>Laporan: pengeluaran per periode &amp; per kategori, arus kas (kas masuk/keluar), termasuk penjelasan contoh di UI ("Laporan 1 Jan tidak muncul karena belum ada uang masuk").</li>
 </ul>
 <h3 id="511-shift-kasir">5.11 Shift kasir<a class="anc" href="#511-shift-kasir" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <ul>
 <li><strong>Buka shift:</strong> <code>openingBalance</code> + catatan; status <code>OPEN</code>, dicatat <code>openedAt</code>, <code>userId</code>, <code>deviceId</code>.</li>
 <li><strong>Selama shift:</strong> transaksi tunai/non-tunai dihitung; kas masuk/keluar (<code>totalDeposits</code>, <code>totalWithdrawals</code>); pembayaran hutang pelanggan tunai; pembayaran supplier tunai; pengeluaran tunai; DP pre-order.</li>
@@ -767,7 +767,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <li>Struk shift (<code>printShiftReceipt</code>) dan halaman <code>shift_detail</code>/<code>report/shift_history</code>.</li>
 </ul>
 <h3 id="512-refund">5.12 Refund<a class="anc" href="#512-refund" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <ul>
 <li>Dari detail transaksi → <code>refund_confirmation/{transactionId}</code> (refund penuh) atau partial refund per item.</li>
 <li><code>refund_items</code> menyimpan item asal (<code>originalItemId</code>, <code>originalTransactionId</code>), qty, harga, subtotal, dan transaksi refund baru.</li>
@@ -775,7 +775,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <li>Layar sukses (<code>refund_success/{refundTransactionId}</code>) menyediakan struk refund.</li>
 </ul>
 <h3 id="513-laporan-36-halaman-29-sub-menu-resmi">5.13 Laporan (36 halaman, 29 sub-menu resmi)<a class="anc" href="#513-laporan-36-halaman-29-sub-menu-resmi" aria-label="Tautan bagian">#</a></h3>
-<p>Deskripsi diambil dari layar Reports (<code>o6a</code>) <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code>:</p>
+<p>Deskripsi diambil dari layar Reports (<code>o6a</code>) <span class="tag k" title="Terbaca langsung dari source">KODE:</span></p>
 <p><strong>Penjualan</strong>
 - <strong>Executive Summary</strong> - ringkasan bisnis periode.
 - <strong>Penjualan Per Periode</strong> - harian/mingguan/bulanan.
@@ -963,7 +963,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 </table></div>
 <p>Export: Excel (Apache POI) dan/atau CSV, dengan header judul, tanggal export, dan styling.</p>
 <h3 id="514-struk-printer">5.14 Struk &amp; printer<a class="anc" href="#514-struk-printer" aria-label="Tautan bagian">#</a></h3>
-<p><strong>Tiga peran printer</strong> <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code>: <strong>struk kasir</strong>, <strong>dapur (KOT)</strong>, <strong>stiker/label</strong>.</p>
+<p><strong>Tiga peran printer</strong> <span class="tag k" title="Terbaca langsung dari source">KODE:</span> <strong>struk kasir</strong>, <strong>dapur (KOT)</strong>, <strong>stiker/label</strong>.</p>
 <p>Setting struk (<code>ReceiptSettings</code> + <code>PrinterConstants</code>):
 - paper <code>58mm</code> / <code>80mm</code>; compact mode; font total besar; auto cut; logo (mode teks/gambar); cetak sebagai gambar (render bitmap); footer; tampilkan/tidak: alamat, pelanggan, diskon, pajak, ongkir, biaya tambahan, pembulatan, metode bayar, jumlah bayar, total item, nomor transaksi, nama kasir, poin loyalitas;
 - buka laci kas otomatis; reset kanji (kompatibilitas printer Cina); QR review Google di struk.</p>
@@ -971,7 +971,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <p><strong>Label/stiker</strong>: mode ESC/POS &amp; <strong>TSPL</strong>, ukuran kertas label, gap sensor, alignment, offset atas/kanan; stiker cup ukuran <code>40x30</code>, <code>50x25</code>, <code>50x30</code>; cetak barcode 1–2 kolom; export PDF label; test print.</p>
 <p><strong>Lain-lain</strong>: <code>printQrisSlip</code>, <code>printPurchaseReceipt</code>, <code>printSettlementReceipt</code>, <code>printShiftReceipt</code>, <code>printProductSalesReport</code>, <code>printIngredientUsageReport</code>, <code>printCustomerOrderReceipt</code>, <code>printRawText</code> (test/utility), <code>PrinterConnectionPool</code> (koneksi dipakai ulang per peran: struk/dapur/label), retry connect, dan pemetaan error printer (<code>PrinterErrorMapper</code>).</p>
 <h3 id="515-backup-restore">5.15 Backup &amp; restore<a class="anc" href="#515-backup-restore" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <ul>
 <li><strong>File backup berekstensi <code>.kasgo</code></strong>, bisa dibuka dari file manager → aplikasi langsung menangkap intent <code>VIEW</code> dan menyiapkan restore (<code>PendingRestoreFile</code>).</li>
 <li><strong>Format baru</strong>: JSON berisi <strong>54 kumpulan tabel</strong> (<code>BackupDatabaseData</code>): users, products, variants, units, categories, batches, transactions, items, payments, fees, refunds, shifts, expenses, customers, debts, payments, pre-order, suppliers, PO, GR, retur, konsinyasi, promo/happy hour, modifier, resep, stok, pengaturan, izin menu, dll - plus <code>manifest.json</code>, foto, dan preferensi (<code>app_prefs_backup</code>).</li>
@@ -981,7 +981,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <li>Restore mematikan foreign key sementara (<code>PRAGMA foreign_keys = OFF</code>), memulihkan per tabel, dan menandai tabel opsional lama (mis. "table not available (old backup format)").</li>
 </ul>
 <h3 id="516-migrasi-hp-hp-tanpa-cloud">5.16 Migrasi HP → HP (tanpa cloud)<a class="anc" href="#516-migrasi-hp-hp-tanpa-cloud" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <ul>
 <li>Sumber: <code>MigrationServer</code> - <strong>HTTP server lokal</strong> dengan header wajib <code>X-Migration-Token</code>, endpoint:</li>
 <li><code>GET /migrate/info</code> → versi aplikasi, ukuran DB, jumlah foto,</li>
@@ -992,7 +992,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <li>Cocok untuk pindah HP di tempat tanpa internet (hotspot/WiFi lokal).</li>
 </ul>
 <h3 id="517-cloud-sync-multi-hp">5.17 Cloud sync multi-HP<a class="anc" href="#517-cloud-sync-multi-hp" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <p>Tujuan: satu toko, beberapa HP (HP utama + kasir tambahan) memakai data yang sama.</p>
 <p><strong>Pairing</strong> (<code>POST /sync/pair</code>): kirim <code>licenseId</code>, <code>deviceId</code>, <code>deviceName</code>, <code>appVersion</code>, <code>appCode=kasgo_fnb</code> → server balas <code>token</code>, <code>tenantId</code>, <code>deviceNo</code>. <code>deviceNo</code> menentukan:
 - <strong>blok ID</strong>: <code>deviceNo × 1.000.000.000.000</code> diset sebagai <code>sqlite_sequence</code> tiap tabel, sehingga ID tidak bentrok;
@@ -1015,7 +1015,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 - <code>detachNotice</code> membedakan HP utama vs anak.
 - Endpoint tambahan: <code>/sync/photos-index</code>, <code>/sync/reset-tenant</code>, <code>/sync/unpair-others</code>, <code>/sync/status</code>.</p>
 <h3 id="518-lisensi-langganan-dan-multi-cabang">5.18 Lisensi, langganan, dan multi-cabang<a class="anc" href="#518-lisensi-langganan-dan-multi-cabang" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code> - seluruh endpoint terbaca di <code>DeviceLicenseApiService</code> (base <code>https://api.kasgo.id/</code>).</p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span> - seluruh endpoint terbaca di <code>DeviceLicenseApiService</code> (base <code>https://api.kasgo.id/</code>).</p>
 <p><strong>Aktivasi &amp; verifikasi</strong>
 - <code>POST api/v1/device/activate</code> - body: licenseId, deviceId, deviceName, deviceModel, androidVersion, appCode, appVersion.
 - <code>GET api/v1/device/status/{device_id}</code>.
@@ -1037,7 +1037,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 - Layar: <code>activation</code>, <code>add_device</code>, <code>all_branches</code>, <code>store_switch</code>, <code>tier_locked/{route}</code> (fitur terkunci per tier).</p>
 <p><strong>Play Billing</strong> produk terlihat di source: <code>kasgo_cloud_subscription</code>, <code>kasgo_device_license</code> (dan alur transfer lisensi antar perangkat).</p>
 <h3 id="519-update-pengumuman-dan-review">5.19 Update, pengumuman, dan review<a class="anc" href="#519-update-pengumuman-dan-review" aria-label="Tautan bagian">#</a></h3>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <ul>
 <li><strong>Cek versi</strong>: <code>VersionCheckApiService.checkVersion</code> / <code>getAppVersions</code>; kalau versi baru tersedia, dialog update menampilkan changelog (<code>ReleaseNotesFormatter</code>), tombol unduh APK dari <code>kasgo.id/dl/fnb-release</code> (progress byte, status download disimpan di prefs <code>kasgo_app_update</code>), lalu instal via <code>REQUEST_INSTALL_PACKAGES</code>.</li>
 <li><strong>Pengumuman</strong>: <code>AnnouncementApiService.getAnnouncements</code>, cache <code>announcement_prefs</code> + <code>read_ids</code>, badge belum dibaca, layar <code>announcements</code>.</li>
@@ -1061,7 +1061,7 @@ UI → ViewModel → Repository → Room (INSERT/UPDATE/DELETE)
 <p><strong>Sinkronisasi &amp; sistem</strong>
 <code>sync_outbox</code>, <code>sync_state</code>, <code>sync_pull_base</code>, <code>sync_photos</code>, <code>sync_flags</code>, <code>app_prefs_backup</code>,
 plus tabel internal WorkManager: <code>WorkSpec</code>, <code>WorkName</code>, <code>WorkTag</code>, <code>WorkProgress</code>, <code>Dependency</code>, <code>SystemIdInfo</code>, <code>Preference</code>, <code>room_master_table</code>.</p>
-<p><code>*</code> = tabel ada di DDL tetapi tidak punya entity khusus di build ini; kemungkinan sisa warisan varian retail (harga bertingkat &amp; redemption) yang tidak diekspos di UI F&amp;B. <code><span class="tag i" title="Kesimpulan dari rangkaian bukti">INFERENSI</span></code></p>
+<p><code>*</code> = tabel ada di DDL tetapi tidak punya entity khusus di build ini; kemungkinan sisa warisan varian retail (harga bertingkat &amp; redemption) yang tidak diekspos di UI F&amp;B. <span class="tag i" title="Kesimpulan dari rangkaian bukti">INFERENSI</span></p>
 <h3 id="62-relasi-inti">6.2 Relasi inti<a class="anc" href="#62-relasi-inti" aria-label="Tautan bagian">#</a></h3>
 <pre class="code" data-lang="text"><code>categories 1─n products 1─n product_variants
 products 1─n product_units / product_batches / order_type_prices
@@ -1101,7 +1101,7 @@ suppliers 1─n supplier_debts 1─n supplier_debt_payments / purchase_orders
 </ul>
 <hr />
 <h2 id="7-background-jobs-dan-notifikasi">7. Background jobs dan notifikasi<a class="anc" href="#7-background-jobs-dan-notifikasi" aria-label="Tautan bagian">#</a></h2>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1141,22 +1141,22 @@ suppliers 1─n supplier_debts 1─n supplier_debt_payments / purchase_orders
 <p>Tidak ada service foreground permanen; aplikasi tetap bisa jualan tanpa WorkManager berjalan (transaksi lokal).</p>
 <hr />
 <h2 id="8-keamanan-dan-privasi-apa-adanya-bukan-rekomendasi">8. Keamanan dan privasi (apa adanya, bukan rekomendasi)<a class="anc" href="#8-keamanan-dan-privasi-apa-adanya-bukan-rekomendasi" aria-label="Tautan bagian">#</a></h2>
-<p><code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></p>
+<p><span class="tag k" title="Terbaca langsung dari source">KODE</span></p>
 <ul>
 <li><strong>Database tidak terenkripsi</strong>: tidak ada SQLCipher/<code>SupportOpenHelperFactory</code>; file <code>database.db</code> di storage internal aplikasi. Perlindungan bergantung pada sandbox Android + <code>allowBackup=false</code> (<code>backup_rules.xml</code> kosong, <code>fullBackupContent</code> kosong).</li>
-<li><strong>PIN</strong> di-hash SHA-256 + salt (bukan PBKDF2/bcrypt). <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></li>
+<li><strong>PIN</strong> di-hash SHA-256 + salt (bukan PBKDF2/bcrypt). <span class="tag k" title="Terbaca langsung dari source">KODE</span></li>
 <li><strong>Token lisensi</strong> ditandatangani; verifikasi offline dengan grace period dan anti-rollback jam (<code>max_seen_iat</code>).</li>
-<li><strong>Backup lama</strong> terenkripsi AES/GCM dengan key AndroidKeyStore; <strong>backup baru</strong> (format <code>.kasgo</code>) tidak terenkripsi - pesan error menyebut "format baru (non-encrypted)". <code><span class="tag k" title="Terbaca langsung dari source">KODE</span></code></li>
+<li><strong>Backup lama</strong> terenkripsi AES/GCM dengan key AndroidKeyStore; <strong>backup baru</strong> (format <code>.kasgo</code>) tidak terenkripsi - pesan error menyebut "format baru (non-encrypted)". <span class="tag k" title="Terbaca langsung dari source">KODE</span></li>
 <li><strong>Network</strong>: <code>network_security_config</code> mengizinkan <strong>cleartext HTTP</strong> (<code>cleartextTrafficPermitted="true"</code>), kemungkinan untuk printer/server migrasi lokal. Endpoint utama tetap HTTPS.</li>
 <li><strong>Izin sensitif</strong>: <code>REQUEST_INSTALL_PACKAGES</code> (self-update APK), kamera (scan &amp; foto produk), Bluetooth (printer), <code>WRITE_EXTERNAL_STORAGE</code> hanya ≤ Android 9.</li>
 <li><strong>Firebase</strong>: Crashlytics mengirim device_id/device_name sebagai custom key; analytics dimatikan di manifest.</li>
-<li><strong>Root detection</strong>: string <code>/system/xbin/su</code>, <code>Superuser.apk</code> muncul dari library pihak ketiga - bukan modul proteksi aplikasi yang jelas. <code><span class="tag i" title="Kesimpulan dari rangkaian bukti">INFERENSI</span></code></li>
+<li><strong>Root detection</strong>: string <code>/system/xbin/su</code>, <code>Superuser.apk</code> muncul dari library pihak ketiga - bukan modul proteksi aplikasi yang jelas. <span class="tag i" title="Kesimpulan dari rangkaian bukti">INFERENSI</span></li>
 </ul>
 <hr />
 <h2 id="9-batas-analisis-ini">9. Batas analisis ini<a class="anc" href="#9-batas-analisis-ini" aria-label="Tautan bagian">#</a></h2>
 <ol>
 <li><strong>Bukan source resmi.</strong> Ini hasil decompile APK (jadx 1.5.1 + apktool 2.9.3). Kode Kotlin asli sudah dikompilasi &amp; diobfuscate R8; nama method/kelas banyak berubah (<code>a()</code>, <code>b()</code>, <code>p05</code>, <code>ux4</code>), dan sebagian method gagal didecompile (62 error, 354 method kompleks di zip bawaan).</li>
-<li><strong>Alur disusun dari bukti</strong>: string UI, DDL SQL, interface API, konstanta, dan badan method yang terbaca. Urutan eksekusi yang tidak terbaca utuh ditandai <code><span class="tag i" title="Kesimpulan dari rangkaian bukti">INFERENSI</span></code>.</li>
+<li><strong>Alur disusun dari bukti</strong>: string UI, DDL SQL, interface API, konstanta, dan badan method yang terbaca. Urutan eksekusi yang tidak terbaca utuh ditandai <span class="tag i" title="Kesimpulan dari rangkaian bukti">INFERENSI</span>.</li>
 <li><strong>Yang tidak diverifikasi</strong>: perilaku runtime (tidak dijalankan di perangkat), isi respons server asli, harga/tier langganan aktual, dan semua yang bergantung pada backend <code>api.kasgo.id</code>/<code>sync.kasgo.id</code>.</li>
 <li><strong>Angka</strong> (jumlah route/tabel/kelas) dihitung dari hasil decompile build ini saja, bukan dokumentasi resmi.</li>
 </ol>
