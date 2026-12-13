@@ -1567,7 +1567,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   var btnPrev = document.getElementById('trPrev');
   var trFin = document.getElementById('trFin');
   var trAct = document.querySelector('.tr-act');
-  var idx = 0, aktif = false, scrollT = 0, isiT = 0, reflowT = 0, pending = null;
+  var idx = 0, aktif = false, scrollT = 0, isiT = 0, reflowT = 0, syncT = 0, pending = null;
 
   STEPS.forEach(function () { elDots.appendChild(document.createElement('i')); });
 
@@ -1631,6 +1631,14 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       x1 + 'px ' + y0 + 'px,' + x0 + 'px ' + y0 + 'px)';
   }
   function tutupLubang() { dim.style.clipPath = 'none'; }
+
+  function syncRing() {
+    place(false);
+    window.clearTimeout(syncT);
+    syncT = window.setTimeout(function () {
+      if (aktif && !(STEPS[idx] && STEPS[idx].final)) place(false);
+    }, 260);
+  }
 
   function wantScroll(el) {
     var r = el.getBoundingClientRect();
@@ -1753,7 +1761,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     tc.style.opacity = '0';
     window.scrollTo({ top: desired, behavior: 'smooth' });
     pending = function () {
-      place(false);
+      syncRing();
       tour.classList.remove('scrolling');
       tc.style.opacity = '1';
       try { btnNext.focus({ preventScroll: true }); } catch (e) {}
@@ -1829,7 +1837,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     window.clearTimeout(scrollT);
     scrollT = window.setTimeout(function () {
       if (pending) { var p = pending; pending = null; p(); return; }
-      place(false);
+      syncRing();
       tour.classList.remove('scrolling');
     }, 140);
   }, { passive: true });
