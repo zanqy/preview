@@ -594,6 +594,7 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   transition:transform .34s cubic-bezier(.22,1,.36,1)}
 .tr.dim .tr-pn{opacity:0}
 .tr.scrolling .tr-pn i{transition:none}
+.tr.noanim .tr-pn i,.tr.noanim .tr-ring,.tr.noanim .tr-mark,.tr.noanim .tr-card{transition:none !important}
 .tr-ring{position:fixed;left:0;top:0;border-radius:1px;pointer-events:none;z-index:1;
   box-shadow:0 0 0 3px rgba(246,240,223,.94),0 0 0 5px rgba(180,49,31,.82);
   transition:top .34s cubic-bezier(.22,1,.36,1),left .34s cubic-bezier(.22,1,.36,1),
@@ -1647,13 +1648,15 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
 
   /* peredup: empat panel tekstur kecil */
   function placePanels(rl, rt, rw, rh) {
-    var vw = window.innerWidth, vh = window.innerHeight, P2 = 2;
+    var vw = window.innerWidth, vh = window.innerHeight, P2 = 2, OV = 90;
     var hx0 = Math.max(0, rl - 6), hy0 = Math.max(0, rt - 6);
     var hx1 = Math.min(vw, rl + rw + 6), hy1 = Math.min(vh, rt + rh + 6);
-    pn[0].style.transform = 'translate(0,0) scale(' + (vw / P2) + ',' + (hy0 / P2) + ')';
-    pn[1].style.transform = 'translate(0,' + hy1 + 'px) scale(' + (vw / P2) + ',' + ((vh - hy1) / P2) + ')';
-    pn[2].style.transform = 'translate(0,' + hy0 + 'px) scale(' + (hx0 / P2) + ',' + ((hy1 - hy0) / P2) + ')';
-    pn[3].style.transform = 'translate(' + hx1 + 'px,' + hy0 + 'px) scale(' + ((vw - hx1) / P2) + ',' + ((hy1 - hy0) / P2) + ')';
+    /* tiap panel dilebihkan 90px ke luar layar: kalau ukuran viewport berubah
+       sedikit (bar browser, scrollbar, zoom), tidak muncul celah terang */
+    pn[0].style.transform = 'translate(' + (-OV) + 'px,' + (-OV) + 'px) scale(' + ((vw + 2 * OV) / P2) + ',' + ((hy0 + OV) / P2) + ')';
+    pn[1].style.transform = 'translate(' + (-OV) + 'px,' + hy1 + 'px) scale(' + ((vw + 2 * OV) / P2) + ',' + ((vh - hy1 + OV) / P2) + ')';
+    pn[2].style.transform = 'translate(' + (-OV) + 'px,' + hy0 + 'px) scale(' + ((hx0 + OV) / P2) + ',' + ((hy1 - hy0) / P2) + ')';
+    pn[3].style.transform = 'translate(' + hx1 + 'px,' + hy0 + 'px) scale(' + ((vw - hx1 + OV) / P2) + ',' + ((hy1 - hy0) / P2) + ')';
   }
 
   function place() {
@@ -1803,11 +1806,14 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     if (!tour || aktif) return;
     aktif = true;
     fokusTerakhir = document.activeElement;
+    tour.classList.add('noanim');
     tour.hidden = false;
     kunciLatar(true);
     show(0, true);
     void tour.offsetWidth;
+    tour.classList.remove('noanim');
     tour.classList.add('on');
+    window.setTimeout(function () { if (aktif) place(); }, 420);
     try { btnNext.focus({ preventScroll: true }); } catch (e) {}
   }
 
@@ -1857,6 +1863,13 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     else jebakTab(e, tour);
   });
   window.addEventListener('resize', place);
+  if (window.visualViewport) {
+    var vvT = 0;
+    window.visualViewport.addEventListener('resize', function () {
+      window.clearTimeout(vvT);
+      vvT = window.setTimeout(place, 120);
+    });
+  }
   var rafT = 0;
   window.addEventListener('scroll', function () {
     if (!aktif) return;
