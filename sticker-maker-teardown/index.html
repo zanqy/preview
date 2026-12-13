@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sticker Maker 9.1.19 — teardown APK</title>
+<style>
+:root{
+  --paper:#F2ECDE; --paper-2:#EAE2D1; --ink:#221D15; --ink-70:rgba(34,29,21,.72);
+  --ink-50:rgba(34,29,21,.5); --line:rgba(34,29,21,.16); --red:#C03B21; --green:#2F6B4F;
+  --mono:'Courier New',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font:16px/1.62 Georgia,'Times New Roman',serif;
+  padding:clamp(20px,5vw,64px) clamp(16px,5vw,64px) 72px;
+  background-image:radial-gradient(rgba(34,29,21,.055) 1px,transparent 1px);
+  background-size:5px 5px;
+}
+.wrap{max-width:900px;margin:0 auto}
+
+/* masthead */
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.02;letter-spacing:-.02em;font-weight:600;margin:10px 0 0}
+h1 em{font-style:normal;color:var(--red)}
+.sub{margin-top:12px;color:var(--ink-70);font-style:italic;max-width:56ch}
+.meta{
+  margin-top:22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;
+}
+.meta div{padding:11px 0;border-right:1px solid var(--line)}
+.meta div:last-child{border-right:0}
+.meta b{display:block;font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-50);margin-bottom:5px}
+.meta span{font:13px/1.3 var(--mono);word-break:break-word}
+
+/* sections */
+section{margin-top:42px}
+h2{
+  font:600 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;
+  padding-bottom:8px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;gap:12px
+}
+h2 i{font-style:normal;color:var(--ink-50);letter-spacing:.06em;font-weight:400;text-transform:none;font-size:11px}
+h3{font-size:1.02rem;margin:20px 0 8px;letter-spacing:-.01em}
+p{margin:12px 0;color:var(--ink-70)}
+p.lead{color:var(--ink);font-size:1.06rem}
+ul.plain{list-style:none;margin:12px 0}
+ul.plain li{padding:9px 0 9px 22px;border-bottom:1px solid var(--line);position:relative;font-size:.95rem}
+ul.plain li:before{content:"▸";position:absolute;left:2px;color:var(--red);font-size:.8rem;top:11px}
+code,.mono{font-family:var(--mono);font-size:.86em;background:rgba(34,29,21,.06);padding:1px 5px;border-radius:3px;word-break:break-word}
+.block{
+  font:12.5px/1.65 var(--mono);background:var(--paper-2);border-left:3px solid var(--ink);
+  padding:14px 16px;margin:16px 0;white-space:pre-wrap;word-break:break-word;overflow-x:auto
+}
+.block b{color:var(--red);font-weight:600}
+
+/* grids */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:16px 0}
+.card{background:var(--paper);padding:14px 15px}
+.card h4{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:7px}
+.card p{margin:0;font-size:.88rem;color:var(--ink-70)}
+.card .n{font:600 26px/1 Georgia,serif;display:block;margin-bottom:2px}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin:18px 0 6px}
+.nums div{border-top:1px solid var(--ink);padding-top:8px}
+.nums b{display:block;font:600 clamp(1.3rem,4vw,1.7rem)/1 Georgia,serif;letter-spacing:-.02em}
+.nums span{font:600 9.5px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink-50);display:block;margin-top:5px}
+
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.88rem}
+th{text-align:left;font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-50);padding:0 10px 7px 0;border-bottom:1px solid var(--ink)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.m{font-family:var(--mono);font-size:11.5px;word-break:break-word}
+td:last-child,th:last-child{padding-right:0}
+
+.flag{display:inline-block;font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border:1px solid;border-radius:2px;color:var(--red)}
+.flag.ok{color:var(--green);border-color:var(--green)}
+
+/* pipeline */
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.flow span{font:11.5px/1 var(--mono);padding:9px 11px;border:1px solid var(--line);background:var(--paper-2);border-radius:2px}
+.flow span.hot{border-color:var(--red);color:var(--red)}
+
+.note{border:1px solid var(--line);border-left:4px solid var(--red);padding:14px 16px;margin:18px 0;background:rgba(192,59,33,.04)}
+.note p{margin:0;font-size:.92rem}
+footer{margin-top:56px;border-top:2px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-50)}
+@media(max-width:520px){
+  .meta{grid-template-columns:1fr 1fr}
+  .meta div{border-right:0;border-bottom:1px solid var(--line)}
+  body{font-size:15.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Teardown APK · statis · tanpa menjalankan app</div>
+  <h1>Sticker Maker<em>.</em><br>dibongkar sampai kabelnya</h1>
+  <p class="sub">"Pembuat Stiker Untuk WhatsApp" (Maxlabs / Taka Group). Bukan app lokal, bukan buatan sendiri: ini app Play Store 5 juta+ unduhan. File aslinya XAPK split, ditandatangani Google Play.</p>
+
+  <div class="meta">
+    <div><b>Paket</b><span>com.personal.sticker.maker.wastickerapps</span></div>
+    <div><b>Versi</b><span>9.1.19 · vc 119</span></div>
+    <div><b>Ukuran XAPK</b><span>59.112.366 B · 56,4 MiB</span></div>
+    <div><b>SDK</b><span>min 24 · target 36</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>01 · Asal file &amp; keaslian <i>bukti, bukan asumsi</i></h2>
+  <p class="lead">APK diambil langsung dari mirror APKPure lewat API resminya, lalu diperiksa tanda tangannya. Kalau tanda tangan ini cocok, isinya memang build Play Store, bukan repack.</p>
+  <div class="block">sha256   fb8286baebec0f7107e66cc86859c1dd01b9624a4449d6479d4236bf1e37e024
+signer   CN=Android, OU=Android, O=Google Inc., L=Mountain View, ST=California, C=US
+sha-1    bfa291730c2b4ba7e4b196acb223fa6fd5b9b886
+sha-256  76d7f9cfc9610f64a4e9eaab19726ddd904631f59c35d54f57467e9c7fb93446
+scheme   v2 + v3 + source stamp (Play App Signing)</div>
+  <p>Split yang kebawa di XAPK: <code>base</code> 45 MB, <code>config.arm64_v8a</code> 13 MB, <code>config.hdpi</code> 124 KB. Di HP, total terpasang kira-kira 58–60 MB.</p>
+</section>
+
+<section>
+  <h2>02 · Bentuk dalam <i>6 dex + 1 dex selundupan</i></h2>
+  <div class="nums">
+    <div><b>6</b><span>dex di root</span></div>
+    <div><b>25.125</b><span>kelas (jumlah per dex)</span></div>
+    <div><b>5,2 MB</b><span>dex di assets (Meta)</span></div>
+    <div><b>12</b><span>native .so</span></div>
+  </div>
+  <p>Bagian paling gemuk bukan kode app-nya, tapi SDK iklan. Kode app sendiri (<code>com.cutestudio.stickermaker</code>) cuma sekitar 763 referensi kelas; sisanya Google Play Services, Firebase, AppLovin, ByteDance Pangle, Meta, Glide/Fresco, Lottie, RxJava3.</p>
+  <p>Ada satu keanehan yang jarang: Meta Audience Network tidak cuma ada di dex utama, tapi dikirim sebagai <code>assets/audience_network/classes2.dex</code> (5,2 MB) lalu dimuat manual. Itu pola "dex di dalam aset" untuk menghindari batas multidex.</p>
+  <div class="block">classes.dex      8,5 MB   classes4.dex   8,3 MB
+classes3.dex     8,7 MB   classes5.dex   7,3 MB
+classes6.dex     3,7 MB   classes2.dex    44 KB
+assets/audience_network/classes2.dex    5,2 MB</div>
+</section>
+
+<section>
+  <h2>03 · Isi fiturnya <i>dari manifest, bukan dari deskripsi toko</i></h2>
+  <p>Semua activity milik sendiri saya ambil dari manifest. Ini peta layar yang benar-benar ada di dalam APK:</p>
+  <div class="cards">
+    <div class="card"><h4>Masuk</h4><p><code>SplashActivity</code>, <code>LanguageActivity</code> (90 bahasa), <code>OnboardingActivity</code>, <code>GuideActivity</code>.</p></div>
+    <div class="card"><h4>Ruang kerja</h4><p><code>MainActivity</code>, <code>EditorActivity</code>, <code>CropActivity</code>, <code>FreehandActivity</code>.</p></div>
+    <div class="card"><h4>Dekorasi</h4><p><code>TextInputActivity</code>, <code>BackgroundPickerActivity</code>, <code>GradientPickerActivity</code>, <code>TexturePickerActivity</code>, <code>ColorPickerActivity</code>, <code>ArtGalleryActivity</code>, <code>LogoDesignActivity</code>.</p></div>
+    <div class="card"><h4>Paket stiker</h4><p><code>EditPackActivity</code>, <code>StickerDetailActivity</code>, <code>StickerContentProvider</code> (jembatan ke WhatsApp).</p></div>
+    <div class="card"><h4>Duit</h4><p><code>PurchaseActivity</code> + Play Billing 8.3.0. SKU: <code>premium_weekly</code>, <code>premium_yearly</code>, <code>pro_monthly2</code>, <code>pro_yearly_discount</code>, <code>remove_ads2</code>.</p></div>
+    <div class="card"><h4>Pemotongan</h4><p>Cut in / cut out dengan jalur bebas (<code>FreehandActivity</code>), plus hapus latar otomatis.</p></div>
+  </div>
+  <p>Hapus latar otomatis itu bukan API awan. Di dalam APK ada model on-device: <code>selfiesegmentation_mlkit-256x256-2021_01_19-v1215.f16.tflite</code> + <code>segmentation_graph.binarypb</code>, dan native library 10,3 MB <code>libxeno_native.so</code> yang isinya <b>Google ML Kit / MediaPipe Xeno</b> (terlihat dari simbol <code>com/google/research/xeno/effect/AssetRegistry</code>). Jadi segmentasi jalan di HP, gambar tidak perlu diunggah untuk fitur ini.</p>
+</section>
+
+<section>
+  <h2>04 · Konten bawaan <i>angka dari aset, bukan klaim</i></h2>
+  <div class="nums">
+    <div><b>35</b><span>paket stiker</span></div>
+    <div><b>10</b><span>paket dikunci Pro</span></div>
+    <div><b>525</b><span>stiker terdaftar</span></div>
+    <div><b>19</b><span>set galeri editor</span></div>
+    <div><b>90</b><span>bahasa</span></div>
+  </div>
+  <p><code>assets/pack.json</code> mendaftar 35 paket (Astronaut, Cartoon, Fox Set, Girl Power, Magic Sticker, Motivation Study, dan seterusnya) dengan bendera <code>isPro</code> pada 10 di antaranya. <code>assets/sticker.json</code> mendaftar 19 set berisi 306 gambar untuk galeri di editor.</p>
+  <p>Yang menarik: dari 525 nama file stiker, <b>nol</b> ada di dalam APK (cuma 107 webp, dan itu bendera negara). Artinya gambar stiker diunduh saat dipakai, bukan ikut paket. Ini masuk akal dengan adanya Firebase Storage di dalam app, dan bikin APK tetap 56 MB walau klaimnya "1000+ stiker".</p>
+  <p>Aset lain: 26 font (Inter, Poppins, dst), 25 tekstur, 64 bendera, animasi Lottie untuk panduan dan hadiah.</p>
+</section>
+
+<section>
+  <h2>05 · Jaringan &amp; backend <i>ke mana data pergi</i></h2>
+  <div class="block">project_id          catcamera-c8f64
+storage bucket      catcamera-c8f64.appspot.com
+realtime database   https://catcamera-c8f64.firebaseio.com
+sender id (FCM)     195580975910
+ads central         test-ads-project-f066e</div>
+  <p>Nama project-nya <b>catcamera-c8f64</b>. Artinya infrastruktur ini bukan dibangun khusus untuk app stiker: ini project Firebase milik developer yang dipakai ulang dari app "Cat Camera". Di dalamnya aktif Firebase Analytics, Crashlytics, Remote Config, Cloud Messaging, Realtime Database, Storage, dan App Check.</p>
+  <p>Ada satu project lagi di resource: <code>test-ads-project-f066e</code> untuk modul iklan bersama (<code>com.azmobile.adsmodule</code>). Jadi konfigurasi iklan dipusatkan di satu tempat untuk beberapa app sekaligus, dan bisa diubah dari jarak jauh lewat Remote Config tanpa update APK.</p>
+  <p>Domain pihak ketiga yang benar-benar dirujuk kode: <code>app-measurement.com</code> (analytics), <code>firebase-settings.crashlytics.com</code>, <code>api16-access-sg.pangle.io</code> (iklan ByteDance), <code>d.applovin.com</code>, <code>googleads.g.doubleclick.net</code>, <code>pubads.g.doubleclick.net</code>. Tidak ada endpoint backend milik sendiri selain Firebase.</p>
+</section>
+
+<section>
+  <h2>06 · Iklan &amp; monetisasi <i>empat jaringan, satu mediator</i></h2>
+  <table>
+    <tr><th>Komponen</th><th>Versi / ID</th><th>Peran</th></tr>
+    <tr><td>AppLovin MAX</td><td class="m">mediation + debugger activities</td><td>Mediator lelang iklan</td></tr>
+    <tr><td>Google AdMob</td><td class="m">ca-app-pub-7877863694203373~4529664968</td><td>Jaringan + app id</td></tr>
+    <tr><td>Meta Audience Network</td><td class="m">dex terpisah 5,2 MB</td><td>Jaringan</td></tr>
+    <tr><td>Pangle (ByteDance)</td><td class="m">8.1.0.4</td><td>Jaringan</td></tr>
+    <tr><td>IAB OMID</td><td class="m">228 referensi kelas</td><td>Pengukuran iklan</td></tr>
+    <tr><td>Play Billing</td><td class="m">8.3.0</td><td>Langganan</td></tr>
+  </table>
+  <p>Format yang disiapkan: app-open ad, interstitial, banner (320×50, adaptive), rewarded, native, plus creative debugger AppLovin untuk uji iklan. Ada juga izin Privacy Sandbox (<code>ACCESS_ADSERVICES_TOPICS</code>, <code>AD_ID</code>, <code>ATTRIBUTION</code>) dan consent SDK Google untuk GDPR/DMA.</p>
+  <div class="note"><p><b>Baca ini dulu:</b> "No Ads" dan "Get PRO" di app ini bukan menghilangkan SDK. Iklan dimatikan lewat flag langganan, tapi empat SDK iklan tetap terpasang dan tetap punya izin jaringan. Kalau tujuannya privasi, beli Pro tidak sama dengan app tanpa pelacakan.</p></div>
+</section>
+
+<section>
+  <h2>07 · Izin &amp; data <i>apa yang bisa diakses</i></h2>
+  <table>
+    <tr><th>Izin</th><th>Arti praktis</th></tr>
+    <tr><td class="m">INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE</td><td>Iklan, analytics, unduh aset</td></tr>
+    <tr><td class="m">CAMERA</td><td>Foto langsung dari kamera app</td></tr>
+    <tr><td class="m">READ_EXTERNAL_STORAGE (≤32) / WRITE (≤28)</td><td>Baca foto galeri, simpan hasil di Android lama</td></tr>
+    <tr><td class="m">AD_ID + ACCESS_ADSERVICES_*</td><td>ID iklan &amp; atribusi (pelacakan antar app)</td></tr>
+    <tr><td class="m">com.android.vending.BILLING</td><td>Langganan</td></tr>
+    <tr><td class="m">POST_NOTIFICATIONS, FOREGROUND_SERVICE*</td><td>Notifikasi &amp; proses latar (unduhan/SDK iklan)</td></tr>
+    <tr><td class="m">REQUEST_INSTALL_PACKAGES?</td><td><span class="flag ok">tidak ada</span> tidak bisa pasang APK lain</td></tr>
+    <tr><td class="m">Lokasi, kontak, SMS, mikrofon</td><td><span class="flag ok">tidak diminta</span> bagus, tidak ada akses ke sini</td></tr>
+  </table>
+  <p>Tidak ada izin lokasi, kontak, SMS, atau mikrofon. Yang perlu dicatat cuma satu: <code>AD_ID</code> berarti app bisa memakai ID iklan untuk melacak lintas aplikasi, dan itu memang dipakai empat jaringan iklan di atas.</p>
+</section>
+
+<section>
+  <h2>08 · Temuan teknis <i>yang perlu kamu tahu</i></h2>
+  <ul class="plain">
+    <li><b>Dibungkus PairIP.</b> Application class di manifest bukan app-nya, tapi <code>com.pairip.application.Application</code>, lengkap dengan <code>LicenseActivity</code> dan <code>LicenseContentProvider</code>. Ini proteksi integritas + lisensi Google Play: build yang dimodifikasi akan dicek ke Play. Konsekuensinya, repack/patch akan lebih ribet dan gampang gagal.</li>
+    <li><b>Cleartext dibolehkan.</b> <code>android:usesCleartextTraffic="true"</code> tanpa <code>networkSecurityConfig</code>. Bukan berarti datanya dikirim lewat HTTP, tapi pintunya terbuka; SDK iklan pihak ketiga bisa memakainya.</li>
+    <li><b>Backup aktif.</b> <code>android:allowBackup="true"</code> → data app bisa ikut di-backup (ADB backup/cloud), termasuk daftar paket stiker lokal.</li>
+    <li><b>Provider terbuka.</b> <code>StickerContentProvider</code> diekspor dengan authority <code>…WhatsAppLicensedCode.StickerContentProvider</code>. Ini memang harus, karena WhatsApp membaca stiker dari situ; isinya cuma stiker yang kamu buat, bukan data pribadi.</li>
+    <li><b>Tidak ada certificate pinning di kode app.</b> Yang ada cuma di salinan okhttp milik AppLovin.</li>
+    <li><b>ContentProvider WhatsApp-nya sesuai kontrak resmi.</b> Field yang dilayani: <code>sticker_pack_identifier</code>, <code>sticker_pack_name</code>, <code>publisher_email</code>, <code>android_play_store_link</code>, <code>image_data_version</code>, <code>whatsapp_will_not_cache_stickers</code>, dan seterusnya. Standar, bukan akal-akalan.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>09 · Alur bikin stiker <i>dari ketuk sampai masuk WhatsApp</i></h2>
+  <div class="flow">
+    <span>Splash</span><span>Bahasa</span><span>Onboarding</span><span class="hot">Pilih foto</span>
+    <span>Crop</span><span class="hot">Freehand cut</span><span class="hot">ML Kit hapus latar</span>
+    <span>Teks / warna / gradien / tekstur</span><span>Galeri stiker &amp; logo</span>
+    <span>Simpan 512×512 webp</span><span>contents.json</span><span class="hot">Tambah ke WhatsApp</span>
+  </div>
+  <p>Jalurnya lurus dan semuanya lokal: foto masuk lewat photo picker, dipotong bebas atau dihapus latarnya di HP, didekorasi layer-layer editor, disimpan sebagai webp, lalu didaftarkan di <code>contents.json</code>. WhatsApp membaca lewat ContentProvider tadi. Tidak ada unggah gambar ke server untuk alur ini.</p>
+</section>
+
+<section>
+  <h2>10 · Kesimpulan jujur <i>dan batasnya</i></h2>
+  <p class="lead">Ini app iklan yang dibungkus fitur stiker, bukan sebaliknya.</p>
+  <p>Kontennya tipis (35 paket, dan gambarnya diunduh belakangan), mesinnya mayoritas SDK: 25 ribu kelas dengan porsi besar untuk AppLovin, Pangle, Meta, dan Firebase. Fitur asli yang cukup serius cuma satu: segmentasi on-device buat hapus latar, dan itu pun bawaan ML Kit, bukan buatan developer.</p>
+  <p>Yang saya tidak klaim: halaman ini murni analisis statis. App tidak dijalankan, tidak ada traffic yang dicegat, tidak ada akun yang dibuat. Jadi perilaku runtime, isi Remote Config, dan ID iklan per-user tidak diverifikasi di sini.</p>
+  <p>Batas etis: yang ini bongkar-pasang untuk tahu isinya. Saya tidak mem-patch, tidak melepas iklan, tidak menembus PairIP, dan tidak membongkar langganan.</p>
+</section>
+
+<footer>
+  <span>teardown statis · 13 des 2026</span>
+  <span>apktool · aapt2 · jadx · apksigner</span>
+</footer>
+
+</div>
+</body>
+</html>
