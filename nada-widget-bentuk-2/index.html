@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nada · Bentuk Widget 2</title>
+<style>
+:root{
+  --desk:#E4DECD; --paper:#F3EEE1; --paper-hi:#FBF6E9; --ink:#141310; --grey:#57534A; --line:#BDB6A4; --accent:#8E2B1E;
+  --serif:Georgia,'Times New Roman',serif; --mono:'Courier New',Courier,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--desk)}
+body{
+  min-height:100vh; color:var(--ink); font-family:var(--serif);
+  background:
+    repeating-linear-gradient(0deg,rgba(20,19,16,.018) 0 1px,transparent 1px 3px),
+    var(--desk);
+  padding:38px 24px 54px;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.sheet{max-width:900px;margin:0 auto}
+
+/* masthead */
+.masthead{border-bottom:3px double var(--ink);padding-bottom:12px}
+.mast-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.mast-brand{font-size:clamp(42px,6vw,66px);line-height:.86;font-weight:700;letter-spacing:-.045em;text-transform:uppercase}
+.mast-meta{text-align:right;font:9px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
+.mast-meta b{color:var(--ink);font-weight:700}
+.mast-sub{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--ink);margin-top:12px;padding-top:7px;font:8px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+
+/* plates */
+.plates{display:grid;grid-template-columns:repeat(2,424px);justify-content:space-between;gap:26px;margin-top:26px}
+.plate{
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(20,19,16,.022) 0 1px,transparent 1px 3px);
+  border:1px solid var(--ink);padding:15px 15px 13px;min-width:0;
+  box-shadow:5px 5px 0 rgba(20,19,16,.13);
+}
+.plate-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:11px}
+.num{font:700 9px/1 var(--mono);letter-spacing:.1em;color:var(--accent)}
+.plate h2{font-size:23px;line-height:1;font-weight:700;letter-spacing:-.025em}
+.dim{margin-left:auto;font:8px/1.2 var(--mono);letter-spacing:.05em;color:var(--grey);border:1px solid var(--line);padding:4px 6px 3px;white-space:nowrap}
+
+/* home canvas */
+.home{
+  border:1px solid var(--ink);overflow:hidden;position:relative;
+  background-color:#25241F;
+  background-image:
+    radial-gradient(circle at 16% 0%,rgba(243,238,225,.11),transparent 48%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.024) 0 1px,transparent 1px 3px);
+}
+.layout{
+  --pad:18px; position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:repeat(2,84px); gap:12px; padding:var(--pad);
+}
+.cells{position:absolute;inset:var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,84px);gap:12px;pointer-events:none}
+.cells i{border:1px dashed rgba(243,238,225,.16);border-radius:16px}
+
+/* widget shared */
+.widget{
+  position:relative;z-index:1;min-width:0;align-self:stretch;
+  grid-column:span var(--cols);grid-row:span var(--rows);
+  color:var(--ink);background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(20,19,16,.028) 0 1px,transparent 1px 3px);
+  border:1px solid var(--ink);border-radius:2px;overflow:hidden;
+  box-shadow:0 12px 26px rgba(0,0,0,.34);
+}
+.cover{overflow:hidden;flex:none;background:var(--paper)}
+.cover.frame{padding:2px;border:1px solid var(--ink)}
+.cover svg{display:block;width:100%;height:100%}
+.meta{min-width:0;flex:1 1 auto}
+.kicker{display:flex;align-items:center;gap:5px;font:7.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.kicker .sq{width:4px;height:4px;background:var(--accent);flex:none}
+.brand{font:700 8px/1 var(--serif);letter-spacing:.18em;text-transform:uppercase}
+.krule{flex:1;height:1px;background:var(--ink);min-width:6px}
+.title{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.artist{font-family:var(--mono);color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{
+  display:inline-grid;place-items:center;padding:0;flex:none;cursor:pointer;
+  border:1.2px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);
+  transition:background .15s,color .15s;
+}
+.ctl svg{display:block;width:58%;height:58%}
+.ctl:hover{background:var(--ink);color:var(--paper)}
+.ctl:active{transform:translateY(1px)}
+.play{border:none;border-radius:50%;background:var(--ink);color:var(--paper)}
+.play:hover{background:var(--accent);color:var(--paper)}
+.controls{display:flex;align-items:center;flex:none}
+.bar{height:3px;background:#D6CDB9;overflow:hidden}
+.bar>i{display:block;height:100%;width:38%;background:var(--accent)}
+.progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:#D6CDB9}
+.progress>i{display:block;height:100%;width:38%;background:var(--accent)}
+.times{display:flex;justify-content:space-between;font:8px/1 var(--mono);letter-spacing:.04em;color:#3F3B33;margin-top:4px}
+.stamp{margin-left:auto;border:1.5px solid var(--accent);color:var(--accent);font:7.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;padding:5px 6px 4px;transform:rotate(-4deg);opacity:.88;white-space:nowrap}
+
+.widget[data-playing="true"] .i-play{display:none}
+.widget[data-playing="false"] .i-pause{display:none}
+.widget[data-playing="true"] .when-paused{display:none}
+.widget[data-playing="false"] .when-playing{display:none}
+
+/* 05 piringan */
+.w-disc{display:flex;flex-direction:column;align-items:center;padding:8px 10px 10px}
+.w-disc .tag{position:absolute;top:0;left:0;z-index:2;background:var(--paper);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);font:700 7px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;padding:4px 6px 3px}
+.w-disc .disc{
+  width:86px;height:86px;border-radius:50%;position:relative;flex:none;margin-top:2px;
+  background:
+    radial-gradient(circle at center,#141310 0 15px,transparent 15.5px),
+    repeating-radial-gradient(circle at center,#2B2922 0 1px,#141310 1px 3px);
+  box-shadow:inset 0 0 0 1.5px #0D0C09,0 2px 0 rgba(20,19,16,.2);
+}
+.w-disc .disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 205deg,transparent 0 28%,rgba(243,238,225,.12) 35%,transparent 44% 100%);pointer-events:none}
+.w-disc .disc::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px var(--ink);z-index:2}
+.w-disc .label{position:absolute;inset:27px;border-radius:50%;overflow:hidden;border:2px solid var(--paper);background:var(--paper);z-index:1}
+.w-disc .label svg{display:block;width:100%;height:100%}
+.w-disc .body{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:5px;min-width:0;text-align:center}
+.w-disc .title{font-size:16.5px;line-height:17px}
+.w-disc .artist{font-size:9px;line-height:11px;margin-top:1px}
+.w-disc .controls{justify-content:center;gap:4px;margin-top:5px}
+.w-disc .ctl{width:22px;height:22px}
+.w-disc .play{width:30px;height:30px}
+
+/* 06 tiket */
+.w-ticket .body{display:flex;height:100%}
+.w-ticket .t-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.w-ticket .cover{width:50px;height:50px}
+.w-ticket .title{font-size:16px;line-height:1.15;margin-top:3px}
+.w-ticket .artist{font-size:9.5px;line-height:1.2;margin-top:3px}
+.w-ticket .tear{width:0;border-left:1.5px dashed rgba(20,19,16,.7);margin:8px 0;position:relative;flex:none}
+.w-ticket .tear::before,.w-ticket .tear::after{content:"";position:absolute;left:-6.75px;width:12px;height:12px;border-radius:50%;background:#25241F}
+.w-ticket .tear::before{top:-14px}
+.w-ticket .tear::after{bottom:-14px}
+.w-ticket .stub{width:86px;flex:none;background:var(--paper-hi);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.w-ticket .stub .play{width:36px;height:36px}
+.w-ticket .stub .time{font:8px/1 var(--mono);letter-spacing:.08em;color:var(--grey)}
+
+/* 07 judul */
+.w-poster .body{display:flex;flex-direction:column;height:100%;padding:12px 14px 12px;min-width:0}
+.w-poster .title{font-size:29px;line-height:1.02;letter-spacing:-.035em;margin-top:6px}
+.w-poster .title::first-letter{color:var(--accent)}
+.w-poster .artist{font-size:10px;line-height:12px;margin-top:4px}
+.w-poster .rule{height:1px;background:var(--ink);margin:8px 0 7px}
+.w-poster .controls{margin-top:auto;gap:5px}
+.w-poster .ctl{width:28px;height:28px}
+.w-poster .play{width:36px;height:36px}
+
+/* 08 sampul */
+.w-sleeve .body{display:flex;height:100%}
+.w-sleeve .textcol{flex:1;min-width:0;padding:14px;display:flex;flex-direction:column}
+.w-sleeve .title{font-size:25px;line-height:1.04;margin-top:5px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.w-sleeve .artist{font-size:10px;line-height:12px;margin-top:4px}
+.w-sleeve .rule{height:1px;background:var(--ink);margin:8px 0 7px}
+.w-sleeve .controls{margin-top:auto;gap:5px}
+.w-sleeve .ctl{width:28px;height:28px}
+.w-sleeve .play{width:38px;height:38px}
+.w-sleeve .artcol{width:142px;flex:none;border-left:1px solid var(--ink);overflow:hidden;background:#E8DEC6}
+.w-sleeve .artcol svg{display:block;width:100%;height:100%}
+
+.note{margin-top:10px;font-size:12px;line-height:1.5;color:var(--grey)}
+.note b{color:var(--ink);font-weight:700}
+.sheet-foot{margin-top:28px;border-top:1px solid var(--ink);padding-top:8px;display:flex;justify-content:space-between;gap:16px;font:8px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+
+@media(hover:none){
+  .ctl:hover{background:transparent;color:var(--ink)}
+  .play:hover{background:var(--ink);color:var(--paper)}
+}
+@media(max-width:960px){
+  .plates{grid-template-columns:1fr;justify-content:stretch}
+}
+@media(max-width:520px){
+  body{padding:20px 12px 36px}
+  .mast-meta{display:none}
+  .mast-sub{font-size:7px;letter-spacing:.08em}
+  .plate{padding:11px 11px 10px;box-shadow:3px 3px 0 rgba(20,19,16,.13)}
+  .plate h2{font-size:20px}
+  .dim{font-size:7px;padding:3px 5px 2px}
+  .layout{--pad:12px}
+  .w-disc .title{font-size:15px}
+  .w-disc .artist{font-size:8.5px}
+  .w-ticket .t-main{gap:8px;padding:10px}
+  .w-ticket .cover{width:44px;height:44px}
+  .w-ticket .title{font-size:14.5px}
+  .w-ticket .stub{width:74px}
+  .w-ticket .stub .play{width:32px;height:32px}
+  .w-poster .body{padding:10px 11px}
+  .w-poster .title{font-size:25px}
+  .w-poster .artist{font-size:9px}
+  .w-poster .ctl{width:25px;height:25px}
+  .w-poster .play{width:32px;height:32px}
+  .w-sleeve .textcol{padding:11px}
+  .w-sleeve .title{font-size:21px}
+  .w-sleeve .artist{font-size:9px}
+  .w-sleeve .artcol{width:106px}
+  .w-sleeve .ctl{width:25px;height:25px}
+  .w-sleeve .play{width:33px;height:33px}
+}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <pattern id="dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".58" fill="#141310" opacity=".34"/>
+    </pattern>
+    <symbol id="cover" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#E8DEC6"/>
+      <rect width="120" height="120" fill="url(#dots)"/>
+      <circle cx="76" cy="45" r="31" fill="#141310"/>
+      <rect x="0" y="82" width="120" height="38" fill="#141310"/>
+      <rect x="12" y="0" width="5" height="82" fill="#8E2B1E"/>
+      <rect x="24" y="96" width="46" height="2.5" fill="#F3EEE1" opacity=".85"/>
+      <rect x="24" y="103" width="28" height="2.5" fill="#F3EEE1" opacity=".55"/>
+      <circle cx="100" cy="100" r="9" fill="#8E2B1E"/>
+    </symbol>
+    <symbol id="cover-tall" viewBox="0 0 100 127">
+      <rect width="100" height="127" fill="#E8DEC6"/>
+      <rect width="100" height="127" fill="url(#dots)"/>
+      <circle cx="62" cy="45" r="27" fill="#141310"/>
+      <rect x="0" y="88" width="100" height="39" fill="#141310"/>
+      <rect x="10" y="0" width="5" height="88" fill="#8E2B1E"/>
+      <rect x="22" y="101" width="40" height="2.5" fill="#F3EEE1" opacity=".85"/>
+      <rect x="22" y="108" width="25" height="2.5" fill="#F3EEE1" opacity=".55"/>
+      <circle cx="84" cy="107" r="8" fill="#8E2B1E"/>
+    </symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24">
+      <path d="M7 5v14M18 6 9.5 12 18 18V6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-next" viewBox="0 0 24 24">
+      <path d="M17 5v14M6 6l8.5 6L6 18V6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M9 6.5 18 12 9 17.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="sheet">
+  <header class="masthead">
+    <div class="mast-row">
+      <div class="mast-brand">Nada</div>
+      <div class="mast-meta"><b>Lembar referensi 2</b><br>Bentuk widget: arah lain</div>
+    </div>
+    <div class="mast-sub">
+      <span>Skala 1:1 · grid layar utama 4 kolom</span>
+      <span>Tema koran · Desember 2026</span>
+    </div>
+  </header>
+
+  <section class="plates">
+
+    <article class="plate">
+      <header class="plate-head">
+        <span class="num">05</span>
+        <h2>Piringan</h2>
+        <span class="dim">2 × 2 · 171 × 180 dp</span>
+      </header>
+      <div class="home">
+        <div class="layout">
+          <div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="widget w-disc" style="--cols:2;--rows:2" data-playing="true" role="group" aria-label="Widget piringan 2 kali 2">
+            <div class="tag">Nada</div>
+            <div class="disc">
+              <div class="label"><svg preserveAspectRatio="xMidYMid slice"><use href="#cover"/></svg></div>
+            </div>
+            <div class="body">
+              <div class="title">Ruang Tunggu</div>
+              <div class="artist">Sore Hari · Jam Sela</div>
+              <div class="controls">
+                <button class="ctl" type="button" aria-label="Sebelumnya"><svg><use href="#i-prev"/></svg></button>
+                <button class="ctl play" type="button" aria-label="Jeda"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></button>
+                <button class="ctl" type="button" aria-label="Berikutnya"><svg><use href="#i-next"/></svg></button>
+              </div>
+            </div>
+            <div class="progress"><i></i></div>
+          </div>
+        </div>
+      </div>
+      <p class="note"><b>Piringan hitam di tengah kartu.</b> Label bulat memakai sampul, tombol di bawah, garis merah di dasar. Siluetnya paling beda dari kartu persegi.</p>
+    </article>
+
+    <article class="plate">
+      <header class="plate-head">
+        <span class="num">06</span>
+        <h2>Tiket</h2>
+        <span class="dim">4 × 1 · 354 × 84 dp</span>
+      </header>
+      <div class="home">
+        <div class="layout">
+          <div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="widget w-ticket" style="--cols:4;--rows:1" data-playing="true" role="group" aria-label="Widget tiket 4 kali 1">
+            <div class="body">
+              <div class="t-main">
+                <div class="cover frame"><svg preserveAspectRatio="xMidYMid slice"><use href="#cover"/></svg></div>
+                <div class="meta">
+                  <div class="kicker"><i class="sq"></i><span class="when-playing">Sedang diputar</span><span class="when-paused">Dijeda</span></div>
+                  <div class="title">Ruang Tunggu</div>
+                  <div class="artist">Sore Hari</div>
+                </div>
+              </div>
+              <div class="tear" aria-hidden="true"></div>
+              <div class="stub">
+                <button class="ctl play" type="button" aria-label="Jeda"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></button>
+                <span class="time">3:42</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note"><b>Tiket sobek dengan perforasi.</b> Bagian utama untuk lagu, stub kanan untuk satu tombol putar dan durasi. Tanpa tombol geser lagu.</p>
+    </article>
+
+    <article class="plate">
+      <header class="plate-head">
+        <span class="num">07</span>
+        <h2>Judul</h2>
+        <span class="dim">3 × 2 · 264 × 180 dp</span>
+      </header>
+      <div class="home">
+        <div class="layout">
+          <div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="widget w-poster" style="--cols:3;--rows:2" data-playing="true" role="group" aria-label="Widget judul 3 kali 2">
+            <div class="body">
+              <div class="kicker">
+                <span class="brand">Nada</span>
+                <span class="krule"></span>
+                <span class="when-playing">Sedang diputar</span>
+                <span class="when-paused">Dijeda</span>
+              </div>
+              <div class="title">Ruang Tunggu</div>
+              <div class="artist">Sore Hari · Jam Sela</div>
+              <div class="rule"></div>
+              <div class="bar"><i></i></div>
+              <div class="times"><span>1:23</span><span>3:42</span></div>
+              <div class="controls">
+                <button class="ctl" type="button" aria-label="Sebelumnya"><svg><use href="#i-prev"/></svg></button>
+                <button class="ctl play" type="button" aria-label="Jeda"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></button>
+                <button class="ctl" type="button" aria-label="Berikutnya"><svg><use href="#i-next"/></svg></button>
+                <span class="stamp">Edisi 07</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note"><b>Tanpa sampul, headline jadi bintangnya.</b> Judul serif besar dengan huruf pertama merah, kontrol di kaki kartu. Ukuran tiga kolom dua baris.</p>
+    </article>
+
+    <article class="plate">
+      <header class="plate-head">
+        <span class="num">08</span>
+        <h2>Sampul</h2>
+        <span class="dim">4 × 2 · 354 × 180 dp</span>
+      </header>
+      <div class="home">
+        <div class="layout">
+          <div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="widget w-sleeve" style="--cols:4;--rows:2" data-playing="true" role="group" aria-label="Widget sampul 4 kali 2">
+            <div class="body">
+              <div class="textcol">
+                <div class="kicker">
+                  <span class="brand">Nada</span>
+                  <span class="krule"></span>
+                  <span class="when-playing">Sedang diputar</span>
+                  <span class="when-paused">Dijeda</span>
+                </div>
+                <div class="title">Ruang Tunggu</div>
+                <div class="artist">Sore Hari · Jam Sela</div>
+                <div class="rule"></div>
+                <div class="bar"><i></i></div>
+                <div class="times"><span>1:23</span><span>3:42</span></div>
+                <div class="controls">
+                  <button class="ctl" type="button" aria-label="Sebelumnya"><svg><use href="#i-prev"/></svg></button>
+                  <button class="ctl play" type="button" aria-label="Jeda"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></button>
+                  <button class="ctl" type="button" aria-label="Berikutnya"><svg><use href="#i-next"/></svg></button>
+                </div>
+              </div>
+              <div class="artcol">
+                <svg preserveAspectRatio="xMidYMid slice"><use href="#cover-tall"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note"><b>Sampul penuh di kanan, teks di kiri.</b> Foto menyentuh tepi kartu tanpa bingkai, dipisah garis kolom. Versi paling editorial untuk dua baris.</p>
+    </article>
+
+  </section>
+
+  <footer class="sheet-foot">
+    <span>Nada · tema koran</span>
+    <span>Klik tombol putar untuk melihat keadaan jeda</span>
+  </footer>
+</main>
+
+<script>
+  document.querySelectorAll('.widget').forEach(function (w) {
+    var btn = w.querySelector('.play');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var playing = w.getAttribute('data-playing') === 'true';
+      w.setAttribute('data-playing', String(!playing));
+      btn.setAttribute('aria-label', playing ? 'Putar' : 'Jeda');
+    });
+  });
+</script>
+</body>
+</html>

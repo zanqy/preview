@@ -19,7 +19,7 @@ body{
   padding:38px 24px 54px;
 }
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
-.sheet{max-width:1180px;margin:0 auto}
+.sheet{max-width:900px;margin:0 auto}
 
 /* masthead */
 .masthead{border-bottom:3px double var(--ink);padding-bottom:12px}
@@ -30,7 +30,7 @@ body{
 .mast-sub{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--ink);margin-top:12px;padding-top:7px;font:8px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
 
 /* plates */
-.plates{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+.plates{display:grid;grid-template-columns:repeat(2,424px);justify-content:space-between;gap:26px;margin-top:26px}
 .plate{
   background-color:var(--paper);
   background-image:repeating-linear-gradient(0deg,rgba(20,19,16,.022) 0 1px,transparent 1px 3px);
@@ -153,8 +153,8 @@ body{
   .ctl:hover{background:transparent;color:var(--ink)}
   .play:hover{background:var(--ink);color:var(--paper)}
 }
-@media(max-width:920px){
-  .plates{grid-template-columns:1fr}
+@media(max-width:960px){
+  .plates{grid-template-columns:1fr;justify-content:stretch}
 }
 @media(max-width:520px){
   body{padding:20px 12px 36px}
