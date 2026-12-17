@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nada · Referensi Widget</title>
+<style>
+:root{
+  --desk:#E4DECD; --paper:#F3EEE1; --paper-hi:#FBF6E9; --ink:#141310; --grey:#57534A; --line:#BDB6A4; --accent:#8E2B1E; --accent-hi:#D96C4E;
+  --serif:Georgia,'Times New Roman',serif; --mono:'Courier New',Courier,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--desk)}
+body{
+  min-height:100vh; color:var(--ink); font-family:var(--serif);
+  background:
+    repeating-linear-gradient(0deg,rgba(20,19,16,.018) 0 1px,transparent 1px 3px),
+    var(--desk);
+  padding:38px 24px 54px;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.sheet{max-width:900px;margin:0 auto}
+.masthead{border-bottom:3px double var(--ink);padding-bottom:12px}
+.mast-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.mast-brand{font-size:clamp(42px,6vw,66px);line-height:.86;font-weight:700;letter-spacing:-.045em;text-transform:uppercase}
+.mast-meta{text-align:right;font:9px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
+.mast-meta b{color:var(--ink);font-weight:700}
+.mast-sub{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--ink);margin-top:12px;padding-top:7px;font:8px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.plates{display:grid;grid-template-columns:repeat(2,424px);justify-content:space-between;gap:26px;margin-top:26px}
+.plate{
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(20,19,16,.022) 0 1px,transparent 1px 3px);
+  border:1px solid var(--ink);padding:15px 15px 13px;min-width:0;
+  box-shadow:5px 5px 0 rgba(20,19,16,.13);
+}
+.plate-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:11px}
+.num{font:700 9px/1 var(--mono);letter-spacing:.1em;color:var(--accent)}
+.plate h2{font-size:23px;line-height:1;font-weight:700;letter-spacing:-.025em}
+.dim{margin-left:auto;font:8px/1.2 var(--mono);letter-spacing:.05em;color:var(--grey);border:1px solid var(--line);padding:4px 6px 3px;white-space:nowrap}
+.home{
+  border:1px solid var(--ink);overflow:hidden;position:relative;
+  background-color:#25241F;
+  background-image:
+    radial-gradient(circle at 16% 0%,rgba(243,238,225,.11),transparent 48%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.024) 0 1px,transparent 1px 3px);
+}
+.layout{
+  --pad:18px; position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:repeat(2,84px); gap:12px; padding:var(--pad);
+}
+.cells{position:absolute;inset:var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,84px);gap:12px;pointer-events:none}
+.cells i{border:1px dashed rgba(243,238,225,.16);border-radius:16px}
+
+/* shared widget base */
+.widget{
+  position:relative;z-index:1;min-width:0;align-self:stretch;
+  grid-column:span var(--cols);grid-row:span var(--rows);
+  color:var(--ink);background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(20,19,16,.028) 0 1px,transparent 1px 3px);
+  border:1px solid var(--ink);border-radius:2px;overflow:hidden;
+  box-shadow:0 12px 26px rgba(0,0,0,.34);
+}
+.cover{overflow:hidden;flex:none;background:var(--paper)}
+.cover svg{display:block;width:100%;height:100%}
+.meta{min-width:0;flex:1 1 auto}
+.kicker{display:flex;align-items:center;gap:5px;font:7.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.kicker .sq{width:4px;height:4px;background:var(--accent);flex:none}
+.title{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.artist{font-family:var(--mono);color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{
+  display:inline-grid;place-items:center;padding:0;flex:none;cursor:pointer;
+  border:1.2px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);
+  transition:background .15s,color .15s;
+}
+.ctl svg{display:block;width:58%;height:58%}
+.ctl:hover{background:var(--ink);color:var(--paper)}
+.ctl:active{transform:translateY(1px)}
+.play{border:none;border-radius:50%;background:var(--ink);color:var(--paper)}
+.play:hover{background:var(--accent);color:var(--paper)}
+.controls{display:flex;align-items:center;flex:none}
+.bar{height:3px;background:#D6CDB9;overflow:hidden}
+.bar>i{display:block;height:100%;width:38%;background:var(--accent)}
+.progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(243,238,225,.22)}
+.progress>i{display:block;height:100%;width:38%;background:var(--accent)}
+.widget[data-playing="true"] .i-play{display:none}
+.widget[data-playing="false"] .i-pause{display:none}
+.widget[data-playing="true"] .when-paused{display:none}
+.widget[data-playing="false"] .when-playing{display:none}
+
+/* 09 sampul penuh 4x1 */
+.w-bleed{background:var(--ink);border-color:#0C0B09}
+.w-bleed .bg{position:absolute;inset:0}
+.w-bleed .bg svg{display:block;width:100%;height:100%}
+.w-bleed .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,19,16,.95) 0%,rgba(20,19,16,.84) 45%,rgba(20,19,16,.32) 100%)}
+.w-bleed .body{position:relative;z-index:1;display:flex;align-items:center;gap:10px;height:100%;padding:10px 12px 12px;color:var(--paper)}
+.w-bleed .kicker{color:var(--paper)}
+.w-bleed .kicker .sq{background:var(--accent-hi)}
+.w-bleed .title{color:var(--paper);font-size:17px;line-height:1.15;margin-top:3px}
+.w-bleed .artist{color:rgba(243,238,225,.72);font-size:9.5px;line-height:1.2;margin-top:3px}
+.w-bleed .controls{gap:3px}
+.w-bleed .ctl{width:26px;height:28px;border-color:rgba(243,238,225,.8);color:var(--paper)}
+.w-bleed .play{width:34px;height:34px;background:var(--paper);color:var(--ink)}
+.w-bleed .progress{background:rgba(243,238,225,.25)}
+.w-bleed .progress>i{background:var(--accent-hi)}
+
+/* 10 kaca 2x2 */
+.w-glass{border-radius:16px;border:1px solid rgba(243,238,225,.32);background:var(--ink);background-image:none}
+.w-glass .bg{position:absolute;inset:0;overflow:hidden}
+.w-glass .bg svg{display:block;width:100%;height:100%;filter:blur(9px);transform:scale(1.18)}
+.w-glass .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,16,.45),rgba(20,19,16,.86))}
+.w-glass .glass{position:absolute;inset:7px;border-radius:12px;border:1px solid rgba(243,238,225,.28);background:rgba(20,19,16,.52);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:9px 10px;display:flex;flex-direction:column;color:var(--paper)}
+.w-glass .top{display:flex;gap:8px;min-width:0}
+.w-glass .cover{width:56px;height:56px;border-radius:6px;border:1px solid rgba(243,238,225,.36);background:var(--paper)}
+.w-glass .topmeta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-top:2px}
+.w-glass .brand{font:700 8px/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:var(--paper)}
+.w-glass .kicker{color:rgba(243,238,225,.72);font-size:7.5px}
+.w-glass .kicker .sq{background:var(--accent-hi)}
+.w-glass .title{font-size:16px;line-height:17px;margin-top:6px;color:var(--paper)}
+.w-glass .artist{font-size:9px;line-height:11px;margin-top:1px;color:rgba(243,238,225,.72)}
+.w-glass .bar{margin-top:5px;background:rgba(243,238,225,.24)}
+.w-glass .bar>i{background:var(--accent-hi)}
+.w-glass .controls{margin-top:auto;gap:4px}
+.w-glass .ctl{width:22px;height:22px;border-color:rgba(243,238,225,.72);color:var(--paper)}
+.w-glass .play{width:30px;height:30px;background:var(--paper);color:var(--ink)}
+
+/* 11 kapsul 4x1 */
+.w-capsule{background:transparent;background-image:none;border:none;box-shadow:none;overflow:visible;display:flex;align-items:center;padding:12px 0}
+.w-capsule .capsule{position:relative;width:100%;height:60px;border-radius:999px;background:var(--paper);border:1px solid var(--ink);box-shadow:0 10px 22px rgba(0,0,0,.3);display:flex;align-items:center;gap:9px;padding:0 10px 0 8px;overflow:hidden}
+.w-capsule .cover{width:42px;height:42px;border-radius:50%;border:1px solid var(--ink)}
+.w-capsule .title{font-size:15.5px;line-height:17px;margin-top:1px}
+.w-capsule .artist{font-size:9px;line-height:11px;margin-top:1px}
+.w-capsule .kicker{font-size:7px}
+.w-capsule .play{width:36px;height:36px}
+.w-capsule .progress{left:0;right:0;bottom:0;height:3px;background:#D6CDB9}
+.w-capsule .progress>i{background:var(--accent)}
+
+/* 12 poster 4x2 */
+.w-post{background:var(--ink);border-color:#0C0B09}
+.w-post .bg{position:absolute;inset:0}
+.w-post .bg svg{display:block;width:100%;height:100%}
+.w-post .scrim{position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,19,16,.95) 0%,rgba(20,19,16,.72) 36%,rgba(20,19,16,.06) 66%,rgba(20,19,16,.36) 100%)}
+.w-post .body{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;padding:12px 14px;color:var(--paper);min-width:0}
+.w-post .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.w-post .badge{background:var(--paper);color:var(--ink);font:700 7.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:4px 6px 3px;border:1px solid var(--ink);white-space:nowrap}
+.w-post .status{font:7.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--paper);background:rgba(20,19,16,.52);border:1px solid rgba(243,238,225,.3);padding:4px 6px 3px;white-space:nowrap}
+.w-post .title{font-size:32px;line-height:1.02;letter-spacing:-.035em;margin-top:auto;color:var(--paper);text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.w-post .artist{font-size:10px;line-height:12px;margin-top:4px;color:rgba(243,238,225,.75)}
+.w-post .bar{margin-top:8px;background:rgba(243,238,225,.26)}
+.w-post .bar>i{background:var(--accent-hi)}
+.w-post .controls{margin-top:7px;gap:5px}
+.w-post .ctl{width:26px;height:26px;border-color:rgba(243,238,225,.8);color:var(--paper)}
+.w-post .play{width:36px;height:36px;background:var(--paper);color:var(--ink)}
+.w-post .time{margin-left:auto;font:8px/1 var(--mono);letter-spacing:.04em;color:rgba(243,238,225,.65)}
+
+.note{margin-top:10px;font-size:12px;line-height:1.5;color:var(--grey)}
+.note b{color:var(--ink);font-weight:700}
+.sheet-foot{margin-top:28px;border-top:1px solid var(--ink);padding-top:8px;display:flex;justify-content:space-between;gap:16px;font:8px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+
+@media(hover:none){
+  .ctl:hover{background:transparent;color:var(--ink)}
+  .play:hover{background:var(--ink);color:var(--paper)}
+  .w-bleed .ctl:hover{background:transparent;color:var(--paper)}
+  .w-bleed .play:hover{background:var(--paper);color:var(--ink)}
+  .w-glass .ctl:hover{background:transparent;color:var(--paper)}
+  .w-glass .play:hover{background:var(--paper);color:var(--ink)}
+  .w-post .ctl:hover{background:transparent;color:var(--paper)}
+  .w-post .play:hover{background:var(--paper);color:var(--ink)}
+}
+@media(max-width:960px){
+  .plates{grid-template-columns:1fr;justify-content:stretch}
+}
+@media(max-width:520px){
+  body{padding:20px 12px 36px}
+  .mast-meta{display:none}
+  .mast-sub{font-size:7px;letter-spacing:.08em}
+  .plate{padding:11px 11px 10px;box-shadow:3px 3px 0 rgba(20,19,16,.13)}
+  .plate h2{font-size:20px}
+  .dim{font-size:7px;padding:3px 5px 2px}
+  .layout{--pad:12px}
+  .w-bleed .body{gap:8px;padding:10px 10px 12px}
+  .w-bleed .title{font-size:15px}
+  .w-bleed .controls{gap:2px}
+  .w-bleed .ctl{width:23px;height:26px}
+  .w-bleed .play{width:31px;height:31px}
+  .w-glass .cover{width:50px;height:50px}
+  .w-glass .title{font-size:14.5px}
+  .w-glass .artist{font-size:8.5px}
+  .w-capsule{padding:12px 0}
+  .w-capsule .cover{width:38px;height:38px}
+  .w-capsule .title{font-size:14px}
+  .w-capsule .play{width:32px;height:32px}
+  .w-post .body{padding:10px 11px}
+  .w-post .title{font-size:27px}
+  .w-post .ctl{width:24px;height:24px}
+  .w-post .play{width:33px;height:33px}
+}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <pattern id="dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".58" fill="#141310" opacity=".34"/>
+    </pattern>
+    <symbol id="cover" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#E8DEC6"/>
+      <rect width="120" height="120" fill="url(#dots)"/>
+      <circle cx="76" cy="45" r="31" fill="#141310"/>
+      <rect x="0" y="82" width="120" height="38" fill="#141310"/>
+      <rect x="12" y="0" width="5" height="82" fill="#8E2B1E"/>
+      <rect x="24" y="96" width="46" height="2.5" fill="#F3EEE1" opacity=".85"/>
+      <rect x="24" y="103" width="28" height="2.5" fill="#F3EEE1" opacity=".55"/>
+      <circle cx="100" cy="100" r="9" fill="#8E2B1E"/>
+    </symbol>
+    <symbol id="cover-wide" viewBox="0 0 240 60">
+      <rect width="240" height="60" fill="#E8DEC6"/>
+      <rect width="240" height="60" fill="url(#dots)"/>
+      <circle cx="182" cy="25" r="27" fill="#141310"/>
+      <rect x="156" y="0" width="7" height="60" fill="#8E2B1E"/>
+      <rect x="210" y="40" width="22" height="2.5" fill="#F3EEE1" opacity=".75"/>
+      <circle cx="224" cy="49" r="7" fill="#8E2B1E"/>
+    </symbol>
+    <symbol id="cover-poster" viewBox="0 0 160 82">
+      <rect width="160" height="82" fill="#E8DEC6"/>
+      <rect width="160" height="82" fill="url(#dots)"/>
+      <circle cx="112" cy="34" r="25" fill="#141310"/>
+      <rect x="0" y="62" width="160" height="20" fill="#141310"/>
+      <rect x="18" y="0" width="6" height="62" fill="#8E2B1E"/>
+      <rect x="30" y="70" width="44" height="2.4" fill="#F3EEE1" opacity=".8"/>
+      <circle cx="140" cy="70" r="6" fill="#8E2B1E"/>
+    </symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24">
+      <path d="M7 5v14M18 6 9.5 12 18 18V6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-next" viewBox="0 0 24 24">
+      <path d="M17 5v14M6 6l8.5 6L6 18V6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M9 6.5 18 12 9 17.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="sheet">
+  <header class="masthead">
+    <div class="mast-row">
+      <div class="mast-brand">Nada</div>
+      <div class="mast-meta"><b>Lembar referensi 3</b><br>Pola widget populer</div>
+    </div>
+    <div class="mast-sub">
+      <span>Skala 1:1 · grid layar utama 4 kolom</span>
+      <span>Tema koran · Desember 2026</span>
+    </div>
+  </header>
+
+  <section class="plates">
+
+    <article class="plate">
+      <header class="plate-head">
+        <span class="num">09</span>
+        <h2>Sampul penuh</h2>
+        <span class="dim">4 × 1 · 354 × 84 dp</span>
+      </header>
+      <div class="home">
+        <div class="layout">
+          <div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="widget w-bleed" style="--cols:4;--rows:1" data-playing="true" role="group" aria-label="Widget sampul penuh 4 kali 1">
+            <div class="bg"><svg preserveAspectRatio="xMidYMid slice"><use href="#cover-wide"/></svg></div>
+            <div class="scrim"></div>
+            <div class="body">
+              <div class="meta">
+                <div class="kicker"><i class="sq"></i><span class="when-playing">Sedang diputar</span><span class="when-paused">Dijeda</span></div>
+                <div class="title">Ruang Tunggu</div>
+                <div class="artist">Sore Hari</div>
+              </div>
+              <div class="controls">
+                <button class="ctl" type="button" aria-label="Sebelumnya"><svg><use href="#i-prev"/></svg></button>
+                <button class="ctl play" type="button" aria-label="Jeda"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></button>
+                <button class="ctl" type="button" aria-label="Berikutnya"><svg><use href="#i-next"/></svg></button>
+              </div>
+            </div>
+            <div class="progress"><i></i></div>
+          </div>
+        </div>
+      </div>
+      <p class="note"><b>Pola Spotify dan Apple Music.</b> Sampul jadi latar penuh, teks dan kontrol di atasnya. Kalau tidak ada sampul, pakai sampul edisi Nada, jangan slot kosong.</p>
+    </article>
+
+    <article class="plate">
+      <header class="plate-head">
+        <span class="num">10</span>
+        <h2>Kaca</h2>
+        <span class="dim">2 × 2 · 171 × 180 dp</span>
+      </header>
+      <div class="home">
+        <div class="layout">
+          <div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="widget w-glass" style="--cols:2;--rows:2" data-playing="true" role="group" aria-label="Widget kaca 2 kali 2">
+            <div class="bg"><svg preserveAspectRatio="xMidYMid slice"><use href="#cover"/></svg></div>
+            <div class="scrim"></div>
+            <div class="glass">
+              <div class="top">
+                <div class="cover"><svg preserveAspectRatio="xMidYMid slice"><use href="#cover"/></svg></div>
+                <div class="topmeta">
+                  <span class="brand">Nada</span>
+                  <span class="kicker"><i class="sq"></i><span class="when-playing">Diputar</span><span class="when-paused">Jeda</span></span>
+                </div>
+              </div>
+              <div class="title">Ruang Tunggu</div>
+              <div class="artist">Sore Hari</div>
+              <div class="bar"><i></i></div>
+              <div class="controls">
+                <button class="ctl" type="button" aria-label="Sebelumnya"><svg><use href="#i-prev"/></svg></button>
+                <button class="ctl play" type="button" aria-label="Jeda"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></button>
+                <button class="ctl" type="button" aria-label="Berikutnya"><svg><use href="#i-next"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note"><b>Pola Apple Music di iOS.</b> Sampul diburamkan jadi latar, panel kaca di atasnya, sudut membulat. Modern tapi tetap pakai warna koran.</p>
+    </article>
+
+    <article class="plate">
+      <header class="plate-head">
+        <span class="num">11</span>
+        <h2>Kapsul</h2>
+        <span class="dim">4 × 1 · 354 × 84 dp</span>
+      </header>
+      <div class="home">
+        <div class="layout">
+          <div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="widget w-capsule" style="--cols:4;--rows:1" data-playing="true" role="group" aria-label="Widget kapsul 4 kali 1">
+            <div class="capsule">
+              <div class="cover"><svg preserveAspectRatio="xMidYMid slice"><use href="#cover"/></svg></div>
+              <div class="meta">
+                <div class="kicker"><i class="sq"></i><span class="when-playing">Sedang diputar</span><span class="when-paused">Dijeda</span></div>
+                <div class="title">Ruang Tunggu</div>
+                <div class="artist">Sore Hari</div>
+              </div>
+              <button class="play ctl" type="button" aria-label="Jeda"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></button>
+              <div class="progress"><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note"><b>Pola widget kapsul minimal.</b> Satu baris ramping, sampul bulat, satu tombol putar. Ringan buat layar utama yang penuh, tapi tetap ada bentuk.</p>
+    </article>
+
+    <article class="plate">
+      <header class="plate-head">
+        <span class="num">12</span>
+        <h2>Poster</h2>
+        <span class="dim">4 × 2 · 354 × 180 dp</span>
+      </header>
+      <div class="home">
+        <div class="layout">
+          <div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="widget w-post" style="--cols:4;--rows:2" data-playing="true" role="group" aria-label="Widget poster 4 kali 2">
+            <div class="bg"><svg preserveAspectRatio="xMidYMid slice"><use href="#cover-poster"/></svg></div>
+            <div class="scrim"></div>
+            <div class="body">
+              <div class="top">
+                <span class="badge">Nada · Edisi 07</span>
+                <span class="status"><span class="when-playing">Sedang diputar</span><span class="when-paused">Dijeda</span></span>
+              </div>
+              <div class="title">Ruang Tunggu</div>
+              <div class="artist">Sore Hari · Jam Sela</div>
+              <div class="bar"><i></i></div>
+              <div class="controls">
+                <button class="ctl" type="button" aria-label="Sebelumnya"><svg><use href="#i-prev"/></svg></button>
+                <button class="ctl play" type="button" aria-label="Jeda"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></button>
+                <button class="ctl" type="button" aria-label="Berikutnya"><svg><use href="#i-next"/></svg></button>
+                <span class="time">1:23 / 3:42</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note"><b>Pola sampul majalah.</b> Artwork menutup penuh kartu, judul serif besar menimpa di bawah, kontrol kecil di pojok. Paling berani untuk tampil di layar utama.</p>
+    </article>
+
+  </section>
+
+  <footer class="sheet-foot">
+    <span>Nada · tema koran</span>
+    <span>Klik tombol putar untuk melihat keadaan jeda</span>
+  </footer>
+</main>
+
+<script>
+  document.querySelectorAll('.widget').forEach(function (w) {
+    var btn = w.querySelector('.play');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var playing = w.getAttribute('data-playing') === 'true';
+      w.setAttribute('data-playing', String(!playing));
+      btn.setAttribute('aria-label', playing ? 'Putar' : 'Jeda');
+    });
+  });
+</script>
+</body>
+</html>
