@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pindai LJK — mockup alur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4EEE2; --paper-2:#FBF8F1; --ink:#211C15; --ink-soft:#6D6355;
+  --line:#D7CEBE; --red:#C03B21; --red-dark:#A42F18;
+  --green:#2E6A4D; --green-soft:#E0EBDD; --amber:#8D5A13; --amber-soft:#F3E4C7;
+  --night:#14110D; --night-2:#1C1711; --cream:#F4EEE2;
+  --fd:'Fraunces',Georgia,serif; --fs:'IBM Plex Sans',system-ui,sans-serif; --fm:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#E5DED0}
+body{
+  min-height:100vh;color:var(--ink);font-family:var(--fs);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255,255,255,.42), transparent 34rem),
+    radial-gradient(circle at 88% 88%, rgba(192,59,33,.06), transparent 30rem),
+    #E5DED0;
+  padding:44px 20px 54px;
+}
+.page{max-width:900px;margin:0 auto 36px}
+.kicker{font:500 10px/1 var(--fm);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.page h1{font:600 clamp(2.2rem,5vw,3.4rem)/1.02 var(--fd);letter-spacing:-.025em;margin-top:12px}
+.page .lede{max-width:62ch;margin-top:12px;color:var(--ink-soft);font-size:14px;line-height:1.6}
+.rule{height:1px;background:rgba(33,28,21,.18);margin:22px 0 0}
+.board{
+  max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,360px));
+  justify-content:center;gap:38px 46px;
+}
+.shot{min-width:0}
+.phone{
+  position:relative;width:360px;height:780px;border-radius:42px;overflow:hidden;
+  border:9px solid #1B1711;background:var(--paper);
+  box-shadow:0 30px 55px -28px rgba(33,28,21,.6),0 8px 18px -10px rgba(33,28,21,.35);
+  display:flex;flex-direction:column;
+}
+.phone.dark{background:var(--night);border-color:#0D0B08;color:var(--cream)}
+.statusbar{
+  height:29px;flex:0 0 29px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;font:600 10.5px/1 var(--fm);letter-spacing:.03em;color:var(--ink)
+}
+.statusbar.light{color:rgba(244,238,226,.9)}
+.status-icons{display:flex;align-items:center;gap:6px}
+.status-icons svg{display:block;width:14px;height:14px}
+.appbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:7px 20px 9px;min-height:50px;
+}
+.brand{display:flex;align-items:center;gap:9px;font:600 19px/1 var(--fd);letter-spacing:-.01em}
+.brand .mark{
+  width:25px;height:25px;border-radius:7px;border:1.5px solid var(--red);color:var(--red);
+  display:grid;place-items:center;font:600 13px/1 var(--fm)
+}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;border:1px solid rgba(33,28,21,.18);background:transparent;
+  color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:0 0 36px
+}
+.icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn.dark{border-color:rgba(244,238,226,.2);color:var(--cream)}
+.screen{flex:1;min-height:0;padding:6px 20px 16px;display:flex;flex-direction:column;overflow:hidden}
+.eyebrow{font:500 9.5px/1 var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.display{font:600 32px/1.05 var(--fd);letter-spacing:-.02em;margin-top:7px}
+.meta{font-size:12.5px;color:var(--ink-soft);margin-top:7px}
+.home{position:relative}
+.hero-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-top:5px}
+.stamp{
+  width:48px;height:52px;border:1.5px solid rgba(192,59,33,.65);color:var(--red);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font:600 9px/1.15 var(--fm);letter-spacing:.08em;transform:rotate(3deg);border-radius:3px;flex:0 0 48px;margin-top:3px
+}
+.stamp b{font:600 17px/1 var(--fd);letter-spacing:-.02em}
+.card{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:15px 15px 13px
+}
+.exam-card{margin-top:19px}
+.line-item{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12.5px;color:var(--ink-soft);padding:4px 0}
+.line-item .mono{font:500 11.5px/1 var(--fm);color:var(--ink)}
+.line-item .ok{font:600 11.5px/1 var(--fm);color:var(--green)}
+.rule-card{height:1px;background:var(--line);margin:9px 0 11px}
+.progress-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.progress-row .big-num{font:600 32px/1 var(--fd);letter-spacing:-.03em}
+.progress-row .muted{font:500 10px/1 var(--fm);color:var(--ink-soft);margin-left:5px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 8px;
+  font:500 9px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap
+}
+.pill.neutral{background:#EAE2D4;color:var(--ink-soft)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.green{background:var(--green-soft);color:var(--green)}
+.pill.red{background:#F4DCD3;color:var(--red-dark)}
+.btn{
+  width:100%;min-height:48px;border-radius:12px;border:0;background:transparent;font:600 13.5px/1 var(--fs);
+  display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer
+}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.primary{background:var(--red);color:#FFF7EA;margin-top:15px;box-shadow:0 9px 18px -11px rgba(192,59,33,.85)}
+.btn.primary:active{transform:translateY(1px)}
+.btn.text{color:var(--ink-soft);min-height:36px;font-size:12px;margin-top:3px}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
+.note{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;line-height:1.45;color:var(--ink-soft);margin-top:17px}
+.note svg{width:14px;height:14px;flex:0 0 14px;margin-top:1px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.step{border-top:1px solid rgba(33,28,21,.18);padding-top:7px}
+.step b{display:block;font:600 9px/1 var(--fm);letter-spacing:.1em;color:var(--red)}
+.step span{display:block;font-size:11.5px;line-height:1.35;color:var(--ink-soft);margin-top:5px}
+.tabbar{
+  flex:0 0 64px;display:flex;align-items:center;justify-content:space-around;padding:4px 16px 8px;
+  border-top:1px solid rgba(33,28,21,.12);background:rgba(244,238,226,.8)
+}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-soft);font:500 8.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tab.active{color:var(--red)}
+.home-indicator{position:absolute;bottom:7px;left:50%;width:92px;height:3px;border-radius:99px;background:rgba(33,28,21,.25);transform:translateX(-50%)}
+.dark .home-indicator{background:rgba(244,238,226,.35)}
+
+/* camera */
+.dark-bar{min-height:46px;padding-top:3px}
+.cam-title{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1}
+.cam-title b{font:600 13px/1 var(--fs);letter-spacing:.01em}
+.cam-title small{font:500 9px/1 var(--fm);letter-spacing:.08em;color:rgba(244,238,226,.55)}
+.camera-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px 0}
+.qr-chip,.template-chip{position:absolute;top:2px;z-index:3;display:flex;align-items:center;gap:6px;font:500 9px/1 var(--fm);letter-spacing:.06em}
+.qr-chip{left:22px;color:#9BE8BC}
+.template-chip{right:22px;color:rgba(244,238,226,.52)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.finder{position:relative;width:71%;aspect-ratio:210/297;max-height:455px;margin-top:8px}
+.sheet{position:absolute;inset:0;transform:rotate(-3.2deg);filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+.sheet img{width:100%;height:100%;object-fit:contain;display:block;background:#fff;border-radius:2px}
+.qr-box{
+  position:absolute;left:84.7%;top:3.7%;width:10%;height:7%;border:2px solid #75E8AA;border-radius:2px;
+  box-shadow:0 0 0 4px rgba(117,232,170,.14),0 0 22px rgba(117,232,170,.35);
+  animation:qrPulse 2.4s ease-in-out infinite
+}
+@keyframes qrPulse{50%{box-shadow:0 0 0 7px rgba(117,232,170,.07),0 0 26px rgba(117,232,170,.5)}}
+.corner{position:absolute;width:23px;height:23px;border:0 solid rgba(244,238,226,.8);z-index:2}
+.corner.tl{top:-9px;left:-9px;border-top-width:1.5px;border-left-width:1.5px;border-top-left-radius:4px}
+.corner.tr{top:-9px;right:-9px;border-top-width:1.5px;border-right-width:1.5px;border-top-right-radius:4px}
+.corner.bl{bottom:-9px;left:-9px;border-bottom-width:1.5px;border-left-width:1.5px;border-bottom-left-radius:4px}
+.corner.br{bottom:-9px;right:-9px;border-bottom-width:1.5px;border-right-width:1.5px;border-bottom-right-radius:4px}
+.camera-hint{font:500 10px/1.3 var(--fm);letter-spacing:.04em;color:rgba(244,238,226,.58);text-align:center;margin-top:21px}
+.cam-panel{
+  flex:0 0 170px;background:var(--night-2);border-top:1px solid rgba(244,238,226,.11);
+  border-radius:22px 22px 0 0;padding:15px 20px 12px;margin-top:-1px
+}
+.cam-status{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(244,238,226,.9)}
+.cam-status .dot{color:#75E8AA}
+.cam-status .mono{margin-left:auto;font:500 9.5px/1 var(--fm);letter-spacing:.08em;color:rgba(244,238,226,.45)}
+.bar{height:3px;background:rgba(244,238,226,.12);border-radius:99px;margin-top:12px;overflow:hidden}
+.bar span{display:block;height:100%;background:#75E8AA;border-radius:inherit}
+.cam-actions{display:flex;align-items:center;justify-content:space-between;margin-top:13px;gap:10px}
+.cam-actions .btn{min-height:40px;border-radius:10px;font-size:11.5px;flex:1 1 0;width:auto;min-width:0;padding:0 10px}
+.cam-actions .ghost{border:1px solid rgba(244,238,226,.26);color:var(--cream)}
+
+/* result */
+.result{padding-top:7px}
+.result .appbar-title,.review .appbar-title{font:600 13px/1 var(--fs)}
+.count-chip{font:500 9px/1 var(--fm);letter-spacing:.06em;color:var(--ink-soft)}
+.score-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:6px}
+.score{display:flex;align-items:baseline;gap:7px;margin-top:7px}
+.score span{font:600 64px/.86 var(--fd);letter-spacing:-.055em}
+.score small{font:500 11px/1 var(--fm);color:var(--ink-soft);letter-spacing:.02em}
+.hint{font-size:12px;line-height:1.45;color:var(--ink-soft);margin-top:12px}
+.id-row{display:flex;align-items:center;gap:8px;margin-top:15px;padding-bottom:12px;border-bottom:1px solid var(--line);font:500 10.5px/1 var(--fm);letter-spacing:.07em;color:var(--ink-soft)}
+.id-row .sep{width:3px;height:3px;border-radius:50%;background:var(--ink-soft);opacity:.55}
+.id-row .link{margin-left:auto;border:0;background:none;color:var(--red);font:600 10.5px/1 var(--fs);cursor:pointer}
+.map-card{margin-top:15px;padding:14px 14px 12px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-head b{font:600 13px/1 var(--fs)}
+.legend{display:flex;gap:10px;font:500 9.5px/1 var(--fm);color:var(--ink-soft);letter-spacing:.03em}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.legend .ok i{background:#6E9E7E}.legend .warn i{background:#D39B45}
+.mini-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.cell{
+  aspect-ratio:1;border-radius:7px;display:grid;place-items:center;
+  font:500 11.5px/1 var(--fm);background:var(--green-soft);color:var(--green)
+}
+.cell.warn{background:var(--amber-soft);color:var(--amber);box-shadow:inset 0 0 0 1px rgba(141,90,19,.18)}
+.flag-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px;font-size:11px;color:var(--ink-soft)}
+.flag-row b{grid-column:1/-1;font:600 9.5px/1 var(--fm);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);margin-right:2px;white-space:nowrap}
+.flag{font:500 9.5px/1 var(--fm);padding:5px 7px;border-radius:6px;background:var(--amber-soft);color:var(--amber);white-space:nowrap;text-align:center}
+.result-actions{margin-top:auto;padding-top:14px}
+.result-actions .btn.primary{margin-top:0}
+.result-actions .btn.text{margin-top:5px}
+.scan-proof{display:flex;align-items:center;gap:10px;margin-top:13px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(251,248,241,.55)}
+.scan-proof img{width:30px;height:42px;object-fit:cover;object-position:top;border-radius:4px;border:1px solid var(--line);background:#fff;flex:0 0 30px}
+.scan-proof b{display:block;font:600 11px/1.2 var(--fs);color:var(--ink)}
+.scan-proof span{display:block;font-size:10px;line-height:1.35;color:var(--ink-soft);margin-top:3px}
+.scan-proof .link{margin-left:auto;border:0;background:none;color:var(--red);font:600 10px/1 var(--fs);cursor:pointer}
+
+/* review */
+.review{padding-top:8px}
+.progress{height:3px;background:rgba(33,28,21,.12);border-radius:99px;overflow:hidden;margin-top:2px}
+.progress span{display:block;height:100%;background:var(--red);border-radius:inherit}
+.review-card{margin-top:18px;padding:14px 14px 13px}
+.review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.review-head .display.small{font-size:30px;margin-top:3px}
+.crop{position:relative;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#FFF;overflow:hidden}
+.crop img{display:block;width:100%;height:auto}
+.crop-tag{position:absolute;bottom:6px;right:6px;font:600 7.5px/1 var(--fm);letter-spacing:.1em;color:var(--ink-soft);background:rgba(244,238,226,.92);padding:4px 6px;border-radius:4px}
+.crop-label{position:absolute;top:4px;transform:translateX(-50%);font:600 8px/1 var(--fm);letter-spacing:.05em;background:rgba(244,238,226,.92);padding:3px 5px;border-radius:4px}
+.crop-label.a{left:24.7%;color:var(--amber)}
+.crop-label.b{left:40.3%;color:var(--green)}
+.crop-caption{font-size:11.5px;color:var(--ink-soft);line-height:1.4;margin-top:8px}
+.confidence{margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+.conf-head{font:600 9px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.conf-row{display:flex;align-items:center;gap:8px;margin-top:7px}
+.conf-row .letter{font:600 10px/1 var(--fm);width:10px;color:var(--ink-soft)}
+.meter{height:4px;border-radius:99px;background:rgba(33,28,21,.1);flex:1;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:inherit;background:var(--amber)}
+.conf-row:last-child .meter i{background:var(--green)}
+.conf-row em{font:500 9.5px/1 var(--fm);font-style:normal;color:var(--ink-soft);width:30px;text-align:right}
+.option-label{font:600 9.5px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-top:15px}
+.options{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}
+.opt{
+  height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);
+  font:600 15px/1 var(--fs);color:var(--ink);cursor:pointer
+}
+.opt.selected{background:var(--red);border-color:var(--red);color:#FFF7EA;box-shadow:0 7px 15px -9px rgba(192,59,33,.9)}
+.option-note{font-size:11px;line-height:1.4;color:var(--ink-soft);margin-top:8px}
+.queue{margin-top:15px;border-top:1px solid var(--line)}
+.queue-head{font:600 9px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);padding-top:11px}
+.queue-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(33,28,21,.09);font-size:11px;color:var(--ink-soft)}
+.queue-item .qnum{width:18px;font:600 11px/1 var(--fm);color:var(--ink)}
+.queue-item .qtype{color:var(--ink-soft)}
+.queue-item .qstate{margin-left:auto;font:500 8.5px/1 var(--fm);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);opacity:.72}
+.queue-item.active .qnum{color:var(--red)}
+.queue-item.active .qtype{color:var(--ink)}
+.review-actions{margin-top:auto;padding-top:14px}
+.review-actions .btn.primary{margin-top:0}
+.review-actions .btn.text{margin-top:5px}
+
+.shot figcaption{display:flex;gap:12px;align-items:flex-start;margin-top:15px;padding:0 4px}
+.shot .num{font:600 10px/1.4 var(--fm);color:var(--red);letter-spacing:.08em}
+.shot figcaption b{display:block;font:600 17px/1.1 var(--fd);letter-spacing:-.01em}
+.shot figcaption small{display:block;font-size:11px;line-height:1.45;color:var(--ink-soft);margin-top:5px;max-width:34ch}
+.foot{max-width:900px;margin:44px auto 0;padding-top:16px;border-top:1px solid rgba(33,28,21,.16);font:500 9.5px/1.5 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+@media (max-width:760px){
+  body{padding:30px 12px 38px}
+  .board{grid-template-columns:minmax(0,1fr);gap:32px}
+  .phone{width:min(360px,calc(100vw - 24px));height:780px;margin:0 auto}
+  .shot figcaption{max-width:360px;margin-left:auto;margin-right:auto}
+  .page{margin-bottom:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .qr-box{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="page">
+  <div class="kicker">Mockup alur · data contoh</div>
+  <h1>Pindai LJK</h1>
+  <p class="lede">Empat keadaan inti sebelum masuk ke Android: siap, memindai, hasil, dan memeriksa yang ragu. Semua diproses di HP, tanpa internet, dan kertas LJK tetap seperti sekarang.</p>
+  <div class="rule"></div>
+</header>
+
+<main class="board">
+  <!-- 01 BERANDA -->
+  <figure class="shot">
+    <div class="phone" aria-label="Layar beranda ujian">
+      <div class="statusbar">
+        <span>09:41</span>
+        <span class="status-icons" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18v-2M8 18v-5M12 18v-8M16 18V7M20 18V4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4"/><rect x="5" y="10" width="9" height="4" rx="1" fill="currentColor" stroke="none"/></svg>
+        </span>
+      </div>
+      <div class="appbar">
+        <div class="brand"><span class="mark">L</span><span>Pindai LJK</span></div>
+        <button class="icon-btn" aria-label="Setelan">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.4 1.4-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L9 17.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H7.6v-2h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1L10.4 8l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2h2v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.4 1.4-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+        </button>
+      </div>
+      <div class="screen home">
+        <div class="hero-row">
+          <div>
+            <div class="eyebrow">Ujian aktif</div>
+            <h2 class="display">Seni Budaya</h2>
+            <div class="meta">Kelas XII.3 · 35 soal PG</div>
+          </div>
+          <div class="stamp"><span>LJK</span><b>35</b></div>
+        </div>
+
+        <div class="card exam-card">
+          <div class="line-item"><span>Kunci jawaban</span><span class="ok">35 / 35 siap</span></div>
+          <div class="line-item"><span>Template</span><span class="mono">LJK35-V1</span></div>
+          <div class="line-item"><span>QR posisi</span><span class="mono">kanan atas</span></div>
+          <div class="rule-card"></div>
+          <div class="progress-row">
+            <div><span class="big-num">0</span><span class="muted">/ 35 lembar</span></div>
+            <span class="pill neutral">Belum mulai</span>
+          </div>
+          <button class="btn primary">Mulai pindai
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn text">Atur ujian</button>
+        </div>
+
+        <div class="steps">
+          <div class="step"><b>01</b><span>Arahkan kamera ke lembar</span></div>
+          <div class="step"><b>02</b><span>QR terbaca, lembar diluruskan</span></div>
+          <div class="step"><b>03</b><span>Periksa yang ditandai ragu</span></div>
+        </div>
+
+        <div class="note">
+          <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span>Semua data tersimpan di HP ini. Tidak butuh internet.</span>
+        </div>
+      </div>
+      <nav class="tabbar" aria-label="Navigasi utama">
+        <span class="tab active">
+          <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Ujian
+        </span>
+        <span class="tab">
+          <svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Rekap
+        </span>
+        <span class="tab">
+          <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M4 12h16"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Setelan
+        </span>
+      </nav>
+      <div class="home-indicator"></div>
+    </div>
+    <figcaption><span class="num">01</span><div><b>Beranda ujian</b><small>Kunci sudah siap, tinggal mulai pindai. Progres lembar kelihatan dari awal.</small></div></figcaption>
+  </figure>
+
+  <!-- 02 KAMERA -->
+  <figure class="shot">
+    <div class="phone dark" aria-label="Layar kamera memindai lembar">
+      <div class="statusbar light">
+        <span>09:41</span>
+        <span class="status-icons" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18v-2M8 18v-5M12 18v-8M16 18V7M20 18V4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4"/><rect x="5" y="10" width="9" height="4" rx="1" fill="currentColor" stroke="none"/></svg>
+        </span>
+      </div>
+      <div class="appbar dark-bar">
+        <button class="icon-btn dark" aria-label="Tutup kamera">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <div class="cam-title"><b>Pindai lembar</b><small>SENI BUDAYA · 12 / 35</small></div>
+        <button class="icon-btn dark" aria-label="Lampu kilat">
+          <svg viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6l1-8Z"/></svg>
+        </button>
+      </div>
+      <div class="camera-body">
+        <div class="qr-chip"><span class="dot"></span> QR terbaca</div>
+        <div class="template-chip">LJK35-V1</div>
+        <div class="finder">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="sheet">
+            <img src="ljk-sampel.jpg" alt="Lembar jawaban contoh di kamera">
+            <span class="qr-box"></span>
+          </div>
+        </div>
+        <div class="camera-hint">Tahan posisi · lembar dipotret otomatis</div>
+      </div>
+      <div class="cam-panel">
+        <div class="cam-status"><span class="dot"></span><span>Membaca lembar 12</span><span class="mono">35 SOAL</span></div>
+        <div class="bar"><span style="width:34%"></span></div>
+        <div class="cam-actions">
+          <button class="btn ghost">Potret manual</button>
+          <button class="btn ghost">Galeri</button>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+    <figcaption><span class="num">02</span><div><b>Memindai</b><small>QR jadi jangkar posisi. Lembar diluruskan otomatis; tidak ada tap sudut.</small></div></figcaption>
+  </figure>
+
+  <!-- 03 HASIL -->
+  <figure class="shot">
+    <div class="phone" aria-label="Layar hasil lembar">
+      <div class="statusbar">
+        <span>09:41</span>
+        <span class="status-icons" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18v-2M8 18v-5M12 18v-8M16 18V7M20 18V4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4"/><rect x="5" y="10" width="9" height="4" rx="1" fill="currentColor" stroke="none"/></svg>
+        </span>
+      </div>
+      <div class="appbar">
+        <button class="icon-btn" aria-label="Kembali">
+          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <span class="appbar-title">Hasil lembar</span>
+        <span class="count-chip">12 / 35</span>
+      </div>
+      <div class="screen result">
+        <div class="score-head">
+          <div>
+            <div class="eyebrow">Jawaban yakin</div>
+            <div class="score"><span>31</span><small>/ 35</small></div>
+          </div>
+          <span class="pill amber">4 ragu</span>
+        </div>
+        <p class="hint">Skor final muncul setelah 4 ragu dicek.</p>
+        <div class="id-row">
+          <span>NO. UJIAN 332</span><span class="sep"></span><span>KELAS XII.3</span>
+          <button class="link">Ubah</button>
+        </div>
+        <div class="card map-card">
+          <div class="card-head">
+            <b>Peta jawaban</b>
+            <span class="legend"><span class="ok"><i></i>yakin</span><span class="warn"><i></i>ragu</span></span>
+          </div>
+          <div class="mini-grid">
+            <span class="cell">1</span><span class="cell">2</span><span class="cell">3</span><span class="cell">4</span><span class="cell">5</span><span class="cell">6</span><span class="cell warn">7</span>
+            <span class="cell">8</span><span class="cell">9</span><span class="cell">10</span><span class="cell">11</span><span class="cell">12</span><span class="cell">13</span><span class="cell">14</span>
+            <span class="cell">15</span><span class="cell">16</span><span class="cell">17</span><span class="cell">18</span><span class="cell warn">19</span><span class="cell">20</span><span class="cell">21</span>
+            <span class="cell">22</span><span class="cell">23</span><span class="cell">24</span><span class="cell">25</span><span class="cell">26</span><span class="cell warn">27</span><span class="cell">28</span>
+            <span class="cell">29</span><span class="cell">30</span><span class="cell">31</span><span class="cell">32</span><span class="cell warn">33</span><span class="cell">34</span><span class="cell">35</span>
+          </div>
+          <div class="flag-row"><b>Ragu</b><span class="flag">7 · dua tanda</span><span class="flag">19 · tipis</span><span class="flag">27 · kosong</span><span class="flag">33 · dua tanda</span></div>
+        </div>
+        <div class="scan-proof">
+          <img src="ljk-sampel.jpg" alt="Thumbnail lembar 12">
+          <div><b>Lembar 12 tersimpan</b><span>Foto asli dan crop bukti ikut disimpan</span></div>
+          <button class="link">Lihat</button>
+        </div>
+        <div class="result-actions">
+          <button class="btn primary">Periksa 4 ragu
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn text">Lihat semua jawaban</button>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+    <figcaption><span class="num">03</span><div><b>Hasil lembar</b><small>Skor belum difinalkan selama masih ada ragu. Peta 35 nomor menunjukkan yang perlu dilihat.</small></div></figcaption>
+  </figure>
+
+  <!-- 04 REVIEW -->
+  <figure class="shot">
+    <div class="phone" aria-label="Layar memeriksa jawaban ragu">
+      <div class="statusbar">
+        <span>09:41</span>
+        <span class="status-icons" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18v-2M8 18v-5M12 18v-8M16 18V7M20 18V4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4"/><rect x="5" y="10" width="9" height="4" rx="1" fill="currentColor" stroke="none"/></svg>
+        </span>
+      </div>
+      <div class="appbar">
+        <button class="icon-btn" aria-label="Kembali">
+          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <span class="appbar-title">Periksa ragu</span>
+        <span class="count-chip">2 / 4</span>
+      </div>
+      <div class="screen review">
+        <div class="progress"><span style="width:50%"></span></div>
+        <div class="card review-card">
+          <div class="review-head">
+            <div><div class="eyebrow">Nomor</div><div class="display small">7</div></div>
+            <span class="pill amber">Ragu</span>
+          </div>
+          <div class="crop"><span class="crop-tag">CROP ASLI</span><span class="crop-label a">A</span><span class="crop-label b">B</span><img src="q7.jpg" alt="Crop jawaban nomor 7"></div>
+          <div class="crop-caption">Dua tanda terdeteksi di A dan B. B lebih jelas.</div>
+          <div class="confidence">
+            <div class="conf-head">Kekuatan tinta</div>
+            <div class="conf-row"><span class="letter">A</span><div class="meter"><i style="width:26%"></i></div><em>tipis</em></div>
+            <div class="conf-row"><span class="letter">B</span><div class="meter"><i style="width:58%"></i></div><em>jelas</em></div>
+          </div>
+          <div class="option-label">Jawaban siswa</div>
+          <div class="options">
+            <button class="opt" aria-label="Pilihan A">A</button>
+            <button class="opt selected" aria-label="Pilihan B">B</button>
+            <button class="opt" aria-label="Pilihan C">C</button>
+            <button class="opt" aria-label="Pilihan D">D</button>
+            <button class="opt" aria-label="Pilihan E">E</button>
+          </div>
+          <div class="option-note">Pilih satu. Pilihanmu yang dipakai untuk skor.</div>
+        </div>
+        <div class="queue">
+          <div class="queue-head">Antrean ragu</div>
+          <div class="queue-item active"><span class="qnum">7</span><span class="qtype">dua tanda</span><span class="qstate">sedang dicek</span></div>
+          <div class="queue-item"><span class="qnum">19</span><span class="qtype">tipis</span><span class="qstate">menunggu</span></div>
+          <div class="queue-item"><span class="qnum">27</span><span class="qtype">kosong</span><span class="qstate">menunggu</span></div>
+          <div class="queue-item"><span class="qnum">33</span><span class="qtype">dua tanda</span><span class="qstate">menunggu</span></div>
+        </div>
+        <div class="review-actions">
+          <button class="btn primary">Simpan &amp; lanjut</button>
+          <button class="btn text">Lewati nomor ini</button>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+    <figcaption><span class="num">04</span><div><b>Periksa ragu</b><small>Hanya sel yang tidak yakin yang minta tangan manusia. Crop aslinya selalu kelihatan.</small></div></figcaption>
+  </figure>
+</main>
+
+<footer class="foot">Pindai LJK · mockup alur v1 · data contoh · 2026</footer>
+</body>
+</html>
