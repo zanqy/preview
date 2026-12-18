@@ -589,16 +589,14 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   transition:opacity .2s ease}
 .tr-ring{position:fixed;left:0;top:0;border:2px solid rgba(180,49,31,.95);border-radius:0;
   pointer-events:none;z-index:3;box-sizing:border-box;transition:opacity .26s ease}
-.tr.scrolling .tr-ring{opacity:0;transition:opacity .18s ease}
 .tr-mark{position:fixed;left:0;top:0;pointer-events:none;font-family:var(--fm);font-size:8px;letter-spacing:.16em;
   text-transform:uppercase;color:#FBF6E7;background:var(--red);padding:2px 6px;border-radius:1px;z-index:4;
   transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .22s ease}
-.tr.scrolling .tr-mark{opacity:0;transition:opacity .18s ease}
 .tr-card{position:fixed;left:0;top:0;transform:translate(0,0);width:min(344px,calc(100vw - 24px));
   max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;
   background:var(--card);border:1px solid var(--line);border-radius:1px;padding:12px 14px 10px;z-index:5;
   box-shadow:0 26px 44px -30px rgba(40,26,8,.95),0 1px 0 rgba(255,255,255,.6) inset;
-  transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .22s ease;will-change:transform}
+  transition:opacity .22s ease;will-change:transform}
 .tr.on .tr-card{animation:trIn .38s ease both}
 @keyframes trIn{from{opacity:0}to{opacity:1}}
 .tr-isi{transition:opacity .18s ease,transform .18s ease}
@@ -1596,13 +1594,14 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
 
   STEPS.forEach(function () { elDots.appendChild(document.createElement('i')); });
 
-  /* tinggi kartu bisa berubah setelah teks/font selesai: hitung ulang posisi */
+  /* tinggi kartu bisa berubah setelah teks/font selesai: hitung ulang posisi (halus) */
+  var sibuk = false;
   if (window.ResizeObserver) {
     var roT = 0;
     new ResizeObserver(function () {
-      if (!aktif) return;
+      if (!aktif || sibuk) return;
       window.clearTimeout(roT);
-      roT = window.setTimeout(function () { place(false); }, 40);
+      roT = window.setTimeout(function () { if (aktif && !sibuk) place(true); }, 60);
     }).observe(tc);
   }
 
@@ -1615,36 +1614,49 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   function bodyOf(step) { return typeof step.body === 'function' ? step.body() : step.body; }
   function areaAtas() { return window.innerHeight - tc.offsetHeight - 24; }
 
-  /* lubang sorotan: satu lapisan, dipotong clip-path evenodd */
-  var animT = 0, punyaRect = false;
-  function rectSekarang() {
+  /* sorotan + kartu bergerak dalam satu tween (easing sama, biar tidak patah) */
+  var animT = 0, punyaRect = false, cardX = 0, cardY = 0;
+
+  function easeK(k) { return 1 - Math.pow(1 - k, 3); }
+
+  function stateSekarang() {
     return {
       l: parseFloat(ring.style.left) || 0, t: parseFloat(ring.style.top) || 0,
-      w: parseFloat(ring.style.width) || 0, h: parseFloat(ring.style.height) || 0
+      w: parseFloat(ring.style.width) || 0, h: parseFloat(ring.style.height) || 0,
+      x: cardX, y: cardY
     };
   }
-  function pakaiRect(r) {
-    ring.style.left = r.l + 'px';
-    ring.style.top = r.t + 'px';
-    ring.style.width = Math.max(10, r.w) + 'px';
-    ring.style.height = Math.max(10, r.h) + 'px';
-    setHole(r.l, r.t, Math.max(10, r.w), Math.max(10, r.h));
+  function pakaiState(s) {
+    var w = Math.max(10, s.w), h = Math.max(10, s.h);
+    ring.style.left = s.l + 'px';
+    ring.style.top = s.t + 'px';
+    ring.style.width = w + 'px';
+    ring.style.height = h + 'px';
+    setHole(s.l, s.t, w, h);
+    cardX = s.x; cardY = s.y;
+    tc.style.transform = 'translate(' + s.x + 'px,' + s.y + 'px)';
+    var mTop = s.t - 16;
+    if (mTop < 6) mTop = s.t + h - 4;
+    var mLeft = Math.min(Math.max(6, s.l), window.innerWidth - mark.offsetWidth - 6);
+    mark.style.transform = 'translate(' + Math.round(mLeft) + 'px,' + Math.round(mTop) + 'px)';
   }
   function bulat(r) {
-    return { l: Math.round(r.l), t: Math.round(r.t), w: Math.round(r.w), h: Math.round(r.h) };
+    return { l: Math.round(r.l), t: Math.round(r.t), w: Math.round(r.w), h: Math.round(r.h),
+             x: Math.round(r.x), y: Math.round(r.y) };
   }
   function geserKe(to, animate) {
     window.cancelAnimationFrame(animT);
-    if (!animate || reduce || !punyaRect) { pakaiRect(bulat(to)); punyaRect = true; return; }
-    var from = rectSekarang(), t0 = performance.now(), dur = 300;
+    if (!animate || reduce || !punyaRect) { pakaiState(bulat(to)); punyaRect = true; return; }
+    var from = stateSekarang(), t0 = performance.now(), dur = 380;
     function step(now) {
-      var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-      pakaiRect({
+      var k = Math.min(1, (now - t0) / dur), e = easeK(k);
+      pakaiState({
         l: from.l + (to.l - from.l) * e, t: from.t + (to.t - from.t) * e,
-        w: from.w + (to.w - from.w) * e, h: from.h + (to.h - from.h) * e
+        w: from.w + (to.w - from.w) * e, h: from.h + (to.h - from.h) * e,
+        x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e
       });
       if (k < 1) animT = window.requestAnimationFrame(step);
-      else pakaiRect(bulat(to));   /* hentikan di angka bulat: tidak ada sisa subpiksel */
+      else pakaiState(bulat(to));
     }
     animT = window.requestAnimationFrame(step);
   }
@@ -1694,19 +1706,16 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       else { cleft = Math.min(Math.max(m, rl), vw - cw - m); ctop = vh - ch - m; }
     }
 
-    geserKe({ l: rl, t: rt, w: rw, h: rh }, !!animate);
-    tc.style.transform = 'translate(' + Math.round(cleft) + 'px,' + Math.round(ctop) + 'px)';
-
-    var mTop = rt - 16;
-    if (mTop < 6) mTop = rt + Math.max(10, rh) - 4;
-    var mLeft = Math.min(Math.max(6, rl), vw - mark.offsetWidth - 6);
-    mark.style.transform = 'translate(' + Math.round(mLeft) + 'px,' + Math.round(mTop) + 'px)';
+    /* saat halaman menggulir, kartu tetap di tempat; hanya sorotan yang menemani */
+    var gulir = tour.classList.contains('scrolling');
+    geserKe({ l: rl, t: rt, w: rw, h: rh,
+              x: gulir ? cardX : cleft, y: gulir ? cardY : ctop }, !!animate);
   }
 
-  function tempatKartuFinal() {
-    var cw = tc.offsetWidth, ch = tc.offsetHeight;
-    tc.style.transform = 'translate(' + Math.round(Math.max(12, (window.innerWidth - cw) / 2)) + 'px,' +
-      Math.round(Math.max(12, (window.innerHeight - ch) / 2)) + 'px)';
+  function tempatKartuFinal(animate) {
+    var cw = tc.offsetWidth, ch = tc.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    geserKe({ l: -3, t: -3, w: vw + 6, h: vh + 6,
+              x: Math.max(12, (vw - cw) / 2), y: Math.max(12, (vh - ch) / 2) }, !!animate);
   }
 
   function reflow() {
@@ -1714,9 +1723,9 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     window.requestAnimationFrame(function () {
       if (!aktif) return;
       var step = STEPS[idx];
-      if (step && step.final) { tempatKartuFinal(); return; }
-      place();
-      reflowT = window.setTimeout(function () { if (aktif && !(STEPS[idx] && STEPS[idx].final)) place(false); }, 220);
+      if (step && step.final) { tempatKartuFinal(true); return; }
+      place(true);
+      reflowT = window.setTimeout(function () { if (aktif && !(STEPS[idx] && STEPS[idx].final)) place(true); }, 260);
     });
   }
 
@@ -1727,11 +1736,28 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     trIsi.classList.add('swap');
     window.clearTimeout(isiT);
     isiT = window.setTimeout(function () {
+      var h0 = tc.offsetHeight;
       elTitle.textContent = step.title;
       elBody.innerHTML = isi;
+      var h1 = tc.offsetHeight;
+      if (!reduce && Math.abs(h1 - h0) > 2) {
+        sibuk = true;
+        tc.style.transition = 'opacity .22s ease, height .36s cubic-bezier(.45,0,.25,1)';
+        tc.style.overflow = 'hidden';
+        tc.style.height = h0 + 'px';
+        void tc.offsetHeight;
+        tc.style.height = h1 + 'px';
+        window.setTimeout(function () {
+          tc.style.height = '';
+          tc.style.overflow = '';
+          tc.style.transition = '';
+          sibuk = false;
+          if (aktif) place(true);
+        }, 380);
+      }
       trIsi.classList.remove('swap');
       reflow();
-    }, 130);
+    }, 160);
   }
 
   function show(i, instant) {
@@ -1753,9 +1779,8 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     if (isFinal) {
       mark.hidden = true;
       ring.style.opacity = '0';
-      tutupLubang();
-      tempatKartuFinal();
-      window.setTimeout(function () { if (aktif && STEPS[idx] && STEPS[idx].final) tempatKartuFinal(); }, 170);
+      tempatKartuFinal(true);
+      window.setTimeout(function () { if (aktif && STEPS[idx] && STEPS[idx].final) tempatKartuFinal(true); }, 220);
       try { trFin.querySelector('.tr-cta').focus({ preventScroll: true }); } catch (e) {}
       return;
     }
@@ -1772,15 +1797,12 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       return;
     }
 
-    /* langkah ini perlu menggulir: tutup lubang dulu (gelap rata), gulir, lalu buka lagi */
+    /* menggulir: sorotan ikut elemen (menempel), tidak ditutup */
     tour.classList.add('scrolling');
-    tutupLubang();
-    tc.style.opacity = '0';
     window.scrollTo({ top: desired, behavior: 'smooth' });
     pending = function () {
       place(false);
       tour.classList.remove('scrolling');
-      tc.style.opacity = '1';
       try { btnNext.focus({ preventScroll: true }); } catch (e) {}
     };
     window.setTimeout(function () { var p = pending; if (p) { pending = null; p(); } }, 1000);
