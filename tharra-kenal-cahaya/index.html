@@ -577,6 +577,11 @@ html.intro-run .aboutcard{opacity:0}
   transition:transform .52s cubic-bezier(.4,0,.7,1),opacity .42s ease}
 body.kn-lock{overflow:hidden}
 body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
+@keyframes trMasuk{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+body.tr-masuk .wrap{animation:trMasuk .78s cubic-bezier(.2,.85,.3,1) both}
+body.tr-masuk .wrap .navwrap,body.tr-masuk .wrap .nav{animation:trTurun .7s cubic-bezier(.2,.85,.3,1) both}
+@keyframes trTurun{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+body.tr-masuk .wrap h1,body.tr-masuk .wrap .eyebrow{animation:trNaik .85s .06s cubic-bezier(.2,.85,.3,1) both}
 @keyframes knPage{from{opacity:.4;transform:translateY(9px)}to{opacity:1;transform:none}}
 
 /* ---------- 2. panduan: gelap rata, tanpa lubang ---------- */
@@ -603,8 +608,9 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
 .tr-isi.swap{opacity:0;transform:translateY(-4px)}
 .tr-fin{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .tr-fin[hidden]{display:none}
-.tr-fin-alt{margin:2px 0 0;font:400 11.5px/1.5 var(--sans);color:var(--soft);text-align:center}
-.tr-fin-alt a{color:var(--soft);text-underline-offset:3px}
+.tr-fin-alt{margin:0;font-family:var(--fm);font-size:9.5px;line-height:1.7;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--faint);text-align:center}
+.tr-fin-alt a{color:var(--soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .tr-fin-alt a:hover{color:var(--red)}
 .tr.bye .tr-card{transform:translate(var(--cx,0),var(--cy,0)) translateY(-14px);opacity:0;transition:transform .34s cubic-bezier(.4,0,.2,1),opacity .3s ease}
 .tr-cta{width:100%;font:inherit;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--red);
@@ -1876,8 +1882,15 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   btnClose.addEventListener('click', endTour);
   var btnMasuk = document.getElementById('trMasuk');
   if (btnMasuk) btnMasuk.addEventListener('click', function () {
-    if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (window.scrollY > 4) window.scrollTo(0, 0);
     endTour();
+    /* setelah tirai lepas, halaman dibuka dengan animasi masuk: terasa baru masuk */
+    if (!reduce) window.setTimeout(function () {
+      document.body.classList.remove('kn-reveal', 'tr-masuk');
+      void document.body.offsetWidth;
+      document.body.classList.add('tr-masuk');
+      window.setTimeout(function () { document.body.classList.remove('tr-masuk'); }, 1100);
+    }, 200);
   });
   window.addEventListener('keydown', function (e) {
     if (!aktif) return;
