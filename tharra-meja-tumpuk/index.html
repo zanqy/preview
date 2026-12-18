@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Meja Kerja — OSIS Humas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --meja:#241E17; --meja-2:#2E261D; --meja-3:#3A3026;
+  --kertas:#F5EDDA; --kertas-2:#EFE4C9; --kertas-3:#E4D6B4;
+  --tinta:#221D15; --tinta-50:rgba(34,29,21,.62); --tinta-35:rgba(34,29,21,.38);
+  --krem:#F4EDDC; --krem-60:rgba(244,237,220,.62); --krem-30:rgba(244,237,220,.3);
+  --merah:#C03B21; --hijau:#3C6B33; --emas:#B5810E;
+  --fd:'Fraunces',Georgia,serif; --fs:'Spectral',Georgia,serif; --fm:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--meja);color:var(--krem);font-family:var(--fs);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+::selection{background:var(--merah);color:#fff}
+:focus-visible{outline:2px solid #E8B27A;outline-offset:2px}
+
+.meja{min-height:100vh;display:flex;flex-direction:column;position:relative}
+.meja:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:3px 3px}
+
+/* ---------- bar atas ---------- */
+.bar{display:flex;align-items:center;gap:16px;padding:0 24px;height:62px;border-bottom:1px solid rgba(244,237,220,.14);position:relative;z-index:2}
+.merek{display:flex;align-items:center;gap:11px}
+.merek .cap{width:34px;height:34px;border-radius:50%;background:var(--kertas-2);color:var(--tinta);
+  display:grid;place-items:center;font:600 15px var(--fd);flex:none}
+.merek b{display:block;font:600 15.5px/1.1 var(--fd);color:var(--krem)}
+.merek span{display:block;font:500 9.5px var(--fm);letter-spacing:.24em;text-transform:uppercase;color:var(--krem-60);margin-top:2px}
+.cari{margin-left:auto;display:flex;align-items:center;gap:9px;height:38px;width:min(280px,42vw);
+  border:1px solid rgba(244,237,220,.22);border-radius:6px;padding:0 11px;background:rgba(255,255,255,.03)}
+.cari svg{width:15px;height:15px;stroke:var(--krem-60);fill:none;stroke-width:1.7;flex:none}
+.cari input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:13px;color:var(--krem)}
+.cari input::placeholder{color:var(--krem-60)}
+.siapa{display:flex;align-items:center;gap:10px;font:400 11px var(--fm);color:var(--krem-60);white-space:nowrap}
+
+/* ---------- panggung ---------- */
+.panggung{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:34px;
+  padding:20px 26px 0;height:calc(100vh - 166px);min-height:420px;overflow:hidden;position:relative;z-index:1}
+.panggung.baca-buka{grid-template-columns:minmax(300px,380px) minmax(0,1fr)}
+
+/* tumpukan */
+.tumpuk{position:relative}
+.tumpuk .label{font:500 10px var(--fm);letter-spacing:.28em;text-transform:uppercase;color:var(--krem-60);margin-bottom:14px}
+.stack{position:relative;height:300px}
+.amplop{position:absolute;left:0;top:0;width:min(340px,100%);height:214px;background:var(--kertas-2);perspective:900px;
+  border:1px solid rgba(34,29,21,.38);border-radius:5px;transform-origin:50% 92%;
+  box-shadow:0 22px 34px -20px rgba(0,0,0,.85),0 2px 0 rgba(255,255,255,.25) inset;
+  transition:transform .32s cubic-bezier(.2,.8,.3,1),opacity .3s ease;text-align:left;padding:0;overflow:hidden}
+.amplop[data-kode]{cursor:pointer}
+.amplop.atas:hover{transform:translateY(-6px) rotate(0deg) !important}
+.amplop[data-kode]:hover{box-shadow:0 0 0 1px rgba(232,178,122,.45),0 22px 34px -20px rgba(0,0,0,.85)}
+.amplop .pita{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px}
+.amplop .tutup{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#EFE3C6,#E4D5B2);
+  clip-path:polygon(0 0,100% 0,50% 78%);border-bottom:1px solid rgba(34,29,21,.18);
+  transform-origin:50% 0;transition:transform .45s ease}
+.amplop .segel{position:absolute;left:50%;top:52%;width:34px;height:34px;margin-left:-17px;margin-top:-17px;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#D2573B,#A52F18);box-shadow:0 2px 4px rgba(0,0,0,.35);
+  display:grid;place-items:center;color:#F6D9C9;font:600 11px var(--fd);transition:opacity .3s}
+.amplop .ke{position:relative;font:500 9.5px var(--fm);letter-spacing:.22em;text-transform:uppercase;color:var(--tinta-50)}
+.amplop .cuplikan{margin-top:6px;font:italic 400 12.5px/1.45 var(--fs);color:rgba(34,29,21,.72);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.amplop .baris-bawah{display:flex;align-items:center;gap:8px;margin-top:10px;font:400 10px var(--fm);color:var(--tinta-50)}
+.amplop .titik{width:6px;height:6px;border-radius:50%;background:var(--merah)}
+.amplop.buka .tutup{transform:rotateX(-168deg)}
+.amplop.buka .segel{opacity:0}
+.amplop.dipilih{box-shadow:0 0 0 2px rgba(232,178,122,.55),0 22px 34px -20px rgba(0,0,0,.85)}
+.amplop.kosong{border-style:dashed;background:transparent;box-shadow:none;cursor:default}
+.amplop.kosong .pita{align-items:center;justify-content:center;text-align:center;color:var(--krem-60);font:400 12px/1.5 var(--fs)}
+
+.petunjuk{margin-top:16px;font:400 12px/1.6 var(--fs);color:var(--krem-60);max-width:34ch}
+.petunjuk b{color:var(--krem);font-weight:500}
+
+/* kertas baca */
+.baca{min-height:0;height:100%;overflow-y:auto;padding-bottom:16px;scrollbar-width:thin}
+.kertas{background:var(--kertas);color:var(--tinta);border-radius:4px;padding:26px clamp(18px,2.6vw,34px) 30px;
+  box-shadow:0 26px 50px -30px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.6) inset;
+  position:relative;max-width:760px;margin:0 auto;animation:angkat .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes angkat{from{opacity:0;transform:translateY(14px) rotate(-.5deg)}to{opacity:1;transform:none}}
+.kertas .kepala{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;
+  border-bottom:1px solid rgba(34,29,21,.16)}
+.kertas .ke{font:500 10.5px var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--tinta-50)}
+.kertas .waktu{margin-left:auto;font:400 10.5px var(--fm);color:var(--tinta-50)}
+.kertas h2{margin-top:18px;font:600 21px/1.25 var(--fd);letter-spacing:-.2px}
+.kertas .meta{margin-top:5px;font:400 11px var(--fm);letter-spacing:.08em;color:var(--tinta-50)}
+.kertas .isi{margin-top:18px;font:400 15px/1.78 var(--fs);white-space:pre-wrap;overflow-wrap:anywhere;max-width:64ch;color:#2A231A}
+.kertas .kaki{margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;font:400 10.5px var(--fm);color:var(--tinta-50);
+  border-top:1px solid rgba(34,29,21,.12);padding-top:12px}
+.kertas .kaki b{font-weight:500;color:rgba(34,29,21,.78)}
+
+/* cap karet */
+.cap-karet{position:absolute;right:clamp(14px,3vw,40px);bottom:58px;padding:9px 18px 8px;border:3px solid currentColor;
+  border-radius:9px;font:700 21px var(--fd);letter-spacing:.12em;color:#9C3119;opacity:0;
+  transform:rotate(-9deg) scale(1.6);mix-blend-mode:multiply;
+  box-shadow:inset 0 0 0 1px currentColor;pointer-events:none;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='60' filter='url(%23n)' opacity='0.86'/%3E%3C/svg%3E");
+  -webkit-mask-size:cover}
+.cap-karet.hijau{color:#37612F}
+.cap-karet.emas{color:#8A6109}
+.cap-karet.turun{animation:tekan .55s cubic-bezier(.2,1.5,.3,1) forwards}
+@keyframes tekan{0%{opacity:0;transform:rotate(-9deg) scale(2.1)}55%{opacity:1;transform:rotate(-9deg) scale(.96)}
+  75%{transform:rotate(-9deg) scale(1.04)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+
+/* alat cap */
+.alat{display:flex;gap:10px;flex-wrap:wrap;margin:16px auto 0;max-width:760px;animation:angkat .4s .08s both}
+.alat button{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border-radius:8px;
+  border:1.5px solid rgba(244,237,220,.26);color:var(--krem);font:500 12.5px var(--fs);
+  background:rgba(255,255,255,.04);transition:transform .12s ease,border-color .2s,background .2s}
+.alat button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7}
+.alat button:hover{border-color:rgba(244,237,220,.55);background:rgba(255,255,255,.08)}
+.alat button:active{transform:translateY(1px)}
+.alat button[disabled]{opacity:.35;cursor:default}
+.alat .petunjuk-alat{margin-left:auto;align-self:center;font:400 11px var(--fm);color:var(--krem-60)}
+
+.kosong-baca{max-width:760px;margin:0 auto;border:1px dashed rgba(244,237,220,.22);border-radius:6px;
+  padding:40px 24px;text-align:center;color:var(--krem-60);font:400 13px/1.7 var(--fs)}
+.kosong-baca b{display:block;color:var(--krem);font:500 15px var(--fs);margin-bottom:6px}
+
+/* ---------- laci bawah ---------- */
+.laci{display:flex;gap:14px;padding:16px 26px 18px;position:relative;z-index:2;align-items:stretch;overflow-x:auto;flex:none}
+.laci .tutup-laci{flex:none;align-self:flex-end;font:500 9.5px var(--fm);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--krem-60);padding-bottom:6px;margin-right:4px}
+.laci button{display:flex;align-items:center;gap:12px;min-height:64px;padding:0 16px;border-radius:6px 6px 4px 4px;
+  border:1px solid rgba(244,237,220,.16);border-top:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.05));
+  color:var(--krem-60);min-width:150px;text-align:left;transition:transform .18s ease,color .2s,border-color .2s;
+  position:relative}
+.laci button:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--meja-3);
+  border-radius:3px 3px 0 0}
+.laci button b{font:600 22px var(--fd);color:var(--krem)}
+.laci button span{font:500 10px var(--fm);letter-spacing:.18em;text-transform:uppercase}
+.laci button:hover{color:var(--krem);border-color:rgba(244,237,220,.32)}
+.laci button.on{color:var(--krem);border-color:rgba(232,178,122,.5);transform:translateY(-4px);
+  background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1))}
+.laci button.on b{color:#E8B27A}
+
+/* ---------- mobile ---------- */
+@media (max-width:1023px){
+  .bar{padding:0 14px;gap:10px;height:56px}
+  .siapa span{display:none}
+  .panggung{grid-template-columns:1fr;padding:14px 14px 0;gap:16px}
+  .stack{height:210px}
+  .amplop{width:min(320px,100%);height:190px}
+  .tumpuk .label{margin-bottom:10px}
+  .petunjuk{display:none}
+  .baca{display:none}
+  .baca.buka{display:block;position:fixed;inset:0;z-index:60;overflow-y:auto;background:var(--meja);padding:0 12px 96px}
+  .baca.buka .balik{display:inline-flex}
+  .balik{display:none;align-items:center;gap:7px;margin:12px 4px 12px;min-height:42px;padding:0 13px;border-radius:8px;
+    border:1px solid rgba(244,237,220,.25);color:var(--krem);font:500 12.5px var(--fs)}
+  .balik svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .kertas{padding:20px 15px 24px}
+  .kertas h2{font-size:19px}
+  .kertas .isi{font-size:14.5px}
+  .alat{padding:0 2px}
+  .alat .petunjuk-alat{display:none}
+  .alat button{flex:1;justify-content:center}
+  .laci{padding:12px 14px 16px;gap:9px}
+  .laci .tutup-laci{display:none}
+  .laci button{min-width:118px;min-height:56px;padding:0 12px}
+  .laci button b{font-size:18px}
+  .laci button span{font-size:9px;letter-spacing:.12em}
+}
+</style>
+</head>
+<body>
+<div class="meja">
+
+  <header class="bar">
+    <div class="merek">
+      <span class="cap">O</span>
+      <div><b>OSIS Humas</b><span>Meja kerja</span></div>
+    </div>
+    <label class="cari">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input type="search" id="cari" placeholder="Cari kode atau isi surat" aria-label="Cari surat">
+    </label>
+    <div class="siapa"><span>Admin OSIS</span></div>
+  </header>
+
+  <main class="panggung">
+    <section class="tumpuk">
+      <p class="label" id="labelTumpuk">Tumpukan · masuk</p>
+      <div class="stack" id="stack"></div>
+      <p class="petunjuk" id="petunjuk">Klik <b>amplop paling atas</b> untuk membukanya. Surat yang sudah diberi cap pindah ke laci bawah.</p>
+    </section>
+
+    <section class="baca" id="baca" aria-live="polite">
+      <button class="balik" id="balik">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        Meja
+      </button>
+      <div id="wadahKertas"></div>
+      <div class="alat" id="alat"></div>
+    </section>
+  </main>
+
+  <footer class="laci" id="laci" aria-label="Laci surat"></footer>
+</div>
+
+<script>
+const surat = [
+  { kode:'ASP-2847', status:'baru', kategori:'Fasilitas', waktu:'12 menit lalu',
+    isi:"Lampu di toilet lantai dua mati sejak bulan lalu, dan satu keran bocor terus sampai airnya menggenang di depan pintu. Kami sudah lapor ke petugas kebersihan, katanya sudah diteruskan, tapi belum ada perubahan. Kalau bisa diperbaiki sebelum ujian, soalnya banyak yang nunggu di luar." },
+  { kode:'ASP-2846', status:'baru', kategori:'Akademik', waktu:'48 menit lalu',
+    isi:"Jadwal ulangan sering bertabrakan dengan kegiatan ekstrakurikuler. Minggu lalu ada tiga kelas yang ulangannya bareng dengan latihan lomba, jadi harus pilih salah satu. Mungkin bisa dikoordinasi lebih awal." },
+  { kode:'ASP-2845', status:'proses', kategori:'Kegiatan', waktu:'2 jam lalu',
+    isi:"Ruang kegiatan kami sempit dan sering dipakai rapat lain. Kami pernah menunggu hampir dua jam cuma untuk menyelesaikan satu halaman mading, duduk di koridor. Kalau ada jadwal tetap, kami bisa kerja lebih tenang." },
+  { kode:'ASP-2844', status:'proses', kategori:'Fasilitas', waktu:'4 jam lalu',
+    isi:"Tempat sampah di koridor sayap barat cuma satu untuk empat kelas. Sore hari sudah menumpuk dan baunya sampai ke kelas paling dekat." },
+  { kode:'ASP-2843', status:'terus', kategori:'Akademik', waktu:'kemarin',
+    isi:"Saya menulis ini bukan untuk mengeluh tanpa alasan, tapi karena sudah cukup lama saya menyimpan cerita ini. Semuanya dimulai ketika saya masuk sebagai siswa baru: koridornya panjang, kelasnya banyak, dan saya tidak mengenal satu orang pun.\n\nMinggu pertama terasa lambat. Saya selalu datang terlalu pagi karena takut terlambat, lalu duduk di kantin sendirian sambil memperhatikan kelompok yang sudah terbentuk sejak SMP. Rasanya seperti menonton film dari balik kaca: semua orang punya tempat, kecuali saya.\n\nPerlahan saya mulai memberanikan diri ikut jurnalistik. Guru pembina menyambut dengan hangat, memberi saya tugas menulis liputan kecil. Saya tulis tiga halaman, penuh coretan, dan beliau bilang tulisannya jujur.\n\nNamun ada satu hal yang sampai sekarang mengganggu saya, dan inilah alasan utama surat ini: ruang kegiatan kami sangat terbatas. Ada empat ekstrakurikuler yang harus bergantian memakai satu ruangan, dan jadwalnya sering bertabrakan dengan rapat internal.\n\nSaya juga ingin menyampaikan soal kantin. Harga naik hampir setiap semester, porsi makin sedikit, dan antrean di jam istirahat panjang sekali sampai ke tangga. Banyak teman memilih tidak makan, lalu membeli jajan di luar, padahal aturannya tidak memperbolehkan.\n\nKalau boleh mengusulkan, kami tidak meminta ruangan baru. Kami hanya butuh jadwal tetap yang tidak bertabrakan, satu loker untuk menyimpan alat, dan perbaikan lampu serta keran di toilet. Terima kasih sudah membaca sampai akhir." },
+  { kode:'ASP-2842', status:'selesai', kategori:'Kegiatan', waktu:'kemarin',
+    isi:"Usul untuk class meeting: tambah cabang lomba yang tidak butuh lapangan, misalnya catur, desain poster, dan debat. Teman-teman yang tidak suka olahraga jadi punya ruang." },
+  { kode:'ASP-2841', status:'selesai', kategori:'Lainnya', waktu:'2 hari lalu',
+    isi:"Kantin buka terlalu siang, jam istirahat pertama belum ada yang jualan. Kami sering sarapan di luar sekolah karena itu." },
+  { kode:'ASP-2840', status:'baru', kategori:'Fasilitas', waktu:'2 hari lalu',
+    isi:"Ada dua kursi di kelas sebelas yang sandarannya lepas. Kalau diduduki bunyinya berisik dan hampir jatuh." },
+  { kode:'ASP-2839', status:'proses', kategori:'Kegiatan', waktu:'3 hari lalu',
+    isi:"Mading di lantai satu isinya masih semester lalu. Mungkin bisa dijadwalkan penggantian tiap dua minggu supaya teman-teman tetap baca." },
+  { kode:'ASP-2838', status:'selesai', kategori:'Akademik', waktu:'3 hari lalu',
+    isi:"Perpustakaan perlu tambahan buku pelajaran kelas dua belas. Yang ada sekarang banyak yang halamannya sudah lepas." },
+  { kode:'ASP-2837', status:'selesai', kategori:'Lainnya', waktu:'4 hari lalu',
+    isi:"Terima kasih untuk perbaikan lampu di lapangan. Sekarang latihan sore tidak gelap lagi." }
+];
+
+const LACI = [
+  { id:'masuk',    nama:'Masuk',    hitung:s => s.status === 'baru', cap:'' },
+  { id:'diproses', nama:'Diproses', hitung:s => s.status === 'proses' || s.status === 'terus', cap:'' },
+  { id:'selesai',  nama:'Selesai',  hitung:s => s.status === 'selesai', cap:'' }
+];
+
+let laci = 'masuk';
+let pin = null;
+let kata = '';
+let aktif = null;     // kode surat yang terbuka
+let capSekarang = null;
+
+const el = id => document.getElementById(id);
+const stack = el('stack'), laciEl = el('laci'), wadah = el('wadahKertas'), alat = el('alat');
+
+function diLaci(id){
+  const l = LACI.find(x => x.id === id);
+  const list = surat.filter(s => (kata ? cocok(s) : true) && l.hitung(s));
+  if (!pin || id !== laci) return list;
+  const i = list.findIndex(s => s.kode === pin);
+  return i > 0 ? [list[i], ...list.slice(0, i), ...list.slice(i + 1)] : list;
+}
+function cocok(s){
+  const q = kata.toLowerCase();
+  return s.kode.toLowerCase().includes(q) || s.isi.toLowerCase().includes(q);
+}
+
+function gambarTumpuk(){
+  const data = diLaci(laci);
+  el('labelTumpuk').textContent = 'Tumpukan · ' + LACI.find(x => x.id === laci).nama.toLowerCase();
+  if (!data.length){
+    stack.innerHTML = `<div class="amplop kosong" style="transform:none"><div class="pita"><span>Laci ini kosong.</span><span>Belum ada surat dengan status ini.</span></div></div>`;
+    stack.querySelector('.amplop').style.display = 'grid';
+    return;
+  }
+  const tampil = data.slice(0, 5);
+  stack.innerHTML = tampil.map((s, i) => {
+    const atas = i === 0;
+    const geser = i * 13;
+    const miring = i === 0 ? 0 : (i % 2 ? 1.1 : -1.1) * (1 + i * .15);
+    return `<button class="amplop ${atas ? 'atas' : ''} ${s.kode === aktif ? 'buka dipilih' : ''} ${s.status !== 'baru' ? 'buka' : ''}"
+      data-kode="${s.kode}" aria-label="Buka surat ${s.kode}"
+      style="z-index:${20 - i};transform:translateY(${geser}px) rotate(${miring}deg) scale(${1 - i * .012});opacity:${i > 3 ? .55 : 1}">
+      <span class="tutup"></span>
+      <span class="segel">${s.status === 'baru' ? '◉' : ''}</span>
+      <span class="pita">
+        <span class="ke">${s.kode} · ${s.kategori}</span>
+        <span class="cuplikan">${s.isi.replace(/\n+/g, ' ')}</span>
+        <span class="baris-bawah">${s.status === 'baru' ? '<span class="titik"></span>belum dibuka' : labelStatus(s.status)} · ${s.waktu}</span>
+      </span>
+    </button>`;
+  }).join('');
+}
+
+function labelStatus(s){
+  return s === 'baru' ? 'belum dibuka' : s === 'proses' ? 'diproses' : s === 'terus' ? 'diteruskan' : 'selesai';
+}
+
+function gambarKertas(){
+  if (!aktif){
+    wadah.innerHTML = `<div class="kosong-baca"><b>Ambil amplop dari tumpukan</b>Surat yang kau buka akan terbentang di sini, utuh sampai paragraf terakhir.</div>`;
+    alat.innerHTML = '';
+    return;
+  }
+  const s = surat.find(x => x.kode === aktif);
+  const cap = capSekarang || (s.status === 'terus' ? {teks:'DITERUSKAN', warna:'hijau'} : s.status === 'selesai' ? {teks:'SELESAI', warna:''} : null);
+  wadah.innerHTML = `
+    <article class="kertas" id="kertas">
+      <div class="kepala">
+        <span class="ke">${s.kode}</span>
+        <span class="waktu">${s.waktu}</span>
+      </div>
+      <h2>Surat dari siswa</h2>
+      <div class="meta">${s.kategori} · anonim</div>
+      <div class="isi">${s.isi}</div>
+      <div class="kaki">
+        <span>masuk <b>${s.waktu}</b></span>
+        <span>tindakan <b>${labelStatus(s.status)}</b></span>
+      </div>
+      ${cap ? `<div class="cap-karet ${cap.warna} ${cap.baru ? 'turun' : ''}" style="${cap.baru ? '' : 'opacity:1;transform:rotate(-9deg) scale(1)'}">${cap.teks}</div>` : ''}
+    </article>`;
+  alat.innerHTML = `
+    <button data-cap="teruskan">
+      <svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6"/></svg>
+      Cap: DITERUSKAN
+    </button>
+    <button data-cap="dibalas">
+      <svg viewBox="0 0 24 24"><path d="M20 12H7M12 6l-6 6 6 6"/></svg>
+      Cap: DIBALAS
+    </button>
+    <button data-cap="selesai">
+      <svg viewBox="0 0 24 24"><path d="m5 13 4 4 10-11"/></svg>
+      Cap: SELESAI
+    </button>
+    <span class="petunjuk-alat">cap menempel di surat, lalu surat pindah laci</span>`;
+}
+
+function gambarLaci(){
+  laciEl.innerHTML = `<span class="tutup-laci">Laci</span>` + LACI.map(l => {
+    const n = surat.filter(l.hitung).length;
+    return `<button class="${l.id === laci ? 'on' : ''}" data-laci="${l.id}" ${l.id === laci ? 'aria-current="true"' : ''}>
+      <b>${n}</b><span>${l.nama}</span>
+    </button>`;
+  }).join('');
+}
+
+function pilihTumpuk(){
+  aktif = null; capSekarang = null;
+  gambarTumpuk(); gambarKertas(); gambarLaci();
+}
+
+/* aksi: cap */
+const CAP = {
+  teruskan: { teks:'DITERUSKAN', warna:'hijau', status:'terus' },
+  dibalas:  { teks:'DIBALAS',    warna:'emas',  status:'proses' },
+  selesai:  { teks:'SELESAI',    warna:'',      status:'selesai' }
+};
+
+function pasangCap(jenis){
+  const s = surat.find(x => x.kode === aktif);
+  if (!s) return;
+  const c = CAP[jenis];
+  s.status = c.status;
+  capSekarang = { teks:c.teks, warna:c.warna, baru:true };
+  gambarKertas();
+}
+
+stack.addEventListener('click', e => {
+  const a = e.target.closest('.amplop[data-kode]');
+  if (!a) return;
+  pin = a.dataset.kode;
+  aktif = a.dataset.kode;
+  capSekarang = null;
+  gambarTumpuk(); gambarKertas();
+  if (matchMedia('(max-width:1023px)').matches) el('baca').classList.add('buka');
+});
+
+alat.addEventListener('click', e => {
+  const b = e.target.closest('[data-cap]');
+  if (!b || !aktif) return;
+  pasangCap(b.dataset.cap);
+  setTimeout(() => {
+    if (!aktif) return;
+    pindahSetelahCap();
+  }, 1150);
+});
+
+function pindahSetelahCap(){
+  const s = surat.find(x => x.kode === aktif);
+  if (!s) return;
+  aktif = null; capSekarang = null;
+  gambarTumpuk(); gambarKertas(); gambarLaci();
+  el('baca').classList.remove('buka');
+  el('petunjuk').innerHTML = `Surat <b>${s.kode}</b> sudah dicap <b>${labelStatus(s.status)}</b> dan pindah ke laci ${s.status === 'selesai' ? 'selesai' : 'diproses'}.`;
+}
+
+laciEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-laci]');
+  if (!b) return;
+  laci = b.dataset.laci; pin = null; pilihTumpuk();
+});
+
+el('cari').addEventListener('input', e => {
+  kata = e.target.value.trim();
+  if (aktif && !diLaci(laci).some(s => s.kode === aktif)){ aktif = null; capSekarang = null; }
+  gambarTumpuk(); gambarKertas(); gambarLaci();
+});
+
+el('balik').addEventListener('click', () => el('baca').classList.remove('buka'));
+
+pilihTumpuk();
+</script>
+</body>
+</html>
