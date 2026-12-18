@@ -1714,8 +1714,13 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
 
   function tempatKartuFinal(animate) {
     var cw = tc.offsetWidth, ch = tc.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
-    geserKe({ l: -3, t: -3, w: vw + 6, h: vh + 6,
+    var rl = parseFloat(ring.style.left) || 0, rt = parseFloat(ring.style.top) || 0;
+    var rw = parseFloat(ring.style.width) || 0, rh = parseFloat(ring.style.height) || 0;
+    /* lubang menutup dari titik tengah cincin: latar kembali redup merata, kartu meluncur ke tengah */
+    geserKe({ l: rl + rw / 2 - 1, t: rt + rh / 2 - 1, w: 2, h: 2,
               x: Math.max(12, (vw - cw) / 2), y: Math.max(12, (vh - ch) / 2) }, !!animate);
+    if (reduce) tutupLubang();
+    else window.setTimeout(function () { if (aktif && STEPS[idx] && STEPS[idx].final) tutupLubang(); }, 420);
   }
 
   function reflow() {
