@@ -603,7 +603,11 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
 .tr-isi.swap{opacity:0;transform:translateY(-4px)}
 .tr-fin{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .tr-fin[hidden]{display:none}
-.tr-cta{min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--red);
+.tr-fin-alt{margin:2px 0 0;font:400 11.5px/1.5 var(--sans);color:var(--soft);text-align:center}
+.tr-fin-alt a{color:var(--soft);text-underline-offset:3px}
+.tr-fin-alt a:hover{color:var(--red)}
+.tr.bye .tr-card{transform:translate(var(--cx,0),var(--cy,0)) translateY(-14px);opacity:0;transition:transform .34s cubic-bezier(.4,0,.2,1),opacity .3s ease}
+.tr-cta{width:100%;font:inherit;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--red);
   background:var(--red);color:#FBF6E7;text-decoration:none;font-family:var(--fm);font-size:9.5px;
   letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
 .tr-cta:hover{background:#9E2A1A;border-color:#9E2A1A}
@@ -1451,8 +1455,8 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       <p class="tr-body" id="trBody"></p>
     </div>
     <div class="tr-fin" id="trFin" hidden>
-      <a class="tr-cta" href="https://tharra.vercel.app/katakan">Tulis aspirasi →</a>
-      <a class="tr-cta alt" href="https://tharra.vercel.app/aksara">Buka mading →</a>
+      <button class="tr-cta" id="trMasuk" type="button">Masuk ke Tharra →</button>
+      <p class="tr-fin-alt">atau langsung ke <a href="https://tharra.vercel.app/katakan">tulis aspirasi</a>&nbsp;·&nbsp;<a href="https://tharra.vercel.app/aksara">buka mading</a></p>
     </div>
     <div class="tr-foot">
       <div class="tr-dots" id="trDots" aria-hidden="true"></div>
@@ -1571,8 +1575,8 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       body: 'Mading sekolah dan surat untuk kelas. Tombolnya <b>Buka mading →</b>. Perlu akun sekolah untuk menulis.' },
     { sel: ['.howto'], mark: 'alurnya', title: 'Alurnya tiga langkah',
       body: 'Pilih ruang, tulis satu paragraf, simpan kode balasan. Kode itu satu-satunya cara membaca jawaban tanpa menyebut nama.' },
-    { final: true, mark: '', title: 'Dua pintu, tinggal pilih',
-      body: '<b>Katakan</b> untuk menulis tanpa nama. <b>Aksara</b> untuk mading dan surat, perlu akun sekolah. Panduan ini muncul sekali, saat pertama membuka Tharra.' }
+    { final: true, mark: '', title: 'Sekarang giliranmu',
+      body: 'Perkenalan selesai. Tekan <b>Masuk ke Tharra</b> dan halaman ini langsung bisa dipakai. Panduan ini muncul sekali, jadi tidak akan mengganggu lagi.' }
   ];
 
   var dim = document.getElementById('trDim');
@@ -1830,12 +1834,18 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
     if (!aktif) return;
     tandai();
     aktif = false;
+    window.cancelAnimationFrame(animT);
     pending = null;
     window.clearTimeout(scrollT); window.clearTimeout(isiT); window.clearTimeout(reflowT);
     tour.classList.remove('scrolling');
     tour.classList.remove('on');
     tour.classList.add('off');
-    tc.style.opacity = '';
+    /* kartu terangkat sedikit lalu memudar: serah terima ke halaman */
+    if (!reduce) {
+      tc.style.transition = 'transform .32s cubic-bezier(.4,0,.2,1), opacity .28s ease';
+      tc.style.transform = 'translate(' + cardX + 'px,' + (cardY - 14) + 'px)';
+      tc.style.opacity = '0';
+    }
     trIsi.classList.remove('swap');
     kunciLatar(false);
     var balik = document.querySelector('.nav .navcta') || fokusTerakhir;
@@ -1844,6 +1854,8 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
       if (aktif) return;
       tour.hidden = true;
       tour.classList.remove('off');
+      tc.style.transition = ''; tc.style.opacity = '';
+      window.cancelAnimationFrame(animT);
       trFin.hidden = true;
       trAct.hidden = false;
       btnPrev.hidden = true;
@@ -1862,6 +1874,11 @@ body.kn-reveal .wrap{animation:knPage .6s cubic-bezier(.2,.85,.3,1) both}
   btnPrev.addEventListener('click', function () { if (idx > 0) show(idx - 1, false); });
   btnSkip.addEventListener('click', endTour);
   btnClose.addEventListener('click', endTour);
+  var btnMasuk = document.getElementById('trMasuk');
+  if (btnMasuk) btnMasuk.addEventListener('click', function () {
+    if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    endTour();
+  });
   window.addEventListener('keydown', function (e) {
     if (!aktif) return;
     if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); endTour(); }
