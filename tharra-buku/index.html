@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buku Surat — OSIS Humas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2ECDE; --card:#FBF7EC; --lembar:#FCF9F2; --deep:#EFE6D2;
+  --ink:#221D15; --soft:#5C5042; --faint:#7A6B54;
+  --line:#D4C4A3; --line-2:rgba(34,29,21,.12);
+  --red:#C03B21; --gold:#B5810E; --green:#3C6B33;
+  --fd:'Fraunces',Georgia,serif; --fs:'Spectral',Georgia,serif; --fm:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--fs);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+::selection{background:var(--red);color:var(--paper)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+.top{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:20px 26px 12px;max-width:1180px;margin:0 auto}
+.top h1{font:600 24px/1.1 var(--fd);letter-spacing:-.2px}
+.top p{margin-top:4px;font:400 12.5px var(--fs);color:var(--soft)}
+.cari{margin-left:auto;display:flex;align-items:center;gap:8px;height:40px;width:min(280px,100%);
+  border:1px solid var(--line);background:var(--card);border-radius:6px;padding:0 11px}
+.cari svg{width:15px;height:15px;stroke:var(--faint);fill:none;stroke-width:1.7;flex:none}
+.cari input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:13px}
+.cari input::placeholder{color:var(--faint)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px 48px}
+.baris-alat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0 14px;border-top:1px solid var(--line);margin-top:2px}
+.seg{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px}
+.seg button{min-height:34px;padding:0 12px;border-radius:4px;font:500 12px var(--fs);color:var(--soft)}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.seg button i{font:500 10px var(--fm);font-style:normal;opacity:.7;margin-left:5px}
+.pilih{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pilih label{font:500 9.5px var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.pilih select{height:36px;border:1px solid var(--line);background:var(--card);border-radius:5px;padding:0 9px;font-size:12.5px}
+
+/* tabel */
+.tabel{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:table}
+.tabel thead th{position:sticky;top:0;z-index:2;background:var(--deep);text-align:left;
+  font:500 9.5px var(--fm);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);
+  padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tabel .kol-kode{width:104px}.tabel .kol-map{width:104px}.tabel .kol-st{width:118px}.tabel .kol-wkt{width:104px}
+.tabel tbody tr.lin:hover{background:rgba(239,230,210,.6)}
+.tabel tbody tr.lin{cursor:pointer;border-bottom:1px solid var(--line-2)}
+.tabel tbody tr.lin.on{background:var(--lembar)}
+.tabel tbody tr.lin td{padding:12px;vertical-align:top}
+.tabel .kode{font:500 11.5px var(--fm);letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.tabel .map{font:400 12px var(--fs);color:var(--soft)}
+.tabel .ringkas{font:400 13.5px/1.45 var(--fs);color:var(--ink-soft);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tabel tr.lin.baru .ringkas{color:var(--ink);font-weight:500}
+.tabel .wkt{font:400 10.5px var(--fm);color:var(--faint);white-space:nowrap}
+.tabel .panah{width:28px;text-align:right;color:var(--faint);font:400 14px var(--fm)}
+.tabel tr.lin.on .panah{color:var(--red)}
+
+.st{display:inline-flex;align-items:center;gap:6px;font:500 9.5px var(--fm);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.st:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.st.baru{color:var(--red)} .st.proses{color:var(--gold)} .st.selesai{color:var(--soft)}
+
+/* baris detail */
+tr.detail td{padding:0;border-bottom:1px solid var(--line);background:var(--lembar)}
+.detail-isi{padding:22px clamp(16px,2.4vw,30px) 24px;border-left:3px solid var(--red)}
+.detail-kepala{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:400 10.5px var(--fm);color:var(--faint)}
+.detail-kepala .k{font:500 11px var(--fm);letter-spacing:.12em;color:var(--ink)}
+.isi{margin-top:14px;font:400 15px/1.78 var(--fs);white-space:pre-wrap;overflow-wrap:anywhere;max-width:66ch}
+.aksi{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--line-2)}
+.aksi button{min-height:40px;padding:0 15px;border-radius:6px;border:1px solid var(--line);font:500 12.5px var(--fs);background:var(--card)}
+.aksi button:hover{border-color:var(--ink)}
+.aksi .utama{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.aksi .utama:hover{background:#33291E}
+.aksi .tutup{margin-left:auto;border:0;background:none;color:var(--faint);text-decoration:underline;text-underline-offset:3px}
+.aksi .tutup:hover{color:var(--red)}
+
+.kaki{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:12px;
+  font:400 10px var(--fm);letter-spacing:.1em;color:var(--faint)}
+.kosong{padding:40px 20px;text-align:center;color:var(--faint);font:400 13px var(--fs);background:var(--card);
+  border:1px solid var(--line);border-radius:6px}
+
+@media (max-width:760px){
+  .top,.wrap{padding-left:14px;padding-right:14px}
+  .tabel .kol-map,.tabel .kol-wkt,.tabel .map,.tabel .wkt{display:none}
+  .tabel tbody tr.lin td{padding:11px 9px}
+  .tabel thead th{padding:9px}
+  .seg{width:100%}
+  .seg button{flex:1;padding:0 6px;font-size:11.5px}
+  .pilih{margin-left:0;width:100%}
+  .pilih select{flex:1}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>
+    <h1>Buku surat</h1>
+    <p>Semua surat tercatat di satu buku. Klik satu baris untuk membacanya utuh di bawah baris itu.</p>
+  </div>
+  <label class="cari">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <input type="search" id="cari" placeholder="Cari kode atau isi" aria-label="Cari surat">
+  </label>
+</div>
+
+<div class="wrap">
+  <div class="baris-alat">
+    <div class="seg" id="seg" role="tablist" aria-label="Saring status">
+      <button class="on" data-s="semua" role="tab" aria-selected="true">Semua<i id="n-semua">11</i></button>
+      <button data-s="baru" role="tab" aria-selected="false">Belum dibuka<i id="n-baru">3</i></button>
+      <button data-s="proses" role="tab" aria-selected="false">Diproses<i id="n-proses">4</i></button>
+      <button data-s="selesai" role="tab" aria-selected="false">Selesai<i id="n-selesai">4</i></button>
+    </div>
+    <div class="pilih">
+      <label for="map">Map</label>
+      <select id="map">
+        <option value="semua">Semua map</option>
+        <option value="akademik">Akademik</option>
+        <option value="fasilitas">Fasilitas</option>
+        <option value="kegiatan">Kegiatan</option>
+        <option value="lainnya">Lainnya</option>
+      </select>
+    </div>
+  </div>
+
+  <table class="tabel" id="tabel">
+    <thead>
+      <tr>
+        <th class="kol-kode">Kode</th>
+        <th class="kol-map">Map</th>
+        <th class="kol-st">Status</th>
+        <th>Ringkasan</th>
+        <th class="kol-wkt">Masuk</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="badan"></tbody>
+  </table>
+
+  <div class="kaki">
+    <span id="kakiKiri">11 surat · 3 belum dibuka</span>
+    <span>diperbarui 12.04 · semua tindakan tercatat</span>
+  </div>
+</div>
+
+<script>
+const surat = [
+  { kode:'ASP-2847', status:'baru', kategori:'Fasilitas', waktu:'12 menit lalu',
+    isi:"Lampu di toilet lantai dua mati sejak bulan lalu, dan satu keran bocor terus sampai airnya menggenang di depan pintu. Kami sudah lapor ke petugas kebersihan, katanya sudah diteruskan, tapi belum ada perubahan. Kalau bisa diperbaiki sebelum ujian, soalnya banyak yang nunggu di luar." },
+  { kode:'ASP-2846', status:'baru', kategori:'Akademik', waktu:'48 menit lalu',
+    isi:"Jadwal ulangan sering bertabrakan dengan kegiatan ekstrakurikuler. Minggu lalu ada tiga kelas yang ulangannya bareng dengan latihan lomba, jadi harus pilih salah satu. Mungkin bisa dikoordinasi lebih awal." },
+  { kode:'ASP-2845', status:'proses', kategori:'Kegiatan', waktu:'2 jam lalu',
+    isi:"Ruang kegiatan kami sempit dan sering dipakai rapat lain. Kami pernah menunggu hampir dua jam cuma untuk menyelesaikan satu halaman mading, duduk di koridor. Kalau ada jadwal tetap, kami bisa kerja lebih tenang." },
+  { kode:'ASP-2844', status:'proses', kategori:'Fasilitas', waktu:'4 jam lalu',
+    isi:"Tempat sampah di koridor sayap barat cuma satu untuk empat kelas. Sore hari sudah menumpuk dan baunya sampai ke kelas paling dekat." },
+  { kode:'ASP-2843', status:'proses', kategori:'Akademik', waktu:'kemarin',
+    isi:"Saya menulis ini bukan untuk mengeluh tanpa alasan, tapi karena sudah cukup lama saya menyimpan cerita ini. Semuanya dimulai ketika saya masuk sebagai siswa baru: koridornya panjang, kelasnya banyak, dan saya tidak mengenal satu orang pun.\n\nMinggu pertama terasa lambat. Saya selalu datang terlalu pagi karena takut terlambat, lalu duduk di kantin sendirian sambil memperhatikan kelompok yang sudah terbentuk sejak SMP. Rasanya seperti menonton film dari balik kaca: semua orang punya tempat, kecuali saya.\n\nPerlahan saya mulai memberanikan diri ikut jurnalistik. Guru pembina menyambut dengan hangat, memberi saya tugas menulis liputan kecil. Saya tulis tiga halaman, penuh coretan, dan beliau bilang tulisannya jujur.\n\nNamun ada satu hal yang sampai sekarang mengganggu saya, dan inilah alasan utama surat ini: ruang kegiatan kami sangat terbatas. Ada empat ekstrakurikuler yang harus bergantian memakai satu ruangan, dan jadwalnya sering bertabrakan dengan rapat internal.\n\nKalau boleh mengusulkan, kami tidak meminta ruangan baru. Kami hanya butuh jadwal tetap yang tidak bertabrakan, satu loker untuk menyimpan alat, dan perbaikan lampu serta keran di toilet. Terima kasih sudah membaca sampai akhir." },
+  { kode:'ASP-2842', status:'selesai', kategori:'Kegiatan', waktu:'kemarin',
+    isi:"Usul untuk class meeting: tambah cabang lomba yang tidak butuh lapangan, misalnya catur, desain poster, dan debat. Teman-teman yang tidak suka olahraga jadi punya ruang." },
+  { kode:'ASP-2841', status:'selesai', kategori:'Lainnya', waktu:'2 hari lalu',
+    isi:"Kantin buka terlalu siang, jam istirahat pertama belum ada yang jualan. Kami sering sarapan di luar sekolah karena itu." },
+  { kode:'ASP-2840', status:'baru', kategori:'Fasilitas', waktu:'2 hari lalu',
+    isi:"Ada dua kursi di kelas sebelas yang sandarannya lepas. Kalau diduduki bunyinya berisik dan hampir jatuh." },
+  { kode:'ASP-2839', status:'proses', kategori:'Kegiatan', waktu:'3 hari lalu',
+    isi:"Mading di lantai satu isinya masih semester lalu. Mungkin bisa dijadwalkan penggantian tiap dua minggu supaya teman-teman tetap baca." },
+  { kode:'ASP-2838', status:'selesai', kategori:'Akademik', waktu:'3 hari lalu',
+    isi:"Perpustakaan perlu tambahan buku pelajaran kelas dua belas. Yang ada sekarang banyak yang halamannya sudah lepas." },
+  { kode:'ASP-2837', status:'selesai', kategori:'Lainnya', waktu:'4 hari lalu',
+    isi:"Terima kasih untuk perbaikan lampu di lapangan. Sekarang latihan sore tidak gelap lagi." }
+];
+
+const label = { baru:'Belum dibuka', proses:'Diproses', selesai:'Selesai' };
+let tab = 'semua', peta = 'semua', kata = '', terbuka = null;
+
+const badan = document.getElementById('badan');
+
+function lolos(s){
+  if (tab !== 'semua' && s.status !== tab) return false;
+  if (peta !== 'semua' && s.kategori.toLowerCase() !== peta) return false;
+  if (kata && !(s.kode.toLowerCase().includes(kata) || s.isi.toLowerCase().includes(kata))) return false;
+  return true;
+}
+
+function hitung(){
+  const n = (st) => surat.filter(s => st === 'semua' ? true : s.status === st).length;
+  document.getElementById('n-semua').textContent = n('semua');
+  document.getElementById('n-baru').textContent = n('baru');
+  document.getElementById('n-proses').textContent = n('proses');
+  document.getElementById('n-selesai').textContent = n('selesai');
+  document.getElementById('kakiKiri').textContent = surat.length + ' surat · ' + n('baru') + ' belum dibuka';
+}
+
+function gambar(){
+  const data = surat.filter(lolos);
+  if (!data.length){
+    badan.innerHTML = `<tr><td colspan="6"><div class="kosong">Tidak ada surat di buku ini dengan saringan itu.</div></td></tr>`;
+    return;
+  }
+  badan.innerHTML = data.map(s => {
+    const buka = s.kode === terbuka;
+    return `
+    <tr class="lin ${s.status === 'baru' ? 'baru' : ''} ${buka ? 'on' : ''}" data-kode="${s.kode}">
+      <td><span class="kode">${s.kode}</span></td>
+      <td class="map">${s.kategori}</td>
+      <td><span class="st ${s.status}">${label[s.status]}</span></td>
+      <td><div class="ringkas">${s.isi.replace(/\n+/g, ' ')}</div></td>
+      <td class="wkt">${s.waktu}</td>
+      <td class="panah">${buka ? '−' : '+'}</td>
+    </tr>` + (buka ? `
+    <tr class="detail"><td colspan="6">
+      <div class="detail-isi">
+        <div class="detail-kepala">
+          <span class="k">${s.kode}</span>
+          <span>${s.kategori}</span><span>·</span><span>anonim</span><span>·</span><span>masuk ${s.waktu}</span>
+        </div>
+        <div class="isi">${s.isi}</div>
+        <div class="aksi">
+          <button class="utama" data-cap="proses">Teruskan ke Pembina</button>
+          <button data-cap="selesai">Tandai selesai</button>
+          <button data-cap="baru">Kembalikan ke antrean</button>
+          <button class="tutup" data-tutup>tutup</button>
+        </div>
+      </div>
+    </td></tr>` : '');
+  }).join('');
+}
+
+document.getElementById('seg').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  tab = b.dataset.s;
+  document.querySelectorAll('#seg button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+  terbuka = null; gambar();
+});
+document.getElementById('map').addEventListener('change', e => { peta = e.target.value; terbuka = null; gambar(); });
+document.getElementById('cari').addEventListener('input', e => { kata = e.target.value.trim().toLowerCase(); terbuka = null; gambar(); });
+
+badan.addEventListener('click', e => {
+  const cap = e.target.closest('[data-cap]');
+  if (cap){
+    const s = surat.find(x => x.kode === terbuka);
+    if (s){ s.status = cap.dataset.cap; }
+    hitung(); gambar();
+    return;
+  }
+  if (e.target.closest('[data-tutup]')){ terbuka = null; gambar(); return; }
+  const tr = e.target.closest('tr.lin');
+  if (!tr) return;
+  terbuka = (terbuka === tr.dataset.kode) ? null : tr.dataset.kode;
+  gambar();
+});
+
+hitung(); gambar();
+</script>
+</body>
+</html>

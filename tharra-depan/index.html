@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meja Kerja — OSIS Humas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2ECDE; --card:#FBF7EC; --lembar:#FCF9F2; --deep:#EFE6D2;
+  --ink:#221D15; --soft:#5C5042; --faint:#7A6B54;
+  --line:#D4C4A3; --line-2:rgba(34,29,21,.14);
+  --red:#C03B21; --gold:#B5810E; --green:#3C6B33;
+  --fd:'Fraunces',Georgia,serif; --fs:'Spectral',Georgia,serif; --fm:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--fs);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+::selection{background:var(--red);color:var(--paper)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+
+/* masthead */
+.masthead{display:flex;align-items:flex-end;gap:18px;padding:18px 0 10px;border-bottom:2px solid var(--ink)}
+.merek{font:700 26px/1 var(--fd);letter-spacing:-.4px}
+.merek span{display:block;font:500 9.5px var(--fm);letter-spacing:.26em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.masthead nav{margin-left:auto;display:flex;gap:18px;font:500 11px var(--fm);letter-spacing:.14em;text-transform:uppercase}
+.masthead nav a{color:var(--soft);text-decoration:none;padding-bottom:4px;border-bottom:1px solid transparent}
+.masthead nav a.on{color:var(--ink);border-bottom-color:var(--red)}
+.masthead nav a:hover{color:var(--ink)}
+.edisi{display:flex;gap:18px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line);
+  font:500 9.5px var(--fm);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.edisi span:last-child{margin-left:auto}
+
+/* layout */
+.depan{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:34px;padding:22px 0 40px;align-items:start}
+.kicker{font:500 9.5px var(--fm);letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+.kicker.biasa{color:var(--faint)}
+
+/* lead */
+.lead{padding-bottom:20px;border-bottom:1px solid var(--line)}
+.lead h2{margin-top:10px;font:600 clamp(26px,3.4vw,38px)/1.14 var(--fd);letter-spacing:-.4px}
+.lead p{margin-top:12px;font:400 15px/1.65 var(--fs);color:var(--soft);max-width:62ch}
+.lead .meta,.kartu .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;
+  font:400 10.5px var(--fm);letter-spacing:.06em;color:var(--faint)}
+.lead .baca{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:500 12.5px var(--fs);
+  color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px}
+.lead .baca:hover{color:var(--red);border-color:var(--red)}
+.lead .baca svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+.kisi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:4px}
+.kartu{padding:18px 18px 18px 0;border-bottom:1px solid var(--line);text-align:left;display:block;width:100%}
+.kartu:nth-child(3n+2){padding-left:18px;border-left:1px solid var(--line)}
+.kartu:nth-child(3n){padding-left:18px;border-left:1px solid var(--line)}
+.kartu:hover h3{color:var(--red)}
+.kartu h3{margin-top:8px;font:600 18px/1.25 var(--fd);letter-spacing:-.2px;transition:color .15s}
+.kartu p{margin-top:6px;font:400 13px/1.55 var(--fs);color:var(--soft);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kartu .meta{margin-top:10px}
+
+/* antrean */
+.antrean{border-left:1px solid var(--line);padding-left:22px;position:sticky;top:18px}
+.antrean h4{font:500 9.5px var(--fm);letter-spacing:.24em;text-transform:uppercase;color:var(--faint);
+  padding-bottom:9px;border-bottom:2px solid var(--ink)}
+.antrean ol{list-style:none}
+.antrean li button{display:grid;grid-template-columns:22px 1fr;gap:10px;width:100%;text-align:left;
+  padding:11px 0;border-bottom:1px solid var(--line-2);align-items:baseline}
+.antrean li button:hover .judul{color:var(--red)}
+.antrean .no{font:500 10px var(--fm);color:var(--faint)}
+.antrean .judul{font:500 13px/1.35 var(--fs);color:var(--ink);display:block}
+.antrean .sub{display:block;margin-top:4px;font:400 9.5px var(--fm);letter-spacing:.06em;color:var(--faint)}
+.antrean li.on .judul{color:var(--red)}
+.antrean li.on .no{color:var(--red)}
+
+/* status */
+.st{display:inline-flex;align-items:center;gap:5px;font:500 9.5px var(--fm);letter-spacing:.14em;text-transform:uppercase}
+.st:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.baru{color:var(--red)} .st.proses{color:var(--gold)} .st.selesai{color:var(--soft)}
+
+/* artikel */
+.artikel{position:fixed;inset:0;z-index:50;background:var(--paper);overflow-y:auto;
+  opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
+.artikel.buka{opacity:1;visibility:visible;transition:opacity .2s ease}
+.artikel .wrap{padding-top:16px;padding-bottom:60px}
+.tutup{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);
+  border-radius:6px;background:var(--card);font:500 12px var(--fs);margin-bottom:16px}
+.tutup:hover{border-color:var(--ink)}
+.tutup svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
+.sheet{background:var(--lembar);border:1px solid var(--line);border-radius:4px;padding:30px clamp(18px,3vw,42px) 34px;max-width:780px;margin:0 auto}
+.sheet .kepala{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.sheet .kode{font:500 10.5px var(--fm);letter-spacing:.16em;color:var(--faint)}
+.sheet .waktu{margin-left:auto;font:400 10.5px var(--fm);color:var(--faint)}
+.sheet h2{margin-top:18px;font:600 clamp(22px,3vw,30px)/1.2 var(--fd);letter-spacing:-.3px}
+.sheet .isi{margin-top:18px;font:400 15px/1.78 var(--fs);white-space:pre-wrap;overflow-wrap:anywhere;max-width:64ch}
+.sheet .isi:first-letter{font:600 3.1em/0.85 var(--fd);float:left;padding:4px 10px 0 0;color:var(--red)}
+.aksi{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.aksi button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:6px;
+  font:500 12.5px var(--fs);border:1px solid var(--line)}
+.aksi button:hover{border-color:var(--ink)}
+.aksi .utama{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.aksi .utama:hover{background:#33291E}
+.aksi .kanan{margin-left:auto;border:0;color:var(--faint);text-decoration:underline;text-underline-offset:3px}
+.aksi .kanan:hover{color:var(--red)}
+
+@media (max-width:900px){
+  .depan{grid-template-columns:1fr;gap:22px}
+  .antrean{border-left:0;padding-left:0;position:static;order:2}
+  .kisi{grid-template-columns:1fr}
+  .kartu,.kartu:nth-child(3n+2),.kartu:nth-child(3n){padding:15px 0;border-left:0}
+  .masthead{flex-wrap:wrap}
+  .masthead nav{margin-left:0;width:100%;gap:14px}
+  .edisi span:last-child{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="merek">OSIS Humas<span>Meja kerja · Katakan</span></div>
+    <nav>
+      <a href="#" class="on">Meja kerja</a>
+      <a href="#">Semua surat</a>
+      <a href="#">Anggota</a>
+    </nav>
+  </header>
+  <div class="edisi">
+    <span id="edTgl">Jumat, 12 Desember 2026</span>
+    <span id="edJumlah">11 surat</span>
+    <span id="edBaru">3 belum dibuka</span>
+  </div>
+
+  <main class="depan">
+    <section>
+      <article class="lead" id="lead"></article>
+      <div class="kisi" id="kisi"></div>
+    </section>
+    <aside class="antrean">
+      <h4>Antrean hari ini</h4>
+      <ol id="antrean"></ol>
+    </aside>
+  </main>
+</div>
+
+<div class="artikel" id="artikel" aria-hidden="true">
+  <div class="wrap">
+    <button class="tutup" id="tutup">
+      <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+      Meja kerja
+    </button>
+    <article class="sheet" id="sheet"></article>
+  </div>
+</div>
+
+<script>
+const surat = [
+  { kode:'ASP-2847', status:'baru', kategori:'Fasilitas', waktu:'12 menit lalu',
+    isi:"Lampu di toilet lantai dua mati sejak bulan lalu, dan satu keran bocor terus sampai airnya menggenang di depan pintu. Kami sudah lapor ke petugas kebersihan, katanya sudah diteruskan, tapi belum ada perubahan. Kalau bisa diperbaiki sebelum ujian, soalnya banyak yang nunggu di luar." },
+  { kode:'ASP-2846', status:'baru', kategori:'Akademik', waktu:'48 menit lalu',
+    isi:"Jadwal ulangan sering bertabrakan dengan kegiatan ekstrakurikuler. Minggu lalu ada tiga kelas yang ulangannya bareng dengan latihan lomba, jadi harus pilih salah satu. Mungkin bisa dikoordinasi lebih awal." },
+  { kode:'ASP-2845', status:'proses', kategori:'Kegiatan', waktu:'2 jam lalu',
+    isi:"Ruang kegiatan kami sempit dan sering dipakai rapat lain. Kami pernah menunggu hampir dua jam cuma untuk menyelesaikan satu halaman mading, duduk di koridor. Kalau ada jadwal tetap, kami bisa kerja lebih tenang." },
+  { kode:'ASP-2844', status:'proses', kategori:'Fasilitas', waktu:'4 jam lalu',
+    isi:"Tempat sampah di koridor sayap barat cuma satu untuk empat kelas. Sore hari sudah menumpuk dan baunya sampai ke kelas paling dekat." },
+  { kode:'ASP-2843', status:'proses', kategori:'Akademik', waktu:'kemarin',
+    isi:"Saya menulis ini bukan untuk mengeluh tanpa alasan, tapi karena sudah cukup lama saya menyimpan cerita ini. Semuanya dimulai ketika saya masuk sebagai siswa baru: koridornya panjang, kelasnya banyak, dan saya tidak mengenal satu orang pun.\n\nMinggu pertama terasa lambat. Saya selalu datang terlalu pagi karena takut terlambat, lalu duduk di kantin sendirian sambil memperhatikan kelompok yang sudah terbentuk sejak SMP. Rasanya seperti menonton film dari balik kaca: semua orang punya tempat, kecuali saya.\n\nPerlahan saya mulai memberanikan diri ikut jurnalistik. Guru pembina menyambut dengan hangat, memberi saya tugas menulis liputan kecil. Saya tulis tiga halaman, penuh coretan, dan beliau bilang tulisannya jujur.\n\nNamun ada satu hal yang sampai sekarang mengganggu saya, dan inilah alasan utama surat ini: ruang kegiatan kami sangat terbatas. Ada empat ekstrakurikuler yang harus bergantian memakai satu ruangan, dan jadwalnya sering bertabrakan dengan rapat internal.\n\nKalau boleh mengusulkan, kami tidak meminta ruangan baru. Kami hanya butuh jadwal tetap yang tidak bertabrakan, satu loker untuk menyimpan alat, dan perbaikan lampu serta keran di toilet. Terima kasih sudah membaca sampai akhir." },
+  { kode:'ASP-2842', status:'selesai', kategori:'Kegiatan', waktu:'kemarin',
+    isi:"Usul untuk class meeting: tambah cabang lomba yang tidak butuh lapangan, misalnya catur, desain poster, dan debat. Teman-teman yang tidak suka olahraga jadi punya ruang." },
+  { kode:'ASP-2841', status:'selesai', kategori:'Lainnya', waktu:'2 hari lalu',
+    isi:"Kantin buka terlalu siang, jam istirahat pertama belum ada yang jualan. Kami sering sarapan di luar sekolah karena itu." },
+  { kode:'ASP-2840', status:'baru', kategori:'Fasilitas', waktu:'2 hari lalu',
+    isi:"Ada dua kursi di kelas sebelas yang sandarannya lepas. Kalau diduduki bunyinya berisik dan hampir jatuh." },
+  { kode:'ASP-2839', status:'proses', kategori:'Kegiatan', waktu:'3 hari lalu',
+    isi:"Mading di lantai satu isinya masih semester lalu. Mungkin bisa dijadwalkan penggantian tiap dua minggu supaya teman-teman tetap baca." },
+  { kode:'ASP-2838', status:'selesai', kategori:'Akademik', waktu:'3 hari lalu',
+    isi:"Perpustakaan perlu tambahan buku pelajaran kelas dua belas. Yang ada sekarang banyak yang halamannya sudah lepas." },
+  { kode:'ASP-2837', status:'selesai', kategori:'Lainnya', waktu:'4 hari lalu',
+    isi:"Terima kasih untuk perbaikan lampu di lapangan. Sekarang latihan sore tidak gelap lagi." }
+];
+
+const label = { baru:'Belum dibuka', proses:'Diproses', selesai:'Selesai' };
+let utama = surat[0].kode;
+let aktif = null;
+
+const el = id => document.getElementById(id);
+
+function judul(s){
+  const t = s.isi.split(/(?<=[.!?])\s/)[0].replace(/\n+/g, ' ');
+  return t.length > 92 ? t.slice(0, 90).trimEnd() + '…' : t;
+}
+
+function chip(s){
+  return `<span class="st ${s.status}">${label[s.status]}</span>`;
+}
+
+function gambarLead(){
+  const s = surat.find(x => x.kode === utama);
+  el('lead').innerHTML = `
+    <p class="kicker">Surat utama · ${s.kategori}</p>
+    <h2>${judul(s)}</h2>
+    <p>${s.isi.replace(/\n+/g, ' ').slice(judul(s).length + 1, 210)}…</p>
+    <div class="meta">${chip(s)}<span>${s.kode}</span><span>·</span><span>${s.waktu}</span><span>·</span><span>anonim</span></div>
+    <button class="baca" data-buka="${s.kode}">Baca surat utuh
+      <svg viewBox="0 0 24 24"><path d="M4 12h14M12 6l6 6-6 6"/></svg>
+    </button>`;
+}
+
+function gambarKisi(){
+  const sisa = surat.filter(s => s.kode !== utama).slice(0, 6);
+  el('kisi').innerHTML = sisa.map(s => `
+    <button class="kartu" data-buka="${s.kode}">
+      <p class="kicker biasa">${s.kategori}</p>
+      <h3>${judul(s)}</h3>
+      <p>${s.isi.replace(/\n+/g, ' ').slice(judul(s).length + 1, 160)}…</p>
+      <div class="meta">${chip(s)}<span>${s.kode}</span><span>·</span><span>${s.waktu}</span></div>
+    </button>`).join('');
+}
+
+function gambarAntrean(){
+  el('antrean').innerHTML = surat.map((s, i) => `
+    <li class="${s.kode === utama ? 'on' : ''}">
+      <button data-pilih="${s.kode}">
+        <span class="no">${String(i + 1).padStart(2, '0')}</span>
+        <span>
+          <span class="judul">${judul(s)}</span>
+          <span class="sub">${s.kode} · ${label[s.status]} · ${s.waktu}</span>
+        </span>
+      </button>
+    </li>`).join('');
+}
+
+function gambarEdisi(){
+  el('edJumlah').textContent = surat.length + ' surat';
+  el('edBaru').textContent = surat.filter(s => s.status === 'baru').length + ' belum dibuka';
+}
+
+function gambarSheet(){
+  const s = surat.find(x => x.kode === aktif);
+  if (!s) return;
+  el('sheet').innerHTML = `
+    <div class="kepala">
+      <span class="kode">${s.kode}</span>${chip(s)}
+      <span class="waktu">${s.waktu}</span>
+    </div>
+    <h2>${judul(s)}</h2>
+    <div class="isi">${s.isi}</div>
+    <div class="aksi">
+      <button class="utama" data-cap="proses">Teruskan ke Pembina</button>
+      <button data-cap="selesai">Tandai selesai</button>
+      <button data-cap="baru">Kembalikan ke antrean</button>
+      <button class="kanan" id="tutup2">tutup</button>
+    </div>`;
+}
+
+function bukaArtikel(kode){
+  aktif = kode;
+  gambarSheet();
+  el('artikel').classList.add('buka');
+  el('artikel').setAttribute('aria-hidden', 'false');
+  el('artikel').scrollTop = 0;
+}
+function tutupArtikel(){
+  el('artikel').classList.remove('buka');
+  el('artikel').setAttribute('aria-hidden', 'true');
+  aktif = null;
+}
+
+document.addEventListener('click', e => {
+  const pilih = e.target.closest('[data-pilih]');
+  if (pilih){ utama = pilih.dataset.pilih; gambarLead(); gambarKisi(); gambarAntrean(); return; }
+  const buka = e.target.closest('[data-buka]');
+  if (buka){ bukaArtikel(buka.dataset.buka); return; }
+  const cap = e.target.closest('[data-cap]');
+  if (cap && aktif){
+    const s = surat.find(x => x.kode === aktif);
+    s.status = cap.dataset.cap;
+    gambarLead(); gambarKisi(); gambarAntrean(); gambarEdisi(); gambarSheet();
+    setTimeout(tutupArtikel, 350);
+    return;
+  }
+  if (e.target.closest('#tutup') || e.target.closest('#tutup2')) tutupArtikel();
+});
+
+addEventListener('keydown', e => { if (e.key === 'Escape') tutupArtikel(); });
+
+gambarLead(); gambarKisi(); gambarAntrean(); gambarEdisi();
+</script>
+</body>
+</html>
