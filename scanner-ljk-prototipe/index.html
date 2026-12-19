@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scanner Lembar × LJK 35 PG — prototipe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8EEEB;
+  --paper:#FCFAF5;
+  --paper-2:#F4F1E9;
+  --ink:#16201F;
+  --muted:#5F716E;
+  --line:#D7E1DC;
+  --teal:#00696E;
+  --teal-dark:#004B4F;
+  --teal-soft:#DDEEED;
+  --green:#14784A;
+  --green-soft:#DDEFE4;
+  --amber:#8D5800;
+  --amber-soft:#F7E7C9;
+  --gray-soft:#ECE9E1;
+  --fd:'Fraunces',Georgia,serif;
+  --fs:'IBM Plex Sans',system-ui,sans-serif;
+  --fm:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{
+  min-height:100vh;
+  padding:46px 20px 64px;
+  color:var(--ink);
+  font-family:var(--fs);
+  background:
+    radial-gradient(circle at 10% 8%, rgba(255,255,255,.72), transparent 32rem),
+    radial-gradient(circle at 90% 92%, rgba(0,105,110,.07), transparent 30rem),
+    var(--bg);
+}
+.page{max-width:1160px;margin:0 auto}
+.kicker{font:600 10px/1 var(--fm);letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+h1{font:600 clamp(2.1rem,5vw,3.4rem)/1.03 var(--fd);letter-spacing:-.025em;margin-top:14px}
+h1 em{font-style:normal;color:var(--teal)}
+.lede{max-width:74ch;margin-top:14px;color:var(--muted);font-size:15px;line-height:1.65}
+.rule{height:1px;background:rgba(22,32,31,.14);margin:26px 0 0}
+.board{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;margin-top:34px}
+.phone{width:330px;flex:0 0 330px;padding:8px;border-radius:40px;background:#111817;box-shadow:0 32px 60px -32px rgba(8,20,18,.6),0 8px 22px -12px rgba(8,20,18,.28)}
+.screen{position:relative;display:flex;flex-direction:column;height:706px;overflow:hidden;border-radius:32px;background:var(--paper)}
+.screen.dark{background:#0B1413;color:#EDF7F4}
+.statusbar{flex:0 0 27px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font:600 10px/1 var(--fm);letter-spacing:.04em;color:var(--muted)}
+.dark .statusbar{color:rgba(237,247,244,.72)}
+.status-icons{display:flex;align-items:center;gap:5px}
+.status-icons svg{width:13px;height:13px;display:block}
+.appbar{flex:0 0 49px;display:flex;align-items:center;justify-content:space-between;padding:0 13px 0 11px}
+.appbar-title{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.appbar-sub{display:block;margin-top:2px;font:500 8.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dark .appbar-sub{color:rgba(237,247,244,.52)}
+.iconbtn{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:0;background:transparent;color:currentColor;cursor:pointer}
+.dark .iconbtn{background:rgba(255,255,255,.08);color:#fff}
+.iconbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* camera screen */
+.viewfinder{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:4px 18px 10px;position:relative;background:radial-gradient(circle at 50% 42%, rgba(70,132,113,.22), transparent 16rem)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 9px;font:600 9px/1 var(--fm);letter-spacing:.04em;white-space:nowrap}
+.pill.green{background:var(--green-soft);color:var(--green)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.gray{background:var(--gray-soft);color:var(--muted)}
+.pill.darkglass{background:rgba(8,20,18,.56);color:#CFF3E5;border:1px solid rgba(123,227,184,.28)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.sheet-wrap{position:relative;width:74%;max-width:236px;aspect-ratio:210/297;border-radius:2px;box-shadow:0 18px 28px -14px rgba(0,0,0,.6)}
+.sheet-wrap img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px}
+.cam-quad{position:absolute;inset:-5px;border:2px solid #5ED8A3;border-radius:5px;box-shadow:0 0 0 5px rgba(94,216,163,.12),0 0 26px rgba(94,216,163,.16)}
+.cam-quad:before,.cam-quad:after{content:"";position:absolute;width:22px;height:22px;border-color:#B1F3D2;border-style:solid}
+.cam-quad:before{left:-8px;top:-8px;border-width:2px 0 0 2px}
+.cam-quad:after{right:-8px;bottom:-8px;border-width:0 2px 2px 0}
+.qr-tag{position:absolute;right:2px;top:2px;display:flex;align-items:center;gap:4px;padding:3px 5px;border-radius:4px;background:rgba(5,17,15,.72);color:#B8F4D4;font:600 7.5px/1 var(--fm);letter-spacing:.04em}
+.capturebar{flex:0 0 82px;display:flex;align-items:center;justify-content:center;position:relative}
+.shutter{width:58px;height:58px;border-radius:50%;border:4px solid rgba(255,255,255,.9);background:#FFFFFF;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.cam-hint{font:500 9px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:rgba(237,247,244,.55)}
+
+/* light screens */
+.light{background:var(--paper);color:var(--ink)}
+.content{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:2px 14px 14px}
+.summary-row{display:flex;flex-wrap:wrap;gap:6px}
+.sheet-mini{position:relative;width:78%;max-width:228px;margin:0 auto;aspect-ratio:210/297;border:1px solid var(--line);background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(22,32,31,.06);overflow:hidden}
+.sheet-mini img{display:block;width:100%;height:100%;object-fit:cover}
+.sheet-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;font:500 8.5px/1 var(--fm);color:var(--muted);letter-spacing:.02em}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.key{width:8px;height:8px;border-radius:2px;display:inline-block}
+.key.ok{background:rgba(20,120,74,.28);border:1px solid var(--green)}
+.key.question{background:rgba(141,88,0,.18);border:1px dashed var(--amber)}
+.key.empty{background:transparent;border:1px dashed #9BA9A6}
+.flag-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.flag{border:1px solid var(--line);background:var(--paper-2);border-radius:9px;padding:8px 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:43px}
+.flag b{font:600 17px/1 var(--fd);font-weight:600;color:var(--ink)}
+.flag small{font:500 8.5px/1.25 var(--fs);color:var(--muted);text-align:right}
+.flag.amber{border-color:#E6C88F;background:#FFF7E8}
+.flag.amber small{color:var(--amber)}
+.flag.blank{border-style:dashed}
+.blank-text{color:var(--muted)}
+.btn{width:100%;min-height:44px;border-radius:11px;border:0;display:flex;align-items:center;justify-content:center;gap:8px;font:600 12.5px/1 var(--fs);cursor:pointer}
+.btn.primary{background:var(--teal);color:#fff;box-shadow:0 8px 16px -10px rgba(0,105,110,.8)}
+.btn.ghost{background:transparent;color:var(--teal);min-height:36px;font-size:11.5px}
+.btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.spacer{flex:1 1 auto}
+
+/* review */
+.review-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.review-q{font:600 27px/1 var(--fd);letter-spacing:-.02em}
+.review-sub{font:600 8.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.crop-card{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;box-shadow:0 1px 4px rgba(22,32,31,.05)}
+.crop-card img{display:block;width:100%;height:auto;border-radius:4px}
+.crop-cap{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font:500 8.5px/1.2 var(--fm);color:var(--muted)}
+.choice-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.choice{position:relative;border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 0 8px;text-align:center;cursor:pointer}
+.choice b{display:block;font:600 18px/1 var(--fd)}
+.choice small{display:block;margin-top:4px;font:500 7.5px/1 var(--fm);letter-spacing:.02em;color:var(--muted)}
+.choice.selected{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-dark);box-shadow:inset 0 0 0 1px rgba(0,105,110,.15)}
+.choice.selected small{color:var(--teal-dark)}
+.help{font-size:11px;line-height:1.5;color:var(--muted)}
+.divider{height:1px;background:var(--line);margin:2px 0}
+
+/* below board */
+.notes{max-width:1040px;margin:44px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.note{border-top:1px solid rgba(22,32,31,.18);padding-top:10px}
+.note .num{font:600 9px/1 var(--fm);letter-spacing:.12em;color:var(--teal)}
+.note h3{font:600 15px/1.2 var(--fd);letter-spacing:-.01em;margin-top:7px}
+.note p{font-size:11.5px;line-height:1.55;color:var(--muted);margin-top:6px}
+.callout{max-width:1040px;margin:30px auto 0;border:1px solid var(--line);background:rgba(252,250,245,.7);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.callout .mark{flex:0 0 24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:600 12px/1 var(--fm)}
+.callout p{font-size:12px;line-height:1.6;color:var(--muted)}
+.callout b{color:var(--ink);font-weight:600}
+footer{max-width:1040px;margin:34px auto 0;font:500 9px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:760px){
+  body{padding:30px 14px 48px}
+  .board{gap:24px}
+  .phone{flex-basis:min(330px,100%);width:min(330px,100%)}
+  .notes{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .notes{grid-template-columns:1fr}
+  .callout{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="kicker">Scanner Lembar · mode LJK</div>
+    <h1>Baca coretan, <em>bukan cuma gelap.</em></h1>
+    <p class="lede">Alur yang diusulkan: Scanner Lembar luruskan kertas, grid dikunci dari patokan lembar, lalu tiap sel A–E dibaca dari selisih tinta terhadap master kosong. Yang ragu tidak ditebak, tapi masuk layar review guru.</p>
+    <div class="rule"></div>
+  </header>
+
+  <main class="board">
+    <!-- 1. Camera -->
+    <section class="phone" aria-label="Layar kamera Scanner Lembar">
+      <div class="screen dark">
+        <div class="statusbar">
+          <span>09:41</span>
+          <span class="status-icons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M9 20V5M14 20v-7M19 20V8"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="16" height="12" rx="2"/><path d="M21 10v4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2"/></svg>
+          </span>
+        </div>
+        <div class="appbar">
+          <button class="iconbtn" aria-label="Kembali">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          </button>
+          <div style="text-align:center">
+            <span class="appbar-title">Pindai LJK</span>
+            <span class="appbar-sub">35 PG · 1 lembar</span>
+          </div>
+          <button class="iconbtn" aria-label="Lampu">
+            <svg viewBox="0 0 24 24"><path d="M13 2 5 14h7l-1 8 8-12h-7l1-8Z"/></svg>
+          </button>
+        </div>
+        <div class="viewfinder">
+          <span class="pill darkglass"><span class="dot"></span>Kertas terdeteksi · 4 patokan</span>
+          <div class="sheet-wrap">
+            <img src="ljk-sampel.jpg" alt="Lembar jawaban LJK 35 pilihan ganda dengan 35 baris dan coretan">
+            <div class="cam-quad" aria-hidden="true"></div>
+            <span class="qr-tag">QR POSISI</span>
+          </div>
+          <span class="cam-hint">semua sudut kertas masuk frame</span>
+        </div>
+        <div class="capturebar">
+          <span class="shutter" aria-label="Tombol jepret"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Reading result -->
+    <section class="phone" aria-label="Layar hasil baca LJK">
+      <div class="screen light">
+        <div class="statusbar">
+          <span>09:41</span>
+          <span class="status-icons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M9 20V5M14 20v-7M19 20V8"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2"/></svg>
+          </span>
+        </div>
+        <div class="appbar">
+          <button class="iconbtn" aria-label="Kembali">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="appbar-title">Hasil baca</span>
+          <span class="pill green">35 soal</span>
+        </div>
+        <div class="content">
+          <div class="summary-row">
+            <span class="pill green"><span class="dot"></span>31 terbaca</span>
+            <span class="pill amber"><span class="dot"></span>4 perlu dicek</span>
+          </div>
+
+          <div class="sheet-mini">
+            <img src="ljk-sampel.jpg" alt="Pratinjau lembar LJK hasil pelurusan dengan sel jawaban diberi tanda">
+            <svg id="answer-overlay" class="sheet-overlay" viewBox="0 0 1241 1754" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <div class="legend" aria-label="Legenda status sel">
+            <span><i class="key ok"></i>terbaca</span>
+            <span><i class="key question"></i>ragu</span>
+            <span><i class="key empty"></i>kosong</span>
+          </div>
+
+          <div class="flag-grid" aria-label="Daftar nomor yang perlu dicek">
+            <div class="flag amber"><b>7</b><small>ragu<br>A / B</small></div>
+            <div class="flag amber"><b>19</b><small>ragu<br>C</small></div>
+            <div class="flag amber"><b>33</b><small>ragu<br>D / E</small></div>
+            <div class="flag blank"><b>27</b><small><span class="blank-text">kosong</span></small></div>
+          </div>
+
+          <div class="spacer"></div>
+          <button class="btn primary">Periksa 4 yang ragu <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Review uncertain -->
+    <section class="phone" aria-label="Layar review jawaban ragu">
+      <div class="screen light">
+        <div class="statusbar">
+          <span>09:41</span>
+          <span class="status-icons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M9 20V5M14 20v-7M19 20V8"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2"/></svg>
+          </span>
+        </div>
+        <div class="appbar">
+          <button class="iconbtn" aria-label="Kembali">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="appbar-title">Periksa ragu</span>
+          <span class="pill amber">1 / 4</span>
+        </div>
+        <div class="content">
+          <div class="review-top">
+            <div>
+              <div class="review-q">Nomor 7</div>
+              <div class="review-sub">dua kandidat · tinta tipis</div>
+            </div>
+            <span class="pill amber">perlu konfirmasi</span>
+          </div>
+
+          <div class="crop-card">
+            <img src="q7.jpg" alt="Potongan nomor 7 menunjukkan dua coretan, A samar dan B lebih tebal">
+            <div class="crop-cap"><span>crop asli · nomor 7</span><span>tanpa filter</span></div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="help"><b style="color:var(--ink)">Tinta tambahan paling kuat:</b> B. A punya jejak samar. Pilih yang benar atau lewati.</div>
+          <div class="choice-row" role="group" aria-label="Pilih jawaban nomor 7">
+            <div class="choice"><b>A</b><small>samar</small></div>
+            <div class="choice selected"><b>B</b><small>kuat</small></div>
+            <div class="choice"><b>C</b><small>kosong</small></div>
+            <div class="choice"><b>D</b><small>kosong</small></div>
+            <div class="choice"><b>E</b><small>kosong</small></div>
+          </div>
+
+          <div class="help">Keputusan guru disimpan bersama crop sebagai bukti. Nomor 27 tetap ditandai kosong sampai dicek.</div>
+          <div class="spacer"></div>
+          <button class="btn primary">Pakai B &amp; lanjut <span aria-hidden="true">→</span></button>
+          <button class="btn ghost">Lewati dulu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="notes" aria-label="Cara kerja singkat">
+    <article class="note">
+      <div class="num">01 / GLOBAL</div>
+      <h3>Kertas diluruskan</h3>
+      <p>Empat sudut kertas dari Scanner Lembar menghapus perspektif foto. Hasilnya satu bidang A4 yang lurus.</p>
+    </article>
+    <article class="note">
+      <div class="num">02 / GRID</div>
+      <h3>Patokan lembar</h3>
+      <p>Pita abu-abu, kolom nomor, dan huruf A–E dipakai buat mengunci posisi grid. Bukan koordinat mati.</p>
+    </article>
+    <article class="note">
+      <div class="num">03 / SEL</div>
+      <h3>Selisih tinta</h3>
+      <p>Tiap sel dibandingkan dengan master kosong. Yang dihitung adalah tinta tambahan di atas huruf yang sudah tercetak.</p>
+    </article>
+    <article class="note">
+      <div class="num">04 / PUTUSAN</div>
+      <h3>Ragu masuk review</h3>
+      <p>Skor huruf dibandingkan dalam satu nomor. Margin tipis atau dua kandidat tidak dipaksa; guru yang memutuskan.</p>
+    </article>
+  </section>
+
+  <div class="callout">
+    <div class="mark">!</div>
+    <p><b>Catatan teknis:</b> baca dari versi abu-abu/asli, jangan dari hasil filter hitam-putih. Filter adaptif bisa menghapus coretan tipis dan pita abu-abu yang justru dipakai sebagai patokan. Filter cukup untuk tampilan.</p>
+  </div>
+
+  <footer>Prototipe konsep · Scanner Lembar × LJK 35 PG</footer>
+</div>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('answer-overlay');
+  if (!svg) return;
+
+  // Geometry follows the LJK 35 PG template: A4 in mm -> pixels at 150 dpi.
+  const MM = 150 / 25.4;
+  const blocks = [
+    { start: 1, x: 15 },
+    { start: 16, x: 77.5 },
+    { start: 31, x: 140 }
+  ];
+  const answers = {
+    1:'B',2:'A',3:'C',4:'D',5:'B',6:'C',7:'B',8:'A',9:'E',10:'C',
+    11:'B',12:'D',13:'A',14:'C',15:'E',16:'B',17:'A',18:'D',19:'C',20:'E',
+    21:'A',22:'B',23:'C',24:'D',25:'B',26:'A',27:null,28:'C',29:'E',30:'D',
+    31:'A',32:'B',33:'D',34:'C',35:'A'
+  };
+  const pendingPairs = { 7: ['A', 'B'], 19: ['C'], 33: ['D', 'E'] };
+  const pendingQs = new Set(Object.keys(pendingPairs).map(Number));
+  const blank = new Set([27]);
+  const OPTIONS = 'ABCDE';
+
+  function center(q, letter) {
+    const b = q <= 15 ? blocks[0] : q <= 30 ? blocks[1] : blocks[2];
+    const row = q - b.start;
+    const opt = OPTIONS.indexOf(letter);
+    const optionW = (55 - 9) / 5;
+    const cx = (b.x + 9 + (opt + 0.5) * optionW) * MM;
+    const cy = (75.5 + (row + 0.5) * 9.25) * MM;
+    return { x: cx, y: cy };
+  }
+
+  function mark(q, letter, kind) {
+    const c = center(q, letter);
+    const rect = document.createElementNS(NS, 'rect');
+    const size = 40;
+    rect.setAttribute('x', (c.x - size / 2).toFixed(1));
+    rect.setAttribute('y', (c.y - size / 2).toFixed(1));
+    rect.setAttribute('width', size);
+    rect.setAttribute('height', size);
+    rect.setAttribute('rx', 8);
+    if (kind === 'pending') {
+      rect.setAttribute('fill', 'rgba(141,88,0,0.10)');
+      rect.setAttribute('stroke', '#B26B00');
+      rect.setAttribute('stroke-width', '4');
+      rect.setAttribute('stroke-dasharray', '9 6');
+    } else {
+      rect.setAttribute('fill', 'rgba(20,120,74,0.12)');
+      rect.setAttribute('stroke', '#1F8A5B');
+      rect.setAttribute('stroke-width', '4');
+    }
+    svg.appendChild(rect);
+  }
+
+  for (const [q, letters] of Object.entries(pendingPairs)) {
+    for (const letter of letters) mark(Number(q), letter, 'pending');
+  }
+
+  for (let q = 1; q <= 35; q++) {
+    if (blank.has(q) || pendingQs.has(q)) continue;
+    const letter = answers[q];
+    if (!letter) continue;
+    mark(q, letter, 'ok');
+  }
+
+  // Draw a dashed outline across the blank row (question 27) so it is obvious.
+  const b = blocks[1];
+  const row = 27 - b.start;
+  const y = (75.5 + (row + 0.5) * 9.25) * MM;
+  const rowRect = document.createElementNS(NS, 'rect');
+  rowRect.setAttribute('x', ((b.x + 9) * MM).toFixed(1));
+  rowRect.setAttribute('y', (y - 27.3).toFixed(1));
+  rowRect.setAttribute('width', (46 * MM).toFixed(1));
+  rowRect.setAttribute('height', '54.6');
+  rowRect.setAttribute('rx', 9);
+  rowRect.setAttribute('fill', 'rgba(95,113,110,0.08)');
+  rowRect.setAttribute('stroke', '#9BA9A6');
+  rowRect.setAttribute('stroke-width', '4');
+  rowRect.setAttribute('stroke-dasharray', '9 7');
+  svg.appendChild(rowRect);
+})();
+</script>
+</body>
+</html>
