@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Potong Sel LJK — alat manual 4 sudut</title>
+<style>
+:root{
+  --bg:#0d1319; --panel:#141c24; --panel2:#101820; --line:#263442; --text:#e9eef4; --muted:#91a2b4;
+  --accent:#f2b45f; --good:#54c58c; --bad:#ff7070; --blue:#6bb7ff;
+  --radius:14px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.topbar{height:58px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b1016;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:16px}
+.brand small{font:10px var(--mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.brand .dot{color:var(--accent)}
+.nav{display:flex;align-items:center;gap:8px}
+.nav button,.ghost{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px}
+.nav button:hover,.ghost:hover{border-color:#3b5066}
+.nav span{font:12px var(--mono);color:var(--muted);min-width:74px;text-align:center}
+main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:14px 18px 10px;max-width:1700px;margin:0 auto}
+.stage,.side{min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 11px;font-size:13px;text-decoration:none}
+.btn:hover{border-color:#40566d;background:#18222c}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1b1307;font-weight:700}
+.btn.primary:hover{background:#ffc97a}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.ghost{background:transparent}
+.spacer{flex:1}
+.zoom{display:flex;align-items:center;gap:4px;font:12px var(--mono);color:var(--muted)}
+.zoom button{padding:4px 9px}
+.canvas-wrap{position:relative;height:min(69vh,calc(100vh - 190px));min-height:380px;background:
+  radial-gradient(circle at 50% 35%,#152231 0,#0b1118 68%);overflow:hidden;border-bottom-left-radius:0;border-bottom-right-radius:0}
+#photoCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#gridCanvas{display:block;width:100%;height:auto;max-height:min(69vh,calc(100vh - 190px));margin:auto;background:#0a1016;object-fit:contain}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;color:var(--muted)}
+.empty h2{margin:0;color:var(--text);font-size:22px;letter-spacing:-.02em}
+.empty p{margin:0;max-width:48ch;line-height:1.6}
+.empty .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.stepbar{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.pill{padding:5px 9px;border-radius:99px;border:1px solid var(--line);font:11px var(--mono);color:var(--muted)}
+.pill.active{border-color:var(--accent);color:var(--accent);background:rgba(242,180,95,.08)}
+.pill.done{border-color:#28553f;color:var(--good);background:rgba(84,197,140,.07)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.side{display:flex;flex-direction:column;gap:12px}
+.side .card{padding:15px 15px 16px}
+.card h2{font-size:14px;margin:0 0 8px}
+.card p{margin:0 0 8px;color:var(--muted);font-size:13px;line-height:1.55}
+.card ol{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.7}
+.card ol b{color:var(--text)}
+.kbd{font:11px var(--mono);padding:2px 5px;border:1px solid var(--line);border-radius:5px;color:var(--text);background:var(--panel2)}
+.controls{display:flex;flex-direction:column;gap:11px;margin-top:10px}
+.ctrl label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--muted);margin-bottom:4px}
+.ctrl label b{color:var(--text);font:12px var(--mono);font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--accent)}
+.grid-preview{margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+#gridCanvas{width:100%;height:auto}
+.grid-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
+.filelist{list-style:none;margin:8px 0 0;padding:0;max-height:210px;overflow:auto;border-top:1px solid var(--line)}
+.filelist li{display:flex;align-items:center;gap:8px;padding:7px 3px;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px;color:var(--muted);cursor:pointer;word-break:break-all}
+.filelist li:hover{color:var(--text)}
+.filelist li.current{color:var(--accent)}
+.filelist .st{width:16px;flex:none;text-align:center;font:12px var(--mono)}
+.filelist .st.ok{color:var(--good)}
+.footer{padding:0 18px 16px;color:var(--muted);font-size:11px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(3,7,11,.86);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:min(1100px,100%);max-height:94vh;overflow:auto;padding:14px}
+.modal .head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.modal h3{margin:0;font-size:14px}
+.modal img,.modal canvas{display:block;max-width:100%;height:auto;border-radius:8px;background:#fff}
+.status{margin-top:8px;font-size:12px;color:var(--muted);min-height:18px}
+.status.err{color:var(--bad)}
+.status.ok{color:var(--good)}
+@media (max-width:980px){
+  main{grid-template-columns:1fr;padding:10px}
+  .canvas-wrap{height:60vh;min-height:320px}
+  .topbar{padding:0 10px}
+  .brand small{display:none}
+  #gridCanvas{max-height:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Potong Sel LJK <span class="dot">·</span> <small>alat manual 4 sudut</small></div>
+  <div class="nav">
+    <button id="prevBtn" title="Foto sebelumnya">←</button>
+    <span id="counter">0 foto</span>
+    <button id="nextBtn" title="Foto berikutnya">→</button>
+  </div>
+</header>
+
+<main>
+  <section class="stage panel">
+    <div class="toolbar">
+      <label class="btn primary" for="fileInput">Muat foto LJK</label>
+      <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      <button id="demoBtn" class="btn ghost" type="button">Pakai contoh</button>
+      <button id="rotL" class="btn photo-only" type="button">⟲ Putar</button>
+      <button id="rotR" class="btn photo-only" type="button">Putar ⟳</button>
+      <span class="spacer"></span>
+      <div class="zoom photo-only"><button id="zoomOut" type="button">−</button><span id="zoomLabel">100%</span><button id="zoomIn" type="button">+</button></div>
+    </div>
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="photoCanvas" class="hidden"></canvas>
+      <canvas id="gridCanvas" class="hidden" width="1440" height="1110"></canvas>
+      <div id="emptyState" class="empty">
+        <h2>Pilih foto LJK</h2>
+        <p>Klik <b>Muat foto LJK</b> lalu pilih satu atau banyak foto sekaligus. Semua diproses di browser, foto nggak dikirim ke server.</p>
+        <div class="row">
+          <label class="btn primary" for="fileInput">Muat foto</label>
+          <button id="demoBtn2" class="btn ghost" type="button">Coba pakai contoh</button>
+        </div>
+      </div>
+    </div>
+    <div class="stepbar">
+      <div class="steps">
+        <span id="pill1" class="pill active">1 · Tandai 4 sudut</span>
+        <span id="pill2" class="pill">2 · Atur grid</span>
+        <span id="pill3" class="pill">3 · Export crop</span>
+      </div>
+      <div class="actions">
+        <button id="resetPts" class="btn ghost hidden" type="button">Ulangi titik</button>
+        <button id="processBtn" class="btn primary hidden" type="button" disabled>Proses &amp; atur grid →</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel card" id="helpCard">
+      <h2>Cara pakai</h2>
+      <p>Alat ini cuma motong sel. Nggak nebak jawaban dan nggak ngirim foto ke mana-mana.</p>
+      <ol>
+        <li><b>Muat foto</b> (bisa banyak sekaligus).</li>
+        <li>Klik <b>4 sudut tabel</b>: kiri-atas, kanan-atas, kanan-bawah, kiri-bawah. Titik bisa digeser.</li>
+        <li>Tekan <b>Proses &amp; atur grid</b>, lalu geser slider sampai garis pas di huruf.</li>
+        <li>Lihat <b>contak sheet</b>, kalau sudah pas tekan <b>Export ZIP</b>.</li>
+      </ol>
+      <p class="note">Tips: kalau titik susah, pakai tombol zoom atau putar foto dulu. Foto diproses lokal di browser.</p>
+    </section>
+
+    <section class="panel card hidden" id="gridCard">
+      <h2>Atur posisi grid</h2>
+      <p>Geser slider sampai garis baris dan kolom pas di huruf cetak. Kotak merah = bagian yang dibuang.</p>
+      <div class="controls">
+        <div class="ctrl"><label>Atas (lewati pita header) <b id="topVal">4.5%</b></label><input id="topRange" type="range" min="0" max="20" step="0.1" value="4.5"></div>
+        <div class="ctrl"><label>Bawah <b id="bottomVal">0%</b></label><input id="bottomRange" type="range" min="0" max="20" step="0.1" value="0"></div>
+        <div class="ctrl"><label>Kiri <b id="leftVal">0%</b></label><input id="leftRange" type="range" min="0" max="10" step="0.1" value="0"></div>
+        <div class="ctrl"><label>Kanan <b id="rightVal">0%</b></label><input id="rightRange" type="range" min="0" max="10" step="0.1" value="0"></div>
+        <div class="ctrl"><label>Jarak antar blok <b id="gapVal">4.17%</b></label><input id="gapRange" type="range" min="0" max="10" step="0.05" value="4.17"></div>
+        <div class="ctrl"><label>Lebar kolom No <b id="noVal">16.36%</b></label><input id="noRange" type="range" min="5" max="30" step="0.05" value="16.36"></div>
+      </div>
+      <div class="grid-actions">
+        <button id="backPts" class="btn ghost" type="button">← Ubah titik</button>
+        <button id="sheetBtn" class="btn" type="button">Lihat contak sheet</button>
+        <button id="exportBtn" class="btn primary" type="button">Export ZIP</button>
+      </div>
+      <p id="exportStatus" class="status"></p>
+      <p class="note">Setiap foto menghasilkan 175 crop 64×64: <code>q01_A.png</code> … <code>q35_E.png</code>, plus tabel lurus dan <code>meta.json</code>.</p>
+    </section>
+
+    <section class="panel card hidden" id="listCard">
+      <h2>Daftar foto <small id="listCount" style="color:var(--muted);font-weight:400"></small></h2>
+      <ul id="fileList" class="filelist"></ul>
+    </section>
+  </aside>
+</main>
+<div class="footer">Potong Sel LJK · manual 4 sudut · diproses lokal di browser</div>
+
+<div id="sheetModal" class="modal hidden">
+  <div class="box">
+    <div class="head"><h3 id="sheetTitle">Contak sheet</h3><button id="closeSheet" class="btn ghost" type="button">Tutup</button></div>
+    <canvas id="sheetCanvas"></canvas>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const TW = 1440, TH = 1110, CROP = 64;
+const DEFAULTS = { top: 4.5, bottom: 0, left: 0, right: 0, gap: 4.17, no: 16.36 };
+const $ = id => document.getElementById(id);
+const photoCanvas = $('photoCanvas'), gridCanvas = $('gridCanvas');
+const pctx = photoCanvas.getContext('2d', { willReadFrequently: false });
+const gctx = gridCanvas.getContext('2d');
+const stageWrap = $('canvasWrap');
+
+let photoFiles = [];
+let filesIdx = -1;
+let states = new Map();
+let current = null; // { file, key, state, bitmap, rotCanvas }
+let loadToken = 0;
+let drawing = false; // grid step active
+
+function fileKey(f){ return f.name + '|' + f.size; }
+function getState(f){
+  const k = fileKey(f);
+  if(!states.has(k)) states.set(k, { rot: 0, points: [], processed: false, grid: {...DEFAULTS}, exported: false });
+  return states.get(k);
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+function letter(o){ return 'ABCDE'[o]; }
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function fmt(n,d=2){ return Number(n).toFixed(d); }
+
+/* ---------- Homography + warp ---------- */
+function solveLinear(A, b){
+  const n = b.length;
+  const M = A.map((row, i) => row.concat([b[i]]));
+  for(let c=0;c<n;c++){
+    let piv = c;
+    for(let r=c+1;r<n;r++) if(Math.abs(M[r][c]) > Math.abs(M[piv][c])) piv = r;
+    if(Math.abs(M[piv][c]) < 1e-12) throw new Error('Titik tidak membentuk bidang.');
+    if(piv !== c){ const t=M[c]; M[c]=M[piv]; M[piv]=t; }
+    const div = M[c][c];
+    for(let j=c;j<=n;j++) M[c][j] /= div;
+    for(let r=0;r<n;r++){
+      if(r===c) continue;
+      const f = M[r][c];
+      if(!f) continue;
+      for(let j=c;j<=n;j++) M[r][j] -= f*M[c][j];
+    }
+  }
+  return M.map(row => row[n]);
+}
+function homographyDestToSrc(dst, src){
+  const A=[], b=[];
+  for(let i=0;i<4;i++){
+    const {x:u, y:v} = dst[i], {x, y} = src[i];
+    A.push([u,v,1,0,0,0,-x*u,-x*v]); b.push(x);
+    A.push([0,0,0,u,v,1,-y*u,-y*v]); b.push(y);
+  }
+  const h = solveLinear(A,b);
+  return [h[0],h[1],h[2],h[3],h[4],h[5],h[6],h[7],1];
+}
+function orderQuad(pts){
+  const cx = pts.reduce((s,p)=>s+p.x,0)/pts.length;
+  const cy = pts.reduce((s,p)=>s+p.y,0)/pts.length;
+  const arr = pts.map(p => ({...p, ang: Math.atan2(p.y-cy, p.x-cx)})).sort((a,b)=>a.ang-b.ang);
+  let k=0;
+  for(let i=1;i<arr.length;i++) if(arr[i].x+arr[i].y < arr[k].x+arr[k].y) k=i;
+  const out = arr.slice(k).concat(arr.slice(0,k)).map(p=>({x:p.x,y:p.y}));
+  return out;
+}
+function warpQuadToCanonical(rotCanvas, points){
+  const rw = rotCanvas.width, rh = rotCanvas.height;
+  const S = Math.min(1, 2600 / Math.max(rw, rh));
+  const sw = Math.max(1, Math.round(rw*S)), sh = Math.max(1, Math.round(rh*S));
+  const sc = document.createElement('canvas'); sc.width=sw; sc.height=sh;
+  const sx = sc.getContext('2d'); sx.drawImage(rotCanvas,0,0,sw,sh);
+  const srcData = sx.getImageData(0,0,sw,sh);
+  const srcPts = points.map(p=>({x:p.x*S, y:p.y*S}));
+  const H = homographyDestToSrc(
+    [{x:0,y:0},{x:TW,y:0},{x:TW,y:TH},{x:0,y:TH}], srcPts
+  );
+  const out = new ImageData(TW, TH);
+  const sd = srcData.data, od = out.data;
+  const [a,b,c,d,e,f,g,h] = H;
+  for(let v=0;v<TH;v++){
+    for(let u=0;u<TW;u++){
+      const den = g*u + h*v + 1;
+      const x = (a*u + b*v + c) / den;
+      const y = (d*u + e*v + f) / den;
+      const oi = (v*TW + u)*4;
+      if(x < 0 || y < 0 || x >= sw-1 || y >= sh-1){
+        od[oi]=244; od[oi+1]=244; od[oi+2]=244; od[oi+3]=255; continue;
+      }
+      const x0 = Math.floor(x), y0 = Math.floor(y);
+      const fx = x-x0, fy = y-y0;
+      const i00=(y0*sw+x0)*4, i10=i00+4, i01=i00+sw*4, i11=i01+4;
+      for(let k=0;k<3;k++){
+        const v0 = sd[i00+k]*(1-fx) + sd[i10+k]*fx;
+        const v1 = sd[i01+k]*(1-fx) + sd[i11+k]*fx;
+        od[oi+k] = Math.round(v0*(1-fy) + v1*fy);
+      }
+      od[oi+3] = 255;
+    }
+  }
+  const rc = document.createElement('canvas'); rc.width=TW; rc.height=TH;
+  rc.getContext('2d').putImageData(out,0,0);
+  return rc;
+}
+
+/* ---------- Layout grid ---------- */
+function computeLayout(G){
+  const x0 = TW * G.left / 100, x1 = TW * (1 - G.right / 100);
+  const y0 = TH * G.top / 100, y1 = TH * (1 - G.bottom / 100);
+  const usable = x1 - x0;
+  const gapW = usable * G.gap / 100;
+  const blockW = (usable - 2*gapW) / 3;
+  const noW = blockW * G.no / 100;
+  const optW = (blockW - noW) / 5;
+  const rowH = (y1 - y0) / 15;
+  return { x0, x1, y0, y1, gapW, blockW, noW, optW, rowH };
+}
+function cellCenter(L, q, opt){
+  const b = q <= 15 ? 0 : q <= 30 ? 1 : 2;
+  const row = b === 0 ? q-1 : b === 1 ? q-16 : q-31;
+  const bx = L.x0 + b * (L.blockW + L.gapW);
+  const cx = bx + L.noW + (opt + 0.5) * L.optW;
+  const cy = L.y0 + (row + 0.5) * L.rowH;
+  return { cx, cy, b, row };
+}
+
+/* ---------- UI state ---------- */
+function setPill(n, active, done){
+  const p = $('pill'+n);
+  p.className = 'pill' + (active ? ' active' : done ? ' done' : '');
+}
+function updateNav(){
+  $('counter').textContent = photoFiles.length ? `${filesIdx+1} / ${photoFiles.length} foto` : '0 foto';
+  $('prevBtn').disabled = filesIdx <= 0;
+  $('nextBtn').disabled = filesIdx < 0 || filesIdx >= photoFiles.length-1;
+}
+function showEmpty(show){
+  $('emptyState').classList.toggle('hidden', !show);
+}
+function updateStageMode(){
+  if(!current){ showEmpty(true); photoCanvas.classList.add('hidden'); gridCanvas.classList.add('hidden'); return; }
+  showEmpty(false);
+  if(drawing){
+    photoCanvas.classList.add('hidden'); gridCanvas.classList.remove('hidden');
+    document.querySelectorAll('.photo-only').forEach(el=>el.classList.add('hidden'));
+    $('processBtn').classList.add('hidden'); $('resetPts').classList.add('hidden');
+    $('gridCard').classList.remove('hidden'); $('helpCard').classList.add('hidden');
+    setPill(1,false,true); setPill(2,true,false); setPill(3,false,false);
+  } else {
+    gridCanvas.classList.add('hidden'); photoCanvas.classList.remove('hidden');
+    document.querySelectorAll('.photo-only').forEach(el=>el.classList.remove('hidden'));
+    $('processBtn').classList.remove('hidden'); $('resetPts').classList.remove('hidden');
+    $('gridCard').classList.add('hidden'); $('helpCard').classList.remove('hidden');
+    setPill(1,true,false); setPill(2,false,false); setPill(3,false,false);
+  }
+}
+function updateProcessBtn(){
+  if(!current){ $('processBtn').disabled = true; return; }
+  $('processBtn').disabled = current.state.points.length !== 4;
+}
+
+/* ---------- Photo loading ---------- */
+async function loadBitmap(file){
+  try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch(e){ return await createImageBitmap(file); }
+}
+function rebuildRotCanvas(){
+  if(!current || !current.bitmap) return;
+  const bm = current.bitmap;
+  const rot = ((current.state.rot % 360) + 360) % 360;
+  const swap = rot === 90 || rot === 270;
+  const w = swap ? bm.height : bm.width, h = swap ? bm.width : bm.height;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  x.save();
+  x.translate(w/2, h/2);
+  x.rotate(rot * Math.PI / 180);
+  x.drawImage(bm, -bm.width/2, -bm.height/2);
+  x.restore();
+  current.rotCanvas = c;
+  current.view = { fit: 1, zoom: 1, panX: 0, panY: 0 };
+  fitPhoto();
+}
+function fitPhoto(){
+  if(!current || !current.rotCanvas) return;
+  const r = stageWrap.getBoundingClientRect();
+  const cw = Math.max(100, r.width), ch = Math.max(100, r.height);
+  const fit = Math.min((cw - 38) / current.rotCanvas.width, (ch - 38) / current.rotCanvas.height);
+  current.view.fit = fit;
+  current.view.zoom = 1; current.view.panX = 0; current.view.panY = 0;
+  $('zoomLabel').textContent = '100%';
+  resizePhotoCanvas();
+  drawPhoto();
+}
+function resizePhotoCanvas(){
+  const r = stageWrap.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  photoCanvas.width = Math.max(1, Math.round(r.width * dpr));
+  photoCanvas.height = Math.max(1, Math.round(r.height * dpr));
+  photoCanvas.style.width = r.width + 'px';
+  photoCanvas.style.height = r.height + 'px';
+  pctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function toScreen(ix, iy){
+  const r = stageWrap.getBoundingClientRect();
+  const v = current.view;
+  const cx = r.width/2 + v.panX, cy = r.height/2 + v.panY;
+  return { x: cx + (ix - current.rotCanvas.width/2) * v.fit * v.zoom,
+           y: cy + (iy - current.rotCanvas.height/2) * v.fit * v.zoom };
+}
+function toImage(sx, sy){
+  const r = stageWrap.getBoundingClientRect();
+  const v = current.view;
+  const cx = r.width/2 + v.panX, cy = r.height/2 + v.panY;
+  return { x: (sx - cx) / (v.fit * v.zoom) + current.rotCanvas.width/2,
+           y: (sy - cy) / (v.fit * v.zoom) + current.rotCanvas.height/2 };
+}
+function drawPhoto(){
+  if(!current || !current.rotCanvas || drawing) return;
+  const r = stageWrap.getBoundingClientRect();
+  pctx.clearRect(0,0,r.width,r.height);
+  const v = current.view;
+  const cx = r.width/2 + v.panX, cy = r.height/2 + v.panY;
+  pctx.save();
+  pctx.translate(cx, cy);
+  pctx.scale(v.fit * v.zoom, v.fit * v.zoom);
+  pctx.translate(-current.rotCanvas.width/2, -current.rotCanvas.height/2);
+  pctx.drawImage(current.rotCanvas, 0, 0);
+  pctx.restore();
+
+  const pts = current.state.points;
+  if(pts.length){
+    pctx.save();
+    pctx.lineWidth = 2; pctx.strokeStyle = 'rgba(242,180,95,.95)';
+    pctx.setLineDash(pts.length === 4 ? [] : [7,6]);
+    pctx.beginPath();
+    pts.forEach((p,i)=>{ const s=toScreen(p.x,p.y); i ? pctx.lineTo(s.x,s.y) : pctx.moveTo(s.x,s.y); });
+    if(pts.length === 4) pctx.closePath();
+    pctx.stroke(); pctx.restore();
+    pts.forEach((p,i)=>{
+      const s = toScreen(p.x,p.y);
+      pctx.beginPath(); pctx.arc(s.x, s.y, 10, 0, Math.PI*2);
+      pctx.fillStyle = 'rgba(13,19,25,.88)'; pctx.fill();
+      pctx.lineWidth = 2.5; pctx.strokeStyle = '#f2b45f'; pctx.stroke();
+      pctx.fillStyle = '#f2b45f'; pctx.font = '700 12px system-ui,sans-serif';
+      pctx.textAlign='center'; pctx.textBaseline='middle';
+      pctx.fillText(String(i+1), s.x, s.y + 0.5);
+    });
+  }
+}
+async function loadPhoto(index){
+  if(index < 0 || index >= photoFiles.length) return;
+  filesIdx = index;
+  const token = ++loadToken;
+  const file = photoFiles[index];
+  const st = getState(file);
+  if(current && current.bitmap){ try { current.bitmap.close(); } catch(e){} }
+  current = null;
+  try {
+    const bm = await loadBitmap(file);
+    if(token !== loadToken) { try{bm.close();}catch(e){} return; }
+    current = { file, key: fileKey(file), state: st, bitmap: bm, rotCanvas: null, view: null };
+    drawing = false;
+    rebuildRotCanvas();
+    updateNav(); updateStageMode(); updateProcessBtn(); updateList(); updateGridCardValues(); updateExportStatus(''); 
+  } catch(err){
+    console.error(err);
+    alert('Gagal membuka foto: ' + file.name + '\n' + err.message);
+  }
+}
+function updateList(){
+  const ul = $('fileList'); ul.innerHTML = '';
+  $('listCount').textContent = photoFiles.length ? `(${photoFiles.length})` : '';
+  photoFiles.forEach((f,i)=>{
+    const st = getState(f);
+    const li = document.createElement('li');
+    li.className = (i === filesIdx ? 'current' : '');
+    li.innerHTML = `<span class="st ${st.processed ? 'ok' : ''}">${st.processed ? '✓' : '·'}</span><span>${escapeHtml(f.name)}</span>`;
+    li.onclick = () => loadPhoto(i);
+    ul.appendChild(li);
+  });
+  const cur = ul.querySelector('li.current'); if(cur) cur.scrollIntoView({block:'nearest'});
+}
+function escapeHtml(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ---------- photo pointer interaction ---------- */
+let drag = null;
+photoCanvas.addEventListener('pointerdown', e => {
+  if(!current || drawing) return;
+  photoCanvas.setPointerCapture(e.pointerId);
+  const r = stageWrap.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  const pts = current.state.points;
+  const hit = pts.findIndex(p => { const s=toScreen(p.x,p.y); return Math.hypot(s.x-x, s.y-y) <= 15; });
+  drag = { mode: hit >= 0 ? 'pt' : 'pan', idx: hit, sx:x, sy:y, moved:false, panX: current.view.panX, panY: current.view.panY };
+});
+photoCanvas.addEventListener('pointermove', e => {
+  if(!drag || !current) return;
+  const r = stageWrap.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  const dx = x - drag.sx, dy = y - drag.sy;
+  if(Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+  if(drag.mode === 'pt'){
+    const p = toImage(x,y);
+    current.state.points[drag.idx] = { x: clamp(p.x,0,current.rotCanvas.width), y: clamp(p.y,0,current.rotCanvas.height) };
+    if(drag.idx !== undefined) drawPhoto();
+  } else if(drag.moved){
+    current.view.panX = drag.panX + dx; current.view.panY = drag.panY + dy; drawPhoto();
+  }
+});
+photoCanvas.addEventListener('pointerup', e => {
+  if(!drag || !current){ drag=null; return; }
+  const wasMode = drag.mode, moved = drag.moved;
+  drag = null;
+  if(!moved && wasMode === 'pan' && current.state.points.length < 4){
+    const r = stageWrap.getBoundingClientRect();
+    const p = toImage(e.clientX - r.left, e.clientY - r.top);
+    if(p.x < 0 || p.y < 0 || p.x > current.rotCanvas.width || p.y > current.rotCanvas.height) return;
+    current.state.points.push({x:p.x, y:p.y});
+    if(current.state.points.length === 4) current.state.points = orderQuad(current.state.points);
+    updateProcessBtn(); drawPhoto();
+  }
+});
+photoCanvas.addEventListener('pointercancel', () => { drag=null; });
+photoCanvas.addEventListener('wheel', e => {
+  if(!current || drawing) return;
+  e.preventDefault();
+  if(e.deltaY > 0) zoomPhotoBy(-1); else zoomPhotoBy(1);
+}, {passive:false});
+
+function zoomPhotoBy(dir, clientX, clientY){
+  if(!current || !current.view) return;
+  const r = stageWrap.getBoundingClientRect();
+  const v = current.view;
+  const cx = (clientX !== undefined ? clientX - r.left : r.width/2);
+  const cy = (clientY !== undefined ? clientY - r.top : r.height/2);
+  const before = toImage(cx, cy);
+  const nz = clamp(v.zoom * (dir > 0 ? 1.22 : 1/1.22), 1, 8);
+  v.zoom = nz;
+  // keep image point under cursor/center
+  v.panX = 0; v.panY = 0;
+  const s = toScreen(before.x, before.y);
+  v.panX += (cx - s.x); v.panY += (cy - s.y);
+  $('zoomLabel').textContent = Math.round(v.zoom*100) + '%';
+  drawPhoto();
+}
+
+/* ---------- rotate ---------- */
+function rotatePhoto(delta){
+  if(!current) return;
+  current.state.rot = ((current.state.rot + delta) % 360 + 360) % 360;
+  current.state.points = [];
+  current.state.processed = false;
+  drawing = false;
+  rebuildRotCanvas();
+  updateProcessBtn(); updateStageMode(); drawPhoto(); resetExportStatus(); updateList();
+}
+
+/* ---------- grid stage ---------- */
+function layoutCurrent(){ return computeLayout(current.state.grid); }
+function updateGridCardValues(){
+  if(!current) return;
+  const G = current.state.grid;
+  const map = {top:'topRange', bottom:'bottomRange', left:'leftRange', right:'rightRange', gap:'gapRange', no:'noRange'};
+  for(const k in map){ $(map[k]).value = G[k]; }
+  $('topVal').textContent = fmt(G.top,1)+'%'; $('bottomVal').textContent = fmt(G.bottom,1)+'%';
+  $('leftVal').textContent = fmt(G.left,1)+'%'; $('rightVal').textContent = fmt(G.right,1)+'%';
+  $('gapVal').textContent = fmt(G.gap,2)+'%'; $('noVal').textContent = fmt(G.no,2)+'%';
+}
+function renderGrid(){
+  if(!current || !current.rectCanvas) return;
+  const L = layoutCurrent();
+  gctx.clearRect(0,0,TW,TH);
+  gctx.drawImage(current.rectCanvas,0,0);
+  // dim excluded margins
+  gctx.save(); gctx.fillStyle='rgba(255,70,70,.16)';
+  gctx.fillRect(0,0,TW,L.y0); gctx.fillRect(0,L.y1,TW,TH-L.y1);
+  gctx.fillRect(0,L.y0,L.x0,L.y1-L.y0); gctx.fillRect(L.x1,L.y0,TW-L.x1,L.y1-L.y0);
+  gctx.restore();
+  // blocks
+  for(let b=0;b<3;b++){
+    const bx = L.x0 + b*(L.blockW + L.gapW);
+    const rows = b < 2 ? 15 : 5;
+    const by1 = L.y0 + rows*L.rowH;
+    // block outline
+    gctx.strokeStyle='rgba(107,183,255,.95)'; gctx.lineWidth=3;
+    gctx.strokeRect(bx, L.y0, L.blockW, by1-L.y0);
+    // number column separator
+    gctx.strokeStyle='rgba(84,197,140,.95)'; gctx.lineWidth=2;
+    gctx.beginPath(); gctx.moveTo(bx+L.noW, L.y0); gctx.lineTo(bx+L.noW, by1); gctx.stroke();
+    // option columns
+    gctx.strokeStyle='rgba(84,197,140,.75)'; gctx.lineWidth=1.5;
+    for(let o=1;o<5;o++){
+      const x = bx + L.noW + o*L.optW;
+      gctx.beginPath(); gctx.moveTo(x, L.y0); gctx.lineTo(x, by1); gctx.stroke();
+    }
+    // row lines
+    gctx.strokeStyle='rgba(242,180,95,.85)'; gctx.lineWidth=1.5;
+    for(let r=0;r<=rows;r++){
+      const y = L.y0 + r*L.rowH;
+      gctx.beginPath(); gctx.moveTo(bx, y); gctx.lineTo(bx+L.blockW, y); gctx.stroke();
+    }
+    // row numbers and column headers
+    gctx.fillStyle='rgba(255,255,255,.94)'; gctx.font='700 22px system-ui,sans-serif'; gctx.textAlign='center'; gctx.textBaseline='middle';
+    for(let o=0;o<5;o++){
+      const x = bx + L.noW + (o+0.5)*L.optW;
+      gctx.fillText(letter(o), x, L.y0 - 9);
+    }
+    gctx.textAlign='right'; gctx.font='600 19px system-ui,sans-serif'; gctx.fillStyle='rgba(255,255,255,.9)';
+    for(let r=0;r<rows;r++){
+      const q = b===0 ? r+1 : b===1 ? r+16 : r+31;
+      gctx.fillText(String(q), bx + L.noW - 8, L.y0 + (r+0.5)*L.rowH);
+    }
+  }
+}
+function processQuad(){
+  if(!current || current.state.points.length !== 4) return;
+  const pts = current.state.points;
+  try {
+    current.rectCanvas = warpQuadToCanonical(current.rotCanvas, pts);
+    current.state.processed = true;
+    drawing = true;
+    updateStageMode(); renderGrid(); updateList(); resetExportStatus();
+  } catch(err){
+    alert('Gagal proses: ' + err.message);
+  }
+}
+function backToPoints(){
+  if(!current) return;
+  drawing = false;
+  updateStageMode(); resizePhotoCanvas(); drawPhoto();
+}
+function setGridParam(key, value){
+  if(!current) return;
+  current.state.grid[key] = Number(value);
+  updateGridCardValues(); renderGrid(); resetExportStatus();
+}
+
+/* ---------- contact sheet ---------- */
+function showContactSheet(){
+  if(!current || !current.rectCanvas) return;
+  const L = layoutCurrent();
+  const cell = 70, gap = 10, top = 36, labelW = 44;
+  const c = $('sheetCanvas');
+  const width = 3*(labelW + 5*cell + gap) + 16;
+  const height = top + 15*(cell + 2) + 16;
+  c.width = width; c.height = height;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f7f8fa'; x.fillRect(0,0,width,height);
+  for(let b=0;b<3;b++){
+    const ox = 8 + b*(labelW + 5*cell + gap);
+    x.fillStyle = '#223'; x.font='700 14px system-ui'; x.textAlign='left'; x.textBaseline='middle';
+    x.fillText('Blok ' + (b+1), ox, 16);
+    for(let o=0;o<5;o++){
+      x.fillStyle='#334'; x.font='700 13px system-ui'; x.textAlign='center';
+      x.fillText(letter(o), ox + labelW + (o+0.5)*cell, 16);
+    }
+    const rows = b < 2 ? 15 : 5;
+    for(let r=0;r<rows;r++){
+      const q = b===0 ? r+1 : b===1 ? r+16 : r+31;
+      const y0 = top + r*(cell+2);
+      x.fillStyle='#223'; x.font='600 12px system-ui'; x.textAlign='right'; x.textBaseline='middle';
+      x.fillText(String(q), ox + labelW - 8, y0 + cell/2);
+      for(let o=0;o<5;o++){
+        const cc = cellCenter(L, q, o);
+        const px = ox + labelW + o*cell, py = y0;
+        x.fillStyle = '#fff'; x.fillRect(px-1,py-1,cell+2,cell+2);
+        x.drawImage(current.rectCanvas, cc.cx - CROP/2, cc.cy - CROP/2, CROP, CROP, px, py, cell, cell);
+        x.strokeStyle='#ccd3dd'; x.lineWidth=1; x.strokeRect(px-0.5, py-0.5, cell+1, cell+1);
+      }
+    }
+  }
+  $('sheetModal').classList.remove('hidden');
+}
+
+/* ---------- ZIP export ---------- */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for(let n=0;n<256;n++){
+    let c=n;
+    for(let k=0;k<8;k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(u8){
+  let c = 0xFFFFFFFF;
+  for(let i=0;i<u8.length;i++) c = CRC_TABLE[(c ^ u8[i]) & 255] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function zipStore(files){
+  const enc = new TextEncoder();
+  const now = new Date();
+  const dt = now.getFullYear() < 1980 ? 0 : ((now.getFullYear()-1980)<<9) | ((now.getMonth()+1)<<5) | now.getDate();
+  const tm = (now.getHours()<<11) | (now.getMinutes()<<5) | Math.floor(now.getSeconds()/2);
+  const chunks = [], centrals = [];
+  let offset = 0;
+  for(const f of files){
+    const name = enc.encode(f.name);
+    const data = f.data;
+    const crc = crc32(data);
+    const lh = new Uint8Array(30 + name.length);
+    const lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, tm, true);
+    lv.setUint16(12, dt, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, data.length, true);
+    lv.setUint32(22, data.length, true);
+    lv.setUint16(26, name.length, true);
+    lv.setUint16(28, 0, true);
+    lh.set(name, 30);
+    chunks.push(lh, data);
+
+    const ch = new Uint8Array(46 + name.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, tm, true);
+    cv.setUint16(14, dt, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, name.length, true);
+    cv.setUint32(42, offset, true);
+    ch.set(name, 46);
+    centrals.push(ch);
+    offset += lh.length + data.length;
+  }
+  const centralSize = centrals.reduce((s,c)=>s+c.length,0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  return new Blob([...chunks, ...centrals, eocd], {type:'application/zip'});
+}
+function canvasPngBytes(canvas){
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(async blob => {
+      if(!blob){ reject(new Error('Gagal membuat PNG')); return; }
+      resolve(new Uint8Array(await blob.arrayBuffer()));
+    }, 'image/png');
+  });
+}
+function cropCellCanvas(cx, cy, size){
+  const c = document.createElement('canvas'); c.width = size; c.height = size;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0,0,size,size);
+  x.drawImage(current.rectCanvas, cx - CROP/2, cy - CROP/2, CROP, CROP, 0, 0, size, size);
+  return c;
+}
+function triggerDownload(blob, name){
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+async function buildExportFiles(){
+  const L = layoutCurrent();
+  const files = [];
+  for(let q=1;q<=35;q++){
+    for(let o=0;o<5;o++){
+      const cc = cellCenter(L, q, o);
+      const c = cropCellCanvas(cc.cx, cc.cy, CROP);
+      files.push({ name: `crops/q${pad2(q)}_${letter(o)}.png`, data: await canvasPngBytes(c) });
+    }
+  }
+  files.push({ name: 'table_rectified.png', data: await canvasPngBytes(current.rectCanvas) });
+  const meta = {
+    source: current.file.name,
+    exported_at: new Date().toISOString(),
+    canonical_size: [TW, TH],
+    crop_size: CROP,
+    corners: current.state.points,
+    grid: current.state.grid,
+    options: 'A=0 B=1 C=2 D=3 E=4',
+    questions: Array.from({length:35}, (_,i) => ({
+      q: i+1,
+      files: ['A','B','C','D','E'].map(opt => `crops/q${pad2(i+1)}_${opt}.png`)
+    }))
+  };
+  files.push({ name: 'meta.json', data: new TextEncoder().encode(JSON.stringify(meta, null, 2)) });
+  return files;
+}
+async function exportCurrentZip(){
+  if(!current || !current.rectCanvas) return;
+  const btn = $('exportBtn');
+  btn.disabled = true;
+  updateExportStatus('Menyiapkan 175 crop + tabel + meta…');
+  try {
+    const files = await buildExportFiles();
+    const zip = zipStore(files);
+    const base = current.file.name.replace(/\.[^.]+$/, '');
+    triggerDownload(zip, 'sel-ljk_' + base + '.zip');
+    current.state.exported = true;
+    updateExportStatus(`Selesai: ${files.length} file di ZIP (${(zip.size/1024).toFixed(0)} KB).`, 'ok');
+    setPill(3, true, false); setPill(2, false, true);
+  } catch(err){
+    console.error(err);
+    updateExportStatus('Gagal export: ' + err.message, 'err');
+  } finally { btn.disabled = false; }
+}
+function updateExportStatus(msg, cls=''){ const e=$('exportStatus'); e.textContent=msg; e.className='status ' + cls; }
+function resetExportStatus(){ updateExportStatus(''); }
+
+/* ---------- Event wiring ---------- */
+$('fileInput').addEventListener('change', e => {
+  const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp)$/i.test(f.name));
+  if(!files.length) return;
+  photoFiles = files; filesIdx = -1; states = new Map();
+  $('listCard').classList.remove('hidden');
+  loadPhoto(0);
+  e.target.value = '';
+});
+$('demoBtn').onclick = loadDemo;
+$('demoBtn2').onclick = loadDemo;
+async function loadDemo(){
+  try {
+    const res = await fetch('demo.jpg');
+    const blob = await res.blob();
+    const f = new File([blob], 'contoh-template-kosong.jpg', {type:'image/jpeg'});
+    photoFiles = [f]; filesIdx = -1; states = new Map();
+    $('listCard').classList.remove('hidden');
+    await loadPhoto(0);
+  } catch(e){ alert('Gagal memuat contoh: ' + e.message); }
+}
+$('prevBtn').onclick = () => loadPhoto(filesIdx - 1);
+$('nextBtn').onclick = () => loadPhoto(filesIdx + 1);
+$('rotL').onclick = () => rotatePhoto(-90);
+$('rotR').onclick = () => rotatePhoto(90);
+$('zoomIn').onclick = () => zoomPhotoBy(1);
+$('zoomOut').onclick = () => zoomPhotoBy(-1);
+$('resetPts').onclick = () => { if(current){ current.state.points=[]; current.state.processed=false; drawing=false; current.state.exported=false; updateProcessBtn(); updateStageMode(); drawPhoto(); updateList(); } };
+$('processBtn').onclick = processQuad;
+$('backPts').onclick = backToPoints;
+$('sheetBtn').onclick = showContactSheet;
+$('closeSheet').onclick = () => $('sheetModal').classList.add('hidden');
+$('sheetModal').addEventListener('click', e => { if(e.target === $('sheetModal')) $('sheetModal').classList.add('hidden'); });
+$('exportBtn').onclick = exportCurrentZip;
+const ranges = { top:'topRange', bottom:'bottomRange', left:'leftRange', right:'rightRange', gap:'gapRange', no:'noRange' };
+for(const k in ranges){
+  $(ranges[k]).addEventListener('input', e => setGridParam(k, e.target.value));
+}
+window.addEventListener('resize', () => {
+  if(current && current.rotCanvas){
+    if(drawing){ resizeCanvasToStage(); renderGrid(); }
+    else { fitPhoto(); }
+  }
+});
+function resizeCanvasToStage(){
+  const r = stageWrap.getBoundingClientRect();
+  // grid canvas scales by CSS; intrinsic stays fixed
+}
+window.addEventListener('keydown', e => {
+  if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if(e.key === 'ArrowLeft'){ e.preventDefault(); loadPhoto(filesIdx-1); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); loadPhoto(filesIdx+1); }
+  else if(e.key === 'Escape'){ $('sheetModal').classList.add('hidden'); }
+});
+updateNav();
+
+/* debug hook for testing */
+window.LJKCrop = {
+  get current(){ return current; },
+  get files(){ return photoFiles; },
+  setPoints(pts){ if(!current) return; current.state.points = pts.map(p=>({x:p.x,y:p.y})); updateProcessBtn(); drawPhoto(); },
+  setGrid(patch){ if(!current) return; Object.assign(current.state.grid, patch); updateGridCardValues(); renderGrid(); },
+  processQuad, buildExportFiles, zipStore, showContactSheet, loadDemo,
+  setRotation(rot){ if(!current) return; current.state.rot = rot; current.state.points=[]; current.state.processed=false; drawing=false; rebuildRotCanvas(); updateProcessBtn(); updateStageMode(); drawPhoto(); },
+  toScreen, toImage
+};
+})();
+</script>
+</body>
+</html>
