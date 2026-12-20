@@ -1,0 +1,382 @@
+[
+  {
+    "file": "IMG_20261204_123944_012.jpg",
+    "name": "IMG_20261204_123944_012",
+    "good": 110,
+    "inliers": 10,
+    "offsets": [
+      [
+        8,
+        8
+      ],
+      [
+        -8,
+        8
+      ],
+      [
+        -8,
+        1
+      ]
+    ],
+    "scores": [
+      0.39665523156089194,
+      0.13689924533298028,
+      0.6511437908496732
+    ],
+    "ok": false,
+    "rot": 270,
+    "orig": "/home/trfth/preview/ljk-crop-audit-10/01_IMG_20261204_123944_012_orig.jpg",
+    "overlay": "/home/trfth/preview/ljk-crop-audit-10/01_IMG_20261204_123944_012_overlay.jpg",
+    "sheets": [
+      "/home/trfth/preview/ljk-crop-audit-10/01_IMG_20261204_123944_012_crop_b1.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/01_IMG_20261204_123944_012_crop_b2.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/01_IMG_20261204_123944_012_crop_b3.jpg"
+    ],
+    "size": [
+      3456,
+      4608
+    ]
+  },
+  {
+    "file": "IMG_20261204_133724_921.jpg",
+    "name": "IMG_20261204_133724_921",
+    "good": 239,
+    "inliers": 71,
+    "offsets": [
+      [
+        -8,
+        8
+      ],
+      [
+        -7,
+        -5
+      ],
+      [
+        8,
+        5
+      ]
+    ],
+    "scores": [
+      0.8825042881646655,
+      0.7786310075466703,
+      0.6711601307189542
+    ],
+    "ok": true,
+    "rot": 180,
+    "orig": "/home/trfth/preview/ljk-crop-audit-10/02_IMG_20261204_133724_921_orig.jpg",
+    "overlay": "/home/trfth/preview/ljk-crop-audit-10/02_IMG_20261204_133724_921_overlay.jpg",
+    "sheets": [
+      "/home/trfth/preview/ljk-crop-audit-10/02_IMG_20261204_133724_921_crop_b1.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/02_IMG_20261204_133724_921_crop_b2.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/02_IMG_20261204_133724_921_crop_b3.jpg"
+    ],
+    "size": [
+      4608,
+      3456
+    ]
+  },
+  {
+    "file": "IMG_20261204_133838_471.jpg",
+    "name": "IMG_20261204_133838_471",
+    "good": 178,
+    "inliers": 72,
+    "offsets": [
+      [
+        -8,
+        8
+      ],
+      [
+        -7,
+        -4
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "scores": [
+      0.8807890222984562,
+      0.7737322918045809,
+      0.6838235294117647
+    ],
+    "ok": true,
+    "rot": 180,
+    "orig": "/home/trfth/preview/ljk-crop-audit-10/03_IMG_20261204_133838_471_orig.jpg",
+    "overlay": "/home/trfth/preview/ljk-crop-audit-10/03_IMG_20261204_133838_471_overlay.jpg",
+    "sheets": [
+      "/home/trfth/preview/ljk-crop-audit-10/03_IMG_20261204_133838_471_crop_b1.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/03_IMG_20261204_133838_471_crop_b2.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/03_IMG_20261204_133838_471_crop_b3.jpg"
+    ],
+    "size": [
+      4608,
+      3456
+    ]
+  },
+  {
+    "file": "IMG_20261204_133958_916.jpg",
+    "name": "IMG_20261204_133958_916",
+    "good": 132,
+    "inliers": 49,
+    "offsets": [
+      [
+        8,
+        8
+      ],
+      [
+        -8,
+        7
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "scores": [
+      0.8053173241852487,
+      0.7628756785383292,
+      0.7438725490196079
+    ],
+    "ok": true,
+    "rot": 90,
+    "orig": "/home/trfth/preview/ljk-crop-audit-10/04_IMG_20261204_133958_916_orig.jpg",
+    "overlay": "/home/trfth/preview/ljk-crop-audit-10/04_IMG_20261204_133958_916_overlay.jpg",
+    "sheets": [
+      "/home/trfth/preview/ljk-crop-audit-10/04_IMG_20261204_133958_916_crop_b1.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/04_IMG_20261204_133958_916_crop_b2.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/04_IMG_20261204_133958_916_crop_b3.jpg"
+    ],
+    "size": [
+      3456,
+      4608
+    ]
+  },
+  {
+    "file": "IMG_20261204_162057_438.jpg",
+    "name": "IMG_20261204_162057_438",
+    "good": 157,
+    "inliers": 65,
+    "offsets": [
+      [
+        -4,
+        8
+      ],
+      [
+        -8,
+        8
+      ],
+      [
+        -8,
+        -6
+      ]
+    ],
+    "scores": [
+      0.8712121212121212,
+      0.8060373361578181,
+      0.8026960784313726
+    ],
+    "ok": true,
+    "rot": 180,
+    "orig": "/home/trfth/preview/ljk-crop-audit-10/05_IMG_20261204_162057_438_orig.jpg",
+    "overlay": "/home/trfth/preview/ljk-crop-audit-10/05_IMG_20261204_162057_438_overlay.jpg",
+    "sheets": [
+      "/home/trfth/preview/ljk-crop-audit-10/05_IMG_20261204_162057_438_crop_b1.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/05_IMG_20261204_162057_438_crop_b2.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/05_IMG_20261204_162057_438_crop_b3.jpg"
+    ],
+    "size": [
+      4608,
+      3456
+    ]
+  },
+  {
+    "file": "IMG_20261204_162428_652.jpg",
+    "name": "IMG_20261204_162428_652",
+    "good": 121,
+    "inliers": 21,
+    "offsets": [
+      [
+        -3,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        -2,
+        8
+      ]
+    ],
+    "scores": [
+      0.8626357918810749,
+      0.7984906659605455,
+      0.7875816993464052
+    ],
+    "ok": true,
+    "rot": 270,
+    "orig": "/home/trfth/preview/ljk-crop-audit-10/06_IMG_20261204_162428_652_orig.jpg",
+    "overlay": "/home/trfth/preview/ljk-crop-audit-10/06_IMG_20261204_162428_652_overlay.jpg",
+    "sheets": [
+      "/home/trfth/preview/ljk-crop-audit-10/06_IMG_20261204_162428_652_crop_b1.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/06_IMG_20261204_162428_652_crop_b2.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/06_IMG_20261204_162428_652_crop_b3.jpg"
+    ],
+    "size": [
+      3456,
+      4608
+    ]
+  },
+  {
+    "file": "IMG_20261204_214158_045.jpg",
+    "name": "IMG_20261204_214158_045",
+    "good": 121,
+    "inliers": 25,
+    "offsets": [
+      [
+        1,
+        7
+      ],
+      [
+        -8,
+        -8
+      ],
+      [
+        8,
+        5
+      ]
+    ],
+    "scores": [
+      0.32046883933676384,
+      0.26254468423143124,
+      0.19607843137254902
+    ],
+    "ok": false,
+    "rot": 0,
+    "orig": "/home/trfth/preview/ljk-crop-audit-10/07_IMG_20261204_214158_045_orig.jpg",
+    "overlay": "/home/trfth/preview/ljk-crop-audit-10/07_IMG_20261204_214158_045_overlay.jpg",
+    "sheets": [
+      "/home/trfth/preview/ljk-crop-audit-10/07_IMG_20261204_214158_045_crop_b1.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/07_IMG_20261204_214158_045_crop_b2.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/07_IMG_20261204_214158_045_crop_b3.jpg"
+    ],
+    "size": [
+      4608,
+      3456
+    ]
+  },
+  {
+    "file": "IMG_20261204_214728_803.jpg",
+    "name": "IMG_20261204_214728_803",
+    "good": 125,
+    "inliers": 24,
+    "offsets": [
+      [
+        -8,
+        3
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "scores": [
+      0.2917381360777587,
+      0.211306765523633,
+      0.20915032679738563
+    ],
+    "ok": false,
+    "rot": 90,
+    "orig": "/home/trfth/preview/ljk-crop-audit-10/08_IMG_20261204_214728_803_orig.jpg",
+    "overlay": "/home/trfth/preview/ljk-crop-audit-10/08_IMG_20261204_214728_803_overlay.jpg",
+    "sheets": [
+      "/home/trfth/preview/ljk-crop-audit-10/08_IMG_20261204_214728_803_crop_b1.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/08_IMG_20261204_214728_803_crop_b2.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/08_IMG_20261204_214728_803_crop_b3.jpg"
+    ],
+    "size": [
+      4608,
+      3456
+    ]
+  },
+  {
+    "file": "IMG_20261209_080625_606.jpg",
+    "name": "IMG_20261209_080625_606",
+    "good": 153,
+    "inliers": 60,
+    "offsets": [
+      [
+        -8,
+        0
+      ],
+      [
+        -8,
+        4
+      ],
+      [
+        8,
+        -8
+      ]
+    ],
+    "scores": [
+      0.5002858776443682,
+      0.3802462597643321,
+      0.3276143790849673
+    ],
+    "ok": false,
+    "rot": 90,
+    "orig": "/home/trfth/preview/ljk-crop-audit-10/09_IMG_20261209_080625_606_orig.jpg",
+    "overlay": "/home/trfth/preview/ljk-crop-audit-10/09_IMG_20261209_080625_606_overlay.jpg",
+    "sheets": [
+      "/home/trfth/preview/ljk-crop-audit-10/09_IMG_20261209_080625_606_crop_b1.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/09_IMG_20261209_080625_606_crop_b2.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/09_IMG_20261209_080625_606_crop_b3.jpg"
+    ],
+    "size": [
+      3456,
+      4608
+    ]
+  },
+  {
+    "file": "IMG_20261209_080905_796.jpg",
+    "name": "IMG_20261209_080905_796",
+    "good": 83,
+    "inliers": 26,
+    "offsets": [
+      [
+        -4,
+        6
+      ],
+      [
+        -8,
+        -2
+      ],
+      [
+        0,
+        6
+      ]
+    ],
+    "scores": [
+      0.21626643796455117,
+      0.21355752681053886,
+      0.190359477124183
+    ],
+    "ok": false,
+    "rot": 0,
+    "orig": "/home/trfth/preview/ljk-crop-audit-10/10_IMG_20261209_080905_796_orig.jpg",
+    "overlay": "/home/trfth/preview/ljk-crop-audit-10/10_IMG_20261209_080905_796_overlay.jpg",
+    "sheets": [
+      "/home/trfth/preview/ljk-crop-audit-10/10_IMG_20261209_080905_796_crop_b1.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/10_IMG_20261209_080905_796_crop_b2.jpg",
+      "/home/trfth/preview/ljk-crop-audit-10/10_IMG_20261209_080905_796_crop_b3.jpg"
+    ],
+    "size": [
+      4608,
+      3456
+    ]
+  }
+]
