@@ -175,6 +175,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
         <button id="sheetBtn" class="btn" type="button">Lihat contak sheet</button>
         <button id="exportBtn" class="btn primary" type="button">Export ZIP</button>
       </div>
+      <p id="saveStatus" class="status">Setingan foto disimpan otomatis di perangkat.</p>
       <p id="exportStatus" class="status"></p>
       <p class="note">Kalau satu blok masih meleset di sebagian baris, aktifkan <b>Tarik baris</b> lalu geser baris yang perlu. Tiap nomor punya geseran X/Y sendiri. Mode ini tidak merubah baris lain.</p>
       <p class="note">Panel ini bisa di-scroll sendiri tanpa menggeser kertas. Untuk memperbesar kertas, pakai tombol −/+ atau cubit dengan dua jari, lalu geser satu jari untuk panning.</p>
@@ -217,11 +218,50 @@ let drawing = false; // grid step active
 let gridZoom = 1;
 let gridMode = 'pan'; // pan | baris
 const ROW_DEFAULTS = () => Array.from({length:35}, () => ({ x:0, y:0 }));
+const SAVE_KEY = 'ljkcrop.settings.v1';
+let saveTimer = 0;
+function loadSavedMap(){
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY) || '{}') || {}; }
+  catch(e){ return {}; }
+}
+function schedulePersist(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      const saved = loadSavedMap();
+      states.forEach((st, key) => {
+        saved[key] = {
+          rot: st.rot, points: st.points, processed: st.processed,
+          grid: st.grid, blocks: st.blocks, rows: st.rows, exported: st.exported,
+          ts: new Date().toISOString(),
+        };
+      });
+      localStorage.setItem(SAVE_KEY, JSON.stringify(saved));
+      $('saveStatus').textContent = 'Setingan tersimpan otomatis (' + new Date().toLocaleTimeString('id-ID') + ').';
+    } catch(e){
+      $('saveStatus').textContent = 'Gagal menyimpan setingan: ' + e.message;
+    }
+  }, 150);
+}
 
-function fileKey(f){ return f.name + '|' + f.size; }
+function fileKey(f){ return `${f.name}|${f.size}|${f.lastModified || 0}`; }
 function getState(f){
   const k = fileKey(f);
-  if(!states.has(k)) states.set(k, { rot: 0, points: [], processed: false, grid: {...DEFAULTS}, blocks: BLOCK_DEFAULTS(), rows: ROW_DEFAULTS(), exported: false });
+  if(!states.has(k)){
+    const s = loadSavedMap()[k] || {};
+    const pts = Array.isArray(s.points) ? s.points : [];
+    const blank = BLOCK_DEFAULTS()[0];
+    states.set(k, {
+      rot: Number(s.rot) || 0,
+      points: pts,
+      processed: !!s.processed && pts.length === 4,
+      grid: { ...DEFAULTS, ...(s.grid || {}) },
+      blocks: Array.isArray(s.blocks) && s.blocks.length === 3
+        ? s.blocks.map(b => ({ ...blank, ...b })) : BLOCK_DEFAULTS(),
+      rows: Array.isArray(s.rows) && s.rows.length === 35 ? s.rows : ROW_DEFAULTS(),
+      exported: !!s.exported,
+    });
+  }
   return states.get(k);
 }
 function pad2(n){ return String(n).padStart(2,'0'); }
@@ -492,7 +532,8 @@ async function loadPhoto(index){
     rebuildRotCanvas();
     gridCanvas.style.width = '100%';
     setGridZoom(1);
-    updateNav(); updateStageMode(); updateProcessBtn(); updateList(); updateGridCardValues(); updateBlockControls(); updateExportStatus(''); 
+    updateNav(); updateStageMode(); updateProcessBtn(); updateList(); updateGridCardValues(); updateBlockControls(); updateExportStatus('');
+    if(st.processed && st.points.length === 4) processQuad(true);
   } catch(err){
     console.error(err);
     alert('Gagal membuka foto: ' + file.name + '\n' + err.message);
@@ -533,7 +574,7 @@ photoCanvas.addEventListener('pointermove', e => {
   if(drag.mode === 'pt'){
     const p = toImage(x,y);
     current.state.points[drag.idx] = { x: clamp(p.x,0,current.rotCanvas.width), y: clamp(p.y,0,current.rotCanvas.height) };
-    if(drag.idx !== undefined) drawPhoto();
+    drawPhoto(); schedulePersist();
   } else if(drag.moved){
     current.view.panX = drag.panX + dx; current.view.panY = drag.panY + dy; drawPhoto();
   }
@@ -548,7 +589,7 @@ photoCanvas.addEventListener('pointerup', e => {
     if(p.x < 0 || p.y < 0 || p.x > current.rotCanvas.width || p.y > current.rotCanvas.height) return;
     current.state.points.push({x:p.x, y:p.y});
     if(current.state.points.length === 4) current.state.points = orderQuad(current.state.points);
-    updateProcessBtn(); drawPhoto();
+    updateProcessBtn(); drawPhoto(); schedulePersist();
   }
 });
 photoCanvas.addEventListener('pointercancel', () => { drag=null; });
@@ -599,13 +640,16 @@ function zoomPhotoBy(dir, clientX, clientY){
 /* ---------- rotate ---------- */
 function rotatePhoto(delta){
   if(!current) return;
+  if(current.state.points.length || current.state.processed){
+    if(!confirm('Memutar foto akan mengulang titik dan grid yang sudah diatur. Lanjut?')) return;
+  }
   current.state.rot = ((current.state.rot + delta) % 360 + 360) % 360;
   current.state.points = [];
   current.state.processed = false;
   current.state.rows = ROW_DEFAULTS();
   drawing = false;
   rebuildRotCanvas();
-  updateProcessBtn(); updateStageMode(); drawPhoto(); resetExportStatus(); updateList(); updateBlockControls();
+  updateProcessBtn(); updateStageMode(); drawPhoto(); resetExportStatus(); updateList(); updateBlockControls(); schedulePersist();
 }
 
 /* ---------- grid stage ---------- */
@@ -653,7 +697,7 @@ function setBlockParam(b, key, value, unit){
   if(!current) return;
   current.state.blocks[b][key] = Number(value);
   $(`b${b}_${key}_val`).textContent = fmt(Number(value), unit === 'px' ? 0 : 2) + unit;
-  renderGrid(); resetExportStatus();
+  renderGrid(); resetExportStatus(); schedulePersist();
 }
 function updateGridCardValues(){
   if(!current) return;
@@ -779,7 +823,7 @@ gridCanvas.addEventListener('pointermove', e => {
   const g = gridToCanvas(e.clientX, e.clientY);
   current.state.rows[rowDrag.q-1].x = Math.round(rowDrag.origX + (g.x - rowDrag.startX));
   current.state.rows[rowDrag.q-1].y = Math.round(rowDrag.origY + (g.y - rowDrag.startY));
-  renderGrid(); resetExportStatus();
+  renderGrid(); resetExportStatus(); schedulePersist();
 });
 gridCanvas.addEventListener('pointerup', () => { rowDrag = null; });
 gridCanvas.addEventListener('pointercancel', () => { rowDrag = null; });
@@ -794,20 +838,21 @@ function setRowMode(on){
 }
 function resetRows(){
   if(!current) return;
+  if(current.state.rows.some(r => r.x || r.y) && !confirm('Reset semua penyesuaian baris?')) return;
   current.state.rows = ROW_DEFAULTS();
-  renderGrid(); resetExportStatus();
+  renderGrid(); resetExportStatus(); schedulePersist();
 }
-function processQuad(){
+function processQuad(preserveRows = false){
   if(!current || current.state.points.length !== 4) return;
   const pts = current.state.points;
   try {
     current.rectCanvas = warpQuadToCanonical(current.rotCanvas, pts);
     current.state.processed = true;
-    current.state.rows = ROW_DEFAULTS();
+    if(!preserveRows) current.state.rows = ROW_DEFAULTS();
     drawing = true;
     setGridZoom(1);
     stageWrap.scrollLeft = 0; stageWrap.scrollTop = 0;
-    updateStageMode(); renderGrid(); updateList(); resetExportStatus();
+    updateStageMode(); renderGrid(); updateList(); resetExportStatus(); schedulePersist();
   } catch(err){
     alert('Gagal proses: ' + err.message);
   }
@@ -822,7 +867,7 @@ function backToPoints(){
 function setGridParam(key, value){
   if(!current) return;
   current.state.grid[key] = Number(value);
-  updateGridCardValues(); renderGrid(); resetExportStatus();
+  updateGridCardValues(); renderGrid(); resetExportStatus(); schedulePersist();
 }
 
 /* ---------- contact sheet ---------- */
@@ -957,11 +1002,11 @@ function blobToBase64(blob){
 }
 async function triggerDownload(blob, name){
   if(window.AndroidZip && typeof window.AndroidZip.saveZip === 'function'){
-    try {
-      const b64 = await blobToBase64(blob);
-      const path = window.AndroidZip.saveZip(b64, name);
-      if(path){ window.__lastSavedPath = path; return true; }
-    } catch(e){ console.warn('AndroidZip gagal, pakai download biasa', e); }
+    const b64 = await blobToBase64(blob);
+    const path = window.AndroidZip.saveZip(b64, name);
+    if(!path) throw new Error('Gagal menyimpan ZIP ke Downloads/LJKCrop. Coba tekan Export lagi.');
+    window.__lastSavedPath = path;
+    return true;
   }
   const a = document.createElement('a');
   const url = URL.createObjectURL(blob);
@@ -1010,8 +1055,8 @@ async function exportCurrentZip(){
     window.__lastSavedPath = '';
     const saved = await triggerDownload(zip, 'sel-ljk_' + base + '.zip');
     current.state.exported = true;
-    updateExportStatus(saved ? `ZIP tersimpan di ${window.__lastSavedPath}` : `Selesai: ${files.length} file di ZIP (${(zip.size/1024).toFixed(0)} KB).`, 'ok');
-    setPill(3, true, false); setPill(2, false, true);
+    updateExportStatus(saved ? `Tersimpan: ${window.__lastSavedPath} (${files.length} file).` : `Selesai: ${files.length} file di ZIP (${(zip.size/1024).toFixed(0)} KB).`, 'ok');
+    setPill(3, true, false); setPill(2, false, true); schedulePersist();
   } catch(err){
     console.error(err);
     updateExportStatus('Gagal export: ' + err.message, 'err');
@@ -1035,7 +1080,7 @@ async function loadDemo(){
   try {
     const res = await fetch('demo.jpg');
     const blob = await res.blob();
-    const f = new File([blob], 'contoh-template-kosong.jpg', {type:'image/jpeg'});
+    const f = new File([blob], 'contoh-template-kosong.jpg', {type:'image/jpeg', lastModified: 1700000000000});
     photoFiles = [f]; filesIdx = -1; states = new Map();
     $('listCard').classList.remove('hidden');
     await loadPhoto(0);
@@ -1047,8 +1092,8 @@ $('rotL').onclick = () => rotatePhoto(-90);
 $('rotR').onclick = () => rotatePhoto(90);
 $('zoomIn').onclick = () => zoomPhotoBy(1);
 $('zoomOut').onclick = () => zoomPhotoBy(-1);
-$('resetPts').onclick = () => { if(current){ current.state.points=[]; current.state.processed=false; drawing=false; current.state.blocks = BLOCK_DEFAULTS(); current.state.rows = ROW_DEFAULTS(); updateProcessBtn(); updateStageMode(); drawPhoto(); updateList(); updateBlockControls(); } };
-$('processBtn').onclick = processQuad;
+$('resetPts').onclick = () => { if(!current) return; if(!confirm('Ulangi 4 titik dan hapus semua setingan grid/blok/baris foto ini?')) return; current.state.points=[]; current.state.processed=false; drawing=false; current.state.blocks = BLOCK_DEFAULTS(); current.state.rows = ROW_DEFAULTS(); updateProcessBtn(); updateStageMode(); drawPhoto(); updateList(); updateBlockControls(); schedulePersist(); };
+$('processBtn').onclick = () => processQuad(false);
 $('backPts').onclick = backToPoints;
 $('sheetBtn').onclick = showContactSheet;
 $('closeSheet').onclick = () => $('sheetModal').classList.add('hidden');
