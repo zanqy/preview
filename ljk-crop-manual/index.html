@@ -29,6 +29,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
 .side{display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding-right:4px;overscroll-behavior:contain;scrollbar-width:thin}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
+.mode-select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 9px;font:600 12px var(--sans);outline:none}
+.mode-select:focus{border-color:var(--accent)}
 .btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 11px;font-size:13px;text-decoration:none}
 .btn:hover{border-color:#40566d;background:#18222c}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#1b1307;font-weight:700}
@@ -119,6 +121,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
       <label class="btn primary" for="fileInput">Muat foto LJK</label>
       <input id="fileInput" type="file" accept="image/*" multiple hidden>
       <button id="demoBtn" class="btn ghost" type="button">Pakai contoh</button>
+      <select id="modeSelect" class="mode-select" title="Pilih jenis kertas">
+        <option value="ljk">LJK 35</option>
+        <option value="f4">Latih F4</option>
+      </select>
       <span class="label-pick"><button id="labelCoretBtn" class="btn" type="button">Coret</button><button id="labelKosongBtn" class="btn" type="button">Kosong</button></span>
       <button id="rotL" class="btn photo-only" type="button">⟲ Putar</button>
       <button id="rotR" class="btn photo-only" type="button">Putar ⟳</button>
@@ -176,6 +182,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
         <div class="ctrl"><label>Jarak antar blok <b id="gapVal">4.17%</b></label><input id="gapRange" type="range" min="0" max="10" step="0.05" value="4.17"></div>
         <div class="ctrl"><label>Lebar kolom No <b id="noVal">16.36%</b></label><input id="noRange" type="range" min="5" max="30" step="0.05" value="16.36"></div>
         <div class="ctrl"><label>Baris per blok <b id="rowsVal">15 / 15 / 5</b></label>
+          <p class="note">Mode LJK 35 untuk kertas sekolah. Latih F4 khusus lembar latihan 150 baris. Memakai Latih F4 pada LJK lama bikin grid gepeng dan nggak beraturan.</p>
           <div class="rowinputs"><input id="rowsA" type="number" min="1" max="60" value="15"><input id="rowsB" type="number" min="1" max="60" value="15"><input id="rowsC" type="number" min="1" max="60" value="5"></div>
           <div class="preset"><button id="presetLJK" class="btn ghost" type="button">LJK 35</button><button id="presetF4" class="btn ghost" type="button">Latih F4</button></div>
         </div>
@@ -744,6 +751,7 @@ function updateGridCardValues(){
   $('rotVal').textContent = fmt(G.rot,2)+'°'; $('shearVal').textContent = fmt(G.shearX,2)+'%';
   const rc = current.state.rowCounts;
   $('rowsVal').textContent = rc.join(' / ');
+  $('modeSelect').value = rc[0] === 50 ? 'f4' : 'ljk';
   ['rowsA','rowsB','rowsC'].forEach((id,i) => { $(id).value = rc[i]; });
 }
 function renderGrid(){
@@ -911,6 +919,15 @@ function setRowCounts(rc){
   const N = totalRows(next);
   current.state.rowCounts = next;
   if(current.state.rows.length !== N) current.state.rows = ROW_DEFAULTS(N);
+  updateGridCardValues(); renderGrid(); resetExportStatus(); schedulePersist();
+}
+function setMode(mode){
+  if(!current) return;
+  const rc = mode === 'f4' ? [50,50,50] : [15,15,5];
+  const N = totalRows(rc);
+  current.state.rowCounts = rc;
+  current.state.blocks = BLOCK_DEFAULTS();
+  current.state.rows = ROW_DEFAULTS(N);
   updateGridCardValues(); renderGrid(); resetExportStatus(); schedulePersist();
 }
 function setGridParam(key, value){
@@ -1168,6 +1185,7 @@ $('rowModeBtn').onclick = () => setRowMode(gridMode !== 'baris');
 $('rowResetBtn').onclick = resetRows;
 $('presetLJK').onclick = () => setRowCounts([15,15,5]);
 $('presetF4').onclick = () => setRowCounts([50,50,50]);
+$('modeSelect').onchange = () => setMode($('modeSelect').value);
 ['rowsA','rowsB','rowsC'].forEach((id,i) => {
   $(id).addEventListener('change', () => {
     const rc = current ? current.state.rowCounts.slice() : ROW_COUNTS_DEFAULT();
