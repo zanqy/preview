@@ -163,7 +163,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
       <p>Alat ini cuma motong sel. Nggak nebak jawaban dan nggak ngirim foto ke mana-mana.</p>
       <ol>
         <li><b>Muat foto</b> (bisa banyak sekaligus).</li>
-        <li>Klik <b>4 sudut tabel</b>: kiri-atas, kanan-atas, kanan-bawah, kiri-bawah. Titik bisa digeser.</li>
+        <li>Klik <b>4 sudut tabel</b>: kiri-atas, kanan-atas, kanan-bawah, kiri-bawah. Titik bisa digeser. <b>Mode Latih F4 tidak perlu</b> — kertas dideteksi otomatis, langsung ke langkah atur grid.</li>
         <li>Tekan <b>Proses &amp; atur grid</b>, lalu geser slider sampai garis pas di huruf.</li>
         <li>Lihat <b>contak sheet</b>, kalau sudah pas tekan <b>Export ZIP</b>.</li>
       </ol>
@@ -222,8 +222,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
 <script>
 (() => {
 'use strict';
-const TW = 1440, TH = 1110, CROP = 64;
-const DEFAULTS = { top: 4.5, bottom: 0, left: 0, right: 0, gap: 4.17, no: 16.36, rot: 0, shearX: 0 };
+const CROP = 64;
+const CANON = { ljk: { w:1440, h:1110 }, f4: { w:1440, h:2211 } };
+const GRID_DEFAULTS = {
+  ljk: { top: 4.5, bottom: 0, left: 0, right: 0, gap: 4.17, no: 16.36, rot: 0, shearX: 0 },
+  f4:  { top: 6.31, bottom: 4.30, left: 8.14, right: 8.14, gap: 4.17, no: 16.36, rot: 0, shearX: 0 },
+};
+let TW = CANON.ljk.w, TH = CANON.ljk.h;
 const BLOCK_DEFAULTS = () => [0,1,2].map(() => ({ x:0, y:0, w:100, rot:0, shear:0 }));
 const $ = id => document.getElementById(id);
 const photoCanvas = $('photoCanvas'), gridCanvas = $('gridCanvas');
@@ -240,7 +245,16 @@ let drawing = false; // grid step active
 let gridZoom = 1;
 let gridMode = 'pan'; // pan | baris
 const ROW_DEFAULTS = (total = 35) => Array.from({length: total}, () => ({ x:0, y:0 }));
-const ROW_COUNTS_DEFAULT = () => [15, 15, 5];
+const MODE_KEY = 'ljkcrop.mode';
+let appMode = (() => { try { return localStorage.getItem(MODE_KEY) === 'f4' ? 'f4' : 'ljk'; } catch(e){ return 'ljk'; } })();
+function modeOf(st){ return (st && st.rowCounts && st.rowCounts[0] === 50) ? 'f4' : 'ljk'; }
+function rcFor(mode){ return mode === 'f4' ? [50,50,50] : [15,15,5]; }
+function gridDefaultsFor(mode){ return { ...(GRID_DEFAULTS[mode] || GRID_DEFAULTS.ljk) }; }
+const ROW_COUNTS_DEFAULT = () => rcFor(appMode);
+function syncCanonical(){
+  const c = CANON[modeOf(current && current.state)] || CANON.ljk;
+  if(TW !== c.w || TH !== c.h){ TW = c.w; TH = c.h; gridCanvas.width = TW; gridCanvas.height = TH; }
+}
 function totalRows(rc){ return rc.reduce((a,b)=>a+b, 0); }
 const SAVE_KEY = 'ljkcrop.settings.v1';
 let saveTimer = 0;
@@ -282,7 +296,7 @@ function getState(f){
       rot: Number(s.rot) || 0,
       points: pts,
       processed: !!s.processed && pts.length === 4,
-      grid: { ...DEFAULTS, ...(s.grid || {}) },
+      grid: { ...gridDefaultsFor(modeOf({ rowCounts: rc })), ...(s.grid || {}) },
       blocks: Array.isArray(s.blocks) && s.blocks.length === 3
         ? s.blocks.map(b => ({ ...blank, ...b })) : BLOCK_DEFAULTS(),
       rows: Array.isArray(s.rows) && s.rows.length === totalRows(rc) ? s.rows : ROW_DEFAULTS(totalRows(rc)),
@@ -336,6 +350,50 @@ function orderQuad(pts){
   for(let i=1;i<arr.length;i++) if(arr[i].x+arr[i].y < arr[k].x+arr[k].y) k=i;
   const out = arr.slice(k).concat(arr.slice(0,k)).map(p=>({x:p.x,y:p.y}));
   return out;
+}
+/* Deteksi tepi kertas otomatis (mode F4): sudut ekstrem dari area terang.
+   Kalau gagal, pakai bingkai foto dengan margin tipis. */
+function autoQuad(cnv){
+  const W = cnv.width, H = cnv.height;
+  const fallback = () => orderQuad([
+    {x:W*0.02,y:H*0.02},{x:W*0.98,y:H*0.02},{x:W*0.98,y:H*0.98},{x:W*0.02,y:H*0.98}
+  ]);
+  try {
+    const S = Math.min(1, 500 / Math.max(W,H));
+    const sw = Math.max(1, Math.round(W*S)), sh = Math.max(1, Math.round(H*S));
+    const t = document.createElement('canvas'); t.width=sw; t.height=sh;
+    const tc = t.getContext('2d', { willReadFrequently:true });
+    tc.drawImage(cnv, 0, 0, sw, sh);
+    const d = tc.getImageData(0,0,sw,sh).data;
+    const g = new Uint8Array(sw*sh);
+    let mn=255, mx=0;
+    for(let i=0,p=0;i<g.length;i++,p+=4){
+      const v = (d[p]*299 + d[p+1]*587 + d[p+2]*114) / 1000;
+      g[i]=v; if(v<mn)mn=v; if(v>mx)mx=v;
+    }
+    if(mx - mn < 18) return fallback();
+    const thr = mn + (mx-mn)*0.55;
+    let pTL=null,pTR=null,pBR=null,pBL=null, maxA=-1e9,minA=1e9,maxB=-1e9,minB=1e9, bright=0;
+    for(let y=0;y<sh;y++){
+      const row = y*sw;
+      for(let x=0;x<sw;x++){
+        if(g[row+x] < thr) continue;
+        bright++;
+        const a=x+y, b=x-y;
+        if(a>maxA){ maxA=a; pBR={x,y}; }
+        if(a<minA){ minA=a; pTL={x,y}; }
+        if(b>maxB){ maxB=b; pTR={x,y}; }
+        if(b<minB){ minB=b; pBL={x,y}; }
+      }
+    }
+    const frac = bright/(sw*sh);
+    if(!(pTL&&pTR&&pBR&&pBL) || frac < 0.10 || frac > 0.995) return fallback();
+    const quad = [pTL,pTR,pBR,pBL].map(p=>({ x:p.x/S, y:p.y/S }));
+    const qw = Math.hypot(quad[1].x-quad[0].x, quad[1].y-quad[0].y);
+    const qh = Math.hypot(quad[3].x-quad[0].x, quad[3].y-quad[0].y);
+    if(qw < W*0.5 || qh < H*0.5) return fallback();
+    return orderQuad(quad);
+  } catch(e){ return fallback(); }
 }
 function warpQuadToCanonical(rotCanvas, points){
   const rw = rotCanvas.width, rh = rotCanvas.height;
@@ -575,6 +633,7 @@ async function loadPhoto(index){
     setGridZoom(1);
     updateNav(); updateStageMode(); updateProcessBtn(); updateList(); updateGridCardValues(); updateBlockControls(); updateLabelButtons(); updateExportStatus('');
     if(st.processed && st.points.length === 4) processQuad(true);
+    else if(modeOf(st) === 'f4') setMode('f4');
   } catch(err){
     console.error(err);
     alert('Gagal membuka foto: ' + file.name + '\n' + err.message);
@@ -694,7 +753,7 @@ function rotatePhoto(delta){
 }
 
 /* ---------- grid stage ---------- */
-function layoutCurrent(){ const L = computeLayout(current.state.grid, current.state.rowCounts); L.blocks = current.state.blocks; L.rows = current.state.rows; return L; }
+function layoutCurrent(){ syncCanonical(); const L = computeLayout(current.state.grid, current.state.rowCounts); L.blocks = current.state.blocks; L.rows = current.state.rows; return L; }
 const BLOCK_SPECS = [
   ['x','Geser X',-60,60,1,'px'],
   ['y','Geser Y',-60,60,1,'px'],
@@ -895,6 +954,7 @@ function processQuad(preserveRows = false){
   if(!current || current.state.points.length !== 4) return;
   const pts = current.state.points;
   try {
+    syncCanonical();
     current.rectCanvas = warpQuadToCanonical(current.rotCanvas, pts);
     current.state.processed = true;
     if(!preserveRows) current.state.rows = ROW_DEFAULTS(totalRows(current.state.rowCounts));
@@ -917,18 +977,43 @@ function setRowCounts(rc){
   if(!current) return;
   const next = rc.map(v => clamp(Math.round(Number(v) || 1), 1, 60));
   const N = totalRows(next);
+  const prevMode = modeOf(current.state);
   current.state.rowCounts = next;
   if(current.state.rows.length !== N) current.state.rows = ROW_DEFAULTS(N);
+  const newMode = modeOf(current.state);
+  if(newMode !== prevMode){
+    current.state.grid = gridDefaultsFor(newMode);
+    syncCanonical();
+    if(current.state.points.length === 4 && current.rotCanvas){
+      current.rectCanvas = warpQuadToCanonical(current.rotCanvas, current.state.points);
+    }
+  }
   updateGridCardValues(); renderGrid(); resetExportStatus(); schedulePersist();
 }
 function setMode(mode){
   if(!current) return;
-  const rc = mode === 'f4' ? [50,50,50] : [15,15,5];
+  appMode = mode;
+  try { localStorage.setItem(MODE_KEY, mode); } catch(e){}
+  const rc = rcFor(mode);
   const N = totalRows(rc);
   current.state.rowCounts = rc;
+  current.state.grid = gridDefaultsFor(mode);
   current.state.blocks = BLOCK_DEFAULTS();
   current.state.rows = ROW_DEFAULTS(N);
-  updateGridCardValues(); renderGrid(); resetExportStatus(); schedulePersist();
+  syncCanonical();
+  if(mode === 'f4'){
+    // Lembar latih F4: tidak perlu tandai 4 titik, kertas dideteksi otomatis.
+    current.state.points = autoQuad(current.rotCanvas);
+    current.state.processed = true;
+    processQuad(true);
+  } else {
+    current.state.points = [];
+    current.state.processed = false;
+    current.rectCanvas = null;
+    drawing = false;
+    updateProcessBtn(); updateStageMode(); drawPhoto();
+  }
+  updateGridCardValues(); renderGrid(); resetExportStatus(); updateList(); schedulePersist();
 }
 function setGridParam(key, value){
   if(!current) return;
@@ -1118,7 +1203,8 @@ async function exportCurrentZip(){
   if(!current || !current.rectCanvas) return;
   const btn = $('exportBtn');
   btn.disabled = true;
-  updateExportStatus('Menyiapkan 175 crop + tabel + meta…');
+  const total = totalRows(current.state.rowCounts) * 5;
+  updateExportStatus(`Menyiapkan ${total} crop + tabel + meta…`);
   try {
     const files = await buildExportFiles();
     const zip = zipStore(files);
@@ -1183,9 +1269,14 @@ $('labelCoretBtn').onclick = () => setPhotoLabel('coret');
 $('labelKosongBtn').onclick = () => setPhotoLabel('kosong');
 $('rowModeBtn').onclick = () => setRowMode(gridMode !== 'baris');
 $('rowResetBtn').onclick = resetRows;
-$('presetLJK').onclick = () => setRowCounts([15,15,5]);
-$('presetF4').onclick = () => setRowCounts([50,50,50]);
-$('modeSelect').onchange = () => setMode($('modeSelect').value);
+$('presetLJK').onclick = () => setMode('ljk');
+$('presetF4').onclick = () => setMode('f4');
+$('modeSelect').onchange = () => {
+  const m = $('modeSelect').value;
+  appMode = m;
+  try { localStorage.setItem(MODE_KEY, m); } catch(e){}
+  if(current) setMode(m);
+};
 ['rowsA','rowsB','rowsC'].forEach((id,i) => {
   $(id).addEventListener('change', () => {
     const rc = current ? current.state.rowCounts.slice() : ROW_COUNTS_DEFAULT();
@@ -1214,6 +1305,7 @@ window.addEventListener('keydown', e => {
   else if(e.key === 'Escape'){ $('sheetModal').classList.add('hidden'); }
 });
 buildBlockControls();
+$('modeSelect').value = appMode;
 updateNav();
 
 /* debug hook for testing */
@@ -1224,7 +1316,7 @@ window.LJKCrop = {
   setGrid(patch){ if(!current) return; Object.assign(current.state.grid, patch); updateGridCardValues(); renderGrid(); },
   setBlock(b, patch){ if(!current) return; Object.assign(current.state.blocks[b], patch); updateBlockControls(); renderGrid(); },
   setRow(q, patch){ if(!current) return; Object.assign(current.state.rows[q-1], patch); renderGrid(); },
-  rowMode: setRowMode, resetRows, hitRow, setLabel: setPhotoLabel, setRowCounts,
+  rowMode: setRowMode, resetRows, hitRow, setLabel: setPhotoLabel, setRowCounts, setMode,
   processQuad, buildExportFiles, zipStore, showContactSheet, loadDemo,
   setRotation(rot){ if(!current) return; current.state.rot = rot; current.state.points=[]; current.state.processed=false; drawing=false; rebuildRotCanvas(); updateProcessBtn(); updateStageMode(); drawPhoto(); },
   toScreen, toImage
