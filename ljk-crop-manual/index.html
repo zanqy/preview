@@ -1132,8 +1132,17 @@ $('demoBtn').onclick = loadDemo;
 $('demoBtn2').onclick = loadDemo;
 async function loadDemo(){
   try {
-    const res = await fetch('demo.jpg');
-    const blob = await res.blob();
+    const img = new Image();
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = () => reject(new Error('demo.jpg tidak ditemukan'));
+      img.src = 'demo.jpg';
+    });
+    const bm = await createImageBitmap(img);
+    const cv = document.createElement('canvas');
+    cv.width = bm.width; cv.height = bm.height;
+    cv.getContext('2d').drawImage(bm, 0, 0);
+    const blob = await new Promise(resolve => cv.toBlob(resolve, 'image/jpeg', 0.9));
     const f = new File([blob], 'contoh-template-kosong.jpg', {type:'image/jpeg', lastModified: 1700000000000});
     photoFiles = [f]; filesIdx = -1; states = new Map();
     $('listCard').classList.remove('hidden');
