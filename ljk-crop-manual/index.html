@@ -41,6 +41,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
 .canvas-wrap{position:relative;flex:1 1 auto;min-height:260px;background:radial-gradient(circle at 50% 35%,#152231 0,#0b1118 68%);overflow:auto;overscroll-behavior:contain;border-bottom-left-radius:0;border-bottom-right-radius:0}
 #photoCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 #gridCanvas{display:block;width:100%;height:auto;margin:auto;background:#0a1016;touch-action:auto;cursor:grab}
+#gridCanvas.row-mode{cursor:move;touch-action:none}
 .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;color:var(--muted)}
 .empty h2{margin:0;color:var(--text);font-size:22px;letter-spacing:-.02em}
 .empty p{margin:0;max-width:48ch;line-height:1.6}
@@ -114,6 +115,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
       <button id="rotR" class="btn photo-only" type="button">Putar ⟳</button>
       <span class="spacer"></span>
       <div class="zoom"><button id="zoomOut" type="button">−</button><span id="zoomLabel">100%</span><button id="zoomIn" type="button">+</button></div>
+      <button id="rowModeBtn" class="btn grid-only hidden" type="button">Tarik baris: MATI</button>
     </div>
     <div class="canvas-wrap" id="canvasWrap">
       <canvas id="photoCanvas" class="hidden"></canvas>
@@ -169,10 +171,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
       <div id="blockControls" class="block-controls"></div>
       <div class="grid-actions">
         <button id="backPts" class="btn ghost" type="button">← Ubah titik</button>
+        <button id="rowResetBtn" class="btn ghost" type="button">Reset baris</button>
         <button id="sheetBtn" class="btn" type="button">Lihat contak sheet</button>
         <button id="exportBtn" class="btn primary" type="button">Export ZIP</button>
       </div>
       <p id="exportStatus" class="status"></p>
+      <p class="note">Kalau satu blok masih meleset di sebagian baris, aktifkan <b>Tarik baris</b> lalu geser baris yang perlu. Tiap nomor punya geseran X/Y sendiri. Mode ini tidak merubah baris lain.</p>
       <p class="note">Panel ini bisa di-scroll sendiri tanpa menggeser kertas. Untuk memperbesar kertas, pakai tombol −/+ atau cubit dengan dua jari, lalu geser satu jari untuk panning.</p>
       <p class="note">Setiap foto menghasilkan 175 crop 64×64: <code>q01_A.png</code> … <code>q35_E.png</code>, plus tabel lurus dan <code>meta.json</code>.</p>
     </section>
@@ -211,11 +215,13 @@ let current = null; // { file, key, state, bitmap, rotCanvas }
 let loadToken = 0;
 let drawing = false; // grid step active
 let gridZoom = 1;
+let gridMode = 'pan'; // pan | baris
+const ROW_DEFAULTS = () => Array.from({length:35}, () => ({ x:0, y:0 }));
 
 function fileKey(f){ return f.name + '|' + f.size; }
 function getState(f){
   const k = fileKey(f);
-  if(!states.has(k)) states.set(k, { rot: 0, points: [], processed: false, grid: {...DEFAULTS}, blocks: BLOCK_DEFAULTS(), exported: false });
+  if(!states.has(k)) states.set(k, { rot: 0, points: [], processed: false, grid: {...DEFAULTS}, blocks: BLOCK_DEFAULTS(), rows: ROW_DEFAULTS(), exported: false });
   return states.get(k);
 }
 function pad2(n){ return String(n).padStart(2,'0'); }
@@ -337,8 +343,9 @@ function cellCenter(L, q, opt){
   const b = q <= 15 ? 0 : q <= 30 ? 1 : 2;
   const row = b === 0 ? q-1 : b === 1 ? q-16 : q-31;
   const bx = L.x0 + b * (L.blockW + L.gapW);
-  const rawX = bx + L.noW + (opt + 0.5) * L.optW;
-  const rawY = L.y0 + (row + 0.5) * L.rowH;
+  const ra = (L.rows && L.rows[q-1]) || { x:0, y:0 };
+  const rawX = bx + L.noW + (opt + 0.5) * L.optW + ra.x;
+  const rawY = L.y0 + (row + 0.5) * L.rowH + ra.y;
   const p = blockPoint(L, b, gridPoint(L, rawX, rawY));
   return { cx: p.x, cy: p.y, b, row };
 }
@@ -365,12 +372,14 @@ function updateStageMode(){
     $('processBtn').classList.add('hidden'); $('resetPts').classList.add('hidden');
     $('gridCard').classList.remove('hidden'); $('helpCard').classList.add('hidden');
     setPill(1,false,true); setPill(2,true,false); setPill(3,false,false);
+    $('rowModeBtn').classList.remove('hidden');
   } else {
     gridCanvas.classList.add('hidden'); photoCanvas.classList.remove('hidden');
     document.querySelectorAll('.photo-only').forEach(el=>el.classList.remove('hidden'));
     $('processBtn').classList.remove('hidden'); $('resetPts').classList.remove('hidden');
     $('gridCard').classList.add('hidden'); $('helpCard').classList.remove('hidden');
     setPill(1,true,false); setPill(2,false,false); setPill(3,false,false);
+    $('rowModeBtn').classList.add('hidden');
   }
 }
 function updateProcessBtn(){
@@ -593,13 +602,14 @@ function rotatePhoto(delta){
   current.state.rot = ((current.state.rot + delta) % 360 + 360) % 360;
   current.state.points = [];
   current.state.processed = false;
+  current.state.rows = ROW_DEFAULTS();
   drawing = false;
   rebuildRotCanvas();
   updateProcessBtn(); updateStageMode(); drawPhoto(); resetExportStatus(); updateList(); updateBlockControls();
 }
 
 /* ---------- grid stage ---------- */
-function layoutCurrent(){ const L = computeLayout(current.state.grid); L.blocks = current.state.blocks; return L; }
+function layoutCurrent(){ const L = computeLayout(current.state.grid); L.blocks = current.state.blocks; L.rows = current.state.rows; return L; }
 const BLOCK_SPECS = [
   ['x','Geser X',-60,60,1,'px'],
   ['y','Geser Y',-60,60,1,'px'],
@@ -672,7 +682,10 @@ function renderGrid(){
     pts.forEach((p,i) => i ? gctx.lineTo(p.x,p.y) : gctx.moveTo(p.x,p.y));
     gctx.closePath();
     if(fill){ gctx.fillStyle=fill; gctx.fill(); }
-    if(stroke){ gctx.strokeStyle=stroke; gctx.lineWidth=width || 2; gctx.stroke(); }
+    if(stroke){
+      gctx.strokeStyle='rgba(0,0,0,.76)'; gctx.lineWidth=(width||2)+3; gctx.stroke();
+      gctx.strokeStyle=stroke; gctx.lineWidth=width||2; gctx.stroke();
+    }
   };
   const line = (a, z, color, width) => {
     gctx.lineCap = 'round';
@@ -692,41 +705,97 @@ function renderGrid(){
     const bx = L.x0 + b*(L.blockW + L.gapW);
     const rows = b < 2 ? 15 : 5;
     const by1 = L.y0 + rows*L.rowH;
-    const c1=P(bx,L.y0,b), c2=P(bx+L.blockW,L.y0,b), c3=P(bx+L.blockW,by1,b), c4=P(bx,by1,b);
-
-    poly([c1,c2,c3,c4], 'rgba(107,183,255,.10)');
-    for(let o=0;o<5;o++){
-      const xa = bx + L.noW + o*L.optW, xb = xa + L.optW;
-      poly([P(xa,L.y0,b),P(xb,L.y0,b),P(xb,by1,b),P(xa,by1,b)],
-           o%2 ? 'rgba(242,180,95,.10)' : 'rgba(84,197,140,.11)');
-    }
-    for(let r=0;r<rows;r+=2){
-      const ya=L.y0+r*L.rowH, yb=Math.min(ya+L.rowH, by1);
-      poly([P(bx,ya,b),P(bx+L.blockW,ya,b),P(bx+L.blockW,yb,b),P(bx,yb,b)], 'rgba(255,255,255,.07)');
-    }
-    poly([c1,c2,c3,c4], null, 'rgba(107,183,255,.98)', 5);
-
-    const n1=P(bx+L.noW,L.y0,b), n2=P(bx+L.noW,by1,b);
-    line(n1,n2,'rgba(84,197,140,.98)',4);
-    for(let o=1;o<5;o++){
-      const x=bx+L.noW+o*L.optW;
-      line(P(x,L.y0,b),P(x,by1,b),'rgba(84,197,140,.9)',3);
-    }
-    for(let r=0;r<=rows;r++){
-      const y=L.y0+r*L.rowH;
-      line(P(bx,y,b),P(bx+L.blockW,y,b),'rgba(242,180,95,.96)',3.5);
-    }
+    poly([P(bx,L.y0,b),P(bx+L.blockW,L.y0,b),P(bx+L.blockW,by1,b),P(bx,by1,b)],
+         'rgba(107,183,255,.08)', 'rgba(107,183,255,.98)', 5);
     for(let o=0;o<5;o++){
       const x=bx+L.noW+(o+0.5)*L.optW;
-      const hp=P(x,L.y0-11,b);
-      label(letter(o),hp.x,hp.y,'center',28);
+      label(letter(o), P(x,L.y0-11,b).x, P(x,L.y0-11,b).y, 'center', 28);
     }
     for(let r=0;r<rows;r++){
-      const q=b===0?r+1:b===1?r+16:r+31;
-      const np=P(bx+L.noW-10,L.y0+(r+0.5)*L.rowH,b);
-      label(String(q),np.x,np.y,'right',25);
+      const q = b===0 ? r+1 : b===1 ? r+16 : r+31;
+      const ra = (L.rows && L.rows[q-1]) || { x:0, y:0 };
+      const x0 = bx + ra.x, x1 = x0 + L.blockW;
+      const yTop = L.y0 + r*L.rowH + ra.y, yBot = yTop + L.rowH;
+      const nr = P(x0+L.noW-10, (yTop+yBot)/2, b);
+      poly([P(x0,yTop,b),P(x0+L.noW,yTop,b),P(x0+L.noW,yBot,b),P(x0,yBot,b)],
+           r%2 ? 'rgba(107,183,255,.13)' : 'rgba(107,183,255,.20)', 'rgba(107,183,255,.95)', 3);
+      label(String(q), nr.x, nr.y, 'right', 25);
+      for(let o=0;o<5;o++){
+        const xa = x0 + L.noW + o*L.optW, xb = xa + L.optW;
+        poly([P(xa,yTop,b),P(xb,yTop,b),P(xb,yBot,b),P(xa,yBot,b)],
+             o%2 ? 'rgba(242,180,95,.11)' : 'rgba(84,197,140,.12)',
+             o%2 ? 'rgba(242,180,95,.96)' : 'rgba(84,197,140,.96)', 3);
+      }
+      if(gridMode === 'baris'){
+        const hp = P(x0-24, (yTop+yBot)/2, b);
+        gctx.beginPath(); gctx.arc(hp.x,hp.y,9,0,Math.PI*2);
+        gctx.fillStyle='rgba(242,180,95,.95)'; gctx.fill();
+        gctx.strokeStyle='rgba(0,0,0,.8)'; gctx.lineWidth=3; gctx.stroke();
+        gctx.fillStyle='#1b1307'; gctx.font='700 10px system-ui'; gctx.textAlign='center'; gctx.textBaseline='middle';
+        gctx.fillText(String(q),hp.x,hp.y);
+      }
     }
   }
+}
+function gridToCanvas(clientX, clientY){
+  const r = gridCanvas.getBoundingClientRect();
+  return { x: (clientX - r.left) / r.width * TW, y: (clientY - r.top) / r.height * TH, scaleX: TW / r.width, scaleY: TH / r.height };
+}
+function hitRow(gx, gy){
+  if(!current) return -1;
+  const L = layoutCurrent();
+  let best = -1, bestDist = Infinity;
+  for(let q=1;q<=35;q++){
+    const b = q<=15?0:q<=30?1:2, r = b===0?q-1:b===1?q-16:q-31;
+    const bx = L.x0 + b*(L.blockW + L.gapW);
+    const ra = (L.rows && L.rows[q-1]) || {x:0,y:0};
+    const x0 = bx + ra.x, x1 = x0 + L.blockW;
+    const yTop = L.y0 + r*L.rowH + ra.y, yBot = yTop + L.rowH;
+    const pts = [P_L(L,b,x0,yTop), P_L(L,b,x1,yTop), P_L(L,b,x1,yBot), P_L(L,b,x0,yBot)];
+    const xs = pts.map(p=>p.x), ys = pts.map(p=>p.y);
+    const inBox = gx >= Math.min(...xs)-12 && gx <= Math.max(...xs)+12 &&
+                  gy >= Math.min(...ys)-12 && gy <= Math.max(...ys)+12;
+    if(inBox) return q;
+    const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = (Math.min(...ys)+Math.max(...ys))/2;
+    const d = Math.hypot(gx-cx, gy-cy);
+    if(d < bestDist){ bestDist = d; best = q; }
+  }
+  return best;
+}
+function P_L(L,b,x,y){ return blockPoint(L, b, gridPoint(L, x, y)); }
+let rowDrag = null;
+gridCanvas.addEventListener('pointerdown', e => {
+  if(!drawing || gridMode !== 'baris' || !current) return;
+  e.preventDefault();
+  try { gridCanvas.setPointerCapture(e.pointerId); } catch(_) {}
+  const g = gridToCanvas(e.clientX, e.clientY);
+  const q = hitRow(g.x, g.y);
+  if(q < 0) return;
+  rowDrag = { q, startX: g.x, startY: g.y, origX: current.state.rows[q-1].x, origY: current.state.rows[q-1].y };
+});
+gridCanvas.addEventListener('pointermove', e => {
+  if(!rowDrag || !current) return;
+  e.preventDefault();
+  const g = gridToCanvas(e.clientX, e.clientY);
+  current.state.rows[rowDrag.q-1].x = Math.round(rowDrag.origX + (g.x - rowDrag.startX));
+  current.state.rows[rowDrag.q-1].y = Math.round(rowDrag.origY + (g.y - rowDrag.startY));
+  renderGrid(); resetExportStatus();
+});
+gridCanvas.addEventListener('pointerup', () => { rowDrag = null; });
+gridCanvas.addEventListener('pointercancel', () => { rowDrag = null; });
+function setRowMode(on){
+  gridMode = on ? 'baris' : 'pan';
+  const btn = $('rowModeBtn');
+  btn.textContent = on ? 'Tarik baris: AKTIF' : 'Tarik baris: MATI';
+  btn.style.borderColor = on ? 'var(--accent)' : '';
+  gridCanvas.classList.toggle('row-mode', on);
+  if(on){ drawing = true; updateStageMode(); }
+  renderGrid();
+}
+function resetRows(){
+  if(!current) return;
+  current.state.rows = ROW_DEFAULTS();
+  renderGrid(); resetExportStatus();
 }
 function processQuad(){
   if(!current || current.state.points.length !== 4) return;
@@ -734,6 +803,7 @@ function processQuad(){
   try {
     current.rectCanvas = warpQuadToCanonical(current.rotCanvas, pts);
     current.state.processed = true;
+    current.state.rows = ROW_DEFAULTS();
     drawing = true;
     setGridZoom(1);
     stageWrap.scrollLeft = 0; stageWrap.scrollTop = 0;
@@ -918,6 +988,7 @@ async function buildExportFiles(){
     corners: current.state.points,
     grid: current.state.grid,
     blocks: current.state.blocks,
+    rows: current.state.rows,
     options: 'A=0 B=1 C=2 D=3 E=4',
     questions: Array.from({length:35}, (_,i) => ({
       q: i+1,
@@ -976,13 +1047,15 @@ $('rotL').onclick = () => rotatePhoto(-90);
 $('rotR').onclick = () => rotatePhoto(90);
 $('zoomIn').onclick = () => zoomPhotoBy(1);
 $('zoomOut').onclick = () => zoomPhotoBy(-1);
-$('resetPts').onclick = () => { if(current){ current.state.points=[]; current.state.processed=false; drawing=false; current.state.blocks = BLOCK_DEFAULTS(); updateProcessBtn(); updateStageMode(); drawPhoto(); updateList(); updateBlockControls(); } };
+$('resetPts').onclick = () => { if(current){ current.state.points=[]; current.state.processed=false; drawing=false; current.state.blocks = BLOCK_DEFAULTS(); current.state.rows = ROW_DEFAULTS(); updateProcessBtn(); updateStageMode(); drawPhoto(); updateList(); updateBlockControls(); } };
 $('processBtn').onclick = processQuad;
 $('backPts').onclick = backToPoints;
 $('sheetBtn').onclick = showContactSheet;
 $('closeSheet').onclick = () => $('sheetModal').classList.add('hidden');
 $('sheetModal').addEventListener('click', e => { if(e.target === $('sheetModal')) $('sheetModal').classList.add('hidden'); });
 $('exportBtn').onclick = exportCurrentZip;
+$('rowModeBtn').onclick = () => setRowMode(gridMode !== 'baris');
+$('rowResetBtn').onclick = resetRows;
 const ranges = { top:'topRange', bottom:'bottomRange', left:'leftRange', right:'rightRange', gap:'gapRange', no:'noRange', rot:'rotRange', shearX:'shearRange' };
 for(const k in ranges){
   $(ranges[k]).addEventListener('input', e => setGridParam(k, e.target.value));
@@ -1013,6 +1086,8 @@ window.LJKCrop = {
   setPoints(pts){ if(!current) return; current.state.points = pts.map(p=>({x:p.x,y:p.y})); updateProcessBtn(); drawPhoto(); },
   setGrid(patch){ if(!current) return; Object.assign(current.state.grid, patch); updateGridCardValues(); renderGrid(); },
   setBlock(b, patch){ if(!current) return; Object.assign(current.state.blocks[b], patch); updateBlockControls(); renderGrid(); },
+  setRow(q, patch){ if(!current) return; Object.assign(current.state.rows[q-1], patch); renderGrid(); },
+  rowMode: setRowMode, resetRows, hitRow,
   processQuad, buildExportFiles, zipStore, showContactSheet, loadDemo,
   setRotation(rot){ if(!current) return; current.state.rot = rot; current.state.points=[]; current.state.processed=false; drawing=false; rebuildRotCanvas(); updateProcessBtn(); updateStageMode(); drawPhoto(); },
   toScreen, toImage
