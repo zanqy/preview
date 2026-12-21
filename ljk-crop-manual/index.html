@@ -37,10 +37,6 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
 .btn.primary:hover{background:#ffc97a}
 .btn:disabled{opacity:.38;cursor:not-allowed}
 .btn.ghost{background:transparent}
-.label-pick{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.label-pick .btn{border:0;border-radius:0;padding:7px 10px}
-.label-pick .btn.on{background:var(--accent);color:#1b1307;font-weight:700}
-.label-pick .btn.off{color:var(--muted)}
 .spacer{flex:1}
 .zoom{display:flex;align-items:center;gap:4px;font:12px var(--mono);color:var(--muted)}
 .zoom button{padding:4px 9px}
@@ -82,6 +78,22 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
 .preset{display:flex;gap:6px;margin-top:6px}
 .preset .btn{padding:5px 9px;font-size:11px}
 .note{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
+.lead{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.wide{width:100%;justify-content:center;margin-top:12px}
+.btn.icon{padding:8px 10px;min-width:38px;justify-content:center}
+.tips-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.tips-head h2{margin:0}
+.brushbar{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6px;margin-top:4px}
+.brush{display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-height:54px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.brush:hover{border-color:#40566d}
+.brush .nm{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;line-height:1.25}
+.brush .sw{width:11px;height:11px;border-radius:3px;border:1px solid rgba(255,255,255,.35);flex:none}
+.brush .ct{font:11px var(--mono);color:var(--muted)}
+.brush.on{border-color:var(--accent);background:rgba(242,180,95,.12);box-shadow:inset 0 0 0 1px var(--accent)}
+.brush.on .ct{color:var(--text)}
+.label-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.label-actions .btn{padding:7px 8px;font-size:12px;flex:1 1 auto;justify-content:center}
+.btn.toggled{background:rgba(242,180,95,.16);border-color:var(--accent);color:var(--accent);font-weight:700}
 .filelist{list-style:none;margin:8px 0 0;padding:0;max-height:210px;overflow:auto;border-top:1px solid var(--line)}
 .filelist li{display:flex;align-items:center;gap:8px;padding:7px 3px;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px;color:var(--muted);cursor:pointer;word-break:break-all}
 .filelist li:hover{color:var(--text)}
@@ -107,7 +119,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">Potong Sel LJK <span class="dot">·</span> <small>alat manual 4 sudut</small></div>
+  <div class="brand">Potong Sel LJK <span class="dot">·</span> <small>kumpul data latih</small></div>
   <div class="nav">
     <button id="prevBtn" title="Foto sebelumnya">←</button>
     <span id="counter">0 foto</span>
@@ -118,90 +130,105 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
 <main>
   <section class="stage panel">
     <div class="toolbar">
-      <label class="btn primary" for="fileInput">Muat foto LJK</label>
-      <input id="fileInput" type="file" accept="image/*" multiple hidden>
-      <button id="demoBtn" class="btn ghost" type="button">Pakai contoh</button>
-      <select id="modeSelect" class="mode-select" title="Pilih jenis kertas">
+      <select id="modeSelect" class="mode-select" title="Jenis kertas">
         <option value="ljk">LJK 35</option>
         <option value="f4">Latih F4</option>
       </select>
-      <span class="label-pick"><button id="labelCoretBtn" class="btn" type="button">Coret</button><button id="labelKosongBtn" class="btn" type="button">Kosong</button></span>
-      <button id="rotL" class="btn photo-only" type="button">⟲ Putar</button>
-      <button id="rotR" class="btn photo-only" type="button">Putar ⟳</button>
+      <label class="btn primary" for="fileInput">Muat foto</label>
+      <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      <button id="demoBtn" class="btn ghost" type="button">Contoh</button>
       <span class="spacer"></span>
+      <button id="rotL" class="btn icon photo-only" type="button" title="Putar kiri">⟲</button>
+      <button id="rotR" class="btn icon photo-only" type="button" title="Putar kanan">⟳</button>
       <div class="zoom"><button id="zoomOut" type="button">−</button><span id="zoomLabel">100%</span><button id="zoomIn" type="button">+</button></div>
-      <button id="rowModeBtn" class="btn grid-only hidden" type="button">Tarik baris: MATI</button>
+      <button id="rowModeBtn" class="btn grid-only hidden" type="button">Tarik baris</button>
     </div>
     <div class="canvas-wrap" id="canvasWrap">
       <canvas id="photoCanvas" class="hidden"></canvas>
       <canvas id="gridCanvas" class="hidden" width="1440" height="1110"></canvas>
       <div id="emptyState" class="empty">
-        <h2>Pilih foto LJK</h2>
-        <p>Klik <b>Muat foto LJK</b> lalu pilih satu atau banyak foto sekaligus. Semua diproses di browser, foto nggak dikirim ke server.</p>
+        <h2>Muat foto lembar</h2>
+        <p>Pilih satu atau banyak foto sekaligus. Semua diproses di HP, nggak dikirim ke mana-mana.</p>
         <div class="row">
           <label class="btn primary" for="fileInput">Muat foto</label>
-          <button id="demoBtn2" class="btn ghost" type="button">Coba pakai contoh</button>
+          <button id="demoBtn2" class="btn ghost" type="button">Coba contoh</button>
         </div>
       </div>
     </div>
     <div class="stepbar">
       <div class="steps">
-        <span id="pill1" class="pill active">1 · Tandai 4 sudut</span>
-        <span id="pill2" class="pill">2 · Atur grid</span>
-        <span id="pill3" class="pill">3 · Export crop</span>
+        <span id="step1" class="pill active">1 Foto</span>
+        <span id="step2" class="pill">2 Grid</span>
+        <span id="step3" class="pill">3 Tandai</span>
       </div>
       <div class="actions">
         <button id="resetPts" class="btn ghost hidden" type="button">Ulangi titik</button>
-        <button id="processBtn" class="btn primary hidden" type="button" disabled>Proses &amp; atur grid →</button>
+        <button id="processBtn" class="btn primary hidden" type="button" disabled>Atur grid →</button>
+        <button id="toLabelBtn" class="btn primary hidden" type="button">Tandai sel →</button>
+        <button id="exportBtn" class="btn primary hidden" type="button">Simpan ZIP</button>
       </div>
+      <p id="exportStatus" class="status"></p>
     </div>
   </section>
 
   <aside class="side">
-    <section class="panel card" id="helpCard">
-      <h2>Cara pakai</h2>
-      <p>Alat ini cuma motong sel. Nggak nebak jawaban dan nggak ngirim foto ke mana-mana.</p>
+    <section class="panel card" id="tipsCard">
+      <div class="tips-head"><h2>Cara pakai</h2><button id="tipsClose" class="btn ghost icon" type="button" title="Tutup">✕</button></div>
       <ol>
-        <li><b>Muat foto</b> (bisa banyak sekaligus).</li>
-        <li>Klik <b>4 sudut tabel</b>: kiri-atas, kanan-atas, kanan-bawah, kiri-bawah. Titik bisa digeser. <b>Mode Latih F4 tidak perlu</b> — kertas dideteksi otomatis, langsung ke langkah atur grid.</li>
-        <li>Tekan <b>Proses &amp; atur grid</b>, lalu geser slider sampai garis pas di huruf.</li>
-        <li>Lihat <b>contak sheet</b>, kalau sudah pas tekan <b>Export ZIP</b>.</li>
+        <li><b>Muat foto</b>, pilih jenis kertas.</li>
+        <li><b>LJK</b>: klik 4 sudut tabel. <b>Latih F4</b>: kertas dideteksi otomatis.</li>
+        <li>Geser slider sampai garis pas, lalu <b>Tandai sel</b>.</li>
+        <li>Ketuk sel yang kecoret, pilih jenisnya, lalu <b>Simpan ZIP</b>.</li>
       </ol>
-      <p class="note">Sebelum export, pilih di toolbar apakah lembar ini <b>Coret</b> atau <b>Kosong</b>. Hasil crop otomatis masuk ke folder sesuai pilihan itu. Foto diproses lokal di browser.</p>
-      <p class="note">Tips: kalau titik susah, pakai tombol zoom atau putar foto dulu. Foto diproses lokal di browser.</p>
+      <p class="note">Foto diproses lokal di browser. Nggak ada yang dikirim ke server.</p>
     </section>
 
     <section class="panel card hidden" id="gridCard">
-      <h2>Atur posisi grid</h2>
-      <p>Geser slider sampai garis baris dan kolom pas di huruf cetak. Kotak merah = bagian yang dibuang.</p>
+      <h2>Atur grid</h2>
+      <p class="lead">Geser sampai garis pas di huruf. Kotak merah = bagian dibuang.</p>
       <div class="controls">
-        <div class="ctrl"><label>Atas (lewati pita header) <b id="topVal">4.5%</b></label><input id="topRange" type="range" min="0" max="20" step="0.1" value="4.5"></div>
+        <div class="ctrl"><label>Atas <b id="topVal">4.5%</b></label><input id="topRange" type="range" min="0" max="20" step="0.1" value="4.5"></div>
         <div class="ctrl"><label>Bawah <b id="bottomVal">0%</b></label><input id="bottomRange" type="range" min="0" max="20" step="0.1" value="0"></div>
         <div class="ctrl"><label>Kiri <b id="leftVal">0%</b></label><input id="leftRange" type="range" min="0" max="10" step="0.1" value="0"></div>
         <div class="ctrl"><label>Kanan <b id="rightVal">0%</b></label><input id="rightRange" type="range" min="0" max="10" step="0.1" value="0"></div>
-        <div class="ctrl"><label>Jarak antar blok <b id="gapVal">4.17%</b></label><input id="gapRange" type="range" min="0" max="10" step="0.05" value="4.17"></div>
-        <div class="ctrl"><label>Lebar kolom No <b id="noVal">16.36%</b></label><input id="noRange" type="range" min="5" max="30" step="0.05" value="16.36"></div>
         <div class="ctrl"><label>Baris per blok <b id="rowsVal">15 / 15 / 5</b></label>
-          <p class="note">Mode LJK 35 untuk kertas sekolah. Latih F4 khusus lembar latihan 150 baris. Memakai Latih F4 pada LJK lama bikin grid gepeng dan nggak beraturan.</p>
           <div class="rowinputs"><input id="rowsA" type="number" min="1" max="60" value="15"><input id="rowsB" type="number" min="1" max="60" value="15"><input id="rowsC" type="number" min="1" max="60" value="5"></div>
           <div class="preset"><button id="presetLJK" class="btn ghost" type="button">LJK 35</button><button id="presetF4" class="btn ghost" type="button">Latih F4</button></div>
         </div>
-        <div class="ctrl"><label>Putar kanan (+) / kiri (−) <b id="rotVal">0°</b></label><input id="rotRange" type="range" min="-6" max="6" step="0.05" value="0"></div>
-        <div class="ctrl"><label>Miring diagonal kanan <b id="shearVal">0%</b></label><input id="shearRange" type="range" min="-12" max="12" step="0.1" value="0"></div>
       </div>
-      <div id="blockControls" class="block-controls"></div>
+
+      <button id="advToggle" class="btn ghost wide" type="button" aria-expanded="false">Atur manual ▸</button>
+      <div id="advPanel" class="hidden">
+        <div class="controls">
+          <div class="ctrl"><label>Jarak antar blok <b id="gapVal">4.17%</b></label><input id="gapRange" type="range" min="0" max="10" step="0.05" value="4.17"></div>
+          <div class="ctrl"><label>Lebar kolom No <b id="noVal">16.36%</b></label><input id="noRange" type="range" min="5" max="30" step="0.05" value="16.36"></div>
+          <div class="ctrl"><label>Putar (+ kanan / − kiri) <b id="rotVal">0°</b></label><input id="rotRange" type="range" min="-6" max="6" step="0.05" value="0"></div>
+          <div class="ctrl"><label>Miring diagonal <b id="shearVal">0%</b></label><input id="shearRange" type="range" min="-12" max="12" step="0.1" value="0"></div>
+        </div>
+        <div id="blockControls" class="block-controls"></div>
+        <div class="grid-actions">
+          <button id="rowResetBtn" class="btn ghost" type="button">Reset baris</button>
+          <button id="sheetBtn" class="btn" type="button">Contak sheet</button>
+        </div>
+        <p class="note">Kalau satu blok meleset di sebagian baris, aktifkan <b>Tarik baris</b> di atas, lalu geser baris yang perlu. Tiap nomor punya geseran sendiri.</p>
+      </div>
+
       <div class="grid-actions">
         <button id="backPts" class="btn ghost" type="button">← Ubah titik</button>
-        <button id="rowResetBtn" class="btn ghost" type="button">Reset baris</button>
-        <button id="sheetBtn" class="btn" type="button">Lihat contak sheet</button>
-        <button id="exportBtn" class="btn primary" type="button">Export ZIP</button>
       </div>
-      <p id="labelStatus" class="status">Label foto ini: DICORET.</p>
-      <p id="saveStatus" class="status">Setingan foto disimpan otomatis di perangkat.</p>
-      <p id="exportStatus" class="status"></p>
-      <p class="note">Kalau satu blok masih meleset di sebagian baris, aktifkan <b>Tarik baris</b> lalu geser baris yang perlu. Tiap nomor punya geseran X/Y sendiri. Mode ini tidak merubah baris lain.</p>
-      <p class="note">Panel ini bisa di-scroll sendiri tanpa menggeser kertas. Untuk memperbesar kertas, pakai tombol −/+ atau cubit dengan dua jari, lalu geser satu jari untuk panning.</p>
-      <p class="note">Setiap foto menghasilkan 5 crop per baris: <code>q001_A.png</code> … <code>q150_E.png</code> untuk preset Latih F4, plus tabel lurus dan <code>meta.json</code>.</p>
+    </section>
+
+    <section class="panel card hidden" id="labelCard">
+      <h2>Tandai sel</h2>
+      <p class="lead">Pilih jenis di bawah, lalu ketuk selnya. Zoom dulu kalau selnya kekecilan.</p>
+      <div id="brushBar" class="brushbar"></div>
+      <div class="label-actions">
+        <button id="paintBtn" class="btn ghost" type="button">Tempel: MATI</button>
+        <button id="undoBtn" class="btn ghost" type="button">Urungkan</button>
+        <button id="clearBtn" class="btn ghost" type="button">Kosongkan semua</button>
+      </div>
+      <p id="labelStat" class="status"></p>
+      <p class="note">Simpan ZIP memisahkan crop per jenis ke folder sendiri, plus <code>meta.json</code> berisi jenis tiap sel.</p>
     </section>
 
     <section class="panel card hidden" id="listCard">
@@ -210,7 +237,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
     </section>
   </aside>
 </main>
-<div class="footer">Potong Sel LJK · manual 4 sudut · diproses lokal di browser</div>
+<div class="footer">Potong Sel LJK · diproses lokal di browser</div>
 
 <div id="sheetModal" class="modal hidden">
   <div class="box">
@@ -241,9 +268,23 @@ let filesIdx = -1;
 let states = new Map();
 let current = null; // { file, key, state, bitmap, rotCanvas }
 let loadToken = 0;
-let drawing = false; // grid step active
+let step = 1;          // 1 foto, 2 grid, 3 tandai
+let drawing = false;   // kanvas grid aktif (step >= 2)
 let gridZoom = 1;
-let gridMode = 'pan'; // pan | baris
+let gridMode = 'pan'; // pan | baris | label
+let brush = 'kosong';  // jenis sel aktif
+let paintMode = false; // geser menempel
+let undoStack = [];
+const CELL_TYPES = [
+  { id:'kosong',         label:'Kosong',        color:'#8fa3b5' },
+  { id:'garis',          label:'Garis',         color:'#6bb7ff' },
+  { id:'x',              label:'X',             color:'#f2b45f' },
+  { id:'bulat-tutup',    label:'Bulat tutup',   color:'#54c58c' },
+  { id:'bulat-keliling', label:'Bulat keliling',color:'#b48cff' },
+  { id:'lain',           label:'Lain',          color:'#f472b6' },
+];
+const TYPE_COLOR = Object.fromEntries(CELL_TYPES.map(t => [t.id, t.color]));
+const TYPE_IDS = CELL_TYPES.map(t => t.id);
 const ROW_DEFAULTS = (total = 35) => Array.from({length: total}, () => ({ x:0, y:0 }));
 const MODE_KEY = 'ljkcrop.mode';
 let appMode = (() => { try { return localStorage.getItem(MODE_KEY) === 'f4' ? 'f4' : 'ljk'; } catch(e){ return 'ljk'; } })();
@@ -271,15 +312,12 @@ function schedulePersist(){
         saved[key] = {
           rot: st.rot, points: st.points, processed: st.processed,
           grid: st.grid, blocks: st.blocks, rows: st.rows, rowCounts: st.rowCounts, exported: st.exported,
-          datasetLabel: st.datasetLabel,
+          cells: st.cells,
           ts: new Date().toISOString(),
         };
       });
       localStorage.setItem(SAVE_KEY, JSON.stringify(saved));
-      $('saveStatus').textContent = 'Setingan tersimpan otomatis (' + new Date().toLocaleTimeString('id-ID') + ').';
-    } catch(e){
-      $('saveStatus').textContent = 'Gagal menyimpan setingan: ' + e.message;
-    }
+    } catch(e){ /* penyimpanan otomatis gagal, bukan fatal */ }
   }, 150);
 }
 
@@ -302,7 +340,9 @@ function getState(f){
       rows: Array.isArray(s.rows) && s.rows.length === totalRows(rc) ? s.rows : ROW_DEFAULTS(totalRows(rc)),
       rowCounts: rc,
       exported: !!s.exported,
-      datasetLabel: s.datasetLabel === 'kosong' ? 'kosong' : 'coret',
+      cells: Array.isArray(s.cells) && s.cells.length === totalRows(rc) * 5
+        ? s.cells.map(v => TYPE_IDS.includes(v) ? v : 'kosong')
+        : Array(totalRows(rc) * 5).fill('kosong'),
     });
   }
   return states.get(k);
@@ -479,25 +519,21 @@ function cellCenter(L, q, opt){
 }
 
 /* ---------- UI state ---------- */
-function setPill(n, active, done){
-  const p = $('pill'+n);
-  p.className = 'pill' + (active ? ' active' : done ? ' done' : '');
+let tipsClosed = (() => { try { return localStorage.getItem('ljkcrop.tips') === 'closed'; } catch(e){ return false; } })();
+function setStep(n){
+  step = n;
+  drawing = n >= 2;
+  for(let i = 1; i <= 3; i++){
+    const p = $('step' + i);
+    p.className = 'pill' + (i === n ? ' active' : i < n ? ' done' : '');
+  }
+  const side = document.querySelector('.side');
+  if(side) side.scrollTop = 0;
 }
 function updateNav(){
   $('counter').textContent = photoFiles.length ? `${filesIdx+1} / ${photoFiles.length} foto` : '0 foto';
   $('prevBtn').disabled = filesIdx <= 0;
   $('nextBtn').disabled = filesIdx < 0 || filesIdx >= photoFiles.length-1;
-}
-function updateLabelButtons(){
-  const label = current ? current.state.datasetLabel : 'coret';
-  $('labelCoretBtn').className = 'btn' + (label === 'coret' ? ' on' : ' off');
-  $('labelKosongBtn').className = 'btn' + (label === 'kosong' ? ' on' : ' off');
-  $('labelStatus').textContent = 'Label foto ini: ' + label.toUpperCase() + '.';
-}
-function setPhotoLabel(label){
-  if(!current) return;
-  current.state.datasetLabel = label === 'kosong' ? 'kosong' : 'coret';
-  updateLabelButtons(); resetExportStatus(); schedulePersist();
 }
 function showEmpty(show){
   $('emptyState').classList.toggle('hidden', !show);
@@ -505,20 +541,27 @@ function showEmpty(show){
 function updateStageMode(){
   if(!current){ showEmpty(true); photoCanvas.classList.add('hidden'); gridCanvas.classList.add('hidden'); return; }
   showEmpty(false);
-  if(drawing){
-    photoCanvas.classList.add('hidden'); gridCanvas.classList.remove('hidden');
-    document.querySelectorAll('.photo-only').forEach(el=>el.classList.add('hidden'));
-    $('processBtn').classList.add('hidden'); $('resetPts').classList.add('hidden');
-    $('gridCard').classList.remove('hidden'); $('helpCard').classList.add('hidden');
-    setPill(1,false,true); setPill(2,true,false); setPill(3,false,false);
-    $('rowModeBtn').classList.remove('hidden');
-  } else {
-    gridCanvas.classList.add('hidden'); photoCanvas.classList.remove('hidden');
-    document.querySelectorAll('.photo-only').forEach(el=>el.classList.remove('hidden'));
-    $('processBtn').classList.remove('hidden'); $('resetPts').classList.remove('hidden');
-    $('gridCard').classList.add('hidden'); $('helpCard').classList.remove('hidden');
-    setPill(1,true,false); setPill(2,false,false); setPill(3,false,false);
-    $('rowModeBtn').classList.add('hidden');
+  const onGrid = step >= 2;
+  photoCanvas.classList.toggle('hidden', onGrid);
+  gridCanvas.classList.toggle('hidden', !onGrid);
+  document.querySelectorAll('.photo-only').forEach(el => el.classList.toggle('hidden', onGrid));
+  $('processBtn').classList.toggle('hidden', step !== 1);
+  $('resetPts').classList.toggle('hidden', step !== 1);
+  $('toLabelBtn').classList.toggle('hidden', step !== 2);
+  $('exportBtn').classList.toggle('hidden', step !== 3);
+  $('gridCard').classList.toggle('hidden', step !== 2);
+  $('labelCard').classList.toggle('hidden', step !== 3);
+  $('tipsCard').classList.toggle('hidden', step !== 1 || tipsClosed);
+  $('rowModeBtn').classList.toggle('hidden', step !== 2);
+  $('listCard').classList.toggle('hidden', photoFiles.length === 0);
+  // mode kanvas mengikuti langkah
+  if(step === 3){ gridMode = 'label'; gridCanvas.classList.remove('row-mode'); updateBrushBar(); }
+  else if(gridMode === 'label'){ gridMode = 'pan'; }
+  if(step !== 2 && gridMode === 'baris'){
+    gridMode = 'pan';
+    gridCanvas.classList.remove('row-mode');
+    $('rowModeBtn').textContent = 'Tarik baris';
+    $('rowModeBtn').style.borderColor = '';
   }
 }
 function updateProcessBtn(){
@@ -627,11 +670,11 @@ async function loadPhoto(index){
     const bm = await loadBitmap(file);
     if(token !== loadToken) { try{bm.close();}catch(e){} return; }
     current = { file, key: fileKey(file), state: st, bitmap: bm, rotCanvas: null, view: null };
-    drawing = false;
+    setStep(1);
     rebuildRotCanvas();
     gridCanvas.style.width = '100%';
     setGridZoom(1);
-    updateNav(); updateStageMode(); updateProcessBtn(); updateList(); updateGridCardValues(); updateBlockControls(); updateLabelButtons(); updateExportStatus('');
+    updateNav(); updateStageMode(); updateProcessBtn(); updateList(); updateGridCardValues(); updateBlockControls(); updateExportStatus('');
     if(st.processed && st.points.length === 4) processQuad(true);
     else if(modeOf(st) === 'f4') setMode('f4');
   } catch(err){
@@ -747,13 +790,99 @@ function rotatePhoto(delta){
   current.state.points = [];
   current.state.processed = false;
   current.state.rows = ROW_DEFAULTS(totalRows(current.state.rowCounts));
-  drawing = false;
+  setStep(1);
   rebuildRotCanvas();
   updateProcessBtn(); updateStageMode(); drawPhoto(); resetExportStatus(); updateList(); updateBlockControls(); schedulePersist();
 }
 
 /* ---------- grid stage ---------- */
 function layoutCurrent(){ syncCanonical(); const L = computeLayout(current.state.grid, current.state.rowCounts); L.blocks = current.state.blocks; L.rows = current.state.rows; return L; }
+
+/* ---------- jenis sel (label per sel) ---------- */
+function cellIdx(q, o){ return (q-1)*5 + o; }
+function cellType(q, o){
+  const arr = current && current.state.cells;
+  const i = cellIdx(q, o);
+  return (arr && i >= 0 && i < arr.length && TYPE_IDS.includes(arr[i])) ? arr[i] : 'kosong';
+}
+function hexA(hex, a){
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+}
+function setCellType(q, o, t){
+  if(!current || !TYPE_IDS.includes(t)) return false;
+  const arr = current.state.cells;
+  const i = cellIdx(q, o);
+  if(i < 0 || i >= arr.length || arr[i] === t) return false;
+  arr[i] = t;
+  return true;
+}
+function pushUndo(changes){
+  if(!changes || !changes.length) return;
+  undoStack.push(changes);
+  if(undoStack.length > 200) undoStack.shift();
+}
+function countCells(){
+  const out = {};
+  TYPE_IDS.forEach(t => out[t] = 0);
+  const arr = (current && current.state.cells) || [];
+  for(let i = 0; i < arr.length; i++) if(out[arr[i]] !== undefined) out[arr[i]]++;
+  return out;
+}
+function undoCell(){
+  const batch = undoStack.pop();
+  if(!batch || !current) return false;
+  const arr = current.state.cells;
+  let ok = false;
+  for(let k = batch.length - 1; k >= 0; k--){
+    const u = batch[k];
+    if(u.i < arr.length){ arr[u.i] = u.from; ok = true; }
+  }
+  return ok;
+}
+/* Sesuaikan panjang array label sel saat jumlah baris berubah. */
+function syncCells(st, N, reset){
+  const want = N * 5;
+  const cur = Array.isArray(st.cells) ? st.cells : [];
+  if(!reset && cur.length === want) return;
+  const next = Array(want).fill('kosong');
+  if(!reset){
+    for(let i = 0; i < Math.min(cur.length, want); i++) if(TYPE_IDS.includes(cur[i])) next[i] = cur[i];
+  }
+  st.cells = next;
+  undoStack = [];
+}
+
+/* ---------- brush / panel tandai sel ---------- */
+function buildBrushBar(){
+  const bar = $('brushBar');
+  if(!bar) return;
+  bar.innerHTML = '';
+  CELL_TYPES.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'brush';
+    b.dataset.type = t.id;
+    b.innerHTML = `<span class="nm"><span class="sw" style="background:${t.color}"></span>${t.label}</span><span class="ct">0</span>`;
+    b.onclick = () => { brush = t.id; updateBrushBar(); };
+    bar.appendChild(b);
+  });
+}
+function updateBrushBar(){
+  const counts = countCells();
+  document.querySelectorAll('#brushBar .brush').forEach(b => {
+    const t = b.dataset.type;
+    b.classList.toggle('on', t === brush);
+    const c = b.querySelector('.ct');
+    if(c) c.textContent = counts[t] || 0;
+  });
+  const st = $('labelStat');
+  if(!st) return;
+  const total = (current && current.state.cells.length) || 0;
+  if(!total){ st.textContent = ''; return; }
+  const marked = (counts.garis||0) + (counts.x||0) + (counts['bulat-tutup']||0) + (counts['bulat-keliling']||0) + (counts.lain||0);
+  st.textContent = `Tercoret ${marked} · kosong ${counts.kosong||0} · dari ${total} sel`;
+}
 const BLOCK_SPECS = [
   ['x','Geser X',-60,60,1,'px'],
   ['y','Geser Y',-60,60,1,'px'],
@@ -871,9 +1000,12 @@ function renderGrid(){
       label(String(q), nr.x, nr.y, 'right', 25);
       for(let o=0;o<5;o++){
         const xa = x0 + L.noW + o*L.optW, xb = xa + L.optW;
+        const t = cellType(q, o);
+        const col = TYPE_COLOR[t] || TYPE_COLOR.kosong;
+        const empty = t === 'kosong';
         poly([P(xa,yTop,b),P(xb,yTop,b),P(xb,yBot,b),P(xa,yBot,b)],
-             o%2 ? 'rgba(242,180,95,.11)' : 'rgba(84,197,140,.12)',
-             o%2 ? 'rgba(242,180,95,.96)' : 'rgba(84,197,140,.96)', 3);
+             empty ? 'rgba(255,255,255,.03)' : hexA(col, .45),
+             empty ? 'rgba(143,163,181,.45)' : hexA(col, .95), 3);
       }
       if(gridMode === 'baris'){
         const hp = P(x0-24, (yTop+yBot)/2, b);
@@ -915,33 +1047,109 @@ function hitRow(gx, gy){
   return best;
 }
 function P_L(L,b,x,y){ return blockPoint(L, b, gridPoint(L, x, y)); }
+/* Cari sel (q, opsi) di koordinat kanvas grid. */
+function hitCell(gx, gy){
+  if(!current) return null;
+  const L = layoutCurrent();
+  const rc = L.rowCounts;
+  const N = totalRows(rc);
+  const slop = Math.max(5, Math.min(L.optW, L.rowH) * 0.35);
+  let best = null, bestDist = Infinity;
+  for(let q = 1; q <= N; q++){
+    const b = q <= rc[0] ? 0 : q <= rc[0]+rc[1] ? 1 : 2;
+    const r = b === 0 ? q-1 : b === 1 ? q-rc[0]-1 : q-rc[0]-rc[1]-1;
+    const bx = L.x0 + b*(L.blockW + L.gapW);
+    const ra = (L.rows && L.rows[q-1]) || { x:0, y:0 };
+    const x0 = bx + ra.x;
+    const yTop = L.y0 + r*L.rowH + ra.y, yBot = yTop + L.rowH;
+    for(let o = 0; o < 5; o++){
+      const xa = x0 + L.noW + o*L.optW, xb = xa + L.optW;
+      const pts = [P_L(L,b,xa,yTop), P_L(L,b,xb,yTop), P_L(L,b,xb,yBot), P_L(L,b,xa,yBot)];
+      const xs = pts.map(p=>p.x), ys = pts.map(p=>p.y);
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+      if(gx >= minX-slop && gx <= maxX+slop && gy >= minY-slop && gy <= maxY+slop) return { q, o };
+      const d = Math.hypot(gx-(minX+maxX)/2, gy-(minY+maxY)/2);
+      if(d < bestDist){ bestDist = d; best = { q, o }; }
+    }
+  }
+  return bestDist <= Math.min(L.optW, L.rowH) * 0.6 ? best : null;
+}
 let rowDrag = null;
+let labelDrag = null;
 gridCanvas.addEventListener('pointerdown', e => {
-  if(!drawing || gridMode !== 'baris' || !current) return;
-  e.preventDefault();
-  try { gridCanvas.setPointerCapture(e.pointerId); } catch(_) {}
-  const g = gridToCanvas(e.clientX, e.clientY);
-  const q = hitRow(g.x, g.y);
-  if(q < 0) return;
-  rowDrag = { q, startX: g.x, startY: g.y, origX: current.state.rows[q-1].x, origY: current.state.rows[q-1].y };
+  if(!drawing || !current) return;
+  if(gridMode === 'baris'){
+    e.preventDefault();
+    try { gridCanvas.setPointerCapture(e.pointerId); } catch(_) {}
+    const g = gridToCanvas(e.clientX, e.clientY);
+    const q = hitRow(g.x, g.y);
+    if(q < 0) return;
+    rowDrag = { q, startX: g.x, startY: g.y, origX: current.state.rows[q-1].x, origY: current.state.rows[q-1].y };
+    return;
+  }
+  if(gridMode === 'label'){
+    labelDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, changes: [] };
+  }
 });
 gridCanvas.addEventListener('pointermove', e => {
-  if(!rowDrag || !current) return;
-  e.preventDefault();
-  const g = gridToCanvas(e.clientX, e.clientY);
-  current.state.rows[rowDrag.q-1].x = Math.round(rowDrag.origX + (g.x - rowDrag.startX));
-  current.state.rows[rowDrag.q-1].y = Math.round(rowDrag.origY + (g.y - rowDrag.startY));
-  renderGrid(); resetExportStatus(); schedulePersist();
+  if(rowDrag && current){
+    e.preventDefault();
+    const g = gridToCanvas(e.clientX, e.clientY);
+    current.state.rows[rowDrag.q-1].x = Math.round(rowDrag.origX + (g.x - rowDrag.startX));
+    current.state.rows[rowDrag.q-1].y = Math.round(rowDrag.origY + (g.y - rowDrag.startY));
+    renderGrid(); resetExportStatus(); schedulePersist();
+    return;
+  }
+  if(!labelDrag || e.pointerId !== labelDrag.id || !current) return;
+  if(!labelDrag.moved && Math.hypot(e.clientX - labelDrag.x, e.clientY - labelDrag.y) > 8) labelDrag.moved = true;
+  if(labelDrag.moved && paintMode){
+    e.preventDefault();
+    const g = gridToCanvas(e.clientX, e.clientY);
+    const hit = hitCell(g.x, g.y);
+    if(hit){
+      const i = cellIdx(hit.q, hit.o);
+      if(!labelDrag.changes.some(c => c.i === i)){
+        const from = current.state.cells[i];
+        if(setCellType(hit.q, hit.o, brush)){
+          labelDrag.changes.push({ i, from });
+          renderGrid(); updateBrushBar();
+        }
+      }
+    }
+  }
 });
-gridCanvas.addEventListener('pointerup', () => { rowDrag = null; });
-gridCanvas.addEventListener('pointercancel', () => { rowDrag = null; });
+function endLabelPointer(e, cancel){
+  if(rowDrag){ rowDrag = null; return; }
+  if(!labelDrag) return;
+  const d = labelDrag; labelDrag = null;
+  if(!current) return;
+  if(!d.moved && !cancel && e){
+    // ketukan tunggal = tandai satu sel
+    const g = gridToCanvas(e.clientX, e.clientY);
+    const hit = hitCell(g.x, g.y);
+    if(hit){
+      const i = cellIdx(hit.q, hit.o);
+      const from = current.state.cells[i];
+      if(setCellType(hit.q, hit.o, brush)){
+        pushUndo([{ i, from }]);
+        renderGrid(); updateBrushBar(); schedulePersist();
+      }
+    }
+  } else if(d.changes.length){
+    pushUndo(d.changes);
+    schedulePersist();
+  }
+}
+gridCanvas.addEventListener('pointerup', e => endLabelPointer(e, false));
+gridCanvas.addEventListener('pointercancel', e => endLabelPointer(e, true));
 function setRowMode(on){
   gridMode = on ? 'baris' : 'pan';
   const btn = $('rowModeBtn');
   btn.textContent = on ? 'Tarik baris: AKTIF' : 'Tarik baris: MATI';
   btn.style.borderColor = on ? 'var(--accent)' : '';
   gridCanvas.classList.toggle('row-mode', on);
-  if(on){ drawing = true; updateStageMode(); }
+  if(on){ setStep(2); updateStageMode(); }
   renderGrid();
 }
 function resetRows(){
@@ -958,7 +1166,7 @@ function processQuad(preserveRows = false){
     current.rectCanvas = warpQuadToCanonical(current.rotCanvas, pts);
     current.state.processed = true;
     if(!preserveRows) current.state.rows = ROW_DEFAULTS(totalRows(current.state.rowCounts));
-    drawing = true;
+    setStep(2);
     setGridZoom(1);
     stageWrap.scrollLeft = 0; stageWrap.scrollTop = 0;
     updateStageMode(); renderGrid(); updateList(); resetExportStatus(); schedulePersist();
@@ -968,7 +1176,7 @@ function processQuad(preserveRows = false){
 }
 function backToPoints(){
   if(!current) return;
-  drawing = false;
+  setStep(1);
   gridCanvas.style.width = '100%';
   $('zoomLabel').textContent = Math.round((current.view ? current.view.zoom : 1) * 100) + '%';
   updateStageMode(); resizePhotoCanvas(); drawPhoto();
@@ -980,6 +1188,7 @@ function setRowCounts(rc){
   const prevMode = modeOf(current.state);
   current.state.rowCounts = next;
   if(current.state.rows.length !== N) current.state.rows = ROW_DEFAULTS(N);
+  syncCells(current.state, N, false);
   const newMode = modeOf(current.state);
   if(newMode !== prevMode){
     current.state.grid = gridDefaultsFor(newMode);
@@ -1000,6 +1209,7 @@ function setMode(mode){
   current.state.grid = gridDefaultsFor(mode);
   current.state.blocks = BLOCK_DEFAULTS();
   current.state.rows = ROW_DEFAULTS(N);
+  syncCells(current.state, N, true);
   syncCanonical();
   if(mode === 'f4'){
     // Lembar latih F4: tidak perlu tandai 4 titik, kertas dideteksi otomatis.
@@ -1010,7 +1220,7 @@ function setMode(mode){
     current.state.points = [];
     current.state.processed = false;
     current.rectCanvas = null;
-    drawing = false;
+    setStep(1);
     updateProcessBtn(); updateStageMode(); drawPhoto();
   }
   updateGridCardValues(); renderGrid(); resetExportStatus(); updateList(); schedulePersist();
@@ -1169,20 +1379,22 @@ async function triggerDownload(blob, name){
 }
 async function buildExportFiles(){
   const L = layoutCurrent();
-  const folder = current.state.datasetLabel === 'kosong' ? 'kosong' : 'coret';
   const files = [];
   const N = totalRows(L.rowCounts);
+  const cellsMeta = [];
   for(let q=1;q<=N;q++){
     for(let o=0;o<5;o++){
+      const t = cellType(q, o);
       const cc = cellCenter(L, q, o);
       const c = cropCellCanvas(cc.cx, cc.cy, CROP);
-      files.push({ name: `${folder}/q${pad2(q)}_${letter(o)}.png`, data: await canvasPngBytes(c) });
+      const name = `${t}/q${pad2(q)}_${letter(o)}.png`;
+      files.push({ name, data: await canvasPngBytes(c) });
+      cellsMeta.push({ q, opt: letter(o), type: t, file: name });
     }
   }
   files.push({ name: 'table_rectified.png', data: await canvasPngBytes(current.rectCanvas) });
   const meta = {
     source: current.file.name,
-    dataset_label: folder,
     exported_at: new Date().toISOString(),
     canonical_size: [TW, TH],
     crop_size: CROP,
@@ -1190,11 +1402,11 @@ async function buildExportFiles(){
     grid: current.state.grid,
     blocks: current.state.blocks,
     rows: current.state.rows,
+    row_counts: L.rowCounts,
+    counts: countCells(),
+    types: TYPE_IDS,
     options: 'A=0 B=1 C=2 D=3 E=4',
-    questions: Array.from({length:N}, (_,i) => ({
-      q: i+1,
-      files: ['A','B','C','D','E'].map(opt => `${folder}/q${pad2(i+1)}_${opt}.png`)
-    }))
+    cells: cellsMeta,
   };
   files.push({ name: 'meta.json', data: new TextEncoder().encode(JSON.stringify(meta, null, 2)) });
   return files;
@@ -1213,7 +1425,7 @@ async function exportCurrentZip(){
     const saved = await triggerDownload(zip, 'sel-ljk_' + base + '.zip');
     current.state.exported = true;
     updateExportStatus(saved ? `Tersimpan: ${window.__lastSavedPath} (${files.length} file).` : `Selesai: ${files.length} file di ZIP (${(zip.size/1024).toFixed(0)} KB).`, 'ok');
-    setPill(3, true, false); setPill(2, false, true); schedulePersist();
+    setStep(3); schedulePersist();
   } catch(err){
     console.error(err);
     updateExportStatus('Gagal export: ' + err.message, 'err');
@@ -1258,15 +1470,43 @@ $('rotL').onclick = () => rotatePhoto(-90);
 $('rotR').onclick = () => rotatePhoto(90);
 $('zoomIn').onclick = () => zoomPhotoBy(1);
 $('zoomOut').onclick = () => zoomPhotoBy(-1);
-$('resetPts').onclick = () => { if(!current) return; if(!confirm('Ulangi 4 titik dan hapus semua setingan grid/blok/baris foto ini?')) return; current.state.points=[]; current.state.processed=false; drawing=false; current.state.blocks = BLOCK_DEFAULTS(); current.state.rows = ROW_DEFAULTS(totalRows(current.state.rowCounts)); updateProcessBtn(); updateStageMode(); drawPhoto(); updateList(); updateBlockControls(); schedulePersist(); };
+$('resetPts').onclick = () => { if(!current) return; if(!confirm('Ulangi 4 titik dan hapus semua setingan grid/blok/baris foto ini?')) return; current.state.points=[]; current.state.processed=false; setStep(1); current.state.blocks = BLOCK_DEFAULTS(); current.state.rows = ROW_DEFAULTS(totalRows(current.state.rowCounts)); updateProcessBtn(); updateStageMode(); drawPhoto(); updateList(); updateBlockControls(); schedulePersist(); };
 $('processBtn').onclick = () => processQuad(false);
 $('backPts').onclick = backToPoints;
 $('sheetBtn').onclick = showContactSheet;
 $('closeSheet').onclick = () => $('sheetModal').classList.add('hidden');
 $('sheetModal').addEventListener('click', e => { if(e.target === $('sheetModal')) $('sheetModal').classList.add('hidden'); });
 $('exportBtn').onclick = exportCurrentZip;
-$('labelCoretBtn').onclick = () => setPhotoLabel('coret');
-$('labelKosongBtn').onclick = () => setPhotoLabel('kosong');
+$('toLabelBtn').onclick = () => { setStep(3); updateStageMode(); setGridZoom(1); renderGrid(); };
+$('advToggle').onclick = () => {
+  const p = $('advPanel');
+  const open = p.classList.contains('hidden');
+  p.classList.toggle('hidden', !open);
+  $('advToggle').setAttribute('aria-expanded', String(open));
+  $('advToggle').textContent = open ? 'Atur manual ▾' : 'Atur manual ▸';
+};
+$('tipsClose').onclick = () => {
+  tipsClosed = true;
+  try { localStorage.setItem('ljkcrop.tips', 'closed'); } catch(e){}
+  updateStageMode();
+};
+$('paintBtn').onclick = () => {
+  paintMode = !paintMode;
+  $('paintBtn').textContent = 'Tempel: ' + (paintMode ? 'AKTIF' : 'MATI');
+  $('paintBtn').classList.toggle('toggled', paintMode);
+};
+$('undoBtn').onclick = () => {
+  if(!undoCell()){ updateBrushBar(); $('labelStat').textContent = 'Tidak ada yang bisa diurungkan.'; return; }
+  renderGrid(); updateBrushBar(); schedulePersist();
+};
+$('clearBtn').onclick = () => {
+  if(!current) return;
+  const arr = current.state.cells;
+  const changes = [];
+  for(let i = 0; i < arr.length; i++) if(arr[i] !== 'kosong'){ changes.push({ i, from: arr[i] }); arr[i] = 'kosong'; }
+  if(!changes.length) return;
+  pushUndo(changes); renderGrid(); updateBrushBar(); schedulePersist();
+};
 $('rowModeBtn').onclick = () => setRowMode(gridMode !== 'baris');
 $('rowResetBtn').onclick = resetRows;
 $('presetLJK').onclick = () => setMode('ljk');
@@ -1305,6 +1545,7 @@ window.addEventListener('keydown', e => {
   else if(e.key === 'Escape'){ $('sheetModal').classList.add('hidden'); }
 });
 buildBlockControls();
+buildBrushBar();
 $('modeSelect').value = appMode;
 updateNav();
 
@@ -1316,9 +1557,10 @@ window.LJKCrop = {
   setGrid(patch){ if(!current) return; Object.assign(current.state.grid, patch); updateGridCardValues(); renderGrid(); },
   setBlock(b, patch){ if(!current) return; Object.assign(current.state.blocks[b], patch); updateBlockControls(); renderGrid(); },
   setRow(q, patch){ if(!current) return; Object.assign(current.state.rows[q-1], patch); renderGrid(); },
-  rowMode: setRowMode, resetRows, hitRow, setLabel: setPhotoLabel, setRowCounts, setMode,
+  rowMode: setRowMode, resetRows, hitRow, setRowCounts, setMode, cellType,
+  setCell(q,o,t){ if(!setCellType(q,o,t)) return false; renderGrid(); updateBrushBar(); schedulePersist(); return true; },
   processQuad, buildExportFiles, zipStore, showContactSheet, loadDemo,
-  setRotation(rot){ if(!current) return; current.state.rot = rot; current.state.points=[]; current.state.processed=false; drawing=false; rebuildRotCanvas(); updateProcessBtn(); updateStageMode(); drawPhoto(); },
+  setRotation(rot){ if(!current) return; current.state.rot = rot; current.state.points=[]; current.state.processed=false; setStep(1); rebuildRotCanvas(); updateProcessBtn(); updateStageMode(); drawPhoto(); },
   toScreen, toImage
 };
 })();
