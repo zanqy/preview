@@ -141,6 +141,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
       <button id="rotL" class="btn icon photo-only" type="button" title="Putar kiri">⟲</button>
       <button id="rotR" class="btn icon photo-only" type="button" title="Putar kanan">⟳</button>
       <div class="zoom"><button id="zoomOut" type="button">−</button><span id="zoomLabel">100%</span><button id="zoomIn" type="button">+</button></div>
+      <button id="sheetBtn" class="btn hidden" type="button">Contak sheet</button>
       <button id="rowModeBtn" class="btn grid-only hidden" type="button">Tarik baris</button>
     </div>
     <div class="canvas-wrap" id="canvasWrap">
@@ -208,7 +209,6 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
         <div id="blockControls" class="block-controls"></div>
         <div class="grid-actions">
           <button id="rowResetBtn" class="btn ghost" type="button">Reset baris</button>
-          <button id="sheetBtn" class="btn" type="button">Contak sheet</button>
         </div>
         <p class="note">Kalau satu blok meleset di sebagian baris, aktifkan <b>Tarik baris</b> di atas, lalu geser baris yang perlu. Tiap nomor punya geseran sendiri.</p>
       </div>
@@ -553,6 +553,7 @@ function updateStageMode(){
   $('labelCard').classList.toggle('hidden', step !== 3);
   $('tipsCard').classList.toggle('hidden', step !== 1 || tipsClosed);
   $('rowModeBtn').classList.toggle('hidden', step !== 2);
+  $('sheetBtn').classList.toggle('hidden', step < 2 || !current.rectCanvas);
   $('listCard').classList.toggle('hidden', photoFiles.length === 0);
   // mode kanvas mengikuti langkah
   if(step === 3){ gridMode = 'label'; gridCanvas.classList.remove('row-mode'); updateBrushBar(); }
@@ -1259,10 +1260,9 @@ function showContactSheet(){
       x.fillStyle='#223'; x.font='600 12px system-ui'; x.textAlign='right'; x.textBaseline='middle';
       x.fillText(String(q), ox + labelW - 8, y0 + cell/2);
       for(let o=0;o<5;o++){
-        const cc = cellCenter(L, q, o);
         const px = ox + labelW + o*cell, py = y0;
         x.fillStyle = '#fff'; x.fillRect(px-1,py-1,cell+2,cell+2);
-        x.drawImage(current.rectCanvas, cc.cx - CROP/2, cc.cy - CROP/2, CROP, CROP, px, py, cell, cell);
+        drawCellInto(x, cellSrcRect(L, q, o), px, py, cell, cell);
         x.strokeStyle='#ccd3dd'; x.lineWidth=1; x.strokeRect(px-0.5, py-0.5, cell+1, cell+1);
       }
     }
@@ -1348,11 +1348,28 @@ function canvasPngBytes(canvas){
     }, 'image/png');
   });
 }
-function cropCellCanvas(cx, cy, size){
+/* Sumber crop satu sel: kotak sel itu sendiri, diperkecil 4% sebagai jaring
+   pengaman kalau grid meleset tipis. Tidak pernah melewati baris tetangga. */
+function cellSrcRect(L, q, o){
+  const cc = cellCenter(L, q, o);
+  const w = L.optW * 0.96;
+  const h = L.rowH * 0.96;
+  return { x: cc.cx - w/2, y: cc.cy - h/2, w, h };
+}
+/* Gambar sel ke kotak tujuan: rasio asli dipertahankan, sisanya putih.
+   Ini yang bikin crop F4 (sel pendek) dan LJK (sel hampir persegi) tetap
+   kelihatan hurufnya proporsional walau ukuran keluarannya sama 64x64. */
+function drawCellInto(ctx, src, dx, dy, dw, dh){
+  const s = Math.min(dw / src.w, dh / src.h);
+  const w = src.w * s, h = src.h * s;
+  ctx.drawImage(current.rectCanvas, src.x, src.y, src.w, src.h,
+                dx + (dw - w)/2, dy + (dh - h)/2, w, h);
+}
+function cropCellCanvas(src, size){
   const c = document.createElement('canvas'); c.width = size; c.height = size;
   const x = c.getContext('2d');
-  x.fillStyle = '#fff'; x.fillRect(0,0,size,size);
-  x.drawImage(current.rectCanvas, cx - CROP/2, cy - CROP/2, CROP, CROP, 0, 0, size, size);
+  x.fillStyle = '#fff'; x.fillRect(0, 0, size, size);
+  drawCellInto(x, src, 0, 0, size, size);
   return c;
 }
 function blobToBase64(blob){
@@ -1385,8 +1402,7 @@ async function buildExportFiles(){
   for(let q=1;q<=N;q++){
     for(let o=0;o<5;o++){
       const t = cellType(q, o);
-      const cc = cellCenter(L, q, o);
-      const c = cropCellCanvas(cc.cx, cc.cy, CROP);
+      const c = cropCellCanvas(cellSrcRect(L, q, o), CROP);
       const name = `${t}/q${pad2(q)}_${letter(o)}.png`;
       files.push({ name, data: await canvasPngBytes(c) });
       cellsMeta.push({ q, opt: letter(o), type: t, file: name });
