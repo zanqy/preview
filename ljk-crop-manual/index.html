@@ -35,6 +35,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
 .btn.primary:hover{background:#ffc97a}
 .btn:disabled{opacity:.38;cursor:not-allowed}
 .btn.ghost{background:transparent}
+.label-pick{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.label-pick .btn{border:0;border-radius:0;padding:7px 10px}
+.label-pick .btn.on{background:var(--accent);color:#1b1307;font-weight:700}
+.label-pick .btn.off{color:var(--muted)}
 .spacer{flex:1}
 .zoom{display:flex;align-items:center;gap:4px;font:12px var(--mono);color:var(--muted)}
 .zoom button{padding:4px 9px}
@@ -111,6 +115,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
       <label class="btn primary" for="fileInput">Muat foto LJK</label>
       <input id="fileInput" type="file" accept="image/*" multiple hidden>
       <button id="demoBtn" class="btn ghost" type="button">Pakai contoh</button>
+      <span class="label-pick"><button id="labelCoretBtn" class="btn" type="button">Coret</button><button id="labelKosongBtn" class="btn" type="button">Kosong</button></span>
       <button id="rotL" class="btn photo-only" type="button">⟲ Putar</button>
       <button id="rotR" class="btn photo-only" type="button">Putar ⟳</button>
       <span class="spacer"></span>
@@ -152,6 +157,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
         <li>Tekan <b>Proses &amp; atur grid</b>, lalu geser slider sampai garis pas di huruf.</li>
         <li>Lihat <b>contak sheet</b>, kalau sudah pas tekan <b>Export ZIP</b>.</li>
       </ol>
+      <p class="note">Sebelum export, pilih di toolbar apakah lembar ini <b>Coret</b> atau <b>Kosong</b>. Hasil crop otomatis masuk ke folder sesuai pilihan itu. Foto diproses lokal di browser.</p>
       <p class="note">Tips: kalau titik susah, pakai tombol zoom atau putar foto dulu. Foto diproses lokal di browser.</p>
     </section>
 
@@ -175,6 +181,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12p
         <button id="sheetBtn" class="btn" type="button">Lihat contak sheet</button>
         <button id="exportBtn" class="btn primary" type="button">Export ZIP</button>
       </div>
+      <p id="labelStatus" class="status">Label foto ini: DICORET.</p>
       <p id="saveStatus" class="status">Setingan foto disimpan otomatis di perangkat.</p>
       <p id="exportStatus" class="status"></p>
       <p class="note">Kalau satu blok masih meleset di sebagian baris, aktifkan <b>Tarik baris</b> lalu geser baris yang perlu. Tiap nomor punya geseran X/Y sendiri. Mode ini tidak merubah baris lain.</p>
@@ -233,6 +240,7 @@ function schedulePersist(){
         saved[key] = {
           rot: st.rot, points: st.points, processed: st.processed,
           grid: st.grid, blocks: st.blocks, rows: st.rows, exported: st.exported,
+          datasetLabel: st.datasetLabel,
           ts: new Date().toISOString(),
         };
       });
@@ -260,6 +268,7 @@ function getState(f){
         ? s.blocks.map(b => ({ ...blank, ...b })) : BLOCK_DEFAULTS(),
       rows: Array.isArray(s.rows) && s.rows.length === 35 ? s.rows : ROW_DEFAULTS(),
       exported: !!s.exported,
+      datasetLabel: s.datasetLabel === 'kosong' ? 'kosong' : 'coret',
     });
   }
   return states.get(k);
@@ -400,6 +409,17 @@ function updateNav(){
   $('prevBtn').disabled = filesIdx <= 0;
   $('nextBtn').disabled = filesIdx < 0 || filesIdx >= photoFiles.length-1;
 }
+function updateLabelButtons(){
+  const label = current ? current.state.datasetLabel : 'coret';
+  $('labelCoretBtn').className = 'btn' + (label === 'coret' ? ' on' : ' off');
+  $('labelKosongBtn').className = 'btn' + (label === 'kosong' ? ' on' : ' off');
+  $('labelStatus').textContent = 'Label foto ini: ' + label.toUpperCase() + '.';
+}
+function setPhotoLabel(label){
+  if(!current) return;
+  current.state.datasetLabel = label === 'kosong' ? 'kosong' : 'coret';
+  updateLabelButtons(); resetExportStatus(); schedulePersist();
+}
 function showEmpty(show){
   $('emptyState').classList.toggle('hidden', !show);
 }
@@ -532,7 +552,7 @@ async function loadPhoto(index){
     rebuildRotCanvas();
     gridCanvas.style.width = '100%';
     setGridZoom(1);
-    updateNav(); updateStageMode(); updateProcessBtn(); updateList(); updateGridCardValues(); updateBlockControls(); updateExportStatus('');
+    updateNav(); updateStageMode(); updateProcessBtn(); updateList(); updateGridCardValues(); updateBlockControls(); updateLabelButtons(); updateExportStatus('');
     if(st.processed && st.points.length === 4) processQuad(true);
   } catch(err){
     console.error(err);
@@ -1016,17 +1036,19 @@ async function triggerDownload(blob, name){
 }
 async function buildExportFiles(){
   const L = layoutCurrent();
+  const folder = current.state.datasetLabel === 'kosong' ? 'kosong' : 'coret';
   const files = [];
   for(let q=1;q<=35;q++){
     for(let o=0;o<5;o++){
       const cc = cellCenter(L, q, o);
       const c = cropCellCanvas(cc.cx, cc.cy, CROP);
-      files.push({ name: `crops/q${pad2(q)}_${letter(o)}.png`, data: await canvasPngBytes(c) });
+      files.push({ name: `${folder}/q${pad2(q)}_${letter(o)}.png`, data: await canvasPngBytes(c) });
     }
   }
   files.push({ name: 'table_rectified.png', data: await canvasPngBytes(current.rectCanvas) });
   const meta = {
     source: current.file.name,
+    dataset_label: folder,
     exported_at: new Date().toISOString(),
     canonical_size: [TW, TH],
     crop_size: CROP,
@@ -1037,7 +1059,7 @@ async function buildExportFiles(){
     options: 'A=0 B=1 C=2 D=3 E=4',
     questions: Array.from({length:35}, (_,i) => ({
       q: i+1,
-      files: ['A','B','C','D','E'].map(opt => `crops/q${pad2(i+1)}_${opt}.png`)
+      files: ['A','B','C','D','E'].map(opt => `${folder}/q${pad2(i+1)}_${opt}.png`)
     }))
   };
   files.push({ name: 'meta.json', data: new TextEncoder().encode(JSON.stringify(meta, null, 2)) });
@@ -1099,6 +1121,8 @@ $('sheetBtn').onclick = showContactSheet;
 $('closeSheet').onclick = () => $('sheetModal').classList.add('hidden');
 $('sheetModal').addEventListener('click', e => { if(e.target === $('sheetModal')) $('sheetModal').classList.add('hidden'); });
 $('exportBtn').onclick = exportCurrentZip;
+$('labelCoretBtn').onclick = () => setPhotoLabel('coret');
+$('labelKosongBtn').onclick = () => setPhotoLabel('kosong');
 $('rowModeBtn').onclick = () => setRowMode(gridMode !== 'baris');
 $('rowResetBtn').onclick = resetRows;
 const ranges = { top:'topRange', bottom:'bottomRange', left:'leftRange', right:'rightRange', gap:'gapRange', no:'noRange', rot:'rotRange', shearX:'shearRange' };
@@ -1132,7 +1156,7 @@ window.LJKCrop = {
   setGrid(patch){ if(!current) return; Object.assign(current.state.grid, patch); updateGridCardValues(); renderGrid(); },
   setBlock(b, patch){ if(!current) return; Object.assign(current.state.blocks[b], patch); updateBlockControls(); renderGrid(); },
   setRow(q, patch){ if(!current) return; Object.assign(current.state.rows[q-1], patch); renderGrid(); },
-  rowMode: setRowMode, resetRows, hitRow,
+  rowMode: setRowMode, resetRows, hitRow, setLabel: setPhotoLabel,
   processQuad, buildExportFiles, zipStore, showContactSheet, loadDemo,
   setRotation(rot){ if(!current) return; current.state.rot = rot; current.state.points=[]; current.state.processed=false; drawing=false; rebuildRotCanvas(); updateProcessBtn(); updateStageMode(); drawPhoto(); },
   toScreen, toImage
