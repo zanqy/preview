@@ -11,7 +11,7 @@
   --radius:14px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
@@ -23,8 +23,10 @@ button{cursor:pointer}
 .nav button,.ghost{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px}
 .nav button:hover,.ghost:hover{border-color:#3b5066}
 .nav span{font:12px var(--mono);color:var(--muted);min-width:74px;text-align:center}
-main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:14px 18px 10px;max-width:1700px;margin:0 auto}
-.stage,.side{min-width:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:12px 16px;height:calc(100vh - 58px);max-width:1700px;margin:0 auto;overflow:hidden}
+.stage,.side{min-width:0;min-height:0}
+.stage{display:flex;flex-direction:column;overflow:hidden}
+.side{display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding-right:4px;overscroll-behavior:contain;scrollbar-width:thin}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
 .btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 11px;font-size:13px;text-decoration:none}
@@ -36,10 +38,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:14p
 .spacer{flex:1}
 .zoom{display:flex;align-items:center;gap:4px;font:12px var(--mono);color:var(--muted)}
 .zoom button{padding:4px 9px}
-.canvas-wrap{position:relative;height:min(69vh,calc(100vh - 190px));min-height:380px;background:
-  radial-gradient(circle at 50% 35%,#152231 0,#0b1118 68%);overflow:hidden;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.canvas-wrap{position:relative;flex:1 1 auto;min-height:260px;background:radial-gradient(circle at 50% 35%,#152231 0,#0b1118 68%);overflow:auto;overscroll-behavior:contain;border-bottom-left-radius:0;border-bottom-right-radius:0}
 #photoCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
-#gridCanvas{display:block;width:100%;height:auto;max-height:min(69vh,calc(100vh - 190px));margin:auto;background:#0a1016;object-fit:contain}
+#gridCanvas{display:block;width:100%;height:auto;margin:auto;background:#0a1016;touch-action:auto;cursor:grab}
 .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;color:var(--muted)}
 .empty h2{margin:0;color:var(--text);font-size:22px;letter-spacing:-.02em}
 .empty p{margin:0;max-width:48ch;line-height:1.6}
@@ -76,7 +77,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:14p
 .filelist li.current{color:var(--accent)}
 .filelist .st{width:16px;flex:none;text-align:center;font:12px var(--mono)}
 .filelist .st.ok{color:var(--good)}
-.footer{padding:0 18px 16px;color:var(--muted);font-size:11px;text-align:center}
+.footer{padding:0 18px 16px;color:var(--muted);font-size:11px;text-align:center;display:none}
 .modal{position:fixed;inset:0;background:rgba(3,7,11,.86);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
 .modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:min(1100px,100%);max-height:94vh;overflow:auto;padding:14px}
 .modal .head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
@@ -86,11 +87,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:14p
 .status.err{color:var(--bad)}
 .status.ok{color:var(--good)}
 @media (max-width:980px){
-  main{grid-template-columns:1fr;padding:10px}
-  .canvas-wrap{height:60vh;min-height:320px}
+  main{grid-template-columns:1fr;grid-template-rows:minmax(250px,45vh) minmax(0,1fr);padding:8px;gap:8px}
+  .canvas-wrap{min-height:0}
   .topbar{padding:0 10px}
   .brand small{display:none}
-  #gridCanvas{max-height:none}
 }
 </style>
 </head>
@@ -113,7 +113,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:14p
       <button id="rotL" class="btn photo-only" type="button">⟲ Putar</button>
       <button id="rotR" class="btn photo-only" type="button">Putar ⟳</button>
       <span class="spacer"></span>
-      <div class="zoom photo-only"><button id="zoomOut" type="button">−</button><span id="zoomLabel">100%</span><button id="zoomIn" type="button">+</button></div>
+      <div class="zoom"><button id="zoomOut" type="button">−</button><span id="zoomLabel">100%</span><button id="zoomIn" type="button">+</button></div>
     </div>
     <div class="canvas-wrap" id="canvasWrap">
       <canvas id="photoCanvas" class="hidden"></canvas>
@@ -173,6 +173,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;padding:14p
         <button id="exportBtn" class="btn primary" type="button">Export ZIP</button>
       </div>
       <p id="exportStatus" class="status"></p>
+      <p class="note">Panel ini bisa di-scroll sendiri tanpa menggeser kertas. Untuk memperbesar kertas, pakai tombol −/+ atau cubit dengan dua jari, lalu geser satu jari untuk panning.</p>
       <p class="note">Setiap foto menghasilkan 175 crop 64×64: <code>q01_A.png</code> … <code>q35_E.png</code>, plus tabel lurus dan <code>meta.json</code>.</p>
     </section>
 
@@ -209,6 +210,7 @@ let states = new Map();
 let current = null; // { file, key, state, bitmap, rotCanvas }
 let loadToken = 0;
 let drawing = false; // grid step active
+let gridZoom = 1;
 
 function fileKey(f){ return f.name + '|' + f.size; }
 function getState(f){
@@ -479,6 +481,8 @@ async function loadPhoto(index){
     current = { file, key: fileKey(file), state: st, bitmap: bm, rotCanvas: null, view: null };
     drawing = false;
     rebuildRotCanvas();
+    gridCanvas.style.width = '100%';
+    setGridZoom(1);
     updateNav(); updateStageMode(); updateProcessBtn(); updateList(); updateGridCardValues(); updateBlockControls(); updateExportStatus(''); 
   } catch(err){
     console.error(err);
@@ -545,7 +549,28 @@ photoCanvas.addEventListener('wheel', e => {
   if(e.deltaY > 0) zoomPhotoBy(-1); else zoomPhotoBy(1);
 }, {passive:false});
 
+let pinchDist = 0;
+stageWrap.addEventListener('touchmove', e => {
+  if(!drawing || e.touches.length !== 2) return;
+  e.preventDefault();
+  const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
+                       e.touches[0].clientY - e.touches[1].clientY);
+  if(pinchDist > 0 && d > 0) setGridZoom(gridZoom * d / pinchDist);
+  pinchDist = d;
+}, {passive:false});
+stageWrap.addEventListener('touchend', () => { pinchDist = 0; });
+stageWrap.addEventListener('touchcancel', () => { pinchDist = 0; });
+
+function setGridZoom(z){
+  gridZoom = clamp(z, 1, 6);
+  gridCanvas.style.width = (gridZoom * 100) + '%';
+  $('zoomLabel').textContent = Math.round(gridZoom * 100) + '%';
+}
 function zoomPhotoBy(dir, clientX, clientY){
+  if(drawing){
+    setGridZoom(gridZoom * (dir > 0 ? 1.25 : 1/1.25));
+    return;
+  }
   if(!current || !current.view) return;
   const r = stageWrap.getBoundingClientRect();
   const v = current.view;
@@ -636,50 +661,70 @@ function renderGrid(){
   gctx.clearRect(0,0,TW,TH);
   gctx.drawImage(current.rectCanvas,0,0);
   // dim excluded margins
-  gctx.save(); gctx.fillStyle='rgba(255,70,70,.16)';
+  gctx.save(); gctx.fillStyle='rgba(255,70,70,.18)';
   gctx.fillRect(0,0,TW,L.y0); gctx.fillRect(0,L.y1,TW,TH-L.y1);
   gctx.fillRect(0,L.y0,L.x0,L.y1-L.y0); gctx.fillRect(L.x1,L.y0,TW-L.x1,L.y1-L.y0);
   gctx.restore();
-  // blocks
+
   const P = (x,y,b) => blockPoint(L, b, gridPoint(L, x, y));
+  const poly = (pts, fill, stroke, width) => {
+    gctx.beginPath();
+    pts.forEach((p,i) => i ? gctx.lineTo(p.x,p.y) : gctx.moveTo(p.x,p.y));
+    gctx.closePath();
+    if(fill){ gctx.fillStyle=fill; gctx.fill(); }
+    if(stroke){ gctx.strokeStyle=stroke; gctx.lineWidth=width || 2; gctx.stroke(); }
+  };
+  const line = (a, z, color, width) => {
+    gctx.lineCap = 'round';
+    gctx.beginPath(); gctx.moveTo(a.x,a.y); gctx.lineTo(z.x,z.y);
+    gctx.strokeStyle = 'rgba(0,0,0,.78)'; gctx.lineWidth = (width || 3) + 3; gctx.stroke();
+    gctx.strokeStyle = color; gctx.lineWidth = width || 3; gctx.stroke();
+  };
+  const label = (txt, x, y, align, size) => {
+    gctx.font = `700 ${size}px system-ui,sans-serif`;
+    gctx.textAlign = align; gctx.textBaseline = 'middle';
+    gctx.lineJoin = 'round';
+    gctx.strokeStyle = 'rgba(0,0,0,.86)'; gctx.lineWidth = 6; gctx.strokeText(txt, x, y);
+    gctx.fillStyle = '#ffffff'; gctx.fillText(txt, x, y);
+  };
+
   for(let b=0;b<3;b++){
     const bx = L.x0 + b*(L.blockW + L.gapW);
     const rows = b < 2 ? 15 : 5;
     const by1 = L.y0 + rows*L.rowH;
-    // block outline (transformed)
     const c1=P(bx,L.y0,b), c2=P(bx+L.blockW,L.y0,b), c3=P(bx+L.blockW,by1,b), c4=P(bx,by1,b);
-    gctx.strokeStyle='rgba(107,183,255,.95)'; gctx.lineWidth=3;
-    gctx.beginPath(); gctx.moveTo(c1.x,c1.y); gctx.lineTo(c2.x,c2.y); gctx.lineTo(c3.x,c3.y); gctx.lineTo(c4.x,c4.y); gctx.closePath(); gctx.stroke();
-    // number column separator
-    const n1=P(bx+L.noW,L.y0,b), n2=P(bx+L.noW,by1,b);
-    gctx.strokeStyle='rgba(84,197,140,.95)'; gctx.lineWidth=2;
-    gctx.beginPath(); gctx.moveTo(n1.x,n1.y); gctx.lineTo(n2.x,n2.y); gctx.stroke();
-    // option columns
-    gctx.strokeStyle='rgba(84,197,140,.75)'; gctx.lineWidth=1.5;
-    for(let o=1;o<5;o++){
-      const x = bx + L.noW + o*L.optW;
-      const a=P(x,L.y0,b), z=P(x,by1,b);
-      gctx.beginPath(); gctx.moveTo(a.x,a.y); gctx.lineTo(z.x,z.y); gctx.stroke();
-    }
-    // row lines
-    gctx.strokeStyle='rgba(242,180,95,.85)'; gctx.lineWidth=1.5;
-    for(let r=0;r<=rows;r++){
-      const y = L.y0 + r*L.rowH;
-      const a=P(bx,y,b), z=P(bx+L.blockW,y,b);
-      gctx.beginPath(); gctx.moveTo(a.x,a.y); gctx.lineTo(z.x,z.y); gctx.stroke();
-    }
-    // row numbers and column headers
-    gctx.fillStyle='rgba(255,255,255,.94)'; gctx.font='700 22px system-ui,sans-serif'; gctx.textAlign='center'; gctx.textBaseline='middle';
+
+    poly([c1,c2,c3,c4], 'rgba(107,183,255,.10)');
     for(let o=0;o<5;o++){
-      const x = bx + L.noW + (o+0.5)*L.optW;
-      const hp=P(x, L.y0 - 9, b);
-      gctx.fillText(letter(o), hp.x, hp.y);
+      const xa = bx + L.noW + o*L.optW, xb = xa + L.optW;
+      poly([P(xa,L.y0,b),P(xb,L.y0,b),P(xb,by1,b),P(xa,by1,b)],
+           o%2 ? 'rgba(242,180,95,.10)' : 'rgba(84,197,140,.11)');
     }
-    gctx.textAlign='right'; gctx.font='600 19px system-ui,sans-serif'; gctx.fillStyle='rgba(255,255,255,.9)';
+    for(let r=0;r<rows;r+=2){
+      const ya=L.y0+r*L.rowH, yb=Math.min(ya+L.rowH, by1);
+      poly([P(bx,ya,b),P(bx+L.blockW,ya,b),P(bx+L.blockW,yb,b),P(bx,yb,b)], 'rgba(255,255,255,.07)');
+    }
+    poly([c1,c2,c3,c4], null, 'rgba(107,183,255,.98)', 5);
+
+    const n1=P(bx+L.noW,L.y0,b), n2=P(bx+L.noW,by1,b);
+    line(n1,n2,'rgba(84,197,140,.98)',4);
+    for(let o=1;o<5;o++){
+      const x=bx+L.noW+o*L.optW;
+      line(P(x,L.y0,b),P(x,by1,b),'rgba(84,197,140,.9)',3);
+    }
+    for(let r=0;r<=rows;r++){
+      const y=L.y0+r*L.rowH;
+      line(P(bx,y,b),P(bx+L.blockW,y,b),'rgba(242,180,95,.96)',3.5);
+    }
+    for(let o=0;o<5;o++){
+      const x=bx+L.noW+(o+0.5)*L.optW;
+      const hp=P(x,L.y0-11,b);
+      label(letter(o),hp.x,hp.y,'center',28);
+    }
     for(let r=0;r<rows;r++){
-      const q = b===0 ? r+1 : b===1 ? r+16 : r+31;
-      const np=P(bx + L.noW - 8, L.y0 + (r+0.5)*L.rowH, b);
-      gctx.fillText(String(q), np.x, np.y);
+      const q=b===0?r+1:b===1?r+16:r+31;
+      const np=P(bx+L.noW-10,L.y0+(r+0.5)*L.rowH,b);
+      label(String(q),np.x,np.y,'right',25);
     }
   }
 }
@@ -690,6 +735,8 @@ function processQuad(){
     current.rectCanvas = warpQuadToCanonical(current.rotCanvas, pts);
     current.state.processed = true;
     drawing = true;
+    setGridZoom(1);
+    stageWrap.scrollLeft = 0; stageWrap.scrollTop = 0;
     updateStageMode(); renderGrid(); updateList(); resetExportStatus();
   } catch(err){
     alert('Gagal proses: ' + err.message);
@@ -698,6 +745,8 @@ function processQuad(){
 function backToPoints(){
   if(!current) return;
   drawing = false;
+  gridCanvas.style.width = '100%';
+  $('zoomLabel').textContent = Math.round((current.view ? current.view.zoom : 1) * 100) + '%';
   updateStageMode(); resizePhotoCanvas(); drawPhoto();
 }
 function setGridParam(key, value){
