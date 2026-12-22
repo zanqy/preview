@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LJK model — lihat isi kepalanya</title>
+<style>
+:root{--paper:#F2ECDE;--ink:#221D15;--ink-60:rgba(34,29,21,.62);--red:#C03B21;--line:rgba(34,29,21,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;padding:clamp(20px,4vw,56px);line-height:1.6}
+main{max-width:980px;margin:0 auto}
+h1{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:600;letter-spacing:-.01em;line-height:1.15}
+h1 span{color:var(--red)}
+p.sub{margin-top:6px;color:var(--ink-60);font-style:italic}
+h2{font-size:1.05rem;margin-top:44px;border-bottom:1px solid var(--line);padding-bottom:6px;letter-spacing:.01em}
+figure{margin:14px 0 6px}
+figure img{width:100%;height:auto;border:1px solid var(--line);background:#fff}
+figcaption{font-size:.82rem;color:var(--ink-60);margin-top:6px}
+code{font:12px 'Courier New',monospace;background:rgba(34,29,21,.07);padding:1px 5px;border-radius:3px}
+ul{margin:8px 0 0 18px}
+li{margin:4px 0}
+.note{font-size:.85rem;color:var(--ink-60);border-left:3px solid var(--red);padding:6px 12px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+footer{margin-top:48px;font:10px 'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-60)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>LJK model <span>·</span> lihat isi kepalanya</h1>
+<p class="sub">ms v2 — CNN 32/64/128, input 48×48 abu-abu, 5 kelas. Data latih 90.000 crop: kosong 30.000 (15.000 asli + 15.000 berbayang), garis / x / bulat-penuh / lingkar masing-masing 15.000.</p>
+
+<h2>1 · Kurva latih</h2>
+<figure>
+  <img src="img/kurva.png" alt="kurva loss dan akurasi validasi">
+  <figcaption>Kiri: loss latih turun cepat dari epoch 1 ke 4, lalu mendekati 0. Kanan: akurasi di 18.000 data validasi (basis b17–b20, belum pernah dilihat). Naik-turun: epoch 5 ms v2 sempat turun ke 97,66% lalu naik lagi ke 99,98% di epoch 6.</figcaption>
+</figure>
+
+<h2>2 · Confusion matrix ms v2</h2>
+<figure>
+  <img src="img/confusion.png" alt="confusion matrix">
+  <figcaption>Baris = label asli, kolom = tebakan model. Angka diagonal = benar. Val 18.000: kosong 6.000/6.000 (termasuk 3.000 sel berbayang, semua kebaca kosong), bulat-penuh 3.000/3.000, lingkar 3.000/3.000, garis 2.998, x 2.996.</figcaption>
+</figure>
+
+<h2>3 · Data latih: contoh per kelas</h2>
+<figure>
+  <img src="img/sampel.png" alt="contoh crop per kelas">
+  <figcaption>Baris 1–5: kosong, garis, x, bulat-penuh, lingkar. Baris 6: kosong yang kena bayangan (tangan/HP, gelap di satu sisi). Ini yang 48×48, yang masuk ke model.</figcaption>
+</figure>
+
+<h2>4 · Filter lapis pertama</h2>
+<figure>
+  <img src="img/filters.png" alt="filter conv1">
+  <figcaption>32 filter 3×3 dari conv pertama. Tiap kotak kecil: warna biru/merah = tepi dan arah yang dicari filter itu. Lapis pertama cuma kenal garis, tepi, titik; lapis-lapis berikutnya nyusun jadi bentuk (silangan, lingkaran, goresan).</figcaption>
+</figure>
+
+<h2>5 · Peta aktivasi — apa yang "nyala" waktu ada coretan</h2>
+<figure>
+  <img src="img/features.png" alt="peta aktivasi">
+  <figcaption>Contoh satu sel kelas x. Tiap panel: 16 kanal aktivasi setelah ReLU di lapis 1–4 (yang lebih terang = lebih nyala). Makin ke kanan, ukuran peta makin kecil (48→24→12→6 px) tapi jumlah kanalnya makin banyak — model meringkas detail jadi "bentuk".</figcaption>
+</figure>
+
+<h2>6 · Saliency — piksel mana yang paling ngaruh</h2>
+<figure>
+  <img src="img/saliency.png" alt="saliency map">
+  <figcaption>Kiri: crop asli. Kanan: seberapa besar tiap piksel mempengaruhi keputusan "ini kelas x". Yang menyala = coretan X-nya, bukan huruf cetaknya.</figcaption>
+</figure>
+
+<h2>7 · Coretan yang kelewat (13 dari 197)</h2>
+<figure>
+  <img src="img/salah.png" alt="contoh coretan kelewat">
+  <figcaption>Ini 8 dari 13 sel coret di 5 lembar asli yang ditebak kosong. Rata-rata ketipisan/pendek; ada juga 2 yang kuncinya salah catat (bukan salah model).</figcaption>
+</figure>
+
+<h2>Catatan</h2>
+<ul>
+  <li>Angka "val" adalah data sintetis + bayangan (basis b17–b20) — belum data asli.</li>
+  <li>Di 5 lembar LJK asli: ms v2 = 98,06% (FN 13, FP 4, kuning 7).</li>
+  <li>Model dilatih di laptop, CPU 2 core, 14,6 menit/epoch untuk ms v2.</li>
+</ul>
+<div class="note">Yang lihat ini halaman lokal dari hasil latihan: gambar dibuat dari checkpoint <code>v2/mid48_v2.pt</code> dan log <code>v2/*.log</code>.</div>
+
+<footer>LJK model viz · dibuat dari checkpoint asli</footer>
+</main>
+</body>
+</html>
