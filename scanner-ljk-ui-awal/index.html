@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanner Lembar — alur awal</title>
+<style>
+:root{
+  --teal:#00696E; --teal-d:#004F53; --teal-l:#B8ECEF; --sand:#F6F3EC; --surf:#FCFAF4;
+  --ink:#1b1c1a; --mute:#5f6b6c; --line:#dcd7ca; --amber:#B26B00; --ok:#1F8A5B;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e4d8;color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:26px 18px 40px}
+.top{display:flex;align-items:baseline;gap:10px;margin:0 0 16px}
+.top h1{font-size:17px;margin:0;color:var(--teal);letter-spacing:-.01em}
+.top span{font-size:12px;color:#6b6455}
+.flow{display:flex;gap:20px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x proximity}
+.step{flex:0 0 auto;scroll-snap-align:start}
+.cap{font-size:12px;color:#5e5748;margin:9px 2px 0}
+.phone{width:344px;height:700px;background:var(--sand);border-radius:32px;border:1px solid #cfc8b8;
+  box-shadow:0 12px 28px rgba(40,35,20,.16);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.body{flex:1;overflow-y:auto;padding:2px 0 12px}
+.appbar{display:flex;align-items:center;gap:6px;padding:12px 10px 4px 12px;min-height:50px}
+.appbar h2{font-size:17px;font-weight:600;margin:0;color:var(--teal)}
+.appbar .sp{flex:1}
+.ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--teal);flex:none}
+.ic svg{width:22px;height:22px}
+h3.sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:12px 16px 6px;font-weight:600}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0}
+.rows{gap:0}
+.rows .row + .row{margin-top:-1px}
+.thumb{width:44px;height:58px;border-radius:5px;background:#fff;border:1px solid var(--line);flex:none;position:relative;overflow:hidden}
+.thumb:before{content:"";position:absolute;left:6px;right:6px;top:8px;height:3px;background:#c8d6d6;box-shadow:0 8px 0 #dde6e6,0 16px 0 #dde6e6,0 24px 0 #dde6e6,0 32px 0 #dde6e6}
+.t1{font-size:15px;font-weight:500}
+.t2{font-size:12px;color:var(--mute);margin-top:1px}
+.sp{flex:1}
+.chev{color:#a39c8c;font-size:20px;line-height:1}
+.empty{padding:26px 16px 8px;text-align:center;color:var(--mute);font-size:13px}
+.bottom{padding:12px 16px 18px;border-top:1px solid var(--line);background:var(--sand);display:flex;gap:12px;align-items:center}
+.cam{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,80,90,.28);flex:none}
+.cam svg{width:28px;height:28px}
+.btn{flex:1;height:48px;border-radius:24px;border:1px solid var(--teal);background:none;color:var(--teal);font:600 14px/1 system-ui;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn svg{width:18px;height:18px}
+.btn.solid{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.disabled{opacity:.4}
+.card{margin:10px 16px;padding:16px;border-radius:18px;background:var(--surf);border:1px solid var(--line);display:flex;gap:14px;align-items:center}
+.card .cic{width:44px;height:44px;border-radius:14px;background:var(--teal-l);color:var(--teal-d);display:grid;place-items:center;flex:none}
+.card .cic svg{width:24px;height:24px}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:8px 16px}
+.pg{aspect-ratio:3/4;border-radius:8px;background:#fff;border:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center;font-size:11px;color:var(--mute);padding:6px 0;position:relative;overflow:hidden}
+.pg:before{content:"";position:absolute;left:10px;right:10px;top:12px;height:2px;background:#d6e0e0;box-shadow:0 6px 0 #e2eaea,0 12px 0 #e2eaea,0 18px 0 #e2eaea,0 30px 0 #e2eaea,0 36px 0 #e2eaea}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid #9aa5a5;flex:none}
+.radio.on{border-color:var(--teal);background:radial-gradient(circle at center,var(--teal) 0 5px,transparent 5px)}
+.keywrap{padding:4px 16px}
+.krow{display:flex;align-items:center;gap:6px;margin:5px 0}
+.knum{width:24px;text-align:right;font-size:12px;color:var(--mute)}
+.k{width:26px;height:26px;border-radius:7px;border:1px solid #c9cfc4;font:500 12px/1 system-ui;color:#5c6b6b;background:none;padding:0}
+.k.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.gridtwo{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px}
+.step{display:flex;align-items:center;gap:0;margin:2px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surf);overflow:hidden}
+.step b{flex:1;text-align:center;font-size:20px;font-weight:600;padding:10px 0}
+.step span{width:46px;text-align:center;font-size:20px;color:var(--teal);padding:10px 0}
+.step .lab{flex:1;font-size:13px;color:var(--mute);padding-left:14px}
+.res{margin:10px 16px 4px;padding:14px 16px;border-radius:16px;background:var(--teal-l);display:flex;align-items:center;gap:14px}
+.res .big{font-size:26px;font-weight:700;color:var(--teal-d)}
+.res .lab{font-size:12px;color:#23595c}
+.res .col{flex:1}
+.res .n{text-align:right}
+.res .n b{font-size:22px}
+.hint{font-size:12px;color:var(--mute);padding:2px 18px 6px}
+.tiny{font-size:11px;color:#8a9285;padding:8px 18px 0}
+</style>
+</head>
+<body>
+<div class="top"><h1>Scanner Lembar</h1><span>alur awal — beranda, folder, penilaian LJK</span></div>
+<div class="flow">
+
+<!-- 1. BERANDA -->
+<div class="step">
+  <div class="phone">
+    <div class="appbar"><h2>Scanner Lembar</h2><div class="sp"></div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></svg></div>
+    </div>
+    <div class="body">
+      <h3 class="sec">Dokumen</h3>
+      <div class="rows">
+        <div class="row"><div class="thumb"></div><div><div class="t1">Dokumen 1</div><div class="t2">3 halaman · 2 jam lalu</div></div><div class="sp"></div><div class="chev">›</div></div>
+        <div class="row"><div class="thumb"></div><div><div class="t1">LJK 35 PG</div><div class="t2">1 halaman · kemarin</div></div><div class="sp"></div><div class="chev">›</div></div>
+        <div class="row"><div class="thumb"></div><div><div class="t1">Lembar jawaban</div><div class="t2">2 halaman · 2 hari lalu</div></div><div class="sp"></div><div class="chev">›</div></div>
+      </div>
+      <div class="empty">Tekan kamera untuk memindai — satu kali pindai, satu dokumen baru.</div>
+    </div>
+    <div class="bottom">
+      <div class="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.4"/></svg></div>
+      <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M8 10h8M8 14h5"/></svg>Penilaian LJK</button>
+    </div>
+  </div>
+  <div class="cap">1 · Beranda — tombol kamera bikin dokumen baru; tombol Penilaian LJK masuk mode LJK</div>
+</div>
+
+<!-- 2. FOLDER -->
+<div class="step">
+  <div class="phone">
+    <div class="appbar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 19l-7-7 7-7"/></svg></div><h2>Dokumen 1</h2></div>
+    <div class="body">
+      <div class="tiny">3 halaman</div>
+      <div class="pages">
+        <div class="pg">Halaman 1</div><div class="pg">Halaman 2</div><div class="pg">Halaman 3</div>
+      </div>
+      <div class="hint">Ketuk halaman untuk melihat / mengolah.</div>
+    </div>
+    <div class="bottom">
+      <button class="btn solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Tambahkan dokumen</button>
+    </div>
+  </div>
+  <div class="cap">2 · Folder — Tambahkan dokumen masuk ke kamera, hasilnya masuk ke folder ini</div>
+</div>
+
+<!-- 3. PENILAIAN LJK — pilih -->
+<div class="step">
+  <div class="phone">
+    <div class="appbar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 19l-7-7 7-7"/></svg></div><h2>Penilaian LJK</h2></div>
+    <div class="body">
+      <div class="hint">Nilai lembar jawaban siswa. Pilih sumbernya:</div>
+      <div class="card">
+        <div class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.4"/></svg></div>
+        <div><div class="t1">Satu lembar LJK</div><div class="t2">Scan langsung satu lembar, lalu nilai.</div></div>
+        <div class="sp"></div><div class="chev">›</div>
+      </div>
+      <div class="card">
+        <div class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <div><div class="t1">Satu folder dokumen</div><div class="t2">Pilih folder hasil scan yang sudah ada.</div></div>
+        <div class="sp"></div><div class="chev">›</div>
+      </div>
+    </div>
+  </div>
+  <div class="cap">3 · Penilaian LJK — pilih satu lembar atau satu folder</div>
+</div>
+
+<!-- 4. PILIH FOLDER -->
+<div class="step">
+  <div class="phone">
+    <div class="appbar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 19l-7-7 7-7"/></svg></div><h2>Pilih folder</h2></div>
+    <div class="body">
+      <div class="rows">
+        <div class="row"><div class="thumb"></div><div><div class="t1">Dokumen 1</div><div class="t2">3 halaman</div></div><div class="sp"></div><div class="radio on"></div></div>
+        <div class="row"><div class="thumb"></div><div><div class="t1">LJK 35 PG</div><div class="t2">1 halaman</div></div><div class="sp"></div><div class="radio"></div></div>
+        <div class="row"><div class="thumb"></div><div><div class="t1">Lembar jawaban</div><div class="t2">2 halaman</div></div><div class="sp"></div><div class="radio"></div></div>
+      </div>
+    </div>
+    <div class="bottom"><button class="btn solid">Lanjut ke penilaian</button></div>
+  </div>
+  <div class="cap">4 · Pilih folder — dari folder yang sudah pernah di-scan</div>
+</div>
+
+<!-- 5. KUNCI & NILAI -->
+<div class="step">
+  <div class="phone">
+    <div class="appbar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 19l-7-7 7-7"/></svg></div><h2>Penilaian LJK</h2></div>
+    <div class="body">
+      <div class="tiny">Dokumen 1 · 3 halaman · 35 soal</div>
+      <h3 class="sec">Kunci jawaban</h3>
+      <div class="keywrap gridtwo">
+        <div class="krow"><span class="knum">1</span><button class="k">A</button><button class="k">B</button><button class="k on">C</button><button class="k">D</button><button class="k">E</button></div>
+        <div class="krow"><span class="knum">2</span><button class="k on">A</button><button class="k">B</button><button class="k">C</button><button class="k">D</button><button class="k">E</button></div>
+        <div class="krow"><span class="knum">3</span><button class="k">A</button><button class="k on">B</button><button class="k">C</button><button class="k">D</button><button class="k">E</button></div>
+        <div class="krow"><span class="knum">4</span><button class="k">A</button><button class="k">B</button><button class="k">C</button><button class="k on">D</button><button class="k">E</button></div>
+        <div class="krow"><span class="knum">5</span><button class="k on">A</button><button class="k">B</button><button class="k">C</button><button class="k">D</button><button class="k">E</button></div>
+        <div class="krow"><span class="knum">6</span><button class="k">A</button><button class="k">B</button><button class="k">C</button><button class="k">D</button><button class="k on">E</button></div>
+        <div class="krow"><span class="knum">7</span><button class="k">A</button><button class="k on">B</button><button class="k">C</button><button class="k">D</button><button class="k">E</button></div>
+        <div class="krow"><span class="knum">8</span><button class="k">A</button><button class="k">B</button><button class="k">C</button><button class="k">D</button><button class="k on">E</button></div>
+      </div>
+      <h3 class="sec">Nilai per jawaban benar</h3>
+      <div class="step"><span>−</span><b>2</b><span>+</span></div>
+      <div class="res">
+        <div class="col"><div class="big">30/35</div><div class="lab">benar · 3 salah · 2 kosong</div></div>
+        <div class="n"><div class="lab">Nilai</div><b>60</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="cap">5 · Kunci jawaban + nilai per benar; total langsung dihitung</div>
+</div>
+
+</div>
+</body>
+</html>
