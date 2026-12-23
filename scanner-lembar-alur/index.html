@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanner Lembar — alur pemakaian</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,'Segoe UI',Roboto,sans-serif;background:#f2f4f8;color:#151a21;padding:22px}
+h1{font-size:20px;margin:0}
+.sub{color:#647084;margin:4px 0 14px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:inherit;border:1px solid #d7dde6;background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer}
+.tabs button.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.wrap{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.phone{position:relative;width:344px;height:668px;border:10px solid #12161d;border-radius:40px;background:#fff;overflow:hidden;flex:none}
+.screen{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;font-size:12px}
+.cursor{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(37,99,235,.24);border:2px solid rgba(37,99,235,.75);transform:translate(-50%,-50%);transition:left .45s ease,top .45s ease,opacity .2s;opacity:0;pointer-events:none;z-index:30}
+.cursor:after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,99,235,.5);opacity:0}
+.cursor.click:after{animation:rip .45s ease-out}
+@keyframes rip{from{opacity:.9;transform:scale(.35)}to{opacity:0;transform:scale(1.4)}}
+@keyframes press{0%{transform:scale(1)}40%{transform:scale(.94)}100%{transform:scale(1)}}
+.press{animation:press .4s ease}
+.side{flex:1;min-width:260px;max-width:440px}
+.cap b{font-size:15px}
+.cap p{color:#3d4859;margin:4px 0 12px;min-height:62px}
+.ctl{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.ctl button{font:inherit;border:1px solid #d7dde6;background:#fff;border-radius:10px;padding:6px 12px;cursor:pointer}
+.ctl #play{background:#0f172a;color:#fff;border-color:#0f172a}
+.ctl span{margin-left:auto;color:#647084;font-size:12px}
+ol{margin:0;padding-left:0;list-style:none;border-top:1px solid #e2e7ef}
+ol li{padding:7px 4px;border-bottom:1px solid #e2e7ef;cursor:pointer;color:#3d4859;font-size:12.5px}
+ol li.on{color:#0f172a;font-weight:700}
+.topbar{display:flex;align-items:center;gap:6px;padding:12px 12px 8px;font-size:13px;font-weight:600;border-bottom:1px solid #eef1f6}
+.topbar .sp{flex:1}
+.ico{font-size:15px;color:#3a4453}
+.body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center}
+.big{font-size:40px;color:#94a3b8}
+.muted{color:#6b7686;font-size:11.5px}
+.btn{font:inherit;font-size:12.5px;padding:10px 12px;border-radius:20px;border:1px solid #d5dbe4;background:#fff;min-width:210px;cursor:pointer}
+.btn.dark{background:#0f172a;color:#fff;border-color:#0f172a}
+.btn.ghost{background:transparent;border:none;color:#2457d6}
+.btn.blue{background:#e8f0ff;border-color:#bcd0ff;color:#1d4ed8}
+.btnrow{display:flex;gap:8px;justify-content:center;padding:0 12px}
+.btnrow .btn{min-width:0;flex:1}
+.cam{flex:1;background:#0c0f14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;padding:16px;position:relative}
+.cam .paper{width:140px;height:180px;border-radius:6px;background:linear-gradient(180deg,#fafafa,#dcdcdc);transform:rotate(-3deg);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.cam .chip{background:rgba(255,255,255,.92);color:#111;font-size:11px;padding:4px 12px;border-radius:99px}
+.cam .shutter{width:56px;height:56px;border-radius:50%;background:#fff;border:4px solid #7a8597;cursor:pointer}
+.cam .lbl{font-size:11px;color:#cbd5e1}
+.photo{flex:1;margin:8px;border-radius:8px;background:linear-gradient(160deg,#e9ecf1,#cfd5dd);position:relative;overflow:hidden}
+.photo .quad{position:absolute;inset:26px 30px;border:2px dashed #2563eb;background:rgba(37,99,235,.07)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 10px}
+.chip{font-size:11px;padding:4px 10px;border-radius:99px;border:1px solid #d5dbe4;background:#fff}
+.chip.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.sum{padding:8px 14px 2px;font-size:12px;color:#3d4859}
+.numgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:6px 12px}
+.numgrid span{text-align:center;border-radius:6px;padding:3px 0;font-size:11px}
+.numgrid .g{background:#d9f2e3;color:#0b6b3a}
+.numgrid .y{background:#fdeec2;color:#8a5a00}
+.numgrid .z{background:#e9edf3;color:#697486}
+.dim{position:absolute;inset:0;background:rgba(15,20,28,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.dialog{background:#fff;border-radius:16px;padding:14px;width:100%;max-width:286px;display:flex;flex-direction:column;gap:6px}
+.dialog .crop{height:88px;border-radius:8px;background:linear-gradient(160deg,#e6e9ef,#cdd3db);position:relative}
+.dialog .crop:after{content:'';position:absolute;left:32%;top:22%;width:36%;height:56%;border:2px solid rgba(37,99,235,.7)}
+.opts{display:flex;gap:6px;justify-content:center;padding:2px 0}
+.opts span{width:34px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid #d5dbe4;border-radius:8px;font-size:12px}
+.opts span.on{background:#0f172a;color:#fff}
+.drow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#2457d6}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:10px}
+.ph{aspect-ratio:1;border-radius:4px;background:linear-gradient(135deg,#dde3ec,#c5cedb)}
+.ph.sel{outline:3px solid #2563eb}
+.ocr{padding:10px 12px;flex:1;display:flex;flex-direction:column;gap:6px}
+.ocrbox{flex:1;border:1px solid #dfe4ec;border-radius:8px;padding:8px;color:#3d4859;font-size:11.5px;background:#fafbfd}
+.docrow{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid #eef1f6}
+.th{width:36px;height:44px;border-radius:4px;background:linear-gradient(160deg,#e2e7ef,#c6ceda);display:inline-block}
+.sect{padding:10px 14px 2px;font-weight:700;font-size:12.5px}
+.radio{display:flex;flex-direction:column;padding:7px 14px;font-size:12px;gap:1px}
+.radio small{color:#6b7686}
+.radio.on{font-weight:700}
+.note{padding:10px 14px;color:#6b7686;font-size:11px}
+@media(max-width:760px){.wrap{gap:16px}.phone{width:320px;height:620px}}
+</style>
+</head>
+<body>
+<h1>Scanner Lembar — alur pemakaian</h1>
+<p class="sub">Pilih alurnya, lalu tekan ▶ Putar buat lihat langkahnya jalan sendiri. Lingkaran biru = yang diketuk.</p>
+<nav class="tabs" id="tabs"></nav>
+<main class="wrap">
+  <div class="phone" id="phone"><div class="screen" id="screen"></div><div class="cursor" id="cur"></div></div>
+  <aside class="side">
+    <div class="cap"><b id="stitle"></b><p id="scap"></p></div>
+    <div class="ctl"><button id="prev">◀</button><button id="play">▶ Putar</button><button id="next">▶</button><span id="stepno"></span></div>
+    <ol id="list"></ol>
+  </aside>
+</main>
+<script>
+function numgrid(o){
+  var s='<div class="numgrid">';
+  for(var i=1;i<=35;i++){
+    var c=(o.y||[]).indexOf(i)>=0?'y':(o.z||[]).indexOf(i)>=0?'z':'g';
+    s+='<span class="'+c+'">'+i+'</span>';
+  }
+  return s+'</div>';
+}
+function topbar(t,back){
+  return '<div class="topbar">'+(back?'<span class="ico">←</span>':'')+'<span>'+t+'</span></div>';
+}
+var HOME='<div class="topbar"><span>Scanner Lembar</span><span class="sp" style="flex:1"></span><span class="ico">⚙</span></div>'+
+ '<div class="body"><div class="big">▤</div><b>Belum ada dokumen</b>'+
+ '<div class="muted">Hasil scan akan muncul di sini.</div>'+
+ '<button class="btn dark">Pindai dokumen</button>'+
+ '<button class="btn" id="tap">Baca LJK 35 PG</button>'+
+ '<button class="btn ghost">Pilih foto LJK dari galeri</button></div>';
+var HOME_PICK='<div class="topbar"><span>Scanner Lembar</span><span class="sp" style="flex:1"></span><span class="ico">⚙</span></div>'+
+ '<div class="body"><div class="big">▤</div><b>Belum ada dokumen</b>'+
+ '<div class="muted">Hasil scan akan muncul di sini.</div>'+
+ '<button class="btn dark">Pindai dokumen</button>'+
+ '<button class="btn">Baca LJK 35 PG</button>'+
+ '<button class="btn ghost" id="tap">Pilih foto LJK dari galeri</button></div>';
+var HOME_DOC='<div class="topbar"><span>Scanner Lembar</span><span class="sp" style="flex:1"></span><span class="ico">⚙</span></div>'+
+ '<div class="body"><div class="big">▤</div><b>Belum ada dokumen</b>'+
+ '<div class="muted">Hasil scan akan muncul di sini.</div>'+
+ '<button class="btn dark" id="tap">Pindai dokumen</button>'+
+ '<button class="btn">Baca LJK 35 PG</button>'+
+ '<button class="btn ghost">Pilih foto LJK dari galeri</button></div>';
+var HOME_SET='<div class="topbar"><span>Scanner Lembar</span><span class="sp" style="flex:1"></span><span class="ico" id="tap">⚙</span></div>'+
+ '<div class="body"><div class="big">▤</div><b>Belum ada dokumen</b>'+
+ '<div class="muted">Hasil scan akan muncul di sini.</div>'+
+ '<button class="btn dark">Pindai dokumen</button>'+
+ '<button class="btn">Baca LJK 35 PG</button>'+
+ '<button class="btn ghost">Pilih foto LJK dari galeri</button></div>';
+var CAM='<div class="cam"><div style="align-self:flex-start;font-size:16px">←</div>'+
+ '<div class="paper"></div><div class="chip">Kertas terdeteksi</div>'+
+ '<button class="shutter" id="tap"></button><div class="lbl">Lampu otomatis · Jepret</div></div>';
+var CROP='<div class="topbar"><span class="ico">←</span><span>Sesuaikan tepi</span></div>'+
+ '<div class="photo"><div class="quad"></div></div>'+
+ '<div class="chips"><span class="chip on">Orisinal</span><span class="chip">Hitam-putih</span><span class="chip">Putar 90°</span></div>'+
+ '<div style="padding:8px 14px 14px"><button class="btn dark" style="width:100%" id="tap">Simpan</button></div>';
+var RESULT1=topbar('Hasil baca LJK (uji coba)')+numgrid({y:[7,10,12,30],z:[17,23,34]})+
+ '<div class="sum">28 terbaca · 4 ragu · 3 kosong</div>'+
+ '<div style="padding:4px 12px"><button class="btn blue" style="width:100%" id="tap">Periksa 4 yang ragu</button></div>'+
+ '<div class="btnrow" style="margin-top:6px"><button class="btn">Konfirmasi 3 kosong</button></div>'+
+ '<div style="text-align:center;padding:6px"><button class="btn ghost">Lihat nomor kosong</button></div>'+
+ '<div class="muted" style="text-align:center;padding-bottom:8px">Ketuk foto untuk zoom dan geser</div>';
+var RESULT2=topbar('Hasil baca LJK (uji coba)')+numgrid({y:[10,12,30],z:[17,23,34]})+
+ '<div class="sum">29 terbaca · 3 ragu · 3 kosong</div>'+
+ '<div style="padding:4px 12px"><button class="btn blue" style="width:100%">Periksa 3 yang ragu</button></div>'+
+ '<div class="btnrow" style="margin-top:6px"><button class="btn" id="tap">Konfirmasi 3 kosong</button></div>'+
+ '<div style="text-align:center;padding:6px"><button class="btn ghost">Lihat nomor kosong</button></div>';
+var DIALOG='<div class="dim"><div class="dialog"><b>Nomor 7</b>'+
+ '<div class="crop"></div><div class="muted">crop asli · ketuk untuk zoom</div>'+
+ '<div class="opts"><span class="on">A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>'+
+ '<button class="btn dark" style="min-width:0" id="tap">Pakai &amp; lanjut</button>'+
+ '<div class="drow"><span>Lewati dulu</span><span>Kosongkan pilihan</span></div></div></div>';
+var CONFIRM='<div class="dim"><div class="dialog"><b>Konfirmasi semua kosong?</b>'+
+ '<div class="muted">3 nomor akan dianggap kosong. Pilih ini hanya kalau memang tidak ada coretan pada nomor tersebut.</div>'+
+ '<div class="drow"><span>Batal</span><button class="btn dark" style="min-width:0" id="tap">Ya, kosong semua</button></div></div></div>';
+var DONE=topbar('Hasil baca LJK (uji coba)')+numgrid({y:[],z:[17,23,34]})+
+ '<div class="sum">32 terbaca · 0 ragu · 3 kosong</div>'+
+ '<div class="body" style="padding-top:10px"><b>Semua jawaban sudah dikonfirmasi.</b>'+
+ '<div class="muted">3 nomor kosong sudah dikonfirmasi.</div>'+
+ '<button class="btn dark">Selesai</button></div>';
+var PICKER='<div class="topbar"><span>Pilih foto</span></div>'+
+ '<div class="muted" style="padding:6px 12px 0">Foto terbaru</div>'+
+ '<div class="pgrid">'+
+ '<div class="ph"></div><div class="ph sel" id="tap"></div><div class="ph"></div>'+
+ '<div class="ph"></div><div class="ph"></div><div class="ph"></div>'+
+ '<div class="ph"></div><div class="ph"></div><div class="ph"></div>'+
+ '</div>';
+var OCRPAGE='<div class="topbar"><span class="ico">←</span><span>Halaman 1</span></div>'+
+ '<div class="ocr"><b style="font-size:12px">Teks OCR</b><div class="ocrbox">PEMERINTAH PROVINSI…<br>SOAL UJIAN SEMESTER GANJIL…<br>1. …</div>'+
+ '<div class="chips"><span class="chip on">Orisinal</span><span class="chip">Hitam-putih</span></div></div>'+
+ '<div class="btnrow" style="margin-bottom:6px"><button class="btn">Edit</button><button class="btn">Ganti</button></div>'+
+ '<div style="padding:0 14px 14px"><button class="btn dark" style="width:100%">Simpan teks</button></div>';
+var DOCDETAIL='<div class="topbar"><span class="ico">←</span><span>Dokumen</span></div>'+
+ '<div class="docrow"><span class="th"></span><span>Halaman 1</span></div>'+
+ '<div class="docrow"><span class="th"></span><span>Halaman 2</span></div>'+
+ '<div style="padding:12px 14px"><button class="btn" style="width:100%">Tambah halaman</button></div>';
+var SET_A='<div class="topbar"><span class="ico">←</span><span>Pengaturan</span></div>'+
+ '<div class="sect">Filter setelah jepret</div>'+
+ '<div class="radio on">◉ Langsung hitam-putih<small>Hasil jepretan difilter hitam-putih saat disimpan.</small></div>'+
+ '<div class="radio">○ Tanya dulu setiap jepret<small>Setiap Simpan ditanya: mau hitam-putih atau warna asli.</small></div>'+
+ '<div class="radio">○ Tanpa filter<small>Selalu warna asli, filter manual di layar Sesuaikan tepi.</small></div>'+
+ '<div class="sect">Model pembaca LJK</div>'+
+ '<div class="radio" id="tap">○ Ringan — mr v2<small>16/32/64 · 262 KB · paling cepat</small></div>'+
+ '<div class="radio on">◉ Sedang — ms v2<small>32/64/128 · 984 KB · paling akurat</small></div>'+
+ '<div class="note">Ganti model bikin hasil baca LJK yang lama dihitung ulang otomatis.</div>';
+var SET_B='<div class="topbar"><span class="ico">←</span><span>Pengaturan</span></div>'+
+ '<div class="sect">Filter setelah jepret</div>'+
+ '<div class="radio on">◉ Langsung hitam-putih</div>'+
+ '<div class="radio">○ Tanya dulu setiap jepret</div>'+
+ '<div class="radio">○ Tanpa filter</div>'+
+ '<div class="sect">Model pembaca LJK</div>'+
+ '<div class="radio on">◉ Ringan — mr v2<small>16/32/64 · 262 KB · paling cepat</small></div>'+
+ '<div class="radio">○ Sedang — ms v2<small>32/64/128 · 984 KB · paling akurat</small></div>'+
+ '<div class="note">Ganti model bikin hasil baca LJK yang lama dihitung ulang otomatis.</div>';
+
+var flows={
+ A:{name:'Baca LJK (kamera)', steps:[
+   {t:'1 · Beranda', d:'Tombol utama: Pindai dokumen (scan biasa), Baca LJK 35 PG (kamera, mode LJK), Pilih foto LJK dari galeri (pakai foto yang sudah ada).', sel:'#tap', h:HOME},
+   {t:'2 · Kamera', d:'Mode LJK: aplikasi cari kertas sendiri — "Mencari kertas…" berubah jadi "Kertas terdeteksi". Tekan Jepret.', sel:'#tap', h:CAM},
+   {t:'3 · Sesuaikan tepi', d:'Bisa Putar 90°, pilih filter (Orisinal / Hitam-putih), lalu Simpan.', sel:'#tap', h:CROP},
+   {t:'4 · Membaca', d:'"Membaca 35 × 5 sel…" — pelurusan lembar (SIFT) → grid per blok → potong sel → model CNN kasih pendapat.', h:'<div class="body"><div class="big">◌</div><b>Membaca 35 × 5 sel…</b><div class="muted">meluruskan lembar · mengunci grid · menebak tiap sel</div></div>'},
+   {t:'5 · Hasil baca LJK', d:'Ringkasan jumlah terbaca/ragu/kosong. Peta 35 nomor: hijau = jawaban otomatis, kuning = ragu (perlu dicek), abu = kosong. Tombol: Periksa N yang ragu · Konfirmasi N kosong · Lihat nomor kosong.', sel:'#tap', h:RESULT1},
+   {t:'6 · Periksa ragu', d:'Dialog nomor 7: crop asli (ketuk untuk zoom), pilih opsi A–E, lalu Pakai & lanjut. Bisa Lewati dulu atau Kosongkan pilihan.', sel:'#tap', h:RESULT1+DIALOG},
+   {t:'7 · Setelah dicek', d:'Hasil diperbarui: terbaca bertambah, ragu berkurang. Sekarang tinggal 3 kosong belum dikonfirmasi.', sel:'#tap', h:RESULT2},
+   {t:'8 · Konfirmasi kosong', d:'Dialog "Konfirmasi semua kosong?" — "3 nomor akan dianggap kosong…" → Ya, kosong semua (atau Batal).', sel:'#tap', h:RESULT2+CONFIRM},
+   {t:'9 · Selesai', d:'"Semua jawaban sudah dikonfirmasi." → Selesai. Foto utama bisa diketuk buat zoom & geser.', h:DONE}
+ ]},
+ B:{name:'LJK dari galeri', steps:[
+   {t:'1 · Beranda', d:'Pilih foto LJK dari galeri — buat LJK yang fotonya sudah ada, nggak perlu foto ulang.', sel:'#tap', h:HOME_PICK},
+   {t:'2 · Pilih foto', d:'Pemilih gambar Android (Photo Picker): pilih satu foto LJK. Di Android lama: muncul pemilih file biasa.', sel:'#tap', h:PICKER},
+   {t:'3 · Sesuaikan tepi', d:'Sama seperti alur kamera: periksa lembar (bisa Putar 90°, ganti filter), lalu Simpan.', sel:'#tap', h:CROP},
+   {t:'4 · Hasil baca LJK', d:'Setelah Simpan, langsung masuk Hasil baca LJK — pakai model yang dipilih di Pengaturan. (Sama persis seperti langkah 5 alur kamera.)', h:RESULT1}
+ ]},
+ C:{name:'Pindai dokumen', steps:[
+   {t:'1 · Beranda', d:'Pindai dokumen — untuk scan biasa (bukan LJK): soal, surat, catatan.', sel:'#tap', h:HOME_DOC},
+   {t:'2 · Kamera', d:'Deteksi kertas / sudut, lalu tekan Jepret.', sel:'#tap', h:CAM},
+   {t:'3 · Sesuaikan tepi', d:'Putar, pilih filter, lalu Simpan → halaman masuk dokumen.', sel:'#tap', h:CROP},
+   {t:'4 · Halaman', d:'Teks OCR bisa dibaca, diedit/diganti filternya, lalu "Simpan teks".', h:OCRPAGE},
+   {t:'5 · Detail dokumen', d:'Daftar halaman di dokumen; Tambah halaman untuk scan lagi. Halaman bisa dihapus/diurutkan.', h:DOCDETAIL}
+ ]},
+ D:{name:'Pengaturan', steps:[
+   {t:'1 · Beranda', d:'Ikon gerigi di kanan atas → Pengaturan.', sel:'#tap', h:HOME_SET},
+   {t:'2 · Pengaturan', d:'Ada "Filter setelah jepret" (3 pilihan) dan "Model pembaca LJK": Ringan — mr v2 / Sedang — ms v2 (default).', sel:'#tap', h:SET_A},
+   {t:'3 · Ganti model', d:'Pilih Ringan — mr v2 → tanda pilih pindah. Ganti model bikin hasil baca LJK yang lama dihitung ulang otomatis.', h:SET_B}
+ ]}
+};
+
+var fkey='A', idx=0, auto=null;
+var screenEl=document.getElementById('screen'), curEl=document.getElementById('cur'), phoneEl=document.getElementById('phone');
+function renderTabs(){
+  var h=''; Object.keys(flows).forEach(function(k){
+    h+='<button data-k="'+k+'" class="'+(k===fkey?'on':'')+'">'+flows[k].name+'</button>';
+  });
+  document.getElementById('tabs').innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){
+    b.onclick=function(){ fkey=b.dataset.k; idx=0; stopAuto(); renderTabs(); render(); };
+  });
+}
+function renderList(){
+  var h=''; flows[fkey].steps.forEach(function(s,i){
+    h+='<li data-i="'+i+'" class="'+(i===idx?'on':'')+'">'+s.t+'</li>';
+  });
+  document.getElementById('list').innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll('#list li'), function(li){
+    li.onclick=function(){ idx=+li.dataset.i; stopAuto(); render(); };
+  });
+}
+function render(){
+  var fl=flows[fkey], st=fl.steps[idx];
+  screenEl.innerHTML=st.h;
+  document.getElementById('stitle').textContent=st.t;
+  document.getElementById('scap').textContent=st.d;
+  document.getElementById('stepno').textContent=(idx+1)+' / '+fl.steps.length;
+  renderList();
+  curEl.className='cursor'; curEl.style.opacity='0';
+  if(st.sel){
+    var el=screenEl.querySelector(st.sel);
+    if(el){
+      var r=el.getBoundingClientRect(), s=screenEl.getBoundingClientRect();
+      var x=r.left-s.left+r.width/2, y=r.top-s.top+r.height/2;
+      setTimeout(function(){
+        curEl.style.left=x+'px'; curEl.style.top=y+'px'; curEl.style.opacity='1';
+        setTimeout(function(){ curEl.classList.add('click'); el.classList.add('press');
+          setTimeout(function(){ el.classList.remove('press'); }, 450); }, 380);
+      }, 60);
+    }
+  }
+}
+function next(){ if(idx<flows[fkey].steps.length-1){ idx++; render(); } else stopAuto(); }
+function prev(){ if(idx>0){ idx--; render(); } }
+function stopAuto(){ if(auto){ clearInterval(auto); auto=null; document.getElementById('play').textContent='▶ Putar'; } }
+document.getElementById('next').onclick=function(){ stopAuto(); next(); };
+document.getElementById('prev').onclick=function(){ stopAuto(); prev(); };
+document.getElementById('play').onclick=function(){
+  if(auto){ stopAuto(); return; }
+  if(idx===flows[fkey].steps.length-1) idx=0;
+  render(); document.getElementById('play').textContent='⏸ Berhenti';
+  auto=setInterval(function(){ if(idx<flows[fkey].steps.length-1){ idx++; render(); } else stopAuto(); }, 2400);
+};
+renderTabs(); render();
+</script>
+</body>
+</html>
