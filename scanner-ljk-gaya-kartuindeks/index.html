@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanner Lembar — Kartu Indeks</title>
+<style>
+
+*{box-sizing:border-box}
+body{margin:0;padding:26px 18px 40px}
+.flow{display:flex;gap:22px;overflow-x:auto;padding-bottom:14px}
+.step{flex:none}
+.cap{font-size:12px;margin:8px 2px 0;max-width:344px;opacity:.7}
+.phone{width:344px;height:700px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.body{flex:1;overflow-y:auto}
+.appbar{display:flex;align-items:center;gap:8px;padding:14px 16px 6px;min-height:50px}
+.appbar h2{margin:0;font-size:18px}
+.sp{flex:1}
+.gear{opacity:.5}
+.bottom{padding:12px 16px 18px;display:flex}
+.btn{flex:1;height:46px;cursor:pointer}
+.item{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.main{flex:1;min-width:0}
+.ttl{font-size:15px}
+.sub{font-size:12px;opacity:.6;margin-top:2px}
+.score{font-size:20px;font-weight:700}
+.steps{padding:6px 16px}
+.steprow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;position:relative}
+.dot{width:28px;height:28px;display:grid;place-items:center;font-size:12px;flex:none}
+.steprow b{display:block;font-size:14px}
+.steprow i{font-style:normal;font-size:12px;opacity:.6}
+.sum{margin:10px 16px;padding:12px 14px;display:flex;align-items:baseline;gap:12px}
+.sum .big{font-size:26px;font-weight:700}
+.sum .note{font-size:12px;opacity:.65}
+.hrow{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.hrow .n{width:70px;font-size:13px}
+.hrow .mid{flex:1;font-size:12px;opacity:.65}
+.hrow .val{font-size:20px;font-weight:700}
+.tag{display:inline-block;font-size:10px;padding:1px 6px;margin-left:6px;border:1px solid currentColor;border-radius:99px}
+@media (max-width:760px){
+  .flow{flex-direction:column;overflow-x:visible;align-items:center}
+  .step{width:100%;display:flex;flex-direction:column;align-items:center}
+  .phone{width:min(344px,100%)}
+  .cap{text-align:center}
+}
+
+
+body{background:#f2efe6;color:#111;font-family:'Courier New',Courier,monospace}
+.phone{background:#fffdf4;border:2px solid #111;border-radius:4px;box-shadow:8px 8px 0 #111}
+.appbar{border-bottom:2px solid #111;margin:0 14px;padding:14px 2px 6px}
+.appbar h2{font-size:16px;text-transform:uppercase;letter-spacing:.12em}
+.item{border-bottom:1px solid #111}
+.item:before{content:"";width:10px;height:10px;border:1.5px solid #111;border-radius:50%;flex:none;margin-right:2px}
+.ttl{font-weight:700;letter-spacing:.02em}
+.sub{opacity:.55}
+.score{color:#b3261e}
+.hrow{border-bottom:1px solid #d8d2bd}
+.hrow .val{color:#b3261e}
+.sum{border:2px solid #111;box-shadow:4px 4px 0 #111;background:#fff}
+.sum .big{color:#111}
+.steps{padding:8px 14px}
+.steprow{padding:10px 0;border-bottom:1px solid #d8d2bd}
+.dot{border:1.5px solid #111;color:#111;font-family:'Courier New',monospace}
+.steprow.done .dot{background:#111;color:#fffdf4}
+.steprow.now .dot{background:#ffe14d;box-shadow:2px 2px 0 #111}
+.steps b{text-transform:uppercase;font-size:13px;letter-spacing:.06em}
+.bottom{margin:0 14px;padding:12px 0 18px}
+.btn{background:#ffe14d;border:2px solid #111;box-shadow:4px 4px 0 #111;font-family:inherit;font-size:14px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em}
+.tag{border:1.5px solid #b3261e;color:#b3261e;border-radius:0}
+
+</style>
+</head>
+<body>
+<div class="flow">
+
+<div class="step">
+  <div class="phone">
+    <div class="appbar"><h2>Ujian</h2><div class="sp"></div><div class="gear">&#9881;</div></div>
+    <div class="body">
+      <div class="item"><div class="main"><div class="ttl">UAS Matematika</div><div class="sub">12 lembar · sudah dinilai</div></div><div class="score">58,4</div></div>
+      <div class="item"><div class="main"><div class="ttl">Latihan Bangun Ruang</div><div class="sub">8 lembar · belum dinilai</div></div></div>
+      <div class="item"><div class="main"><div class="ttl">Kuis 1</div><div class="sub">1 lembar · sudah dinilai</div></div><div class="score">60</div></div>
+    </div>
+    <div class="bottom"><button class="btn">+ Ujian baru</button></div>
+  </div>
+  <div class="cap">Beranda</div>
+</div>
+
+<div class="step">
+  <div class="phone">
+    <div class="appbar"><h2>UAS Matematika</h2></div>
+    <div class="body">
+      <div class="steps">
+        <div class="steprow done"><span class="dot">&#10003;</span><div><b>Lembar</b><i>12 lembar ter-scan</i></div></div>
+        <div class="steprow now"><span class="dot">2</span><div><b>Kunci jawaban</b><i>belum diisi · 35 nomor</i></div></div>
+        <div class="steprow"><span class="dot">3</span><div><b>Nilai</b><i>menunggu kunci</i></div></div>
+      </div>
+    </div>
+    <div class="bottom"><button class="btn">Isi kunci jawaban</button></div>
+  </div>
+  <div class="cap">Layar Ujian — 3 langkah</div>
+</div>
+
+<div class="step">
+  <div class="phone">
+    <div class="appbar"><h2>Hasil</h2></div>
+    <div class="body">
+      <div class="sum"><div class="big">12/12</div><div class="note">lembar terbaca · rata-rata 58,4</div></div>
+      <div class="hrow"><span class="n">Lembar 1</span><span class="mid">30/35 · 3 salah · 2 kosong<span class="tag">2 ragu</span></span><span class="val">60</span></div>
+      <div class="hrow"><span class="n">Lembar 2</span><span class="mid">28/35 · 6 salah · 1 kosong</span><span class="val">56</span></div>
+      <div class="hrow"><span class="n">Lembar 3</span><span class="mid">33/35 · 2 salah</span><span class="val">66</span></div>
+      <div class="hrow"><span class="n">Lembar 4</span><span class="mid">26/35 · 8 salah · 1 kosong</span><span class="val">52</span></div>
+      <div class="hrow"><span class="n">Lembar 5</span><span class="mid">31/35 · 3 salah · 1 kosong</span><span class="val">62</span></div>
+    </div>
+    <div class="bottom"><button class="btn">Ekspor CSV</button></div>
+  </div>
+  <div class="cap">Hasil — daftar nilai</div>
+</div>
+
+</div>
+</body>
+</html>
