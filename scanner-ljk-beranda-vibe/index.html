@@ -3,88 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scanner Lembar — 3 vibe beranda</title>
+<title>Scanner Lembar — 13 vibe beranda</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#d9d2c5;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#222;padding:26px 16px 40px}
 .top{font-size:13px;color:#555;margin:0 0 16px}
-.top b{font-size:16px;color:#111}
+.top b{font-size:15px;color:#111}
 .board{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;align-items:flex-start}
 .col{width:340px;display:flex;flex-direction:column;align-items:center}
 .opt{font:700 14px system-ui;margin:0 0 8px}
 .cap{font:12px system-ui;color:#555;margin:8px 0 0;text-align:center;max-width:320px}
-.phone{width:340px;height:720px;display:flex;flex-direction:column;overflow:hidden;position:relative;border-radius:22px;border:1px solid transparent}
+.phone{width:340px;height:720px;display:flex;flex-direction:column;overflow:hidden;position:relative;
+  background:var(--bg);color:var(--tx);border:var(--bw,1px) solid var(--bd);border-radius:var(--rad,22px);font-family:var(--font,system-ui)}
 .body{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-/* structure */
-.srch{margin:14px 14px 2px;height:44px;border-radius:13px;display:flex;align-items:center;gap:9px;padding:0 13px;font-size:14px}
-.srch input{border:0;background:transparent;outline:none;font:14px system-ui;color:inherit;flex:1;min-width:0}
+.srch{margin:14px 14px 2px;height:44px;border-radius:13px;display:flex;align-items:center;gap:9px;padding:0 13px;font-size:14px;
+  background:var(--sbg);border:var(--bw,1px) solid var(--sbd);color:var(--mu)}
+.srch input{border:0;background:transparent;outline:none;font-family:inherit;font-size:14px;color:inherit;flex:1;min-width:0}
+.srch input::placeholder{color:var(--mu)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 4px;padding:16px 10px 4px}
 .sc{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
-.ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center}
-.sc span{font:11.5px/1.25 system-ui;text-align:center}
+.ic{width:48px;height:48px;border-radius:var(--irad,15px);display:grid;place-items:center;background:var(--ibg);color:var(--iac)}
+.sc.primary .ic{background:var(--acc);color:var(--onacc)}
+.sc span{font:11.5px/1.25 system-ui;text-align:center;color:var(--tx)}
 .sect{display:flex;align-items:baseline;justify-content:space-between;padding:14px 18px 8px}
-.sect h3{margin:0;font-size:19px;font-weight:700}
-.sect a{font:12px system-ui;text-decoration:none}
+.sect h3{margin:0;font-size:19px;font-weight:700;color:var(--tx);font-family:var(--hfont,inherit)}
+.sect a{font:12px system-ui;text-decoration:none;color:var(--acc)}
 .list{flex:1;min-height:0;overflow-y:auto;padding:0 12px 10px;display:flex;flex-direction:column;gap:9px;scrollbar-width:none}
 .list::-webkit-scrollbar{display:none}
-.item{display:flex;align-items:center;gap:12px;padding:9px 11px;border-radius:14px}
-.thumb{width:44px;height:58px;flex:none;border-radius:5px;position:relative;overflow:hidden}
-.thumb:after{content:"";position:absolute;left:5px;right:5px;top:8px;bottom:8px;opacity:.5;
-  background:repeating-linear-gradient(0deg,transparent 0 5px,#9aa0a6 5px 6px),repeating-linear-gradient(90deg,transparent 0 8px,#9aa0a6 8px 9px)}
+.item{display:flex;align-items:center;gap:12px;padding:9px 11px;border-radius:var(--irad,14px);
+  background:var(--card);border:var(--bw,1px) solid var(--cbd);box-shadow:var(--shadow,none)}
+.thumb{width:44px;height:58px;flex:none;border-radius:5px;position:relative;overflow:hidden;background:var(--thb);border:var(--bw,1px) solid var(--thbd)}
+.thumb:after{content:"";position:absolute;left:5px;right:5px;top:8px;bottom:8px;opacity:.45;
+  background:repeating-linear-gradient(0deg,transparent 0 5px,#8a8f95 5px 6px),repeating-linear-gradient(90deg,transparent 0 8px,#8a8f95 8px 9px)}
 .meta{flex:1;min-width:0}
-.meta b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta i{display:block;font-style:normal;font:11.5px system-ui;margin-top:2px}
-.cb{width:20px;height:20px;flex:none;border-radius:6px}
-.nav{height:64px;flex:none;display:grid;grid-template-columns:1fr 1fr 70px 1fr 1fr;align-items:center}
-.n{display:flex;flex-direction:column;align-items:center;gap:3px;font:11px system-ui;font-weight:500}
-.cam{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto;transform:translateY(-7px)}
-/* 1 GELAP */
-.v1{background:#0f1317;color:#e8edf2;border-color:#26313a}
-.v1 .srch{background:#1a222a;border:1px solid #26313a;color:#9fb0bd}
-.v1 .srch input::placeholder{color:#7d8f9e}
-.v1 .ic{background:#1c2731;color:#4f9cf9}
-.v1 .sc.primary .ic{background:#2f7df6;color:#fff}
-.v1 .sc span{color:#c7d3dd}
-.v1 .sect a{color:#4f9cf9}
-.v1 .item{background:#161d24;border:1px solid #24303a}
-.v1 .meta i{color:#8fa0ae}
-.v1 .thumb{background:#eef1f4;border:1px solid #2b3844}
-.v1 .cb{border:1.5px solid #3c4d5c}
-.v1 .nav{background:#121820;border-top:1px solid #22303a}
-.v1 .n{color:#7f93a3}.v1 .n.on{color:#4f9cf9}
-.v1 .cam{background:#2f7df6;color:#fff}
-/* 2 PUTIH BIRU */
-.v2{background:#f6f7f9;color:#111827;border-color:#e5e7eb}
-.v2 .srch{background:#fff;border:1px solid #e5e7eb;color:#6b7280}
-.v2 .srch input::placeholder{color:#9aa2ae}
-.v2 .ic{background:#eef2ff;color:#2563eb}
-.v2 .sc.primary .ic{background:#2563eb;color:#fff}
-.v2 .sc span{color:#374151}
-.v2 .sect a{color:#2563eb}
-.v2 .item{background:#fff;border:1px solid #e9ecf0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
-.v2 .meta i{color:#6b7280}
-.v2 .thumb{background:#fff;border:1px solid #d1d5db}
-.v2 .cb{border:1.5px solid #c4cbd4}
-.v2 .nav{background:#fff;border-top:1px solid #e5e7eb}
-.v2 .n{color:#6b7280}.v2 .n.on{color:#2563eb}
-.v2 .cam{background:#2563eb;color:#fff}
-/* 3 NEO-BRUTAL */
-.v3{background:#fff7d6;color:#111;border:2px solid #111}
-.v3 .srch{background:#fff;border:2px solid #111;border-radius:12px;color:#111}
-.v3 .srch input::placeholder{color:#666}
-.v3 .ic{background:#ffe066;border:2px solid #111;border-radius:12px;color:#111}
-.v3 .sc.primary .ic{background:#ff5a5f;color:#fff}
-.v3 .sc span{color:#111;font-weight:600}
-.v3 .sect a{color:#111;text-decoration:underline}
-.v3 .item{background:#fff;border:2px solid #111;border-radius:12px;box-shadow:3px 3px 0 #111}
-.v3 .meta i{color:#555}
-.v3 .thumb{background:#fff;border:2px solid #111}
-.v3 .thumb:after{opacity:.35}
-.v3 .cb{border:2px solid #111;border-radius:5px}
-.v3 .nav{background:#fff;border-top:2px solid #111}
-.v3 .n{color:#555;font-weight:600}.v3 .n.on{color:#111}
-.v3 .cam{background:#111;color:#fff;border-radius:14px}
+.meta b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx)}
+.meta i{display:block;font-style:normal;font:11.5px system-ui;margin-top:2px;color:var(--mu)}
+.cb{width:20px;height:20px;flex:none;border-radius:var(--cbrad,6px);border:var(--bw,1.5px) solid var(--cbb)}
+.nav{height:64px;flex:none;display:grid;grid-template-columns:1fr 1fr 70px 1fr 1fr;align-items:center;
+  background:var(--navbg);border-top:var(--bw,1px) solid var(--navbd)}
+.n{display:flex;flex-direction:column;align-items:center;gap:3px;font:11px system-ui;font-weight:500;color:var(--nvi)}
+.n.on{color:var(--acc);font-weight:700}
+.cam{width:56px;height:56px;display:grid;place-items:center;margin:0 auto;transform:translateY(-7px);
+  background:var(--acc);color:var(--onacc);border-radius:var(--camrad,50%)}
 </style>
 </head>
 <body>
@@ -105,13 +66,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
   <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.5h3l1.6-2.3h6.8L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3"/></symbol>
 </svg>
 
-<div class="top"><b>Scanner Lembar</b> — pilih vibe beranda: <b>1</b> gelap, <b>2</b> putih biru, <b>3</b> neo-brutal</div>
+<div class="top"><b>Scanner Lembar</b> — 13 vibe beranda: <b>1</b> gelap, <b>2</b> putih biru, <b>3</b> neo-brutal, <b>4</b> hijau alam, <b>5</b> navy emas, <b>6</b> ungu neon, <b>7</b> pastel, <b>8</b> editorial, <b>9</b> terminal, <b>10</b> synthwave, <b>11</b> material you, <b>12</b> kopi gelap, <b>13</b> oranye ceria. Pilih nomor.</div>
 <div class="board">
-
-  <!-- 1 GELAP -->
   <div class="col">
     <div class="opt">1 · Gelap</div>
-    <div class="phone v1">
+    <div class="phone v1" style="--bg:#0f1317;--tx:#e8edf2;--mu:#8fa0ae;--card:#161d24;--cbd:#24303a;--bd:#26313a;--ibg:#1c2731;--iac:#4f9cf9;--acc:#2f7df6;--onacc:#fff;--sbg:#1a222a;--sbd:#26313a;--navbg:#121820;--navbd:#22303a;--nvi:#7f93a3;--cbb:#3c4d5c;--thb:#eef1f4;--thbd:#2b3844">
       <div class="body">
         <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
         <div class="grid">
@@ -132,21 +91,21 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
           <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
         </div>
         <div class="nav">
-          <div class="n"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
           <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
           <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
           <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
           <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
         </div>
+
       </div>
     </div>
-    <div class="cap">1 · Gelap — item di atas bidikan kamera (seperti CamScanner)</div>
+    <div class="cap">item di atas bidikan kamera (seperti CamScanner)</div>
   </div>
 
-  <!-- 2 PUTIH BIRU -->
   <div class="col">
     <div class="opt">2 · Putih biru</div>
-    <div class="phone v2">
+    <div class="phone v2" style="--bg:#f6f7f9;--tx:#111827;--mu:#6b7280;--card:#fff;--cbd:#e9ecf0;--bd:#e5e7eb;--ibg:#eef2ff;--iac:#2563eb;--acc:#2563eb;--onacc:#fff;--sbg:#fff;--sbd:#e5e7eb;--navbg:#fff;--navbd:#e5e7eb;--nvi:#6b7280;--cbb:#c4cbd4;--thb:#fff;--thbd:#d1d5db;--shadow:0 1px 2px rgba(16,24,40,.05)">
       <div class="body">
         <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
         <div class="grid">
@@ -167,21 +126,21 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
           <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
         </div>
         <div class="nav">
-          <div class="n"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
           <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
           <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
           <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
           <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
         </div>
+
       </div>
     </div>
-    <div class="cap">2 · Putih biru — bersih, terang, kartu berbayang tipis</div>
+    <div class="cap">terang, bersih, kartu putih bayangan tipis</div>
   </div>
 
-  <!-- 3 NEO-BRUTAL -->
   <div class="col">
     <div class="opt">3 · Neo-brutal</div>
-    <div class="phone v3">
+    <div class="phone v3" style="--bg:#fff7d6;--tx:#111;--mu:#555;--card:#fff;--cbd:#111;--bd:#111;--ibg:#ffe066;--iac:#111;--acc:#ff5a5f;--onacc:#fff;--sbg:#fff;--sbd:#111;--navbg:#fff;--navbd:#111;--nvi:#555;--cbb:#111;--thb:#fff;--thbd:#111;--bw:2px;--rad:18px;--irad:12px;--camrad:14px;--shadow:3px 3px 0 #111;--cbrad:5px">
       <div class="body">
         <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
         <div class="grid">
@@ -202,15 +161,366 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
           <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
         </div>
         <div class="nav">
-          <div class="n"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
           <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
           <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
           <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
           <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
         </div>
+
       </div>
     </div>
-    <div class="cap">3 · Neo-brutal — garis tebal, kuning, bayangan keras</div>
+    <div class="cap">garis tebal, kuning, bayangan keras</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">4 · Hijau alam</div>
+    <div class="phone v4" style="--bg:#f3f8f3;--tx:#10261a;--mu:#5c7065;--card:#fff;--cbd:#dcebdd;--bd:#cfe3d1;--ibg:#dcfce7;--iac:#15803d;--acc:#16a34a;--onacc:#fff;--sbg:#fff;--sbd:#cfe3d1;--navbg:#fff;--navbd:#dcebdd;--nvi:#6b7f73;--cbb:#9fbea8;--thb:#fff;--thbd:#cfe3d1">
+      <div class="body">
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="cap">segar, hijau daun, tenang</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">5 · Navy emas</div>
+    <div class="phone v5" style="--bg:#0f1b33;--tx:#e8edf7;--mu:#8fa2c4;--card:#16264a;--cbd:#24385f;--bd:#2a3f6b;--ibg:#1d3159;--iac:#eab308;--acc:#eab308;--onacc:#0f1b33;--sbg:#152647;--sbd:#2a3f6b;--navbg:#0c172b;--navbd:#22375c;--nvi:#7d90b3;--cbb:#3a4f7a;--thb:#f1f5f9;--thbd:#2a3f6b">
+      <div class="body">
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="cap">biru tua + emas, kesan premium</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">6 · Ungu neon</div>
+    <div class="phone v6" style="--bg:#170d2b;--tx:#ede9fe;--mu:#a78bfa;--card:#231545;--cbd:#35216b;--bd:#3b2673;--ibg:#2a1a52;--iac:#c4b5fd;--acc:#a855f7;--onacc:#fff;--sbg:#20143e;--sbd:#3b2673;--navbg:#130a24;--navbd:#2c1b55;--nvi:#9c86c9;--cbb:#4a3590;--thb:#efeaff;--thbd:#3b2673">
+      <div class="body">
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="cap">ungu gelap, aksen neon</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">7 · Pastel</div>
+    <div class="phone v7" style="--bg:linear-gradient(160deg,#fde7f3,#e0f2fe);--tx:#1f2937;--mu:#6b7280;--card:rgba(255,255,255,.86);--cbd:#fff;--bd:#f5d0e6;--ibg:#fce7f3;--iac:#be185d;--acc:#db2777;--onacc:#fff;--sbg:rgba(255,255,255,.85);--sbd:#fff;--navbg:rgba(255,255,255,.92);--navbd:#f1d9ea;--nvi:#7b6b7a;--cbb:#d8a9c5;--thb:#fff;--thbd:#f3c7e0">
+      <div class="body">
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="cap">pastel pink-biru, lembut</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">8 · Editorial</div>
+    <div class="phone v8" style="--bg:#faf8f2;--tx:#111;--mu:#4b5563;--card:#fff;--cbd:#111;--bd:#111;--ibg:#fff;--iac:#111;--acc:#111;--onacc:#fff;--sbg:#fff;--sbd:#111;--navbg:#fff;--navbd:#111;--nvi:#555;--cbb:#111;--thb:#fff;--thbd:#111;--bw:1.5px;--rad:6px;--irad:4px;--camrad:10px;--cbrad:2px;--hfont:Georgia,'Times New Roman',serif">
+      <div class="body">
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="cap">hitam-putih tegas, sudut siku, serif di judul</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">9 · Terminal</div>
+    <div class="phone v9" style="--bg:#0a0f0a;--tx:#d1fae5;--mu:#6ee7b7;--card:#0f1a0f;--cbd:#1f3b1f;--bd:#1f3b1f;--ibg:#102310;--iac:#22c55e;--acc:#22c55e;--onacc:#052e16;--sbg:#0f1a0f;--sbd:#1f3b1f;--navbg:#0a0f0a;--navbd:#1f3b1f;--nvi:#4ade80;--cbb:#2f5c2f;--thb:#d1fae5;--thbd:#1f3b1f;--rad:4px;--irad:2px;--camrad:4px;--cbrad:2px;--font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--hfont:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+      <div class="body">
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="cap">monospace hijau di atas hitam</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">10 · Synthwave</div>
+    <div class="phone v10" style="--bg:linear-gradient(180deg,#1a0b2e,#2b0f45);--tx:#fdf4ff;--mu:#c084fc;--card:#24103e;--cbd:#43206e;--bd:#4c257c;--ibg:#2b1450;--iac:#f0abfc;--acc:#ec4899;--onacc:#fff;--sbg:#200d3a;--sbd:#4c257c;--navbg:#160827;--navbd:#3b1a63;--nvi:#a78bfa;--cbb:#6d3fa8;--thb:#fdf4ff;--thbd:#4c257c;--shadow:0 0 16px rgba(236,72,153,.16)">
+      <div class="body">
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="cap">gradien ungu-pink, glow neon</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">11 · Material You</div>
+    <div class="phone v11" style="--bg:#f3edf7;--tx:#1d1b20;--mu:#49454f;--card:#f7f2fa;--cbd:#e6e0e9;--bd:#e6e0e9;--ibg:#eaddff;--iac:#21005d;--acc:#6750a4;--onacc:#fff;--sbg:#ece6f0;--sbd:#ece6f0;--navbg:#f3edf7;--navbd:#e6e0e9;--nvi:#49454f;--cbb:#79747e;--thb:#fff;--thbd:#cac4d0;--irad:16px">
+      <div class="body">
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="cap">lavender Android 13, lembut</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">12 · Kopi gelap</div>
+    <div class="phone v12" style="--bg:#1a120c;--tx:#f5e9dd;--mu:#b9a08a;--card:#241811;--cbd:#3a2a1f;--bd:#3a2a1f;--ibg:#2c1d14;--iac:#d9a066;--acc:#c47a3d;--onacc:#1a120c;--sbg:#20160f;--sbd:#3a2a1f;--navbg:#150e09;--navbd:#32231a;--nvi:#a58b74;--cbb:#5a4433;--thb:#f5e9dd;--thbd:#3a2a1f">
+      <div class="body">
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="cap">coklat sangrai + tembaga</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">13 · Oranye ceria</div>
+    <div class="phone v13" style="--bg:#fff5e8;--tx:#1f1300;--mu:#7a5c3a;--card:#fff;--cbd:#fde3c2;--bd:#fbd9ae;--ibg:#ffedd5;--iac:#ea580c;--acc:#f97316;--onacc:#fff;--sbg:#fff;--sbd:#fbd9ae;--navbg:#fff;--navbd:#fde3c2;--nvi:#8a6a45;--cbb:#d9b48a;--thb:#fff;--thbd:#fbd9ae;--rad:24px;--irad:16px">
+      <div class="body">
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="cap">oranye hangat, ceria</div>
   </div>
 
 </div>
