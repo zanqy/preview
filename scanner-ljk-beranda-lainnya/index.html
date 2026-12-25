@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanner Lembar — layar lain</title>
+<style>
+:root{--maroon:#8f2b1f;--paper:#fbf4e1;--paper2:#fffaf0;--ink:#2a211a;--soft:#6b5c4a;--line:#d8c7a5;--cream:#f2ead6;--cream2:#f2dcc2}
+*{box-sizing:border-box}
+body{margin:0;background:#e7dcc6;color:var(--ink);font-family:Georgia,'Times New Roman',serif;padding:26px 18px 40px}
+.top{font:13px system-ui;color:#6b6455;margin:0 0 18px}
+.top b{font-family:Georgia,serif;color:var(--maroon);font-size:16px}
+.board{display:flex;flex-wrap:wrap;gap:26px;justify-content:center}
+.step{width:340px;display:flex;flex-direction:column;align-items:center}
+.phone{width:340px;height:720px;background:var(--paper);border:1px solid #cdb992;border-radius:18px;
+  box-shadow:0 14px 30px rgba(60,45,20,.25);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.cap{font:12px system-ui;color:#5e5748;margin:10px 4px 0;text-align:center;max-width:330px}
+.appbar{display:flex;align-items:center;gap:8px;padding:18px 18px 6px}
+.appbar .bk{font-size:22px;color:var(--maroon);line-height:1}
+.appbar h2{margin:0;font-size:20px;font-weight:600}
+.body{flex:1;overflow-y:auto;padding:0 18px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.bottom{flex:none;padding:12px 18px 18px;background:linear-gradient(transparent,var(--paper) 30%)}
+.btn{width:100%;height:50px;background:var(--maroon);color:var(--paper);border:0;border-radius:14px;
+  font:600 15.5px Georgia,serif;letter-spacing:.01em;box-shadow:0 3px 10px rgba(143,43,31,.25)}
+.stepno{font:11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:6px 0 0}
+.bigq{font-size:27px;line-height:1.15;margin:8px 0 18px}
+.field{border-bottom:1.5px solid var(--ink);padding:6px 2px 8px;margin-bottom:6px}
+.field .lab{display:block;font:10.5px system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.field .val{font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chips span{font:12.5px system-ui;border:1px solid var(--line);border-radius:99px;padding:7px 14px;color:var(--soft);background:var(--paper2)}
+.chips span.sel{background:var(--maroon);color:var(--paper);border-color:var(--maroon)}
+.meta{font:12.5px system-ui;color:var(--soft);margin-top:18px}
+.sumline{font:12.5px system-ui;color:var(--soft);margin:2px 0 14px}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{border:1px solid #ecdfc4;background:var(--paper2);border-radius:15px;padding:14px 16px}
+.card .row{display:flex;align-items:center;gap:10px}
+.card b{display:block;font-size:16px}
+.card i{display:block;font-style:normal;font:12px system-ui;color:var(--soft);margin-top:3px}
+.card .grow{flex:1}
+.card .chev{color:var(--soft);font-size:20px}
+.card.todo{opacity:.5}
+.thumbs{display:flex;gap:5px;margin-top:10px}
+.thumbs div{width:30px;height:40px;border:1px solid var(--line);background:#fff;border-radius:4px}
+.pbar{height:6px;background:#eadfc6;border-radius:99px;overflow:hidden;margin-top:10px}
+.pbar i{display:block;height:100%;background:var(--maroon);border-radius:99px}
+.card .missing{color:var(--maroon);font:12px system-ui;margin-top:8px}
+.khead{display:flex;justify-content:space-between;font:12px system-ui;color:var(--soft);margin:2px 0 4px}
+.kblock{font:10.5px system-ui;letter-spacing:.14em;color:var(--soft);margin:14px 0 4px;text-transform:uppercase}
+.krow{display:flex;align-items:center;margin:4px 0}
+.knum{width:24px;text-align:right;font:12px system-ui;color:var(--soft);margin-right:6px}
+.kcell{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.kcell span{text-align:center;font:12.5px system-ui;line-height:28px;height:28px;border-radius:14px;color:#9a8c78}
+.kcell span.on{background:var(--maroon);color:var(--paper);font-weight:700}
+.prow{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #eadfc6}
+.prow:last-child{border-bottom:0}
+.prow .nm{flex:1}
+.prow .nm b{display:block;font-size:15.5px}
+.prow .nm i{display:block;font-style:normal;font:12px system-ui;color:var(--soft);margin-top:2px}
+.prow .num{font-size:20px;font-weight:700;color:var(--maroon)}
+.capnilai{display:block;font:12px system-ui;color:var(--maroon);margin-top:6px}
+@media(max-width:760px){.step{width:100%}.phone{width:min(340px,100%)}}
+</style>
+</head>
+<body>
+<div class="top"><b>Scanner Lembar</b> · layar lain (gaya beranda baru)</div>
+<div class="board">
+
+  <!-- 1 UJIAN BARU -->
+  <div class="step">
+    <div class="phone">
+      <div class="appbar"><span class="bk">←</span><h2>Ujian baru</h2></div>
+      <div class="body">
+        <div class="stepno">Langkah 1 dari 3</div>
+        <div class="bigq">Ujian apa ini?</div>
+        <div class="field"><span class="lab">Nama ujian</span><span class="val">UAS Matematika</span></div>
+        <div class="chips"><span class="sel">UAS</span><span>PTS</span><span>Kuis</span><span>Latihan</span></div>
+        <div class="meta">LJK 35 PG · 35 soal · 5 pilihan A–E</div>
+      </div>
+      <div class="bottom"><button class="btn">Lanjut: scan lembar →</button></div>
+    </div>
+    <div class="cap">Ujian baru — field nama, chip nama cepat, info format</div>
+  </div>
+
+  <!-- 2 UJIAN -->
+  <div class="step">
+    <div class="phone">
+      <div class="appbar"><span class="bk">←</span><h2>UAS Matematika</h2></div>
+      <div class="body">
+        <div class="sumline">5 lembar · 35 soal · nilai 0–70</div>
+        <div class="cards">
+          <div class="card"><div class="row"><div class="grow"><b>Lembar</b><i>5 lembar ter-scan</i></div><span class="chev">›</span></div>
+            <div class="thumbs"><div></div><div></div><div></div><div></div><div></div></div></div>
+          <div class="card"><div class="row"><div class="grow"><b>Kunci jawaban</b><i>34 / 35 nomor</i></div><span class="chev">›</span></div>
+            <div class="pbar"><i style="width:97%"></i></div>
+            <div class="missing">1 nomor belum diisi — no. 14</div></div>
+          <div class="card todo"><div class="row"><div class="grow"><b>Nilai</b><i>Selesaikan kunci dulu</i></div><span class="chev">›</span></div></div>
+        </div>
+      </div>
+      <div class="bottom"><button class="btn">Lengkapi kunci (no. 14)</button></div>
+    </div>
+    <div class="cap">Ujian — kartu Lembar / Kunci / Nilai, ada progres & nomor yang belum</div>
+  </div>
+
+  <!-- 3 KUNCI -->
+  <div class="step">
+    <div class="phone">
+      <div class="appbar"><span class="bk">←</span><h2>Kunci jawaban</h2></div>
+      <div class="body">
+        <div class="khead"><span>34 / 35 nomor terisi</span><span>1 kosong</span></div>
+        <div class="kblock">Nomor 1–15</div>
+        <div class="krow"><span class="knum">1</span><div class="kcell"><span></span><span class="on">B</span><span></span><span></span><span></span></div></div>
+        <div class="krow"><span class="knum">2</span><div class="kcell"><span></span><span></span><span class="on">C</span><span></span><span></span></div></div>
+        <div class="krow"><span class="knum">3</span><div class="kcell"><span class="on">A</span><span></span><span></span><span></span><span></span></div></div>
+        <div class="kblock">Nomor 16–30</div>
+        <div class="krow"><span class="knum">16</span><div class="kcell"><span></span><span></span><span></span><span></span><span class="on">E</span></div></div>
+        <div class="krow"><span class="knum">17</span><div class="kcell"><span></span><span></span><span></span><span class="on">D</span><span></span></div></div>
+        <div class="kblock">Nomor 31–35</div>
+        <div class="krow"><span class="knum">31</span><div class="kcell"><span></span><span class="on">B</span><span></span><span></span><span></span></div></div>
+      </div>
+      <div class="bottom"><button class="btn">Lanjut ke nilai →</button></div>
+    </div>
+    <div class="cap">Kunci jawaban — per blok 15/15/5, pilihan bulat marun</div>
+  </div>
+
+  <!-- 4 NILAI -->
+  <div class="step">
+    <div class="phone">
+      <div class="appbar"><span class="bk">←</span><h2>Penilaian LJK</h2></div>
+      <div class="body">
+        <div class="sumline">5 lembar · kunci 35/35 · 2 poin per benar</div>
+        <div class="cards">
+          <div class="card"><div class="prow" style="border-bottom:0;padding:0">
+            <div class="nm"><b>Halaman 1</b><i>Benar 33 · Salah 1 · Kosong 1</i></div>
+            <span class="num">66</span>
+          </div><span class="capnilai">Cap nilai di gambar</span></div>
+          <div class="card"><div class="prow" style="border-bottom:0;padding:0">
+            <div class="nm"><b>Halaman 2</b><i>Benar 35 · Salah 0 · Kosong 0</i></div>
+            <span class="num">70</span>
+          </div><span class="capnilai">Cap nilai di gambar</span></div>
+          <div class="card"><div class="prow" style="border-bottom:0;padding:0">
+            <div class="nm"><b>Halaman 3</b><i>Benar 30 · Salah 3 · Kosong 2</i></div>
+            <span class="num">60</span>
+          </div><span class="capnilai">Cap nilai di gambar</span></div>
+        </div>
+      </div>
+      <div class="bottom"><button class="btn">Selesai</button></div>
+    </div>
+    <div class="cap">Penilaian LJK — kartu per halaman: benar/salah/kosong, nilai, cap</div>
+  </div>
+
+</div>
+</body>
+</html>
