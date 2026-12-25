@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanner Lembar — Pastel: 4 varian</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9e2d6;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#222;padding:26px 16px 40px}
+.top{font-size:13px;color:#555;margin:0 0 16px}
+.top b{font-size:15px;color:#111}
+.board{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;align-items:flex-start}
+.col{width:340px;display:flex;flex-direction:column;align-items:center}
+.opt{font:700 14px system-ui;margin:0 0 8px}
+.cap{font:12px system-ui;color:#555;margin:8px 0 0;text-align:center;max-width:320px}
+.phone{width:340px;height:720px;display:flex;flex-direction:column;overflow:hidden;position:relative;
+  background:linear-gradient(160deg,#fde7f3,#e0f2fe);color:#1f2937;border:1px solid #f5d0e6;border-radius:22px}
+.body{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0;position:relative;z-index:1}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.srch{margin:14px 14px 2px;height:44px;border-radius:13px;display:flex;align-items:center;gap:9px;padding:0 13px;font-size:14px;
+  background:rgba(255,255,255,.82);border:1px solid #fff;color:#6b7280}
+.srch input{border:0;background:transparent;outline:none;font-family:inherit;font-size:14px;color:#374151;flex:1;min-width:0}
+.srch input::placeholder{color:#9aa0ad}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 4px;padding:16px 10px 4px}
+.sc{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#fce7f3;color:#be185d}
+.sc.primary .ic{background:#db2777;color:#fff}
+.sc span{font:11.5px/1.25 system-ui;text-align:center;color:#1f2937}
+.sect{display:flex;align-items:baseline;justify-content:space-between;padding:14px 18px 8px}
+.sect h3{margin:0;font-size:19px;font-weight:700;color:#1f2937}
+.sect a{font:12px system-ui;text-decoration:none;color:#db2777}
+.list{flex:1;min-height:0;overflow-y:auto;padding:0 12px 10px;display:flex;flex-direction:column;gap:9px;scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.item{display:flex;align-items:center;gap:12px;padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.85);border:1px solid #fff}
+.thumb{width:44px;height:58px;flex:none;border-radius:5px;position:relative;overflow:hidden;background:#fff;border:1px solid #f3c7e0}
+.thumb:after{content:"";position:absolute;left:5px;right:5px;top:8px;bottom:8px;opacity:.45;
+  background:repeating-linear-gradient(0deg,transparent 0 5px,#c79bb5 5px 6px),repeating-linear-gradient(90deg,transparent 0 8px,#c79bb5 8px 9px)}
+.meta{flex:1;min-width:0}
+.meta b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1f2937}
+.meta i{display:block;font-style:normal;font:11.5px system-ui;margin-top:2px;color:#6b7280}
+.cb{width:20px;height:20px;flex:none;border-radius:6px;border:1.5px solid #d8a9c5}
+.nav{height:64px;flex:none;display:grid;grid-template-columns:1fr 1fr 70px 1fr 1fr;align-items:center;background:rgba(255,255,255,.9);border-top:1px solid #f1d9ea}
+.n{display:flex;flex-direction:column;align-items:center;gap:3px;font:11px system-ui;font-weight:500;color:#7b6b7a}
+.n.on{color:#db2777;font-weight:700}
+.cam{width:56px;height:56px;display:grid;place-items:center;margin:0 auto;transform:translateY(-7px);background:#db2777;color:#fff;border-radius:50%}
+/* P1 blob + kaca */
+.p1:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(244,114,182,.42);filter:blur(46px);top:-70px;right:-60px;z-index:0}
+.p1:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(125,211,252,.5);filter:blur(46px);bottom:30px;left:-80px;z-index:0}
+.p1 .item{background:rgba(255,255,255,.58);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.75)}
+.p1 .srch{background:rgba(255,255,255,.5);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7)}
+.p1 .nav{background:rgba(255,255,255,.55);backdrop-filter:blur(12px)}
+/* P2 ikon warna-warni */
+.p2 .grid .sc:nth-child(2) .ic{background:#d7ecff;color:#1d4ed8}
+.p2 .grid .sc:nth-child(3) .ic{background:#d9f7e8;color:#047857}
+.p2 .grid .sc:nth-child(4) .ic{background:#fff3c4;color:#b45309}
+.p2 .grid .sc:nth-child(5) .ic{background:#e6e0ff;color:#5b21b6}
+.p2 .grid .sc:nth-child(6) .ic{background:#ffe1d6;color:#c2410c}
+.p2 .grid .sc:nth-child(7) .ic{background:#d9f2f7;color:#0e7490}
+.p2 .grid .sc:nth-child(8) .ic{background:#fde2f3;color:#be185d}
+/* P3 sapa */
+.greet{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 2px}
+.greet b{display:block;font-size:19px;color:#1f2937}
+.greet span{display:block;font:12px system-ui;color:#6b7280;margin-top:2px}
+.ava{width:38px;height:38px;border-radius:50%;background:#fbcfe8;color:#9d174d;display:grid;place-items:center;font:600 15px system-ui}
+/* P4 hero */
+.hero{margin:10px 14px 0;border-radius:18px;padding:14px 16px;color:#fff;background:linear-gradient(120deg,#f472b6,#a78bfa);box-shadow:0 8px 20px rgba(168,85,247,.25)}
+.hero span{display:block;font:12px system-ui;opacity:.92}
+.hero b{display:block;font-size:18px;margin-top:2px}
+.hero i{display:block;font-style:normal;font:12px system-ui;opacity:.92;margin-top:2px}
+.hbtn{display:inline-block;margin-top:11px;background:#fff;color:#be185d;border-radius:99px;padding:7px 14px;font:600 12px system-ui}
+.p4 .sect{padding-top:10px}
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 15l-4.5-4.5L7 19"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/><path d="M15.5 15.5l1.5 1.5 2.5-3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="3.5"/><path d="M12 12h8.5M17 12v3M20 12v2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8A1.5 1.5 0 0 1 20.5 9v8A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17z"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2.1-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2.1 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2.1 1.2L10 21h4l.5-2.6a7 7 0 0 0 2.1-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9"/><circle cx="12" cy="16.6" r=".7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5L12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M4.5 7.5l7.5 4 7.5-4M12 11.5v8M4.5 7.5v9L12 20.5l7.5-4v-9L12 3.5z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 4-4.5 7-4.5s5.8 1.2 7 4.5"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.5h3l1.6-2.3h6.8L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3"/></symbol>
+</svg>
+
+<div class="top"><b>Scanner Lembar · Pastel</b> — 4 varian: <b>P1</b> blob+kaca, <b>P2</b> ikon warna, <b>P3</b> sapa, <b>P4</b> hero. Pilih.</div>
+<div class="board">
+  <div class="col">
+    <div class="opt">P1 · Blob + kaca</div>
+    <div class="phone p1">
+      <div class="body">
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">P1 — blob pink-biru blur di belakang, kartu kaca tembus pandang</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">P2 · Ikon warna</div>
+    <div class="phone p2">
+      <div class="body">
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">P2 — tiap pintasan punya warna pastel sendiri (8 warna)</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">P3 · Sapa</div>
+    <div class="phone p3">
+      <div class="body">
+        <div class="greet"><div><b>Selamat pagi, Bu</b><span>Kamis, 25 Desember</span></div><span class="ava">S</span></div>
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">P3 — sapaan + tanggal + avatar di atas, tetap pastel</div>
+  </div>
+
+  <div class="col">
+    <div class="opt">P4 · Hero</div>
+    <div class="phone p4">
+      <div class="body">
+        <div class="hero"><span>Ujian terakhir</span><b>UAS Matematika</b><i>5 lembar · nilai 66 / 70</i><span class="hbtn">Lihat nilai</span></div>
+        <div class="srch"><svg class="i"><use href="#i-search"/></svg><input placeholder="Cari ujian"></div>
+        <div class="grid">
+          <button class="sc primary"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-img"/></svg></span><span>Impor</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span><span>Model</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Setelan</span></button>
+          <button class="sc"><span class="ic"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+        </div>
+        <div class="sect"><h3>Terkini</h3><a href="#">Lihat semua ›</a></div>
+        <div class="list">
+          <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 · 5 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 · 3 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 · 2 lembar</i></div><span class="cb"></span></div>
+          <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div><span class="cb"></span></div>
+        </div>
+        <div class="nav">
+          <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+          <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+          <div class="cam"><svg class="i"><use href="#i-cam"/></svg></div>
+          <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+          <div class="n"><svg class="i"><use href="#i-user"/></svg>Saya</div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">P4 — kartu hero gradien "Ujian terakhir" dengan tombol lihat nilai</div>
+  </div>
+
+</div>
+</body>
+</html>
