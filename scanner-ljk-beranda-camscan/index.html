@@ -34,10 +34,11 @@ body{margin:0;background:#e7dcc6;color:var(--ink);font-family:Georgia,'Times New
 .meta b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta i{display:block;font-style:normal;font:12px system-ui;color:var(--soft);margin-top:3px}
 .cb{width:21px;height:21px;flex:none;border:1.5px solid #bfa984;border-radius:5px;margin-left:2px}
-.fab{position:absolute;right:18px;bottom:84px;width:58px;height:58px;border-radius:50%;background:var(--maroon);color:var(--paper);
-  display:grid;place-items:center;box-shadow:0 5px 14px rgba(60,30,10,.34)}
-.nav{height:66px;flex:none;background:var(--paper2);border-top:1px solid #e0d2b0;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding-bottom:2px}
+.cam{width:60px;height:60px;border-radius:50%;background:var(--maroon);color:var(--paper);display:grid;place-items:center;
+  box-shadow:0 4px 12px rgba(60,30,10,.32);transform:translateY(-9px);margin:0 auto}
+.nav{height:66px;flex:none;background:var(--paper2);border-top:1px solid #e0d2b0;display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;align-items:center;padding-bottom:2px}
 .n{display:flex;flex-direction:column;align-items:center;gap:4px;font:11.5px system-ui;color:#8a7a63}
+.n svg{flex:none}
 .n.on{color:var(--maroon);font-weight:700}
 @media(max-width:420px){.phone{width:100%;max-width:372px}}
 </style>
@@ -109,20 +110,12 @@ body{margin:0;background:#e7dcc6;color:var(--ink);font-family:Georgia,'Times New
         <div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 · 4 lembar</i></div>
         <span class="cb"></span>
       </div>
-      <div class="item">
-        <div class="thumb"></div>
-        <div class="meta"><b>UH Biologi Sel</b><i>21/12/2026 08.05 · 1 lembar</i></div>
-        <span class="cb"></span>
-      </div>
-    </div>
-
-    <div class="fab" aria-label="Ambil foto">
-      <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.6-2.3h6.8L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3"/></svg>
     </div>
 
     <div class="nav">
       <div class="n on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/></svg>Beranda</div>
       <div class="n"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h7A1.5 1.5 0 0 1 20 9v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17z"/></svg>File</div>
+      <div class="cam" aria-label="Ambil foto"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.6-2.3h6.8L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3"/></svg></div>
       <div class="n"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5l7.5 4 7.5-4M12 11.5v8M4.5 7.5v9L12 20.5l7.5-4v-9L12 3.5z"/></svg>Alat</div>
       <div class="n"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 4-4.5 7-4.5s5.8 1.2 7 4.5"/></svg>Saya</div>
     </div>
