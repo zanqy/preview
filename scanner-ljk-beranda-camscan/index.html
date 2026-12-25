@@ -8,37 +8,37 @@
 :root{--maroon:#8f2b1f;--paper:#fbf4e1;--paper2:#fffaf0;--ink:#2a211a;--soft:#6b5c4a;--line:#d8c7a5;--cream:#f2ead6;--cream2:#f2dcc2}
 *{box-sizing:border-box}
 body{margin:0;background:#e7dcc6;color:var(--ink);font-family:Georgia,'Times New Roman',serif;display:flex;justify-content:center;padding:24px 12px 36px}
-.phone{width:352px;height:744px;background:var(--paper);border:1px solid #c8b48d;border-radius:10px;
-  box-shadow:0 12px 28px rgba(60,45,20,.28);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.phone{width:372px;height:800px;background:var(--paper);border:1px solid #cdb992;border-radius:18px;
+  box-shadow:0 14px 30px rgba(60,45,20,.28);position:relative;overflow:hidden;display:flex;flex-direction:column}
 .body{flex:1;overflow:hidden;position:relative;display:flex;flex-direction:column}
-.searchwrap{padding:12px 12px 2px}
-.searchbox{display:flex;align-items:center;gap:8px;background:var(--cream);border:1px solid #e3d5b8;border-radius:10px;height:42px;padding:0 12px}
+.searchwrap{padding:18px 18px 4px}
+.searchbox{display:flex;align-items:center;gap:10px;background:var(--cream);border:1px solid #e6d9bd;border-radius:14px;height:48px;padding:0 15px}
 .searchbox svg{flex:none;color:var(--soft)}
-.searchbox input{flex:1;border:0;background:transparent;font:14px system-ui;color:var(--ink);outline:none}
+.searchbox input{flex:1;border:0;background:transparent;font:15px system-ui;color:var(--ink);outline:none}
 .searchbox input::placeholder{color:#8a7a63}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px;padding:12px 8px 2px}
-.sc{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer}
-.ic{width:46px;height:46px;border-radius:13px;background:var(--cream2);color:var(--maroon);display:grid;place-items:center}
-.sc.primary .ic{background:var(--maroon);color:var(--paper)}
-.sc span{font:11px/1.25 system-ui;color:#4a3f33;text-align:center}
-.secthead{display:flex;align-items:baseline;justify-content:space-between;padding:12px 18px 2px}
-.secthead h3{margin:0;font-size:18px;font-weight:600}
-.secthead a{font:12px system-ui;color:var(--maroon);text-decoration:none}
-.list{flex:1;overflow:hidden;padding:0 6px}
-.item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid #eadfc6}
-.thumb{width:46px;height:62px;flex:none;background:#fff;border:1px solid var(--line);border-radius:3px;position:relative;overflow:hidden}
-.thumb:after{content:"";position:absolute;left:5px;right:5px;top:8px;bottom:8px;
-  background:repeating-linear-gradient(0deg,transparent 0 5px,#d9cbb0 5px 6px),repeating-linear-gradient(90deg,transparent 0 8px,#d9cbb0 8px 9px);opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 6px;padding:22px 14px 8px}
+.sc{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer}
+.ic{width:52px;height:52px;border-radius:17px;background:var(--cream2);color:var(--maroon);display:grid;place-items:center}
+.sc.primary .ic{background:var(--maroon);color:var(--paper);box-shadow:0 3px 9px rgba(143,43,31,.28)}
+.sc span{font:12px/1.3 system-ui;color:#4a3f33;text-align:center}
+.secthead{display:flex;align-items:baseline;justify-content:space-between;padding:20px 22px 10px}
+.secthead h3{margin:0;font-size:21px;font-weight:600}
+.secthead a{font:12.5px system-ui;color:var(--maroon);text-decoration:none}
+.list{flex:1;overflow:hidden;padding:0 14px 74px;display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:13px;padding:10px 12px;background:var(--paper2);border:1px solid #ecdfc4;border-radius:15px}
+.thumb{width:50px;height:66px;flex:none;background:#fff;border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden}
+.thumb:after{content:"";position:absolute;left:6px;right:6px;top:9px;bottom:9px;
+  background:repeating-linear-gradient(0deg,transparent 0 5px,#d9cbb0 5px 6px),repeating-linear-gradient(90deg,transparent 0 8px,#d9cbb0 8px 9px);opacity:.7}
 .meta{flex:1;min-width:0}
-.meta b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta i{display:block;font-style:normal;font:11.5px system-ui;color:var(--soft);margin-top:2px}
-.cb{width:19px;height:19px;flex:none;border:1.5px solid #b7a382;border-radius:3px;margin-left:4px}
-.fab{position:absolute;right:14px;bottom:70px;width:54px;height:54px;border-radius:50%;background:var(--maroon);color:var(--paper);
-  display:grid;place-items:center;box-shadow:0 4px 12px rgba(60,30,10,.32)}
-.nav{height:58px;flex:none;background:var(--paper2);border-top:1px solid #dccdaa;display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
-.n{display:flex;flex-direction:column;align-items:center;gap:3px;font:10.5px system-ui;color:#8a7a63}
+.meta b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta i{display:block;font-style:normal;font:12px system-ui;color:var(--soft);margin-top:3px}
+.cb{width:21px;height:21px;flex:none;border:1.5px solid #bfa984;border-radius:5px;margin-left:2px}
+.fab{position:absolute;right:18px;bottom:84px;width:58px;height:58px;border-radius:50%;background:var(--maroon);color:var(--paper);
+  display:grid;place-items:center;box-shadow:0 5px 14px rgba(60,30,10,.34)}
+.nav{height:66px;flex:none;background:var(--paper2);border-top:1px solid #e0d2b0;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding-bottom:2px}
+.n{display:flex;flex-direction:column;align-items:center;gap:4px;font:11.5px system-ui;color:#8a7a63}
 .n.on{color:var(--maroon);font-weight:700}
-@media(max-width:400px){.phone{width:100%;max-width:352px}}
+@media(max-width:420px){.phone{width:100%;max-width:372px}}
 </style>
 </head>
 <body>
@@ -46,42 +46,42 @@ body{margin:0;background:#e7dcc6;color:var(--ink);font-family:Georgia,'Times New
   <div class="body">
     <div class="searchwrap">
       <div class="searchbox">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
         <input type="text" placeholder="Cari ujian" aria-label="Cari ujian">
       </div>
     </div>
 
     <div class="grid">
       <button class="sc primary" aria-label="Scan">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/></svg></span>
         <span>Scan</span>
       </button>
-      <button class="sc" aria-label="Impor Gambar">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 15l-4.5-4.5L7 19"/></svg></span>
-        <span>Impor Gambar</span>
+      <button class="sc" aria-label="Impor gambar">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 15l-4.5-4.5L7 19"/></svg></span>
+        <span>Impor</span>
       </button>
       <button class="sc" aria-label="Nilai LJK">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/><path d="M15.5 15.5l1.5 1.5 2.5-3"/></svg></span>
-        <span>Nilai LJK</span>
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/><path d="M15.5 15.5l1.5 1.5 2.5-3"/></svg></span>
+        <span>Nilai</span>
       </button>
-      <button class="sc" aria-label="Kunci Jawaban">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="12" r="3.5"/><path d="M12 12h8.5M17 12v3M20 12v2"/></svg></span>
-        <span>Kunci Jawaban</span>
+      <button class="sc" aria-label="Kunci jawaban">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="12" r="3.5"/><path d="M12 12h8.5M17 12v3M20 12v2"/></svg></span>
+        <span>Kunci</span>
       </button>
       <button class="sc" aria-label="File">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8A1.5 1.5 0 0 1 20.5 9v8A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17z"/></svg></span>
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8A1.5 1.5 0 0 1 20.5 9v8A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17z"/></svg></span>
         <span>File</span>
       </button>
       <button class="sc" aria-label="Model LJK">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/></svg></span>
-        <span>Model LJK</span>
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/></svg></span>
+        <span>Model</span>
       </button>
-      <button class="sc" aria-label="Pengaturan">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2.1-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2.1 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2.1 1.2L10 21h4l.5-2.6a7 7 0 0 0 2.1-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg></span>
-        <span>Pengaturan</span>
+      <button class="sc" aria-label="Setelan">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2.1-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2.1 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2.1 1.2L10 21h4l.5-2.6a7 7 0 0 0 2.1-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg></span>
+        <span>Setelan</span>
       </button>
       <button class="sc" aria-label="Bantuan">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9"/><circle cx="12" cy="16.6" r=".7" fill="currentColor" stroke="none"/></svg></span>
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9"/><circle cx="12" cy="16.6" r=".7" fill="currentColor" stroke="none"/></svg></span>
         <span>Bantuan</span>
       </button>
     </div>
@@ -116,14 +116,14 @@ body{margin:0;background:#e7dcc6;color:var(--ink);font-family:Georgia,'Times New
     </div>
 
     <div class="fab" aria-label="Ambil foto">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.6-2.3h6.8L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3"/></svg>
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.6-2.3h6.8L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3"/></svg>
     </div>
 
     <div class="nav">
-      <div class="n on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/></svg>Beranda</div>
-      <div class="n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h7A1.5 1.5 0 0 1 20 9v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17z"/></svg>File</div>
-      <div class="n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5l7.5 4 7.5-4M12 11.5v8M4.5 7.5v9L12 20.5l7.5-4v-9L12 3.5z"/></svg>Alat</div>
-      <div class="n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 4-4.5 7-4.5s5.8 1.2 7 4.5"/></svg>Saya</div>
+      <div class="n on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/></svg>Beranda</div>
+      <div class="n"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h7A1.5 1.5 0 0 1 20 9v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17z"/></svg>File</div>
+      <div class="n"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5l7.5 4 7.5-4M12 11.5v8M4.5 7.5v9L12 20.5l7.5-4v-9L12 3.5z"/></svg>Alat</div>
+      <div class="n"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 4-4.5 7-4.5s5.8 1.2 7 4.5"/></svg>Saya</div>
     </div>
   </div>
 </div>
