@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanner Lembar — beranda</title>
+<style>
+:root{--bg:#121212;--card:#1c1c1e;--line:#262626;--tx:#f5f5f5;--mu:#9a9a9a;--acc:#2dd4bf}
+*{box-sizing:border-box}
+body{margin:0;background:#070707;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;justify-content:center;padding:20px 12px 30px}
+.phone{width:min(372px,100vw - 24px);height:800px;background:var(--bg);color:var(--tx);border:1px solid #242424;border-radius:26px;
+  overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 16px 34px rgba(0,0,0,.55)}
+.status{display:flex;justify-content:space-between;padding:12px 20px 0;font:600 12px system-ui;color:#d0d0d0}
+.content{flex:1;display:flex;flex-direction:column;min-height:0}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.searchrow{display:flex;align-items:center;padding:10px 16px 0}
+.search{flex:1;height:46px;border-radius:23px;background:#242424;display:flex;align-items:center;gap:10px;padding:0 16px;color:#8f8f8f;font-size:14px}
+.search svg{flex:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 4px;padding:20px 10px 2px}
+.sc{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.ic{height:38px;display:grid;place-items:center}
+.ic svg{width:28px;height:28px}
+.sc span{font:11.5px/1.25 system-ui;color:#d8d8d8;text-align:center}
+.c-teal{color:#2dd4bf}.c-blue{color:#4f9cf9}.c-red{color:#f87171}.c-green{color:#34d399}
+.sect{display:flex;align-items:baseline;justify-content:space-between;padding:16px 18px 8px}
+.sect h3{margin:0;font-size:19px;font-weight:700;color:#fafafa}
+.sect a{font:12.5px system-ui;text-decoration:none;color:var(--acc)}
+.banner{margin:2px 14px 6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;display:flex;align-items:center;gap:12px}
+.banner .bi{width:34px;height:34px;border-radius:9px;background:#fff;display:grid;place-items:center;color:#2563eb;flex:none}
+.banner .bi svg{width:20px;height:20px}
+.banner .bt{flex:1;font:12.5px system-ui;color:#e8e8e8;line-height:1.35}
+.banner .bx{color:#8a8a8a;font:16px system-ui;line-height:1}
+.list{flex:1;min-height:0;overflow-y:auto;padding:0 14px 84px;display:flex;flex-direction:column;scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.item{display:flex;align-items:center;gap:12px;padding:9px 2px}
+.thumb{width:44px;height:58px;flex:none;border-radius:4px;background:#f2f2f2;position:relative;overflow:hidden}
+.thumb:after{content:"";position:absolute;left:5px;right:5px;top:8px;bottom:8px;opacity:.5;
+  background:repeating-linear-gradient(0deg,transparent 0 5px,#8a8f95 5px 6px),repeating-linear-gradient(90deg,transparent 0 8px,#8a8f95 8px 9px)}
+.meta{flex:1;min-width:0}
+.meta b{display:block;font-size:15px;font-weight:600;color:#f5f5f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta i{display:block;font-style:normal;font:11.5px system-ui;color:var(--mu);margin-top:3px}
+.cb{width:20px;height:20px;flex:none;border:1.5px solid #5a5a5a;border-radius:4px}
+.fab{position:absolute;right:18px;bottom:82px;width:58px;height:58px;border-radius:50%;background:var(--acc);color:#062e2a;
+  display:grid;place-items:center;box-shadow:0 6px 16px rgba(45,212,191,.32)}
+.fab svg{width:26px;height:26px}
+.nav{height:64px;flex:none;background:#151515;border-top:1px solid #222;display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
+.n{display:flex;flex-direction:column;align-items:center;gap:3px;font:11px system-ui;color:#8a8a8a;position:relative}
+.n.on{color:var(--acc);font-weight:700}
+.badge{position:absolute;top:-5px;right:26px;background:#ef4444;color:#fff;font:600 9px system-ui;padding:1px 5px;border-radius:99px}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 15l-4.5-4.5L7 19"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/><path d="M15.5 15.5l1.5 1.5 2.5-3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="3.5"/><path d="M12 12h8.5M17 12v3M20 12v2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8A1.5 1.5 0 0 1 20.5 9v8A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17z"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2.1-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2.1 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2.1 1.2L10 21h4l.5-2.6a7 7 0 0 0 2.1-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9"/><circle cx="12" cy="16.6" r=".7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5L12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M4.5 7.5l7.5 4 7.5-4M12 11.5v8M4.5 7.5v9L12 20.5l7.5-4v-9L12 3.5z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 4-4.5 7-4.5s5.8 1.2 7 4.5"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.5h3l1.6-2.3h6.8L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3"/></symbol>
+</svg>
+
+<div class="phone">
+  <div class="status"><span>12.29</span><span>▲ ▮ ▮</span></div>
+  <div class="content">
+    <div class="searchrow">
+      <div class="search"><svg class="i"><use href="#i-search"/></svg><span>Cari</span></div>
+    </div>
+
+    <div class="grid">
+      <button class="sc"><span class="ic c-teal"><svg class="i"><use href="#i-scan"/></svg></span><span>Scan</span></button>
+      <button class="sc"><span class="ic c-blue"><svg class="i"><use href="#i-img"/></svg></span><span>Impor Gambar</span></button>
+      <button class="sc"><span class="ic c-red"><svg class="i"><use href="#i-doc"/></svg></span><span>Nilai LJK</span></button>
+      <button class="sc"><span class="ic c-green"><svg class="i"><use href="#i-key"/></svg></span><span>Kunci Jawaban</span></button>
+      <button class="sc"><span class="ic c-blue"><svg class="i"><use href="#i-folder"/></svg></span><span>File</span></button>
+      <button class="sc"><span class="ic c-teal"><svg class="i"><use href="#i-chip"/></svg></span><span>Model LJK</span></button>
+      <button class="sc"><span class="ic c-teal"><svg class="i"><use href="#i-gear"/></svg></span><span>Pengaturan</span></button>
+      <button class="sc"><span class="ic c-green"><svg class="i"><use href="#i-help"/></svg></span><span>Bantuan</span></button>
+    </div>
+
+    <div class="sect"><h3>Terkini</h3><a href="#">Lihat Semua ›</a></div>
+
+    <div class="banner">
+      <span class="bi"><svg class="i"><use href="#i-img"/></svg></span>
+      <span class="bt">Impor foto LJK dari galeri</span>
+      <span class="bx">×</span>
+    </div>
+
+    <div class="list">
+      <div class="item"><div class="thumb"></div><div class="meta"><b>UAS Matematika</b><i>24/12/2026 10.32 | 5 halaman</i></div><span class="cb"></span></div>
+      <div class="item"><div class="thumb"></div><div class="meta"><b>PTS Bahasa Indonesia</b><i>24/12/2026 09.41 | 3 halaman</i></div><span class="cb"></span></div>
+      <div class="item"><div class="thumb"></div><div class="meta"><b>Kuis Fisika Bab 2</b><i>23/12/2026 14.02 | 2 halaman</i></div><span class="cb"></span></div>
+      <div class="item"><div class="thumb"></div><div class="meta"><b>Latihan Soal Sejarah</b><i>22/12/2026 20.18 | 4 halaman</i></div><span class="cb"></span></div>
+    </div>
+  </div>
+
+  <div class="fab"><svg class="i"><use href="#i-cam"/></svg></div>
+
+  <div class="nav">
+    <div class="n on"><svg class="i"><use href="#i-home"/></svg>Beranda</div>
+    <div class="n"><svg class="i"><use href="#i-folder"/></svg>File</div>
+    <div class="n"><svg class="i"><use href="#i-cube"/></svg>Alat</div>
+    <div class="n"><span class="badge">99+</span><svg class="i"><use href="#i-user"/></svg>Saya</div>
+  </div>
+</div>
+</body>
+</html>
