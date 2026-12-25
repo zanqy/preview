@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="Grafik batang akurasi di lima lembar berlabel untuk 10 model">
+<style>.lbl{font:11.5px ui-monospace,Menlo,Consolas,monospace;fill:#cbd8d2}.val{font:11px ui-monospace,Menlo,Consolas,monospace;fill:#e7eee9}.tick{font:10px ui-monospace,Menlo,Consolas,monospace;fill:#64766f}.grid{stroke:rgba(231,238,233,.13);stroke-width:1}</style>
+<line class="grid" x1="208.0" x2="208.0" y1="16" y2="335"/>
+<text class="tick" x="208.0" y="354" text-anchor="middle">90%</text>
+<line class="grid" x1="310.4" x2="310.4" y1="16" y2="335"/>
+<text class="tick" x="310.4" y="354" text-anchor="middle">92%</text>
+<line class="grid" x1="412.8" x2="412.8" y1="16" y2="335"/>
+<text class="tick" x="412.8" y="354" text-anchor="middle">94%</text>
+<line class="grid" x1="515.2" x2="515.2" y1="16" y2="335"/>
+<text class="tick" x="515.2" y="354" text-anchor="middle">96%</text>
+<line class="grid" x1="617.6" x2="617.6" y1="16" y2="335"/>
+<text class="tick" x="617.6" y="354" text-anchor="middle">98%</text>
+<line class="grid" x1="720.0" x2="720.0" y1="16" y2="335"/>
+<text class="tick" x="720.0" y="354" text-anchor="middle">100%</text>
+<text class="lbl" x="198" y="34.7" text-anchor="end">ms v2 + 2k OR</text>
+<rect x="208.0" y="20" width="430.1" height="21" rx="3" fill="#99f6e4" opacity=".9"/>
+<text class="val" x="646.1" y="34.7">98,40%</text>
+<text class="lbl" x="198" y="66.7" text-anchor="end">ms v2</text>
+<rect x="208.0" y="52" width="412.7" height="21" rx="3" fill="#5eead4" opacity=".9"/>
+<text class="val" x="628.7" y="66.7">98,06%</text>
+<text class="lbl" x="198" y="98.7" text-anchor="end">mr v2</text>
+<rect x="208.0" y="84" width="406.5" height="21" rx="3" fill="#5eead4" opacity=".9"/>
+<text class="val" x="622.5" y="98.7">97,94%</text>
+<text class="lbl" x="198" y="130.7" text-anchor="end">ms 2k v5</text>
+<rect x="208.0" y="116" width="400.9" height="21" rx="3" fill="#2dd4bf" opacity=".9"/>
+<text class="val" x="616.9" y="130.7">97,83%</text>
+<text class="lbl" x="198" y="162.7" text-anchor="end">mr 2k v5</text>
+<rect x="208.0" y="148" width="389.1" height="21" rx="3" fill="#94a3b8" opacity=".9"/>
+<text class="val" x="605.1" y="162.7">97,60%</text>
+<text class="lbl" x="198" y="194.7" text-anchor="end">mr v3 · W&amp;B</text>
+<rect x="208.0" y="180" width="389.1" height="21" rx="3" fill="#94a3b8" opacity=".9"/>
+<text class="val" x="605.1" y="194.7">97,60%</text>
+<text class="lbl" x="198" y="226.7" text-anchor="end">mr v1</text>
+<rect x="208.0" y="212" width="359.9" height="21" rx="3" fill="#94a3b8" opacity=".9"/>
+<text class="val" x="575.9" y="226.7">97,03%</text>
+<text class="lbl" x="198" y="258.7" text-anchor="end">ms biner</text>
+<rect x="208.0" y="244" width="359.9" height="21" rx="3" fill="#94a3b8" opacity=".9"/>
+<text class="val" x="575.9" y="258.7">97,03%</text>
+<text class="lbl" x="198" y="290.7" text-anchor="end">ms v1</text>
+<rect x="208.0" y="276" width="353.8" height="21" rx="3" fill="#94a3b8" opacity=".9"/>
+<text class="val" x="569.8" y="290.7">96,91%</text>
+<text class="lbl" x="198" y="322.7" text-anchor="end">big96 · MobileNet</text>
+<rect x="208.0" y="308" width="126.0" height="21" rx="3" fill="#f87171" opacity=".9"/>
+<text class="val" x="342.0" y="322.7">92,46%</text>
+<text class="tick" x="208" y="380">skala 90–100%, bukan nol · 875 sel (197 coret · 678 kosong) · 5 lembar template uji</text>
+</svg>

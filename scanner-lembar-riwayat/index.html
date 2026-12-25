@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scanner Lembar · Catatan Perjalanan 0.1.0 → 0.12.1</title>
+<meta name="description" content="Catatan panjang dari sesi guru: perjalanan 32 nomor versi Scanner Lembar dan perjuangan melatih model LJK, dari 192 siswa sampai 90.000 sel.">
+<style>
+:root{
+  --bg:#0b1110; --bg2:#0d1614; --panel:#111b18; --panel2:#15221e;
+  --ink:#e7eee9; --body:#c6d2cd; --muted:#94a69f; --faint:#5e726b;
+  --line:rgba(231,238,233,.12); --line2:rgba(231,238,233,.07);
+  --teal:#2dd4bf; --teal-soft:#99f6e4; --teal-dim:rgba(45,212,191,.12);
+  --amber:#f4b860; --red:#ff8a7a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:82px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:17px; line-height:1.78;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(1000px 640px at 82% -8%, rgba(45,212,191,.14), transparent 62%),
+    radial-gradient(820px 560px at -12% 28%, rgba(244,184,96,.06), transparent 65%),
+    linear-gradient(180deg,#0b1110 0%,#0a100f 100%);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.28;
+  background-image:linear-gradient(rgba(231,238,233,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(231,238,233,.035) 1px, transparent 1px);
+  background-size:88px 88px;
+  mask-image:linear-gradient(180deg, #000, transparent 85%);
+  -webkit-mask-image:linear-gradient(180deg, #000, transparent 85%);
+}
+a{color:var(--teal)}
+::selection{background:rgba(45,212,191,.28); color:#fff}
+
+.progress{position:fixed; top:0; left:0; right:0; height:2px; z-index:80; background:rgba(255,255,255,.04)}
+.progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--teal),var(--teal-soft)); box-shadow:0 0 14px rgba(45,212,191,.65)}
+
+.topbar{
+  position:fixed; top:0; left:0; right:0; height:48px; z-index:70;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:0 22px; background:rgba(11,17,16,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  font:10.5px var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+}
+.topbar a{color:var(--ink); text-decoration:none}
+.topbar a:hover{color:var(--teal)}
+.tb-center{color:var(--faint)}
+.tb-right{color:var(--teal)}
+@media(max-width:640px){ .tb-center{display:none} .topbar{padding:0 22px} }
+
+.masthead{max-width:1180px; margin:0 auto; padding:132px 28px 88px; min-height:94vh; display:flex; align-items:center}
+.mast-grid{display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:clamp(32px,6vw,88px); align-items:center; width:100%}
+.eyebrow{font:11px var(--mono); letter-spacing:.22em; text-transform:uppercase; color:var(--teal); margin:0 0 20px}
+h1{
+  font-family:var(--serif); font-weight:600; margin:0 0 28px;
+  font-size:clamp(4.2rem,11.5vw,9.2rem); line-height:.84; letter-spacing:-.05em;
+}
+h1 .em{font-style:italic; color:var(--ink)}
+h1 .dot{color:var(--teal)}
+.dek{font-size:clamp(17px,1.5vw,20.5px); line-height:1.68; color:var(--muted); max-width:56ch; margin:0 0 30px}
+.dek strong{color:var(--ink); font-weight:600}
+.stats{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:0 0 26px}
+.stat{padding:16px 14px 15px 0; border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block; font-family:var(--serif); font-weight:600; font-size:clamp(1.5rem,2.4vw,2.05rem); line-height:1; letter-spacing:-.02em; color:var(--ink)}
+.stat span{display:block; margin-top:7px; font:9.5px var(--mono); letter-spacing:.09em; text-transform:uppercase; color:var(--faint); line-height:1.4}
+.scrollnote{font:10.5px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--faint)}
+.scrollnote b{color:var(--teal); font-weight:400}
+.mast-phone{margin:0; justify-self:end; width:100%; max-width:300px}
+.phone{
+  position:relative; background:#040706; border:1px solid rgba(255,255,255,.16); border-radius:38px; padding:8px;
+  box-shadow:0 40px 90px rgba(0,0,0,.62), 0 0 0 1px rgba(45,212,191,.08), 0 0 100px rgba(45,212,191,.13);
+  transform:rotate(1.6deg);
+}
+.phone img{display:block; width:100%; height:auto; border-radius:31px}
+.phone::before{content:""; position:absolute; top:16px; left:50%; transform:translateX(-50%); width:72px; height:17px; border-radius:20px; background:#040706; z-index:2; opacity:.9}
+.mast-phone figcaption{margin-top:16px; text-align:center; font:10px var(--mono); letter-spacing:.06em; color:var(--faint)}
+@media(max-width:980px){
+  .masthead{padding:116px 22px 64px; min-height:auto}
+  .mast-grid{grid-template-columns:minmax(0,1fr); gap:48px}
+  .mast-phone{justify-self:center; max-width:264px}
+  h1{font-size:clamp(4rem,17vw,7.6rem)}
+}
+@media(max-width:560px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(2n){border-right:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat:last-child{grid-column:1 / -1;border-right:0}
+  .stat{padding:13px 10px 12px 0}
+  .eyebrow{font-size:10px;letter-spacing:.13em;text-wrap:balance}
+  .scrollnote{font-size:9.5px;letter-spacing:.04em;text-wrap:balance}
+}
+
+.layout{
+  max-width:1180px; margin:0 auto; padding:0 28px 110px;
+  display:grid; grid-template-columns:216px minmax(0,760px); gap:clamp(40px,5vw,72px); justify-content:center;
+}
+.toc{position:sticky; top:86px; align-self:start; max-height:calc(100vh - 112px); overflow:auto; padding:6px 0 20px; border-left:1px solid var(--line)}
+.toc::-webkit-scrollbar{width:0}
+.toc .tlabel{font:9.5px var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--faint); padding:0 0 12px 16px}
+.toc a{display:block; padding:8px 0 8px 16px; margin-left:-1px; border-left:2px solid transparent; color:var(--muted); text-decoration:none; font-size:12.5px; line-height:1.42; transition:color .18s,border-color .18s}
+.toc a span{display:inline-block; width:22px; font:9.5px var(--mono); color:var(--faint)}
+.toc a:hover{color:var(--ink)}
+.toc a.active{color:var(--ink); border-left-color:var(--teal)}
+.toc a.active span{color:var(--teal)}
+.toc-mobile{display:none}
+@media(max-width:980px){
+  .layout{grid-template-columns:minmax(0,1fr); padding:0 22px 80px; gap:0}
+  .toc{display:none}
+  .toc-mobile{display:block; margin:0 0 30px; border:1px solid var(--line); border-radius:12px; background:rgba(13,21,19,.62); padding:0 16px}
+  .toc-mobile summary{cursor:pointer; padding:14px 0; font:10px var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--teal)}
+  .toc-mobile nav{padding:0 0 12px}
+  .toc-mobile a{display:block; padding:7px 0; color:var(--muted); text-decoration:none; font-size:13px; border-top:1px solid var(--line2)}
+  .toc-mobile a span{display:inline-block; width:24px; font:9.5px var(--mono); color:var(--faint)}
+}
+
+main{min-width:0}
+section{scroll-margin-top:76px}
+.intro{padding:8px 0 8px; border-bottom:1px solid var(--line)}
+.lede{font-size:clamp(18px,1.55vw,20px); line-height:1.68; color:#b8c8c2; margin:0 0 22px}
+p{margin:0 0 20px; color:var(--body)}
+p a, li a{text-underline-offset:3px; text-decoration-color:rgba(45,212,191,.45)}
+strong{color:var(--ink); font-weight:600}
+em{font-style:italic}
+.small{font-size:14.5px; color:var(--muted)}
+.kicker{font:11px var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--teal); margin:0 0 14px}
+h2{font-family:var(--serif); font-size:clamp(2.15rem,5.1vw,3.7rem); line-height:1.02; letter-spacing:-.025em; font-weight:600; margin:8px 0 22px}
+h3{font-family:var(--serif); font-size:1.55rem; line-height:1.22; letter-spacing:-.01em; margin:40px 0 14px; font-weight:600}
+h4{font:11px var(--mono); letter-spacing:.13em; text-transform:uppercase; color:var(--teal); margin:30px 0 10px}
+.chapter{padding-top:104px; position:relative}
+.chapter + .chapter{border-top:1px solid var(--line); margin-top:104px}
+.chapno{position:absolute; top:80px; right:-12px; font-family:var(--serif); font-style:italic; font-size:clamp(7rem,15vw,12rem); line-height:1; color:rgba(231,238,233,.035); pointer-events:none; user-select:none}
+.dropcap::first-letter{float:left; font-family:var(--serif); font-size:4.5rem; line-height:.78; padding:9px 12px 0 0; color:var(--teal)}
+.pull{margin:38px 0; padding:26px 30px 24px; border-left:2px solid var(--teal); background:linear-gradient(90deg,rgba(45,212,191,.09),rgba(45,212,191,0) 72%); font-family:var(--serif); font-size:clamp(1.32rem,2.3vw,1.72rem); line-height:1.36; color:#edf4f0; letter-spacing:-.01em}
+.pull p{color:inherit; margin:0}
+.pull cite{display:block; margin-top:15px; font:10px var(--mono); letter-spacing:.13em; text-transform:uppercase; color:var(--faint); font-style:normal}
+.callout{margin:30px 0; padding:20px 22px; border:1px solid var(--line); border-radius:14px; background:rgba(17,27,24,.66); font-size:15px; line-height:1.68; color:var(--body)}
+.callout .k{display:block; margin-bottom:8px; font:10px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--teal)}
+.callout p:last-child{margin-bottom:0}
+.callout.warn{border-color:rgba(255,138,122,.28); background:rgba(60,24,20,.22)}
+.callout.warn .k{color:var(--red)}
+.callout.quiet{background:rgba(13,21,19,.45)}
+.gloss{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; margin:26px 0 8px; border-top:1px solid var(--line)}
+.gloss div{padding:13px 0; border-bottom:1px solid var(--line2)}
+.gloss b{display:block; font:10.5px var(--mono); letter-spacing:.08em; color:var(--teal); margin-bottom:2px}
+.gloss span{font-size:14px; color:var(--muted); line-height:1.55}
+@media(max-width:560px){ .gloss{grid-template-columns:1fr} }
+
+.days{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px 18px; margin:34px 0 10px}
+.day{border-top:1px solid var(--line); padding-top:14px}
+.day .d{font:10px var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--teal)}
+.day h3{font-size:1.12rem; margin:7px 0 8px; line-height:1.28; letter-spacing:0}
+.day p{font-size:13.5px; line-height:1.6; color:var(--muted); margin:0}
+@media(max-width:900px){ .days{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media(max-width:520px){ .days{grid-template-columns:1fr} }
+
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0}
+.chip{font:9.5px var(--mono); letter-spacing:.04em; padding:3px 7px; border:1px solid var(--line); border-radius:999px; color:var(--muted); white-space:nowrap}
+.chip.t{border-color:rgba(45,212,191,.35); color:var(--teal-soft)}
+.chip.a{border-color:rgba(244,184,96,.3); color:var(--amber)}
+.chip.r{border-color:rgba(255,138,122,.3); color:var(--red)}
+
+.figure{margin:36px 0; border:1px solid var(--line); border-radius:16px; background:rgba(12,20,18,.7); overflow:hidden}
+.figure .figbody{padding:18px 18px 8px}
+.figure img{display:block; width:100%; height:auto}
+.figure figcaption{padding:12px 18px 16px; border-top:1px solid var(--line2); font-size:12.5px; line-height:1.58; color:var(--muted)}
+.figure figcaption b{color:var(--ink); font-weight:600}
+
+.tablewrap{margin:28px 0; border:1px solid var(--line); border-radius:12px; background:rgba(13,21,19,.52); overflow-x:auto}
+table{width:100%; border-collapse:collapse; min-width:620px}
+th{font:9.5px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--teal); text-align:left; padding:12px 14px; border-bottom:1px solid var(--line); white-space:nowrap; font-weight:400}
+td{padding:10px 14px; border-bottom:1px solid var(--line2); font-size:13.5px; line-height:1.5; vertical-align:top; color:#c1cec9}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:var(--mono); font-size:12px; white-space:nowrap}
+td.mono{font-family:var(--mono); font-size:11.5px; color:var(--muted); white-space:nowrap}
+td.hi{color:var(--ink)}
+tr.era td{padding:9px 14px; background:rgba(45,212,191,.06); color:var(--teal); font:9.5px var(--mono); letter-spacing:.14em; text-transform:uppercase}
+.vtable{min-width:720px}
+.vtable td{padding:8px 12px; font-size:12.5px}
+.vtable td.v{font-family:var(--mono); color:var(--teal); white-space:nowrap; font-size:11.5px}
+.vtable td.t{font-family:var(--mono); color:var(--faint); white-space:nowrap; font-size:11px}
+.vtable td.c{font-family:var(--mono); color:var(--muted); white-space:nowrap; font-size:10.5px}
+
+.picks{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:28px 0}
+.pick{border:1px solid var(--line); border-radius:10px; padding:11px 13px 12px; background:rgba(15,24,21,.55)}
+.pick b{display:block; font-size:13.5px; color:var(--ink); line-height:1.3}
+.pick span{display:block; margin-top:4px; font:10px var(--mono); line-height:1.5; color:var(--muted)}
+.pick .tag{color:var(--amber)}
+.pick.def{border-color:rgba(45,212,191,.46); background:rgba(45,212,191,.09)}
+.pick.def b{color:var(--teal-soft)}
+.pick.bad{opacity:.72}
+@media(max-width:760px){ .picks{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media(max-width:480px){ .picks{grid-template-columns:1fr} }
+
+.shots{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:34px 0}
+.shot{min-width:0}
+.shot .frame{border:1px solid var(--line); border-radius:22px; padding:6px; background:#050807; box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.shot img{display:block; width:100%; height:auto; border-radius:17px}
+.shot figcaption{padding:10px 2px 0; font:10.5px var(--mono); line-height:1.5; color:var(--faint)}
+.shot figcaption b{display:block; color:var(--muted); font-weight:400; margin-bottom:2px}
+@media(max-width:760px){ .shots{grid-template-columns:1fr; max-width:300px; margin-left:auto; margin-right:auto} }
+
+.twocol{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:28px 0}
+.card{border:1px solid var(--line); border-radius:12px; padding:18px 18px 16px; background:rgba(15,24,21,.55)}
+.card .n{font-family:var(--serif); font-size:2.2rem; line-height:1; color:var(--teal); letter-spacing:-.02em}
+.card b{display:block; margin:8px 0 4px; font-size:14px; color:var(--ink)}
+.card p{font-size:13px; line-height:1.58; color:var(--muted); margin:0}
+@media(max-width:620px){ .twocol{grid-template-columns:1fr} }
+
+.rule{height:1px; background:var(--line); margin:38px 0; border:0}
+.src{font-size:14.5px; color:var(--muted)}
+.src li{margin-bottom:9px}
+ul,ol{padding-left:22px; margin:0 0 20px}
+li{color:var(--body); margin-bottom:7px}
+li::marker{color:var(--teal)}
+.footer{border-top:1px solid var(--line); background:rgba(8,13,12,.65)}
+.footer-in{max-width:1180px; margin:0 auto; padding:44px 28px 60px; display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap}
+.footer p{font-size:13.5px; color:var(--muted); max-width:62ch; margin:0 0 12px}
+.footer .meta{font:10px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--faint); line-height:1.8}
+.footer a{color:var(--teal); text-decoration:none}
+.footer-links{display:flex; flex-direction:column; gap:8px; font:11px var(--mono); letter-spacing:.04em}
+@media(max-width:700px){ .footer-in{padding:36px 22px 48px} }
+</style>
+</head>
+<body>
+<div class="progress"><i id="pbar"></i></div>
+<header class="topbar">
+  <a href="../">← indeks preview</a>
+  <span class="tb-center">scanner lembar / catatan perjalanan</span>
+  <span class="tb-right">0.12.1-beta</span>
+</header>
+
+<header class="masthead">
+  <div class="mast-grid">
+    <div class="mast-copy">
+      <p class="eyebrow">Catatan perjalanan · 18–25 Desember 2026</p>
+      <h1>Scanner<br><span class="em">Lembar</span><span class="dot">.</span></h1>
+      <p class="dek">Dari obrolan soal tumpukan tugas guru sampai APK <strong>0.12.1-beta</strong>: <strong>32 nomor versi</strong>, <strong>11 run pelatihan</strong>, <strong>18 jam CPU</strong>, dan <strong>90.000 potongan sel</strong> yang sempat bikin model pintar salah arah.</p>
+      <div class="stats">
+        <div class="stat"><b>32</b><span>nomor versi</span></div>
+        <div class="stat"><b>18,0</b><span>jam latih</span></div>
+        <div class="stat"><b>90.000</b><span>sel latih</span></div>
+        <div class="stat"><b>875</b><span>sel uji</span></div>
+        <div class="stat"><b>15</b><span>model di app</span></div>
+      </div>
+      <div class="scrollnote">Baca dari atas · <b>± 8.000 kata</b> · 10 bab · 2 lampiran</div>
+    </div>
+    <figure class="mast-phone">
+      <div class="phone"><img src="assets/home-final.webp" alt="Beranda Scanner Lembar 0.12.0-beta di HP vivo: tema gelap teal, kolom Cari, delapan pintasan berwarna, daftar Terkini, tombol kamera bulat, dan bottom nav Beranda File Alat Saya."></div>
+      <figcaption>0.12.0-beta, sebelum fix tap Cari · vivo 1808 · 25 Des 2026, 20:11</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc" aria-label="Daftar isi">
+    <div class="tlabel">Daftar isi</div>
+    <a href="#cara-baca"><span>00</span>Cara baca catatan ini</a>
+    <a href="#peta"><span>·</span>Peta delapan hari</a>
+    <a href="#bab-1"><span>01</span>Dua gunung, satu lembar</a>
+    <a href="#bab-2"><span>02</span>0.1–0.6: delapan jam</a>
+    <a href="#bab-3"><span>03</span>0.7: fondasi yang salah</a>
+    <a href="#bab-4"><span>04</span>0.9.x: tambal yang mahal</a>
+    <a href="#bab-5"><span>05</span>75.000 → 90.000 sel</a>
+    <a href="#bab-6"><span>06</span>2 kanal, jalan pintas</a>
+    <a href="#bab-7"><span>07</span>Satu app, 15 model</a>
+    <a href="#bab-8"><span>08</span>0.11: alur &amp; cache</a>
+    <a href="#bab-9"><span>09</span>0.12: 13 vibe</a>
+    <a href="#bab-10"><span>10</span>Batas bukti</a>
+    <a href="#lampiran"><span>A</span>Semua versi</a>
+    <a href="#sumber"><span>B</span>Sumber &amp; verifikasi</a>
+  </aside>
+
+  <main>
+    <details class="toc-mobile">
+      <summary>Daftar isi</summary>
+      <nav>
+        <a href="#cara-baca"><span>00</span>Cara baca catatan ini</a>
+        <a href="#peta"><span>·</span>Peta delapan hari</a>
+        <a href="#bab-1"><span>01</span>Dua gunung, satu lembar</a>
+        <a href="#bab-2"><span>02</span>0.1–0.6: delapan jam</a>
+        <a href="#bab-3"><span>03</span>0.7: fondasi yang salah</a>
+        <a href="#bab-4"><span>04</span>0.9.x: tambal yang mahal</a>
+        <a href="#bab-5"><span>05</span>75.000 → 90.000 sel</a>
+        <a href="#bab-6"><span>06</span>2 kanal, jalan pintas</a>
+        <a href="#bab-7"><span>07</span>Satu app, 15 model</a>
+        <a href="#bab-8"><span>08</span>0.11: alur &amp; cache</a>
+        <a href="#bab-9"><span>09</span>0.12: 13 vibe</a>
+        <a href="#bab-10"><span>10</span>Batas bukti</a>
+        <a href="#lampiran"><span>A</span>Semua versi</a>
+        <a href="#sumber"><span>B</span>Sumber &amp; verifikasi</a>
+      </nav>
+    </details>
+
+    <section class="intro" id="cara-baca">
+      <p class="kicker">00 · Cara baca catatan ini</p>
+      <h2>Ini bukan rilis, ini catatan lapangan.</h2>
+      <p class="lede">Catatan ini disusun dari sesi Telegram bertopik <em>guru</em> di profil <span class="small">agent-b</span> (thread 17044, mulai 18 Desember 2026 pukul 01.50, sekitar 6.018 pesan sampai 25 Desember pukul 20.41), sesi thread aplikasi di profil default (19131), riwayat git repositori <span class="small">scanner-lembar</span>, <span class="small">STATUS.md</span>, <span class="small">docs/LJK-ENGINE.md</span>, <span class="small">audit.py</span>, log epoch di <span class="small">/mnt/gudang/ljk-train</span>, dan release APK di <span class="small">zanqy/preview</span>.</p>
+      <p>Semua angka di sini berasal dari log, commit, atau hasil evaluasi yang tercatat. Kalau ada perkiraan, ditandai sebagai perkiraan. Ini juga bukan cerita tentang model yang langsung jenius. Justru sebaliknya: sebagian besar halaman ini isinya versi yang salah, angka yang menipu, dan keputusan yang harus dibatalin.</p>
+      <div class="gloss">
+        <div><b>mr / ms</b><span>model ringan (16/32/64 filter) dan model sedang (32/64/128).</span></div>
+        <div><b>2k</b><span>dua kanal input: foto sel + pembanding huruf bersih.</span></div>
+        <div><b>v1 … v5</b><span>versi dataset, bukan versi aplikasi.</span></div>
+        <div><b>FN</b><span>coret jadi kosong. Salah yang fatal karena lolos diam-diam.</span></div>
+        <div><b>FP</b><span>kosong jadi coret. Lebih aman karena masuk kuning atau review.</span></div>
+        <div><b>W&amp;B</b><span>hitam-putih. Di sini biasanya Otsu per sel.</span></div>
+        <div><b>875 sel</b><span>5 lembar berlabel: 197 sel coret, 678 sel kosong.</span></div>
+        <div><b>lima lembar</b><span>uji set kecil. Satu sel = 0,11%. Baca bab 10 sebelum mengutip angkanya.</span></div>
+      </div>
+    </section>
+
+    <section id="peta" style="padding-top:56px">
+      <p class="kicker">Peta</p>
+      <h2>Delapan hari, dua topik, satu lembar.</h2>
+      <div class="days">
+        <div class="day">
+          <div class="d">18 Des</div>
+          <h3>Dua gunung tugas</h3>
+          <p>Obrolan 01.50. Hitungan 192 siswa, 12,8–16 jam/minggu. Pindai LJK dicoba, QR 20 mm gagal, crop ngawur, diparkir.</p>
+          <div class="chips"><span class="chip r">Pindai LJK</span><span class="chip">mockup</span></div>
+        </div>
+        <div class="day">
+          <div class="d">19 Des</div>
+          <h3>Scanner Lembar 0.1–0.6</h3>
+          <p>Delapan versi dalam sepuluh jam: tepi, U²-Netp, mode ringan, torch, lalu share dan galeri.</p>
+          <div class="chips"><span class="chip t">0.1.0 → 0.6.0</span></div>
+        </div>
+        <div class="day">
+          <div class="d">20 Des</div>
+          <h3>Mode LJK 0.7–0.9.5</h3>
+          <p>0.7 salah fondasi. 0.8 mengganti mesin jadi SIFT + baseline per huruf. 0.9.x menambal, lalu berhenti di plafon.</p>
+          <div class="chips"><span class="chip t">0.7.0</span><span class="chip t">0.8.0</span><span class="chip t">0.9.5</span></div>
+        </div>
+        <div class="day">
+          <div class="d">21 Des</div>
+          <h3>146 foto, 0 lolos</h3>
+          <p>Rencana crop 25.550 sel. Sepuluh foto diuji, nol lolos. Ternyata template-nya bukan LJK sekolah. Lahir alat crop manual.</p>
+          <div class="chips"><span class="chip r">0/10 lolos</span><span class="chip">alat crop</span></div>
+        </div>
+        <div class="day">
+          <div class="d">22 Des</div>
+          <h3>75.000 → 90.000 sel</h3>
+          <p>20 lembar kosong, 100 lembar sintetis, 75.000 crop. 15.000 sel bayangan menyusul. Model mr/ms v1 lalu v2.</p>
+          <div class="chips"><span class="chip t">0.10.0 → 0.10.2</span><span class="chip">dataset v1/v2</span></div>
+        </div>
+        <div class="day">
+          <div class="d">23 Des</div>
+          <h3>2 kanal dan 15 model</h3>
+          <p>v4 ambil jalan pintas, v5 benerin template per blok. 18,0 jam latih selesai. Satu app dengan 15 model.</p>
+          <div class="chips"><span class="chip t">0.10.3 → 0.11.1</span><span class="chip a">18 jam</span></div>
+        </div>
+        <div class="day">
+          <div class="d">24 Des</div>
+          <h3>Cap, Buku Nilai, Ujian</h3>
+          <p>Cap nilai di gambar. Tema krem serif. Alur Ujian 3 langkah. HP mode gelap dipaksa tetap terang.</p>
+          <div class="chips"><span class="chip t">0.11.2 → 0.11.4</span></div>
+        </div>
+        <div class="day">
+          <div class="d">25 Des</div>
+          <h3>Cache, teal, tap</h3>
+          <p>Bug cache `>=` dibenerin. 13 vibe UI, ditolak “AI slop”, akhirnya gelap teal. 0.12.1 menutup hari.</p>
+          <div class="chips"><span class="chip t">0.11.5</span><span class="chip t">0.12.0</span><span class="chip t">0.12.1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="bab-1">
+      <div class="chapno">01</div>
+      <p class="kicker">Bab 01 · 18 Desember 2026 · 01.50</p>
+      <h2>Dua gunung, satu lembar.</h2>
+      <p class="lede">Semuanya mulai dari keluhan yang kelihatan sepele: guru tiap semester garuk-garuk kepala karena tugas numpuk. Yang belum jelas waktu itu: beban mana yang mau dipangkas.</p>
+      <p class="dropcap">Pesan pertama malam itu panjang dan jujur: guru-guru pusing sama tugas yang “membukudak banyaknya”, dan user ingin bikin itu lebih mudah. Sebelum ngoding, kita bedah dulu. Ternyata “tugas menumpuk” itu dua gunung yang sering dicampur: <strong>tugas siswa</strong> (kasih tugas, kumpul, koreksi, umpan balik, nilai, remedial, rekap, rapor) dan <strong>administrasi guru</strong> (modul ajar, jurnal, absensi, daftar nilai, analisis butir, bukti supervisi, rapat). Dua-duanya meledak di minggu yang sama.</p>
+      <p>Hitungan kasarnya masuk: guru mapel umum bisa pegang 5–6 rombel × 30-an siswa, jadi <strong>150–200 siswa</strong>. Untuk 192 siswa saja, satu tugas yang butuh 4–5 menit koreksi per lembar berarti <strong>12,8–16 jam/minggu</strong> cuma untuk mengoreksi. Belum umpan balik, belum rekap. Setara nambah beban ngajar setengah orang.</p>
+      <p>Lalu user mempersempit: yang paling kelihatan sekarang <strong>nilai ujian</strong>. Ratusan lembar jawaban dikoreksi satu per satu, nilainya dicatat ke buku absen, dijumlahkan dengan nilai harian, dihitung rata-ratanya. Untuk 200 lembar, rantai itu makan waktu <strong>2,8 jam</strong> per satu event ujian: 67 menit koreksi, 50 menit input, 50 menit hitung. Perjalanan scan kalau dibantu mesin: 13,3 menit scan + 10 menit verifikasi, hemat sekitar 93 menit.</p>
+      <p>Di situ muncul pembedaan yang penting dan jadi pegangan sepanjang proyek: <strong>digitalisasi ujian</strong> berbeda dari <strong>digitalisasi nilai ujian</strong>. User takut kalau digitalisasi berarti siswa harus pegang laptop/HP, butuh wifi, listrik, browser, login, pelatihan. Itu proyek skala sekolah. Yang dibutuhkan cuma bagian belakangnya: <em>ujiannya tetap kertas, koreksinya yang dibantu</em>. Siswa tetap dapat lembar soal dan lembar jawaban, tetap nyoret pakai pensil atau bolpoin. Yang berubah cuma kerja guru setelahnya.</p>
+      <div class="pull"><p>“Kek mana caranya supaya scanner bisa ngeliat kotak yang ter-coret secara jelas dan engga?”</p><cite>User · 18 Des 2026, 02.56</cite></div>
+      <p>Di titik ini asumsi kita masih salah bentuk. Awalnya gw bayangin LJK sebagai lembar bulatan ala OMR: bulatan kosong dihitamkan, 4 marker sudut, QR. User ngirim foto LJK sekolahnya. Ternyata bentuknya beda total: <strong>huruf A–E sudah tercetak hitam di kertas</strong>, siswa nyilang hurufnya. 35 soal, 3 blok (15/15/5), tanpa marker, tanpa QR. Ada pita abu-abu header dan kolom nomor.</p>
+      <p>Artinya cara bacanya harus ganti. Kalau lembar bulatan, aturannya “gelap berarti dipilih”. Di LJK ini, huruf A–E memang sudah hitam dari cetakan. Yang harus diukur adalah <strong>tinta tambahan di atas cetakan</strong>, bukan gelapnya huruf. Sistem harus mengurangkan cetakan dulu, baru melihat sisanya.</p>
+      <p>Percobaan pertama lahir sebagai aplikasi <strong>Pindai LJK</strong>: satu QR posisi di kanan atas, 4 layar (Beranda, Kamera, Hasil, Periksa ragu), template 35 PG. Mockup-nya masih bisa dilihat di halaman <a href="https://zanqy.github.io/preview/pindai-ljk-alur/">pindai-ljk-alur</a>. Masalahnya mulai dari QR-nya sendiri: ukuran 20 mm terlalu kecil buat kamera HP, ML Kit kadang gagal baca. Pas kebetulan kebaca, sudutnya nggak akurat. User test di HP: crop salah, posisi meleset.</p>
+      <div class="pull"><p>“Jujur, hasil gw masih primitif. CamScanner bagus bukan karena QR, tapi karena dua hal yang belum kita punya: deteksi batas kertas pakai edge/contour, dan layar koreksi sudut manual kalau deteksinya meleset.”</p><cite>Assistant · 18 Des 2026, 16.30</cite></div>
+      <p>QR diperbesar ke 30 mm, tetap nggak cukup. Yang kurang sebenarnya bukan QR: yang kurang adalah fondasi pencarian kertasnya. Setelah hampir seharian bolak-balik, Pindai LJK diparkir. Pelajarannya mahal dan jelas: jangan jadikan QR sebagai satu-satunya kebenaran posisi kalau kertasnya sendiri belum bisa dideteksi dengan stabil.</p>
+    </section>
+
+    <section class="chapter" id="bab-2">
+      <div class="chapno">02</div>
+      <p class="kicker">Bab 02 · 19 Desember 2026 · 11.36–21.51</p>
+      <h2>0.1–0.6: delapan jam, satu scanner.</h2>
+      <p class="lede">Sehari setelah Pindai LJK diparkir, ada repo lain yang mulai dari nol. Bukan mode LJK dulu: Scanner Lembar adalah pemindai dokumen biasa. Yang dikejar lebih dulu adalah masalah yang tadi disebut “60–70% masalahnya”: nemuin kertas, meluruskan, crop.</p>
+      <p>Commit pertama <span class="small">f9a5f31</span> jam 11.36: <strong>V1 scanner kertas offline</strong>, 29 file, 2.692 baris, Kotlin + Jetpack Compose + CameraX + OpenCV + ML Kit OCR. Fiturnya kamera, deteksi tepi, crop, OCR, PDF. Belum ada README, belum ada release. Sepuluh jam kemudian, versi 0.6.0 sudah punya 22 file Kotlin, sekitar 4.141 baris, dan 2 unit test.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Versi</th><th>Jam</th><th>Apa yang berubah</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">0.1.0</td><td class="mono">11.36</td><td>V1 scanner kertas offline: kamera, deteksi tepi, crop, OCR, PDF.</td></tr>
+            <tr><td class="mono">0.2.0</td><td class="mono">15.00</td><td>Deteksi tepi lebih stabil: 4 peta Canny (CLAHE, CLAHE 40/120, blur 30/90, blur 50/150) + Otsu, contour, skor quad. Flash/lampu.</td></tr>
+            <tr><td class="mono">0.3.0</td><td class="mono">16.27</td><td>Setelah Simpan, yang tampil hasil crop dulu, tab OCR belakangan. “Bukan OCR, hasil jepretannya.”</td></tr>
+            <tr><td class="mono">0.4.0</td><td class="mono">17.59</td><td>Segmentasi kertas U²-Netp (ONNX 4,5 MB) di thread terpisah + sudut lewat garis dominan (HoughLinesP) + analisis 1280×960.</td></tr>
+            <tr><td class="mono">0.5.0</td><td class="mono">19.20</td><td>Mode ringan anti-jank, flash default nyala, pengaturan filter otomatis (langsung B&amp;W / tanya / tanpa).</td></tr>
+            <tr><td class="mono">0.5.1</td><td class="mono">19.47</td><td>Fix: mode ringan ternyata bikin akurasi kacau. Frame ringan cuma konfirmasi (kotak dibekukan); jalur berat jalan periodik tiap ~1–1,5 detik untuk koreksi.</td></tr>
+            <tr><td class="mono">0.5.2</td><td class="mono">21.09</td><td>Torch tetap nyala saat jepret, tanpa kedip mati-hidup. Fallback otomatis kalau HAL menolak kombinasi torch+flash.</td></tr>
+            <tr><td class="mono">0.6.0</td><td class="mono">21.51</td><td>Share PDF/JPG/TXT/MD (satu atau banyak file), simpan ke galeri, multi-select halaman, urutkan halaman, edit ulang + putar 90.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Yang menarik justru versi yang gagal. Di 0.5.0, sistem jadi lebih cepat, tapi user langsung komplain: <em>“akurasinya mulai sangat kacau dan dia jadi model yang sangat bodoh dalam memindai kertas”</em>. Penyebabnya kita sendiri: mode ringan memangkas terlalu banyak. Waktu tracker stabil, frame ringan membekukan kotak tapi detektor murah masih ngutak-atik sudut, jadi kotak yang tadinya benar malah goyang. 0.5.1 membetulkan pembagian tugas: <strong>frame ringan cuma konfirmasi; jalur berat yang periodik mengoreksi</strong>. Pelajarannya: performa yang didapat dengan menurunkan kualitas bukan optimasi, itu regresi.</p>
+      <p>Di 0.4.0, U²-Netp masuk karena deteksi tepi klasik kewalahan di meja putih atau latar berantakan. Model segmentasi 4,5 MB itu jalan di thread sendiri, hasil mask-nya jadi kandidat tambahan, bukan pengganti contour. Lalu 0.5.2: user lihat lampu flash hidup-mati-hidup waktu jepret. Penyebabnya workaround HAL MediaTek yang mematikan torch dulu sebelum flash. Torch dibikin tetap nyala; kalau HAL nolak, baru fallback.</p>
+      <p>Di 0.6.0 ada bug sober yang sempat bikin fitur share nggak jalan: dialog share ditutup, lalu coroutine scope milik dialog ikut dibatalkan sebelum export selesai. Share-nya nggak pernah kebuka. Diganti pakai scope layar, beres. Versi ini juga yang akhirnya punya fitur lengkap: bagikan banyak gambar, simpan ke galeri, multi-select, urutkan halaman, edit ulang dan putar 90.</p>
+      <div class="callout quiet"><span class="k">Catatan lapangan</span>Kerja di laptop 2 core, tanpa emulator. Uji coba dilakukan langsung di tablet Evercoss, Infinix Note 30, dan vivo 1808 lewat adb. Build sempat jalan di Termux Infinix lewat SSH untuk mengakali mesin laptop yang lambat. Ini bukan proyek laboratorium, ini proyek HP pinjaman dan kabel USB.</div>
+      <p>Di akhir hari itu, Scanner Lembar sudah jadi pemindai yang lumayan. Mode LJK belum ada. Yang sudah ada: fondasi yang tadi dikatakan kurang di Pindai LJK.</p>
+    </section>
+
+    <section class="chapter" id="bab-3">
+      <div class="chapno">03</div>
+      <p class="kicker">Bab 03 · 20 Desember 2026 · 06.20–14.09</p>
+      <h2>0.7: fondasi yang salah.</h2>
+      <p class="lede">Mode LJK masuk di 0.7.0, dan langsung gagal dengan cara yang paling menakutkan: 34 dari 35 nomor ragu. Bukan satu soal yang blur, tapi cara bacanya yang rapuh.</p>
+      <p>Alurnya waktu itu: warp foto ke kanonik A4 1241×1754, bandingkan tiap sel dengan master kosong, hitung selisih tinta, lalu tebak. Ada koreksi geser global dan pencarian lokal per sel. Semua terdengar masuk akal. Di 5 lembar berlabel (175 nomor, 875 sel), versi ini sempat membaca beberapa nomor. Di HP, user mengirim screenshot: hampir semua sel masuk kuning.</p>
+      <div class="pull"><p>“Kekhawatiran lu valid. Dua screenshot ini nunjukin kegagalan sistemik, bukan satu soal yang kebetulan blur. Kalau sampai 34/35 ragu, berarti cara baca gw yang rapuh, bukan cuma fotonya.”</p><cite>Assistant · 20 Des 2026, 06.59</cite></div>
+      <p>Penyebabnya dua titik lemah yang saling menguatkan. Pertama, <strong>warp dipaksa ke A4 1241×1754</strong>: kalau kertasnya bukan A4 pas, print-nya diperkecil, atau printer pakai fit-to-page, isi lembar ikut berubah skala dan posisi. Kedua, <strong>sel dibandingkan piksel-per-piksel dengan PDF master</strong>: font lebih tebal, huruf geser 1–2 mm, atau blur langsung dihitung sebagai “tinta tambahan”. Di kasus lain, coretan siswa justru hilang. Ini persis yang ditakutkan user sejak awal.</p>
+      <p>Keputusannya: berhenti percaya tepi kertas dan PDF sebagai kebenaran. Ganti fondasi: <strong>engine mengkalibrasi dirinya dari lembar yang sedang difoto</strong>.</p>
+      <div class="twocol">
+        <div class="card"><div class="n">1</div><b>Registrasi dari isi lembar</b><p>SIFT 3000 fitur di gambar lebar 800 px, ratio test 0,75, RANSAC 5 px. Template dicocokkan ke foto, map dihitung balik ke kanonik 1241×1754. Kalau inlier dan skor template kurang, app menolak membaca.</p></div>
+        <div class="card"><div class="n">2</div><b>Baseline per huruf</b><p>Untuk tiap kolom A–E, 35 sel pada lembar yang sama jadi baseline (persentil 25 + MAD). Font beda, cetakan beda, atau pencahayaan beda diserap oleh baseline sendiri.</p></div>
+        <div class="card"><div class="n">3</div><b>Mask konsensus</b><p>Mask mayoritas minimal 18 dari 35 sel per huruf membentuk “huruf kosong” cetakan. Mask ini membuang tinta yang cuma berasal dari huruf cetak, jadi yang tersisa adalah coretan.</p></div>
+        <div class="card"><div class="n">4</div><b>Delapan fitur tinta</b><p>softmass, soft20, soft40, c15, c25, c40, massa diagonal, dan komponen gelap terbesar. Tiap fitur dibandingkan dengan baseline kolomnya.</p></div>
+      </div>
+      <p>Hasilnya, <strong>0.8.0</strong> (11.51): <strong>135 nomor otomatis, 135 cocok, 40 review, 0 salah otomatis</strong> pada paket 5 lembar. Angka “0” itu penting, tapi baca konteksnya: nol <em>di paket uji ini</em>, dengan semua yang ragu masuk review. Bukan nol di semua LJK.</p>
+      <p>Di versi ini juga, pertanyaan user tentang W&amp;B dijawab dengan uji, bukan feeling. W&amp;B global/Otsu: <strong>47 otomatis, cuma 34 cocok, 13 salah otomatis</strong>. W&amp;B adaptive: 130 otomatis, 127 cocok. Artinya hitam-putih membuang justru informasi yang dipakai: perbedaan antara bayangan halus dan garis pensil tipis. Grayscale bukan kemalasan, itu datanya.</p>
+      <p>Lalu <strong>0.8.1</strong> (14.09) menambah aturan margin: jawaban kuat boleh otomatis kalau skornya ≥8, kandidat lain &lt;3,5, dan selisihnya ≥4. Hasilnya <strong>151 otomatis, 151 cocok, 24 review, 0 salah otomatis</strong>. Review turun 16 nomor tanpa nambah salah. Untuk pertama kalinya, angka di lembar dan angka di layar kelihatan masuk akal.</p>
+    </section>
+    <section class="chapter" id="bab-4">
+      <div class="chapno">04</div>
+      <p class="kicker">Bab 04 · 20 Desember 2026 · 15.29–22.24</p>
+      <h2>0.9.x: tambal yang paling mahal.</h2>
+      <p class="lede">Setelah 0.8.1, angka di laptop sudah bagus. Di HP user masih ada yang aneh: lembar kosong malah kuning semua. Enam versi berikutnya isinya satu hal: menambal aturan, mengukur ulang, dan akhirnya sadar tambalan itu ada plafonnya.</p>
+      <p>Keluhan pertama datang jam 15.29: <em>“kalau kita foto kertas LJK bersih, tanda kuningnya tetap, padahal seharusnya bersih semua.”</em> Penyebabnya bukan engine melihat coretan. Aturan kita sengaja bikin semua jawaban kosong masuk review, jadi 35 nomor ikut kuning. Itu aman tapi nggak kepake: guru nggak mungkin ngoreksi lembar kosong 35 kali.</p>
+      <p><strong>0.9.0</strong> (15.51) menambah pendapat kedua khusus untuk sel yang kelihatan kosong: engine utama tetap baca citra asli, lalu sel yang hasilnya kosong dicek ulang dengan W&amp;B adaptive lokal. Kalau semua skor adaptive ≤1,5, sel jadi kosong otomatis. Kalau ada yang &gt;1,5, nomor masuk review dengan kandidat dari cek kedua. Hasil di 5 lembar: <strong>162 otomatis, 160 cocok, 13 review, 2 coretan samar lolos</strong>.</p>
+      <p><strong>0.9.1</strong> (16.21) menambah aturan: kandidat kedua yang tipis wajib masuk review, nggak boleh diabaikan. Review melonjak dari 13 ke 76, angka otomatis turun ke 99 (97 cocok), tapi dua coretan samar masih lolos. User juga minta foto bisa di-zoom waktu memeriksa ragu. Versi ini jujur tapi melelahkan: 76 dari 175 nomor masuk antrean kuning.</p>
+      <p><strong>0.9.2</strong> (17.35) menambah gate residu minimum. Sel hijau butuh skor &gt;4 <em>dan</em> residu ≥8 px; ragu butuh skor &gt;2 dan residu ≥8. Kandidat tambahan yang skornya &gt;1,0 juga harus punya residu ≥5. Tujuannya mencegah sel kosong yang skornya tinggi karena 1–2 piksel noise ikut hijau. Metrik nggak bergerak: 99/97/76, dua lolos.</p>
+      <p><strong>0.9.3</strong> (18.36) membetulkan bug yang nggak kelihatan di layar: <span class="small">version</span> di sidecar <span class="small">.ljk.json</span> nggak pernah ditulis karena serializer Kotlinx nggak nge-encode nilai default. Halaman lama jadi tetap menampilkan hasil engine lama. Sekarang versi ditulis eksplisit; sidecar tanpa versi dibaca sebagai versi 0 dan dipaksa hitung ulang. Metriknya tetap 99/97/76, 2 samar lolos: sheet4 nomor 28 dan 30. Angka turun dibanding 0.9.0 bukan karena engine lebih bodoh, tapi karena review-nya lebih jujur.</p>
+      <p><strong>0.9.4</strong> (19.45) masuk ke masalah posisi yang lebih halus. Registrasi SIFT tetap global, tapi area QR kanan-atas di template di-mask; template v1 dan v2 ternyata cuma beda QR dan teks footer, grid-nya sama. Setelah warp, tiap blok (1–15, 16–30, 31–35) mencari offset lokal <span class="small">dx, dy</span> dalam ±8 px yang memaksimalkan tumpang tindih huruf/garis cetak template dengan tinta di foto. Skor blok = piksel template yang tertutup tinta / total piksel template. Blok dengan skor &lt;0,55 ditolak, app minta foto ulang. Hasilnya <strong>147 otomatis, 146 cocok, 28 review, 1 salah otomatis</strong> (sheet4 nomor 30). Skor blok 0,784–0,962. Nomor 31 yang kosong jadi bersih; nomor 31 yang ada X tetap kebaca.</p>
+      <p><strong>0.9.5</strong> (22.24) menurunkan ambang cek kedua sel kosong dari 1,5 ke 0,8. Kandidat yang sangat samar masuk review, bukan auto kosong. Hasil: <strong>142 otomatis, 142 cocok, 33 review, 0 salah otomatis</strong>. Review naik dari 28 ke 33, tapi satu-satunya salah tersembunyi (sheet4 nomor 30) akhirnya tertangkap. Sidecar versi 6.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Versi</th><th class="num">Otomatis</th><th class="num">Cocok</th><th class="num">Review</th><th class="num">Salah otomatis</th><th>Catatan</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">0.8.0</td><td class="num">135</td><td class="num">135</td><td class="num">40</td><td class="num">0</td><td>baseline per huruf + mask konsensus</td></tr>
+            <tr><td class="mono">0.8.1</td><td class="num">151</td><td class="num">151</td><td class="num">24</td><td class="num">0</td><td>aturan margin (≥8, &lt;3,5, gap ≥4)</td></tr>
+            <tr><td class="mono">0.9.0</td><td class="num">162</td><td class="num">160</td><td class="num">13</td><td class="num">2</td><td>pendapat kedua adaptive W&amp;B lokal</td></tr>
+            <tr><td class="mono">0.9.1</td><td class="num">99</td><td class="num">97</td><td class="num">76</td><td class="num">2</td><td>kandidat tipis wajib review</td></tr>
+            <tr><td class="mono">0.9.2</td><td class="num">99</td><td class="num">97</td><td class="num">76</td><td class="num">2</td><td>gate residu minimum</td></tr>
+            <tr><td class="mono">0.9.3</td><td class="num">99</td><td class="num">97</td><td class="num">76</td><td class="num">2</td><td>versi sidecar eksplisit</td></tr>
+            <tr><td class="mono">0.9.4</td><td class="num">147</td><td class="num">146</td><td class="num">28</td><td class="num">1</td><td>block lock 15/15/5 + mask QR</td></tr>
+            <tr><td class="mono">0.9.5</td><td class="num">142</td><td class="num">142</td><td class="num">33</td><td class="num">0</td><td>cek kedua sel kosong ambang 0,8</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Semua baris: 5 lembar berlabel, 175 nomor, 875 sel. Satu sel = 0,11%. “Salah otomatis” di sini artinya coretan samar yang lolos jadi kosong tanpa masuk review. Angka antarbaris tidak selalu setara karena aturan review berubah; lihat <span class="small">docs/LJK-ENGINE.md</span>.</p>
+      <h3>Plafon yang kelihatan.</h3>
+      <p>0.9.5 kelihatan seperti kemenangan: nol salah otomatis. Tapi metrics-nya cuma di 5 lembar, dan engine-nya masih terikat mati ke layout LJK 35 PG: grid 15/15/5, koordinat tetap, template v1/v2. Ganti bentuk LJK, SIFT-nya nyari template yang nggak ada. Tambah ambang, nambah aturan, review makin banyak. Coretan pensil tipis tetap jadi lantai.</p>
+      <p>Di tempat lain, catatan skill untuk mesin deterministik ini bahkan lebih pahit: pada foto HP baru yang belum pernah dipakai kalibrasi, jalur ini cuma membaca <strong>0–1 dari 35 nomor</strong>. Di data terkurasi, 0.9.5 bisa 142 otomatis. Di lapangan, nggak. Itu artinya angkanya belum bisa dijadikan janji.</p>
+      <div class="pull"><p>“Kek mana ni? Apa emang dah mentok ya?”</p><cite>User · 20 Desember 2026, 23.53</cite></div>
+      <p>Jawabannya: belum mentok, tapi jalur tambal ambang sudah mentok. Mulai titik ini, yang dibahas bukan lagi skor tinta, tapi <strong>model yang belajar dari potongan sel</strong>.</p>
+    </section>
+
+    <section class="chapter" id="bab-5">
+      <div class="chapno">05</div>
+      <p class="kicker">Bab 05 · 21–22 Desember 2026 · 75.000 → 90.000 sel</p>
+      <h2>146 foto, nol lolos, lalu 90.000 sel.</h2>
+      <p class="lede">Rencananya terdengar gampang: user punya 146 foto LJK sekolah, 146 × 175 = 25.550 sel. Itu 29 kali lipat data berlabel yang ada. Yang terjadi: sepuluh foto pertama nol yang benar-benar lolos crop.</p>
+      <p>Jam 06.10 tanggal 21 Des, hasil audit 10 foto keluar. <strong>0 dari 10 lolos.</strong> Alat crop otomatis yang dipakai sebelumnya melaporkan “LOLOS” karena skor blok tinggi, padahal isi crop-nya meleset: kolom bergeser, nomor dan huruf bercampur, baris 5–15 hilang jadi area hitam. Skor tumpang tindih template ternyata bisa tinggi walau posisinya ngawur, karena huruf cetak itu berulang dan mirip.</p>
+      <p>Akar masalahnya lebih telanjang lagi: template yang dipakai engine bukan LJK sekolah asli. LJK asli di 140 foto itu nggak punya QR dan header-nya cuma “A. Pilihan Ganda”; template yang dipakai punya QR dan judul “LEMBAR JAWABAN UJIAN” buatan sendiri. Jadi SIFT selama ini nyocokin foto LJK asli ke template yang salah. Bukan soal ambang, bukan resolusi, bukan jumlah fitur.</p>
+      <div class="callout warn">
+        <span class="k">Konsekuensi yang harus dicatat</span>
+        <p>Lima lembar yang dipakai untuk angka 0.8 sampai 0.9.5 dicetak dari template buatan itu, bukan LJK sekolah asli. Foto dan tulisan tangannya nyata, tapi bentuk lembarnya template uji sendiri. Ini penting buat bab 10: angka 98% di belakang hari juga diukur di 5 lembar itu, bukan di 140 foto LJK sekolah.</p>
+      </div>
+      <p>Responsnya dua arah. Pertama, berhenti nebak: bikin alat crop manual. Versi web <a href="https://zanqy.github.io/preview/ljk-crop-manual/">ljk-crop-manual</a> dengan 4 sudut yang bisa digeser, lalu versi native <strong>Potong Sel LJK</strong> (2.0) yang menyimpan per project dan mengekspor ZIP berisi crop per lembar. Tujuannya satu: data latih nggak boleh nyampur dengan crop yang salah.</p>
+      <p>Kedua, karena 140 foto sekolah itu belum ada label dan belum ada template yang cocok, kita bikin sumber data baru dari nol: <strong>20 lembar kosong F4</strong> yang difoto dengan pencahayaan beda-beda (b01–b20). Dari 20 foto itu, Claude (Sonnet) membuat versi lembar yang sudah dicoret dengan gaya tangan: <strong>100 lembar</strong> = 20 basis × 5 varian (<span class="small">kosong, x, garis, bulat-penuh, lingkar</span>). Tiap lembar F4 berisi 150 nomor × 5 opsi = 750 sel. Totalnya <strong>75.000 crop 96×96</strong>, 15.000 per kelas.</p>
+      <p>Yang penting: split dilakukan <strong>per basis lembar</strong>, bukan per sel. b01–b16 untuk latih (60.000 crop), b17–b20 untuk validasi (15.000 crop). Kalau sel dari lembar yang sama masuk dua sisi, model cuma hafal lembar itu. Untuk latih, 75.000 crop 96×96 diperkecil ke 48×48, jadi 5 kelas × 15.000.</p>
+      <h3>Model pertama: kapasitas bukan jawabannya.</h3>
+      <p>Tanggal 22 Des dini hari, tiga arsitektur dilatih di split yang sama. Hasil validasi sintetis kelihatan sempurna, sampai diuji di lima lembar berlabel: akurasinya jatuh.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Model</th><th>Arsitektur</th><th class="num">Val sintetis</th><th class="num">5 lembar (crop 100%)</th><th class="num">crop 85%</th><th class="num">FN / FP</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">mr v1</td><td>16/32/64, data v1</td><td class="num">99,95%</td><td class="num">94,97%</td><td class="num">97,03%</td><td class="num">11 / 17</td></tr>
+            <tr><td class="mono">ms v1</td><td>32/64/128, data v1</td><td class="num">99,97%</td><td class="num">94,51%</td><td class="num">96,91%</td><td class="num">11 / 17</td></tr>
+            <tr><td class="mono">big96</td><td>MobileNetV2, fitur beku, 2 juta bobot</td><td class="num">98,91%</td><td class="num">92,46%</td><td class="num">87,77%</td><td class="num">17 / 49</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Tiga temuan dari sini. Pertama, <strong>crop-nya beda framing</strong>: di data latih huruf mengisi 35% × 39% crop, di LJK asli cuma 24% × 28%. Crop 85% menaikkan akurasi, tapi 11 coretan yang lolos tetap 11. Kedua, <strong>upscale ke 96 nggak nambah detail</strong>: sumber kotaknya cuma ~38 px, gambar 96×96 cuma membesarkan piksel yang sama; ketajaman 3,1 vs 2,7. Ketiga, <strong>model besar nggak nolong</strong>: MobileNetV2 dengan fitur beku malah turun ke 92,46% dan FP 49. Kapasitas bukan bottleneck; datanya yang kurang jenis.</p>
+      <p>Dua jenis contoh yang belum ada: <strong>bayangan lokal</strong> (tangan/HP ngehalangi lampu) dan <strong>pensil tipis asli</strong>. Coretan sintetis digambar digital, gelapnya konsisten; pensil asli di foto jadi abu-abu samar. Maka dibuat dataset bayangan: <strong>15.000 crop 96×96</strong> dari 20 basis, 12 jenis bayangan (<span class="small">gelap-kanan, gelap-kiri, gelap-atas, gelap-bawah, samping terang, samping diagonal, tangan kiri/tengah/kanan, hp kiri/kanan</span>), semuanya label kosong.</p>
+      <p>Dataset <strong>v2</strong> akhirnya 90.000 sel 48×48: <strong>30.000 kosong</strong> (15.000 kosong asli + 15.000 bayangan) + <strong>60.000 coret</strong> (4 kelas × 15.000). Latih 72.000 (b01–b16), validasi 18.000 (b17–b20, termasuk 3.000 bayangan).</p>
+      <div class="twocol">
+        <div class="card"><div class="n">97,94%</div><b>mr v2 · data v2</b><p>Val sintetis 99,97%. FN 16 / FP 2. Bayangan turun dari 33 ke 2, tapi coretan tipis yang kelewat naik dari 11 ke 16.</p></div>
+        <div class="card"><div class="n">98,06%</div><b>ms v2 · data v2</b><p>Val sintetis 99,98%. FN 13 / FP 4. Ini angka yang bakal dikutip sebagai “terbaik” selama beberapa hari ke depan.</p></div>
+      </div>
+      <p>Jadi v2 menukar masalah: <strong>bayangan beres (FP 18 → 2), pensil tipis jadi lebih sering kelewat (FN 11 → 16)</strong>. Klasifikasi 5 kelas (kosong, garis, x, bulat-penuh, lingkar) sebenarnya cuma alat bantu; keputusan akhirnya biner: ada coretan atau nggak. Ini pelajaran yang nggak kelihatan dari satu angka akurasi.</p>
+      <h3>Audit yang akhirnya jadi kebiasaan.</h3>
+      <p>Di sini juga lahir <span class="small">audit.py</span>: cek bentuk, jumlah per kelas, split per basis, tidak ada duplikat latih-uji, korelasi pasangan coret ↔ kosong, dan konsistensi nama file. Semua harus PASS sebelum latih. Dua kali audit-nya sendiri FAIL karena rumus di script-nya salah, bukan datanya; itu justru bukti kenapa harus dijalankan. Mulai sini, tiap sebelum training: audit dulu, baru model.</p>
+    </section>
+
+    <section class="chapter" id="bab-6">
+      <div class="chapno">06</div>
+      <p class="kicker">Bab 06 · 22–23 Desember 2026 · 2 kanal, jalan pintas, 18 jam</p>
+      <h2>Dua kanal, jalan pintas, dan 18 jam.</h2>
+      <p class="lede">Setelah v2, eksperimen makin nekat: hitam-putih, model biner, ensemble, dua kanal. Dua di antaranya gagal karena alasan yang bagus. Satu di antaranya berhasil karena alasan yang benar.</p>
+      <h3>W&amp;B per sel: bayangan hilang, pensil ikut hilang.</h3>
+      <p>Ide user: “kan di W&amp;B semua bayangan hilang, tinggal huruf A–E dan coretan, model cuma perlu lihat bentuk.” Diukur, ternyata benar untuk bayangan: sel shadow setelah Otsu per sel punya 6,2% piksel gelap, sama persis dengan kosong asli. Tapi coretan tipis yang dulu kelewat setelah di-Otsu tinggal 3,2% beda dari kosong, hampir sama dengan kosong (2,0%). Data v3: 90.000 crop di-Otsu per sel. Hasil <strong>mr v3</strong>: val 99,24%, 5 lembar 97,60%, FN 19, FP 2. Lebih jelek dari mr v2. Bayangan pindah masalah, pensilnya ikut hilang. Berhenti di situ.</p>
+      <h3>Biner: bentuk itu ternyata membantu.</h3>
+      <p><strong>ms biner</strong> (2 kelas: kosong vs coret, 32/64/128, 10 epoch): val 99,994%, 5 lembar <strong>97,03%, FN 15, FP 11</strong>. Kalah dari ms v2 98,06%. Klasifikasi 5 kelas bukan beban tambahan; justru bentuk garis/X/bulat yang membantu model belajar “tinta tambahan”.</p>
+      <h3>Ensemble: naik satu sel, bukan senjata baru.</h3>
+      <p>Rata-rata probabilitas mr v2 + ms v2: <strong>98,17%, FN 14, FP 2</strong>. Cuma +1 sel dari ms v2; FN malah nggak turun. Varian “kalau beda pendapat → kuning” cuma kena 7 sel. Menarik, tapi bukan lompatan.</p>
+      <h3>2 kanal: pertama jalan pintas, kedua beneran.</h3>
+      <p>Idenya: model dikasih dua gambar per sel, <strong>foto sel</strong> dan <strong>versi huruf bersih</strong>. Dengan begitu dia bisa belajar “gelap di dua-duanya = huruf cetak; gelap cuma di foto = coretan”. Ide ini masuk akal, implementasinya dua kali beda.</p>
+      <p><strong>v4 (gagal):</strong> kanal kedua diambil dari crop <span class="small">kosong</span> di posisi yang sama dari foto yang sama. Untuk kelas kosong, kanal 1 dan kanal 2 identik persis. Val sintetis langsung <strong>100%</strong>, terlalu sempurna untuk dipercaya. Di 5 lembar asli: <strong>22,51%</strong>, dengan FN 0 dan FP <strong>678/678</strong>; semua sel kosong ditebak coret. Modelnya nggak belajar coretan, dia belajar aturan “dua kanal sama → kosong”. Di aplikasi kanal 2 diambil dari template, jadi nggak pernah sama, dan semua jadi coret. Ini contoh shortcut yang paling telanjang.</p>
+      <p><strong>v5 (berhasil sebagian):</strong> kanal kedua diganti <strong>render template F4</strong> 200 dpi. Satu homografi untuk seluruh halaman gagal (hanya 219/750 inlier, residual ~15 px) karena jarak antar blok di foto beda dari template. Di-fit <strong>per blok</strong>, median error &lt;1 px; korelasi foto ↔ template 0,55 (min 0,29), wajar untuk foto vs render. Latih mr 2k v5: val 99,98%, 5 lembar <strong>97,60%, FN 20, FP 1</strong>. ms 2k v5: val 99,98%, <strong>97,83%, FN 17, FP 2</strong>. Keluarga 2k belum ngalahin ms v2 di 5 lembar, tapi FP-nya paling kecil.</p>
+      <div class="callout warn">
+        <span class="k">Bug evaluasi yang sempat menipu</span>
+        <p>Skrip evaluasi mr 2k v5 sempat melaporkan 92,57%. Ternyata <span class="small">arr = (arr - GM) / GS</span> lupa dibagi 255; GM/GS dihitung dari data 0..1. Setelah dibetulkan: 97,60%. Sama seperti bug sidecar 0.9.3: kalau preprocessing latih dan eval beda, angka bukan mengukur model, tapi mengukur kesalahan skrip.</p>
+      </div>
+      <div class="figure">
+        <div class="figbody"><img src="assets/chart-val.svg" alt="Kurva akurasi validasi per epoch: mr v2 naik cepat lalu datar di 99,97%, ms v2 datar di 99,98% dengan penurunan di epoch 5." loading="lazy"></div>
+        <figcaption><b>Grafik 1.</b> Akurasi validasi sintetis per epoch dari <span class="small">small48_v2.log</span> dan <span class="small">mid48_v2.log</span>. <strong>Garis teal = mr v2</strong> (12 epoch), <strong>garis putus amber = ms v2</strong> (10 epoch); sumbu y 97,5–100%. Naik cepat di 3–4 epoch, lalu datar. Epoch 5 mr sempat turun ke 98,43%, ini kenapa checkpoint terbaik dipilih per epoch. 10–12 epoch cukup; nambah ke 20 cuma nambah waktu.</figcaption>
+      </div>
+      <p>Total latihan yang pernah jalan: <strong>11 run, 1.078 menit = 18,0 jam</strong> (10 model + 1 tes visualisasi), dalam rentang kalender sekitar 30 jam dari 22 Des 04.54 sampai 23 Des 11.33. Big96 dijalankan di HP, waktu ekstraksi + head ~97 menit.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Run</th><th class="num">Epoch</th><th class="num">Waktu</th><th>Mesin</th></tr></thead>
+          <tbody>
+            <tr><td>mr v1 (small48)</td><td class="num">12</td><td class="num">56,6 mnt</td><td>laptop</td></tr>
+            <tr><td>ms v1 (mid48)</td><td class="num">10</td><td class="num">169,1 mnt</td><td>tablet</td></tr>
+            <tr><td>big96 MobileNet</td><td class="num">ekstraksi + head</td><td class="num">±97 mnt</td><td>HP</td></tr>
+            <tr><td>mr v2</td><td class="num">12</td><td class="num">67,3 mnt</td><td>laptop</td></tr>
+            <tr><td>ms v2</td><td class="num">10</td><td class="num">150,9 mnt</td><td>laptop</td></tr>
+            <tr><td>ms biner</td><td class="num">10</td><td class="num">158,7 mnt</td><td>laptop</td></tr>
+            <tr><td>mr v3 W&amp;B</td><td class="num">12</td><td class="num">73,5 mnt</td><td>laptop</td></tr>
+            <tr><td>mr 2k v4</td><td class="num">12</td><td class="num">74,6 mnt</td><td>laptop</td></tr>
+            <tr><td>mr 2k v5</td><td class="num">12</td><td class="num">72,0 mnt</td><td>laptop</td></tr>
+            <tr><td>ms 2k v5</td><td class="num">10</td><td class="num">151,7 mnt</td><td>laptop</td></tr>
+            <tr><td>tes viz</td><td class="num">1</td><td class="num">6,5 mnt</td><td>laptop</td></tr>
+            <tr><td class="hi"><strong>Total</strong></td><td class="num">-</td><td class="num"><strong>1.078 mnt = 18,0 jam</strong></td><td>-</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pull"><p>“Cape jujur, udah dua malam aku engga tidur, sekarang rasanya campur aduk banget.”</p><cite>User · 23 Desember 2026, 02.57</cite></div>
+      <p>Di titik itu semua model yang pernah dilatih sudah ada angkanya. Berikut tabelnya, termasuk yang gagal:</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Model</th><th>Data / arsitektur</th><th class="num">Val sintetis</th><th class="num">5 lembar</th><th class="num">FN / FP</th><th>Nasib</th></tr></thead>
+          <tbody>
+            <tr><td>mr v1</td><td>16/32/64, v1 75rb</td><td class="num">99,95%</td><td class="num">97,03%</td><td class="num">11 / 17</td><td>pembanding</td></tr>
+            <tr><td>ms v1</td><td>32/64/128, v1</td><td class="num">99,97%</td><td class="num">96,91%</td><td class="num">11 / 17</td><td>setara</td></tr>
+            <tr><td>big96</td><td>MobileNetV2, fitur beku</td><td class="num">98,91%</td><td class="num">92,46%</td><td class="num">17 / 49</td><td>dibuang</td></tr>
+            <tr><td>mr v2</td><td>16/32/64, v2 90rb (+bayangan)</td><td class="num">99,97%</td><td class="num">97,94%</td><td class="num">16 / 2</td><td>di app</td></tr>
+            <tr><td>ms v2</td><td>32/64/128, v2</td><td class="num">99,98%</td><td class="num">98,06%</td><td class="num">13 / 4</td><td>di app, “terbaik” versi gw</td></tr>
+            <tr><td>mr v3</td><td>16/32/64, v3 W&amp;B Otsu</td><td class="num">99,24%</td><td class="num">97,60%</td><td class="num">19 / 2</td><td>dibuang</td></tr>
+            <tr><td>mr 2k v4</td><td>2 kanal, pasangan kosong</td><td class="num">100%</td><td class="num">22,51%</td><td class="num">0 / 678</td><td>gagal, shortcut</td></tr>
+            <tr><td>mr 2k v5</td><td>2 kanal, template F4</td><td class="num">99,98%</td><td class="num">97,60%</td><td class="num">20 / 1</td><td>di app</td></tr>
+            <tr><td>ms 2k v5</td><td>32/64/128, 2 kanal</td><td class="num">99,98%</td><td class="num">97,83%</td><td class="num">17 / 2</td><td>default app</td></tr>
+            <tr><td>ms biner</td><td>32/64/128, 2 kelas</td><td class="num">99,994%</td><td class="num">97,03%</td><td class="num">15 / 11</td><td>gagal</td></tr>
+            <tr><td>rata2 mr+ms v2</td><td>ensemble 2 model</td><td class="num">-</td><td class="num">98,17%</td><td class="num">14 / 2</td><td>+1 sel</td></tr>
+            <tr><td>OR 2k</td><td>mr2k atau ms2k bilang coret</td><td class="num">-</td><td class="num">97,94%</td><td class="num">16 / 2</td><td>gabungan</td></tr>
+            <tr><td>AND 2k</td><td>dua-duanya harus bilang coret</td><td class="num">-</td><td class="num">97,49%</td><td class="num">21 / 1</td><td>gabungan</td></tr>
+            <tr><td>ms v2 + 2k OR</td><td>ms v2 atau salah satu 2k</td><td class="num">-</td><td class="num">98,40%</td><td class="num">10 / 4</td><td>gabungan</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure">
+        <div class="figbody"><img src="assets/chart-real.svg" alt="Grafik batang akurasi pada 5 lembar berlabel: ms v2 plus 2k OR 98,40 persen, ms v2 98,06, mr v2 97,94, ms 2k v5 97,83, mr 2k v5 97,60, mr v3 97,60, mr v1 97,03, ms biner 97,03, ms v1 96,91, big96 92,46." loading="lazy"></div>
+        <figcaption><b>Grafik 2.</b> Akurasi di 5 lembar berlabel (875 sel). <strong>Skala mulai 90%, bukan nol</strong>: bedanya kelihatan lebih besar dari sebenarnya. mr 2k v4 (22,51%) sengaja tidak digambar karena di luar skala. Angka 98,40% itu gabungan OR yang dihitung di data kalibrasi; bukan angka lapangan.</figcaption>
+      </div>
+      <p>Dari semua percobaan itu, yang gagal karena alasan masuk akal: kapasitas lebih besar (big96), W&amp;B (menghapus gradasi), biner (menghilang bentuk), ensemble (cuma +1 sel), 2 kanal v4 (jalan pintas). Yang berhasil: data bayangan (FP 18 → 2), dan keputusan untuk berhenti setelah 2 kanal v5.</p>
+    </section>
+
+    <section class="chapter" id="bab-7">
+      <div class="chapno">07</div>
+      <p class="kicker">Bab 07 · 22–23 Desember 2026 · satu aplikasi, 15 model</p>
+      <h2>Satu aplikasi, 15 model, dan jam 13.46.</h2>
+      <p class="lede">Pada titik ini sudah ada 10 model yang bisa diekspor. Pilihan awalnya adalah bikin beberapa APK. User menolak: satu aplikasi, modelnya bisa diganti di Pengaturan.</p>
+      <p><strong>0.10.0</strong> (22 Des 08.18) memasukkan engine CNN ONNX lewat OpenCV DNN; varian kecil dan sedang. <strong>0.10.1</strong> dirilis dua kali di hari yang sama: 12.33 untuk mr v2 (kecil) dan 14.24 untuk ms v2 (sedang), dua APK berdampingan. <strong>0.10.2</strong> (20.47) menambah pilih foto LJK dari galeri, tanpa harus foto dari nol. <strong>0.10.3</strong> (21.23) akhirnya menyatukan semuanya: satu app, model bisa diganti di Pengaturan (mr v2 / ms v2).</p>
+      <p>Besoknya, user minta hal yang lebih gila: <em>“coba buat supaya di aplikasi aku bisa memilih ke-12 model itu, biar aku tes langsung karakteristiknya.”</em> Maka <strong>0.10.4</strong> (23 Des 12.51) punya 12 pilihan: 10 model tunggal + 2 gabungan. <strong>0.10.5</strong> (15.07) menambah 3 gabungan lagi: OR 2k, AND 2k, dan ms v2 + 2k OR. Total 15 pilihan.</p>
+      <div class="picks">
+        <div class="pick"><b>mr v1</b><span>16/32/64 · 97,03%</span></div>
+        <div class="pick"><b>ms v1</b><span>32/64/128 · 96,91%</span></div>
+        <div class="pick"><b>big96</b><span>MobileNetV2 · 92,46%</span></div>
+        <div class="pick"><b>mr v2</b><span>data bayangan · 97,94%</span></div>
+        <div class="pick"><b>ms v2</b><span>data bayangan · 98,06%</span></div>
+        <div class="pick bad"><b>mr v3</b><span>W&amp;B · 97,60%</span></div>
+        <div class="pick bad"><b>mr 2k v4</b><span>2 kanal pasangan · 22,51%</span></div>
+        <div class="pick"><b>mr 2k v5</b><span>template F4 · 97,60%</span></div>
+        <div class="pick def"><b>ms 2k v5</b><span>default · 97,83%</span></div>
+        <div class="pick"><b>ms biner</b><span>2 kelas · 97,03%</span></div>
+        <div class="pick"><b>rata2 mr+ms v2</b><span>98,17%</span></div>
+        <div class="pick"><b>biner + ms v2</b><span>gabungan lama</span></div>
+        <div class="pick"><b>Gabungan 2k OR</b><span>97,94% · FN16 FP2</span></div>
+        <div class="pick"><b>Gabungan 2k AND</b><span>97,49% · FN21 FP1</span></div>
+        <div class="pick"><b>ms v2 + 2k OR</b><span>98,40% · FN10 FP4</span></div>
+      </div>
+      <p class="small">15 pilihan = 10 model tunggal + 5 gabungan. Angka “5 lembar” = 875 sel. Termasuk model yang gagal (mr 2k v4) tetap bisa dipilih, karena user memang mau lihat sendiri karakteristiknya.</p>
+      <p>Kenapa pilihannya sampai 15? Karena user nggak percaya lagi sama satu angka “terbaik” dari laptop. Jam 13.44 dia bilang kira-kira begini: hasil tes gw sering beda dari lapangan; model yang gw bilang terbaik malah sering salah, sementara mr2k/ms2k paling konsisten. Gw cek ulang angka: ms v2 lebih sedikit FN (13 vs 17), tapi ms 2k v5 lebih sedikit FP (2 vs 4). Dua-duanya punya titik lemah beda. Gabungan ms v2 + 2k OR di data kalibrasi mencapai 98,40% (FN 10, FP 4). Tapi tetap: <strong>tes lapangan user yang jadi acuan</strong>.</p>
+      <div class="pull"><p>“Kayaknya ke depannya untuk pengetesan memang harus aku tes manual dah, karena dari apa yang kamu laporkan dan dari hasil lapangan itu banyak yang beda.”</p><cite>User · 23 Desember 2026, 13.48</cite></div>
+      <p>Ada satu bug penting di rilis 0.10.5: gabungan 2k hasilnya kacau. Bukan konsepnya salah. Di <span class="small">LjkReader.kt</span>, kanal template untuk model 2k cuma disiapkan kalau pilihan utamanya <span class="small">PACK2X48</span> persis. Kalau pilihannya <span class="small">ENSEMBLE</span>, <span class="small">tpl = null</span> lalu fallback <span class="small">tpl48 ?: crop48</span>, jadi kanal 2 diisi foto yang sama. Model 2k menerima dua gambar yang sama dan tebakannya ngawur. <strong>0.10.6</strong> (19.06) membenerin: template dan big96 dicek juga untuk sub-model gabungan; engine version naik ke 10 supaya hasil gabungan lama dihitung ulang.</p>
+      <p>Jadi kalau user bilang “model gabungannya malah kacau”, itu benar untuk 0.10.5, tapi penyebabnya kabel yang salah sambung, bukan model gabungannya. Setelah 0.10.6, gabungan baru sah diuji.</p>
+      <p>Di 15 pilihan itu, default akhirnya <strong>ms 2k v5</strong>, bukan ms v2 yang secara angka 5 lembar lebih tinggi. Alasannya dari lapangan, bukan dari tabel: di lembar kosong, ms 2k lebih bersih (FP 2 vs 4). Dan user yang memegang lembar aslinya.</p>
+    </section>
+    <section class="chapter" id="bab-8">
+      <div class="chapno">08</div>
+      <p class="kicker">Bab 08 · 23–25 Desember 2026 · 0.11.0 → 0.11.5</p>
+      <h2>Alur, cap nilai, dan bug yang bikin semua model kelihatan kacau.</h2>
+      <p class="lede">Tanggal 23 malam, pekerjaan dipecah dua topik: “guru” buat model, satu topik lagi buat aplikasi. Supaya nggak putus, dibuat <span class="small">/mnt/gudang/ljk-train/STATUS.md</span>. Bab ini isinya perjalanan alur dari “Penilaian LJK” sampai “Ujian”, plus satu bug cache yang hampir bikin semua model disalahkan.</p>
+      <p><strong>0.11.0</strong> (23 Des 20.53) membawa alur awal yang baru. Beranda jadi daftar folder dokumen, ada tombol kamera bulat dan tombol <strong>Penilaian LJK</strong>. Di dalamnya user pilih <strong>Satu lembar LJK</strong> atau <strong>Satu folder dokumen</strong>, lalu kunci jawaban 35 nomor (ketuk A–E), stepper nilai per jawaban benar, dan layar nilai berisi benar/salah/kosong per halaman plus total. Default model pindah ke <strong>ms 2k v5</strong>.</p>
+      <p>Versi ini sempat crash di vivo, dan tes end-to-end menemukan tiga hal. Pertama, nilai <span class="small">ljk_model</span> lama (MS_V2 dari 0.10.x) menang atas default baru, jadi yang upgrade tetap pakai ms v2. Solusinya migrasi sekali lewat <span class="small">ljk_model_rev</span>. Kedua, kamera vivo lagi rusak (0 device) dan <span class="small">cameraProvider()</span> melempar exception di main thread sampai app mati; dipindah ke coroutine supaya muncul pesan “Kamera gagal dibuka”. Ketiga, folder 0 halaman sisa tes crash masih muncul di picker dan bisa jadi default; sekarang difilter. Semua masuk <strong>0.11.1</strong> (21.36).</p>
+      <h3>Cap nilai: jangan cuma ditulis, dikasih stempel.</h3>
+      <p>User kepikiran satu hal: daripada guru nulis nilai manual di tiap LJK, app yang “ngecap” gambarnya. Dipilih bentuk digital di gambar. <strong>0.11.2</strong> (24 Des 08.12) menambah dialog <strong>Cap nilai</strong> di tiap kartu halaman: pratinjau lembar + stempel bulat merah “NILAI 60” dan “30/35 benar”, miring -6°, ditaruh di area kosong bawah (kotak essay, di atas y ≈ 1350 dari 1754).</p>
+      <p>Detail teknisnya: `NilaiCap.stamped(page, nilai, benar, total)`, pusat stempel di 0,865 tinggi gambar, radius 0,115 lebar, rotasi -6°. File halaman asli nggak diubah; bitmap cap disimpan sementara di cache, lalu dibagikan lewat share sheet. Dialognya punya tombol Bagikan dan Tutup. User bisa lihat stempelnya dulu sebelum dibagi.</p>
+      <h3>Buku Nilai, lalu Ujian.</h3>
+      <p><strong>0.11.3</strong> (24 Des 10.57) mengganti tema jadi <strong>Buku Nilai</strong>: kertas krem <span class="small">#FBF4E1</span>, surface <span class="small">#FFFAF0</span>, aksen marun <span class="small">#8F2B1F</span>, outline <span class="small">#B9A688</span>, tipografi serif, tombol kamera marun. User pilih dari tiga arah gaya: Buku Nilai, Papan Tulis, Kartu Indeks. Buku Nilai menang. Tapi begitu dipasang di vivo, tampilannya beda dari screenshot: HP-nya sedang mode gelap, jadi app ikut gelap. Ini yang bikin <strong>0.11.4</strong> memaksa tema terang (<span class="small">ScannerLembarTheme(darkTheme = false)</span>) supaya warna kertas nggak berubah.</p>
+      <p>Di rilis yang sama, alur <strong>Ujian</strong> akhirnya diimplementasi. User minta gw berperan jadi guru yang mau ngoreksi 30 LJK, lalu menyusun alurnya sendiri. Hasilnya: <strong>Beranda “Ujian”</strong> dengan tombol “+ Ujian baru”; <strong>Ujian baru</strong> isi nama lalu “Mulai scan lembar” atau “Pilih foto LJK dari galeri”; <strong>Ujian Detail</strong> 3 langkah berurutan (Lembar → Kunci jawaban → Nilai); <strong>LjkKunciScreen</strong> bisa tempel kunci <span class="small">1B 2C 3A …</span> lalu Terapkan, atau ketuk A–E di grid 35; <strong>LjkNilaiScreen</strong> menampilkan hasil per halaman dan total. Layar Penilaian LJK lama masih ada di kode, tapi nggak terjangkau dari Beranda.</p>
+      <div class="shots">
+        <figure class="shot"><div class="frame"><img src="assets/bukunilai-home.webp" alt="Beranda Scanner Lembar 0.11.3-beta dengan tema Buku Nilai krem, judul serif, daftar LJK 35 PG, tombol kamera marun dan tombol Penilaian LJK." loading="lazy"></div><figcaption><b>0.11.3-beta · Buku Nilai</b>kertas krem, serif, aksen marun. Foto vivo, 24 Des 10.56.</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="assets/cap-dialog.webp" alt="Dialog Cap nilai di Scanner Lembar 0.11.2-beta: pratinjau lembar jawaban dengan stempel bulat merah NILAI 3 dan 1/35 benar, tombol Bagikan dan Tutup." loading="lazy"></div><figcaption><b>0.11.2-beta · Cap nilai</b>pratinjau lembar + stempel di area essay. Foto vivo, 24 Des 08.12.</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="assets/ujian-detail.webp" alt="Layar Ujian Scanner Lembar 0.11.4-beta: tiga langkah Lembar, Kunci jawaban, Nilai, dengan kunci 1=C dan hasil Halaman 1 Benar 1 Salah 0 Kosong 0, total nilai 3." loading="lazy"></div><figcaption><b>0.11.4-beta · Alur Ujian</b>3 langkah berurutan, kunci 1/35, total nilai 3. Foto vivo, 24 Des 11.37.</figcaption></figure>
+      </div>
+      <h3>0.11.5: “semua model ikut kacau” ternyata bukan modelnya.</h3>
+      <p>Tanggal 25 Des pukul 11.04, user bingung: model yang tadinya benar sekarang kelihatan salah semua. Ada yang minta kodenya dibalikin ke 0.11.0. Gw cek diff: folder <span class="small">ljk/</span> nggak berubah sejak 0.11.0. Yang berubah dua hal, dua-duanya di 0.11.1.</p>
+      <p>Pertama, pilihan model di-reset diam-diam ke MS_2K_V5. Kedua, pengecekan cache pakai <span class="small">&gt;=</span>, bukan <span class="small">==</span>. Nomor versi model = <span class="small">LJK_ENGINE_VERSION × 10 + urutan</span>: MS_2K_V5 = 108, MR_2K_V5 = 107, MS_V2 = 104, MR_V1 = 100. Setelah pilihan di-reset ke 108, tiap user memilih model yang urutannya lebih rendah (107, 104, 100), hasil tersimpan versi 108 dianggap masih berlaku karena <span class="small">108 &gt;= 107</span>. Layar menampilkan hasil ms 2k v5 yang di-cache, bukan hasil model yang dipilih. Itu sebabnya semua model kelihatan “ikut kacau”.</p>
+      <p>Diperbaiki di dua tempat: cek versi di layar Penilaian dan di Hasil LJK diganti jadi <span class="small">==</span>. <strong>0.11.5-beta</strong> (11.12), versionCode 30, APK 76.831.978 byte. Setelah pasang, ganti model di Pengaturan dan hasil lama dihitung ulang dengan model itu.</p>
+      <div class="callout"><span class="k">Masalah yang masih menggantung</span>Saat user cuplak alur multi-halaman, dia minta tiga hal: status per lembar (“Membaca lembar 3 dari 12”), try/catch per halaman supaya satu lembar gagal nggak menghentikan sisanya, dan penghitung “12 / 30 lembar” di kamera. Sampai 0.12.1 belum dibangun. Alur membacanya masih satu blok <span class="small">withContext</span> untuk semua halaman; satu gagal, semua ikut batal.</div>
+    </section>
+
+    <section class="chapter" id="bab-9">
+      <div class="chapno">09</div>
+      <p class="kicker">Bab 09 · 25 Desember 2026 · 12.51–20.48</p>
+      <h2>13 vibe, satu screenshot, dan pelajaran “AI slop”.</h2>
+      <p class="lede">Sore itu user ngirim screenshot CamScanner dan nanya bisa bikin UI kayak gitu. Jawabannya: bisa. Tapi butuh 13 percobaan vibe, satu penolakan “AI slop”, dan akhirnya balik ke screenshot HP user sendiri.</p>
+      <p>Siang 12.51, user kirim screenshot CamScanner: beranda gelap, kolom cari, delapan pintasan ikon warna-warni, daftar “Terkini”, FAB kamera, bottom nav. Gw bikin mockup <a href="https://zanqy.github.io/preview/scanner-ljk-beranda-camscan/">scanner-ljk-beranda-camscan</a> dengan tema Buku Nilai (krem, serif, marun). User lihat, bilang “kaku dan sempit kali”. Padding dilonggarin, kartu dibikin lembut, label dipendekin, kamera dipindah ke tengah bottom nav. Lalu user minta suasana lain: “jangan tema yang itu, pengen pake tema atau vibe lain.”</p>
+      <p>Maka dibuat 3 vibe dulu: <strong>Gelap</strong>, <strong>Putih biru</strong>, <strong>Neo-brutal</strong>. User minta tambah 10 lagi. Jadi 13: hijau alam, navy emas, ungu neon, pastel, editorial, terminal, synthwave, Material You, kopi gelap, oranye ceria. User pilih <strong>Pastel</strong>, lalu dibuat 4 pengembangan: blob + kaca, ikon warna, sapa “Selamat pagi, Bu”, hero kartu nilai. User lihat dan komentar:</p>
+      <div class="pull"><p>“Malah keliatan kayak ai slop..”</p><cite>User · 25 Desember 2026, 14.01</cite></div>
+      <p>Berhenti. Gw tanya: yang paling kurang bagian mana? Warnanya, font-nya, bentuk kartunya, atau memang nggak ada karakter? User jawab dengan gambar: screenshot aplikasi yang dia suka. Gelap pekat, aksen teal, ikon warna-warni. Ternyata yang dicari bukan variasi yang banyak; yang dicari adalah <strong>contoh nyata</strong>. Dari situ mockup <a href="https://zanqy.github.io/preview/scanner-ljk-beranda-teal/">scanner-ljk-beranda-teal</a> dibuat: latar <span class="small">#121212</span>, kartu <span class="small">#1c1c1e</span>, aksen teal <span class="small">#2dd4bf</span>, delapan pintasan dengan ikon berwarna, strip “Impor foto LJK dari galeri”, daftar Terkini dengan thumbnail dan checkbox, FAB kamera teal, bottom nav 4 tab.</p>
+      <div class="pull"><p>“Yaa aku suka yg tu.”</p><cite>User · 25 Desember 2026, 16.07</cite></div>
+      <p>Vibe-nya kena. Gw samain semua layar ke tema gelap, lalu implementasi ke Compose. Sambil ngetes, ketemu beberapa bug kecil yang lucu: warna ikon kalah oleh aturan CSS <span class="small">.sc span</span> (jadi abu-abu semua), FAB nempel 6 px ke item terakhir, badge “99+” palsu nutupin ikon Saya. Badge dibuang karena app nggak punya notifikasi; bohong kalau dipertahankan. Di app, <span class="small">BasicTextField</span> di kolom Cari auto-fokus tiap app dibuka, jadi keyboard muncul sendiri. Hal yang paling bandel: tap kolom Cari nggak membuka keyboard karena <span class="small">BasicTextField</span> (walau <span class="small">canFocus = false</span>) tetap “makan” tap sehingga klik nggak sampai ke <span class="small">clickable</span> Row.</p>
+      <p><strong>0.12.0-beta</strong> (25 Des 20.11, versionCode 31) rilis dengan UI Gelap Teal, tema gelap semua layar, status bar ikon terang. Tes UI waktu itu 14/16 lolos; dua yang gagal berhubungan dengan kolom Cari. <strong>0.12.1-beta</strong> (20.45, versionCode 32) menambah overlay clickable saat kolom Cari belum aktif, plus semua 16 cek UI lolos di vivo: pintasan, tab, checkbox, banner, FAB, cari+filter+clear.</p>
+      <div class="figure">
+        <div class="figbody" style="padding:22px 22px 10px">
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start">
+            <div><div style="font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:8px">Sebelum · Buku Nilai 0.11.3</div><img src="assets/bukunilai-home.webp" alt="Beranda tema Buku Nilai yang krem dan serif" loading="lazy" style="border-radius:10px;border:1px solid var(--line)"></div>
+            <div><div style="font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:8px">Sesudah · Gelap Teal 0.12.0</div><img src="assets/home-final.webp" alt="Beranda tema gelap teal dengan delapan pintasan berwarna dan bottom nav" loading="lazy" style="border-radius:10px;border:1px solid rgba(45,212,191,.3)"></div>
+          </div>
+        </div>
+        <figcaption><b>Grafik 3.</b> Dua dunia UI Scanner Lembar dalam dua hari: krem-serif “Buku Nilai” yang dipilih 24 Des, lalu ditinggalkan 25 Des untuk Gelap Teal yang akhirnya dipakai di 0.12.x.</figcaption>
+      </div>
+      <p>Kalau ada pelajaran desain dari hari itu: menambah 13 variasi bukan cara nemuin arah. Yang nemuin arah adalah satu screenshot referensi yang jujur dari HP user. Dan “AI slop” itu bukan soal warna pastelnya; soal nggak ada karakter yang lahir dari kebutuhan aplikasinya.</p>
+    </section>
+
+    <section class="chapter" id="bab-10">
+      <div class="chapno">10</div>
+      <p class="kicker">Bab 10 · Epilog</p>
+      <h2>Batas bukti, dan apa yang sebenarnya berhasil.</h2>
+      <p class="lede">Sampai 0.12.1-beta, Scanner Lembar sudah jalan di vivo dan Infinix, punya 15 model, bisa baca LJK, kasih nilai, cap nilai, dan share. Yang belum: bukti bahwa dia benar di semua LJK sekolah. Bab ini soal garis antara dua hal itu.</p>
+      <h3>Yang sudah terbukti</h3>
+      <ul>
+        <li>32 nomor versi dari 0.1.0 (19 Des 11.36) sampai 0.12.1-beta (25 Des 20.45), 33 commit.</li>
+        <li>Build Kotlin lolos, unit test lolos, APK terpasang dan jalan di vivo 1808. Beberapa versi juga diuji di Infinix Note 30 dan tablet Evercoss.</li>
+        <li>0.12.1 lolos 16 cek UI: pintasan, tab, checkbox, banner, FAB, cari+filter+clear. 0.11.4 dites langsung: Ujian → kunci 1=C → hasil “Halaman 1 · Benar 1 · Salah 0 · Kosong 0 · total 3”.</li>
+        <li>15 model bisa dipilih di Pengaturan; jalur model (gray 48, W&amp;B, big96, 2 kanal, biner, ensemble) sudah pernah dites di vivo pada 0.10.4.</li>
+        <li>Total latihan tercatat 18,0 jam (1.078 menit, 11 run) dari log epoch; dataset 90.000 sel; audit <span class="small">audit.py</span> PASS; split per basis, tanpa kebocoran latih-uji.</li>
+        <li>Cap nilai membagikan bitmap stempel tanpa mengubah file halaman asli.</li>
+      </ul>
+      <h3>Yang belum terbukti</h3>
+      <ul>
+        <li><strong>Akurasi di LJK sekolah asli belum pernah diukur sistematis.</strong> 146 foto LJK sekolah yang dikirim user (140 di antaranya sempat diaudit) belum punya label dan crop-nya gagal (0/10). Yang punya angka hanyalah 5 lembar cetakan template sendiri: 875 sel, 197 coret, 678 kosong. Satu sel = 0,11%.</li>
+        <li>Di 5 lembar itu pun, model terbaik masih kehilangan <strong>10–20 dari 197 coretan</strong> (FN) dan 1–4 dari 678 sel kosong (FP). Nggak ada model yang mencapai 0 FN. “0 salah otomatis” era 0.8–0.9.5 hanya berlaku di 5 lembar yang sama dan dengan antrean review.</li>
+        <li>Tiga label di 5 lembar itu sendiri meragukan (sheet3 no 29, sheet4 no 25 dan 26); dua di antaranya sempat dihitung sebagai kesalahan model.</li>
+        <li>Angka “98,06% terbaik” versi gw dikalahkan oleh tes lapangan user: ms 2k dan mr 2k yang paling konsisten. Default akhirnya ms 2k v5, bukan ms v2. Itu keputusan user, bukan hasil leaderboard.</li>
+        <li>Kamera vivo sekarang melaporkan 0 device (kameranya rusak), jadi jalur kamera asli belum bisa dites penuh di vivo; pengujian UI banyak lewat galeri dan picker.</li>
+      </ul>
+      <div class="callout warn"><span class="k">Angka yang jangan dikutip tanpa konteks</span><p><strong>98,06%</strong> = ms v2 di 5 lembar template sendiri (875 sel, FN 13, FP 4). <strong>98,40%</strong> = gabungan OR ms v2 + 2k di data kalibrasi yang sama. <strong>“0 salah”</strong> = 0.8.0/0.8.1/0.9.5 di 5 lembar itu, dengan aturan review yang berbeda-beda. Nggak ada satu pun yang berarti “akurat 98% di semua LJK sekolah”.</p></div>
+      <h3>Yang belum dibangun</h3>
+      <ul>
+        <li>Progress per halaman saat membaca banyak lembar (“Membaca lembar 3 dari 12”) dan try/catch per halaman supaya satu gagal nggak membatalkan semua.</li>
+        <li>Penghitung “12 / 30 lembar” di kamera dan tombol “Selesai”.</li>
+        <li>Ekspor CSV nilai. Alur Ujian menghitung total, tapi belum mengeluarkan rekap untuk absen.</li>
+        <li>Dukungan layout LJK lain di luar 35 PG / grid 15-15-5, dan template sekolah asli yang belum ber-QR.</li>
+        <li>Layar <span class="small">LjkMenuScreen</span> / <span class="small">LjkFolderPickScreen</span> lama masih ada di kode tapi nggak terjangkau; grid kunci masih duplikat di LjkNilaiScreen.</li>
+      </ul>
+      <p>Jadi apa yang sebenarnya berhasil? Bukan “AI yang bisa ngoreksi ujian”. Yang berhasil: sebuah scanner yang bisa nelusuri 32 versi dalam delapan hari, berhenti di beberapa jalan buntu dengan jujur, dan membangun satu hal yang lebih penting dari akurasi: <strong>sistem yang tahu kapan harus bilang ragu</strong>. Selebihnya, pekerjaan berikutnya jelas: data asli berlabel, bukan model baru.</p>
+      <div class="pull"><p>“Yang penting bukan bikin model yang nggak pernah salah. Yang penting bikin sistem yang nggak pernah bohong soal yakinnya.”</p><cite>Catatan penutup · 25 Desember 2026</cite></div>
+    </section>
+
+    <section class="chapter" id="lampiran">
+      <div class="chapno">A</div>
+      <p class="kicker">Lampiran A</p>
+      <h2>Semua versi, satu tabel.</h2>
+      <p class="lede">32 nomor versi, 33 commit (0.10.1 dirilis dua kali), dari repo <span class="small">scanner-lembar</span> branch main. Waktu dalam WIB.</p>
+      <div class="tablewrap">
+        <table class="vtable">
+          <thead><tr><th>Versi</th><th>Waktu</th><th>Commit</th><th>Isi</th></tr></thead>
+          <tbody>
+            <tr class="era"><td colspan="4">Fase 1 · Pemindai dokumen (19 Des)</td></tr>
+            <tr><td class="v">0.1.0</td><td class="t">19 Des 11.36</td><td class="c">f9a5f31</td><td>V1 scanner kertas offline: kamera, deteksi tepi, crop, OCR, PDF.</td></tr>
+            <tr><td class="v">0.2.0</td><td class="t">19 Des 15.00</td><td class="c">478b2d3</td><td>Deteksi tepi lebih stabil (4 Canny + Otsu) + lampu/flash.</td></tr>
+            <tr><td class="v">0.3.0</td><td class="t">19 Des 16.27</td><td class="c">1d2fd36</td><td>Hasil crop tampil dulu, tab Teks OCR belakangan.</td></tr>
+            <tr><td class="v">0.4.0</td><td class="t">19 Des 17.59</td><td class="c">6952184</td><td>Segmentasi U²-Netp + sudut garis dominan + analisis 1280×960.</td></tr>
+            <tr><td class="v">0.5.0</td><td class="t">19 Des 19.20</td><td class="c">abacd09</td><td>Mode ringan anti-jank, flash default nyala, pengaturan filter.</td></tr>
+            <tr><td class="v">0.5.1</td><td class="t">19 Des 19.47</td><td class="c">760d889</td><td>Fix akurasi: frame ringan cuma konfirmasi, jalur berat periodik.</td></tr>
+            <tr><td class="v">0.5.2</td><td class="t">19 Des 21.09</td><td class="c">362e8f6</td><td>Torch tetap nyala saat jepret + fallback HAL.</td></tr>
+            <tr><td class="v">0.6.0</td><td class="t">19 Des 21.51</td><td class="c">c3b9ce5</td><td>Share PDF/JPG/TXT/MD, galeri, multi-select, urutkan, edit + putar 90.</td></tr>
+            <tr class="era"><td colspan="4">Fase 2 · Engine LJK deterministik (20 Des)</td></tr>
+            <tr><td class="v">0.7.0</td><td class="t">20 Des 06.34</td><td class="c">34e7f47</td><td>Mode LJK 35 PG pertama: selisih tinta + review ragu. Fondasi salah.</td></tr>
+            <tr><td class="v">0.8.0</td><td class="t">20 Des 11.51</td><td class="c">511f3d9</td><td>Engine self-calibrating: SIFT, baseline per huruf, mask konsensus.</td></tr>
+            <tr><td class="v">0.8.1</td><td class="t">20 Des 14.09</td><td class="c">9dbf784</td><td>Aturan margin: 151 otomatis, 24 review, 0 salah.</td></tr>
+            <tr><td class="v">0.9.0</td><td class="t">20 Des 15.51</td><td class="c">a3aeb0d</td><td>Kosong netral + pendapat kedua adaptive W&amp;B lokal.</td></tr>
+            <tr><td class="v">0.9.1</td><td class="t">20 Des 16.21</td><td class="c">97e3b87</td><td>Kandidat kedua tipis wajib review + zoom foto.</td></tr>
+            <tr><td class="v">0.9.2</td><td class="t">20 Des 17.35</td><td class="c">1ea4e41</td><td>Gate residu minimum untuk sel hijau/ragu.</td></tr>
+            <tr><td class="v">0.9.3</td><td class="t">20 Des 18.36</td><td class="c">42cd31f</td><td>Versi sidecar ditulis eksplisit; hasil lama dipaksa hitung ulang.</td></tr>
+            <tr><td class="v">0.9.4</td><td class="t">20 Des 19.45</td><td class="c">5872cdd</td><td>Block lock 15/15/5 + mask QR saat registrasi.</td></tr>
+            <tr><td class="v">0.9.5</td><td class="t">20 Des 22.24</td><td class="c">c5c92cc</td><td>Cek kedua sel kosong ambang 0,8; 0 salah otomatis di 5 lembar.</td></tr>
+            <tr class="era"><td colspan="4">Fase 3 · Model CNN dan pemilih model (22–23 Des)</td></tr>
+            <tr><td class="v">0.10.0</td><td class="t">22 Des 08.18</td><td class="c">c15050d</td><td>Engine CNN ONNX via OpenCV DNN; varian kecil &amp; sedang.</td></tr>
+            <tr><td class="v">0.10.1</td><td class="t">22 Des 12.33</td><td class="c">64be76e</td><td>mr v2 (data bayangan), 97,94% di 5 lembar.</td></tr>
+            <tr><td class="v">0.10.1</td><td class="t">22 Des 14.24</td><td class="c">645ece5</td><td>ms v2 (data bayangan), 98,06% di 5 lembar.</td></tr>
+            <tr><td class="v">0.10.2</td><td class="t">22 Des 20.47</td><td class="c">a8ae3c7</td><td>Pilih foto LJK dari galeri tanpa foto dari nol.</td></tr>
+            <tr><td class="v">0.10.3</td><td class="t">22 Des 21.23</td><td class="c">8673346</td><td>Satu aplikasi, model bisa diganti di Pengaturan.</td></tr>
+            <tr><td class="v">0.10.4</td><td class="t">23 Des 12.51</td><td class="c">f607494</td><td>12 model di Pengaturan (10 tunggal + 2 gabungan).</td></tr>
+            <tr><td class="v">0.10.5</td><td class="t">23 Des 15.07</td><td class="c">6df10c0</td><td>+3 gabungan (2k OR, 2k AND, ms v2 + 2k OR) → 15 pilihan.</td></tr>
+            <tr><td class="v">0.10.6</td><td class="t">23 Des 19.06</td><td class="c">35632f3</td><td>Fix kanal template untuk ensemble 2k (engine version 10).</td></tr>
+            <tr class="era"><td colspan="4">Fase 4 · Alur, tema, UI (23–25 Des)</td></tr>
+            <tr><td class="v">0.11.0</td><td class="t">23 Des 20.53</td><td class="c">b791345</td><td>Alur Penilaian LJK baru; default ms 2k v5.</td></tr>
+            <tr><td class="v">0.11.1</td><td class="t">23 Des 21.36</td><td class="c">61c0035</td><td>Fix migrasi model, kamera gagal nggak crash, picker folder kosong.</td></tr>
+            <tr><td class="v">0.11.2</td><td class="t">24 Des 08.12</td><td class="c">3ae1392</td><td>Cap nilai di gambar + pratinjau + bagikan.</td></tr>
+            <tr><td class="v">0.11.3</td><td class="t">24 Des 10.57</td><td class="c">d287ffc</td><td>Tema Buku Nilai (krem, serif, marun).</td></tr>
+            <tr><td class="v">0.11.4</td><td class="t">24 Des 11.37</td><td class="c">d8eee0c</td><td>Alur Ujian 3 langkah + paksa tema terang.</td></tr>
+            <tr><td class="v">0.11.5</td><td class="t">25 Des 11.12</td><td class="c">0b44dbc</td><td>Fix cache hasil: cek versi model pakai == bukan &gt;=.</td></tr>
+            <tr><td class="v">0.12.0</td><td class="t">25 Des 20.11</td><td class="c">aeb8b3e</td><td>UI Gelap Teal ala CamScanner: cari, 8 pintasan, Terkini, FAB, bottom nav.</td></tr>
+            <tr><td class="v">0.12.1</td><td class="t">25 Des 20.45</td><td class="c">f688bf6</td><td>Fix tap kolom Cari (overlay clickable); 16/16 cek UI lolos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="chapter" id="sumber">
+      <div class="chapno">B</div>
+      <p class="kicker">Lampiran B</p>
+      <h2>Sumber &amp; cara verifikasi.</h2>
+      <p class="lede">Yang dipakai menulis catatan ini. Semua bisa dicek ulang, kecuali isi percakapan yang memang privat di mesin ini.</p>
+      <ul class="src">
+        <li><strong>Sesi guru:</strong> <span class="small">agent-b/state.db</span>, session <span class="small">20261218_015044_836f551b</span> (Telegram thread 17044), 6.018 pesan, 18 Des 01.50 sampai 25 Des 20.41.</li>
+        <li><strong>Sesi aplikasi:</strong> <span class="small">default/state.db</span>, session <span class="small">20261223_024546_265fbd</span> (thread 19131), untuk 0.11.0–0.11.4 dan mockup alur.</li>
+        <li><strong>Repo &amp; riwayat:</strong> <span class="small">/home/trfth/Desktop/scanner-lembar</span>, 33 commit, 0.1.0–0.12.1-beta. Dokumen internal: <span class="small">docs/LJK-ENGINE.md</span>, <span class="small">docs/QA-REPORT.md</span>, <span class="small">docs/FLOW-CONTRACT.md</span>.</li>
+        <li><strong>Data &amp; latih:</strong> <span class="small">/mnt/gudang/ljk-train/</span> (v2–v5, <span class="small">shadow-cells</span>, <span class="small">audit.py</span>, <span class="small">STATUS.md</span>, log epoch <span class="small">small48_v2.log</span>, <span class="small">mid48_v2.log</span>).</li>
+        <li><strong>Release terbaru:</strong> <a href="https://github.com/zanqy/preview/releases/tag/v-scannerlembar-0.12.1-beta">v-scannerlembar-0.12.1-beta</a>. Semua tag release ada di <span class="small">zanqy/preview</span>.</li>
+        <li><strong>Halaman visual:</strong> <a href="https://zanqy.github.io/preview/ljk-model-viz/">ljk-model-viz</a> (kurva, filter, saliency dari checkpoint asli), <a href="https://zanqy.github.io/preview/scanner-ljk-ujian/">scanner-ljk-ujian</a>, <a href="https://zanqy.github.io/preview/scanner-ljk-gaya-bukunilai/">scanner-ljk-gaya-bukunilai</a>, <a href="https://zanqy.github.io/preview/scanner-ljk-beranda-teal/">scanner-ljk-beranda-teal</a>.</li>
+        <li><strong>Catatan bersama thread:</strong> <span class="small">/mnt/gudang/ljk-train/STATUS.md</span>, di-update tiap keputusan model/aplikasi.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer-in">
+    <div>
+      <p><strong>Scanner Lembar: catatan perjalanan 0.1.0 → 0.12.1.</strong> Ditulis 25 Desember 2026 dari sesi topik guru di agent-b, sesi aplikasi, git log, log epoch, dan release APK. Bukan rilis resmi, cuma catatan yang mencoba jujur.</p>
+      <p class="meta">Bagian dari zanqy/preview · halaman lepas · tidak butuh internet selain file ini</p>
+    </div>
+    <div class="footer-links">
+      <a href="../">← indeks preview</a>
+      <a href="https://github.com/zanqy/preview/releases/tag/v-scannerlembar-0.12.1-beta">rilis 0.12.1-beta</a>
+      <a href="#cara-baca">kembali ke atas ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar = document.getElementById('pbar');
+  var root = document.documentElement;
+  function upd(){
+    var max = root.scrollHeight - root.clientHeight;
+    var p = max > 0 ? Math.min(100, (root.scrollTop / max) * 100) : 0;
+    bar.style.width = p.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd);
+  upd();
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var secs = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          links.forEach(function(l){ l.classList.remove('active'); });
+          if (map[e.target.id]) map[e.target.id].classList.add('active');
+        }
+      });
+    }, {rootMargin:'-18% 0px -72% 0px', threshold:0});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
