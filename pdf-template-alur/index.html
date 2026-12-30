@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alur Template PDF — Visualisasi Bot Cetak</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --primary:#0D9488;
+  --primary-ink:#0F766E;
+  --secondary:#14B8A6;
+  --accent:#EA580C;
+  --accent-ink:#C2410C;
+  --bg:#F0FDFA;
+  --fg:#134E4A;
+  --body:#334155;
+  --card:#FFFFFF;
+  --muted:#E8F1F4;
+  --muted-ink:#475569;
+  --line:#99F6E4;
+  --border:#CCFBF1;
+  --ink:#0F172A;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:auto;padding:0 clamp(16px,4vw,32px)}
+section{padding:clamp(48px,8vw,88px) 0;border-bottom:1px solid var(--border)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--primary-ink);background:#CCFBF1;border:1px solid var(--line);
+  padding:6px 12px;border-radius:999px;margin-bottom:16px;
+}
+h1{font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+h2{font-size:clamp(1.5rem,3.4vw,2.15rem);line-height:1.2;letter-spacing:-.02em;font-weight:800;margin-bottom:10px}
+h3{font-size:1.05rem;font-weight:700;letter-spacing:-.01em}
+p.lead{font-size:clamp(1rem,1.8vw,1.15rem);color:var(--body);max-width:62ch;margin-top:16px}
+p.note{color:var(--muted-ink);font-size:.94rem;max-width:64ch}
+.badge{
+  display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:6px;margin-left:8px;vertical-align:middle;
+}
+.mono{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.88em}
+.chip{
+  display:inline-block;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;
+  padding:2px 7px;border-radius:6px;font-family:ui-monospace,monospace;font-size:.84em;font-weight:600;
+}
+
+/* HERO */
+.hero{background:var(--bg);padding-top:clamp(40px,7vw,72px);padding-bottom:clamp(44px,7vw,72px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,48px);align-items:center}
+.hero-art{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;position:relative}
+.hero-art svg{width:100%;height:auto;display:block}
+
+/* COMPARISON */
+.compare{display:grid;grid-template-columns:1fr 56px 1fr;gap:16px;align-items:center;margin-top:28px}
+.panel{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:clamp(16px,2.5vw,24px)}
+.panel.plain{border-color:#CBD5E1}
+.panel.want{border-color:#FDBA74;background:#FFF7ED}
+.panel-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted-ink);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.panel.want .panel-label{color:var(--accent-ink)}
+.vs{width:44px;height:44px;border-radius:50%;background:var(--fg);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;margin:auto}
+.paper{
+  background:#fff;border:1px solid #E2E8F0;border-radius:4px;
+  box-shadow:0 2px 0 rgba(15,23,42,.05);
+  padding:clamp(16px,3vw,28px);min-height:210px;color:var(--ink);font-size:12px;
+}
+.paper.plain .lines{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.paper .ln{height:6px;background:#E2E8F0;border-radius:3px}
+.paper .ln.w90{width:90%}.paper .ln.w75{width:75%}.paper .ln.w60{width:60%}
+.paper .plain-title{height:9px;width:44%;background:#CBD5E1;border-radius:3px;margin-bottom:12px}
+.paper .kop{border-bottom:2px solid var(--fg);padding-bottom:8px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.paper .logo{width:34px;height:34px;border-radius:50%;background:var(--fg);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.paper .kop-txt strong{display:block;font-size:11px;letter-spacing:.02em;color:var(--fg)}
+.paper .kop-txt small{font-size:9px;color:var(--muted-ink)}
+.paper .doc-title{font-weight:800;font-size:13px;text-align:center;letter-spacing:.04em;margin:4px 0 12px}
+.paper .body-lines{display:flex;flex-direction:column;gap:7px}
+.paper .sig{margin-top:18px;text-align:right;font-size:9px;color:var(--muted-ink)}
+
+/* EQUATION */
+.eq{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;gap:12px;align-items:stretch;margin-top:28px}
+.eq-card{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px}
+.eq-card.template{border-color:var(--primary)}
+.eq-card.result{border-color:var(--accent);background:#FFF7ED}
+.eq-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--muted);color:var(--primary-ink)}
+.eq-card.result .eq-icon{background:#FFEDD5;color:var(--accent-ink)}
+.eq-op{display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--primary-ink)}
+.eq-card small{color:var(--muted-ink);font-size:.85rem}
+.eq-card h3{font-size:.98rem}
+.placeholder-row{display:flex;flex-wrap:wrap;gap:5px}
+
+/* INTERACTIVE STORY */
+.story{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.story-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+button{
+  font-family:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 16px;
+  border-radius:10px;border:2px solid var(--border);background:var(--card);color:var(--fg);
+  cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s;
+}
+button:hover{border-color:var(--primary);background:#F0FDFA}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--primary-ink);border-color:var(--primary-ink);color:#fff}
+button.primary:hover{background:#115E59}
+button[aria-pressed="true"]{background:var(--primary-ink);color:#fff;border-color:var(--primary-ink)}
+.step-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.step-tabs button{padding:0 14px;font-size:13px}
+.stage{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(16px,3vw,28px);align-items:stretch}
+.phone{
+  background:#0F172A;border-radius:28px;padding:12px;border:6px solid #1E293B;
+  max-width:400px;width:100%;margin:auto;color:#fff;
+}
+.phone-notch{width:84px;height:16px;background:#0F172A;border-radius:0 0 12px 12px;margin:-12px auto 10px}
+.chat-head{background:#1E293B;border-radius:14px 14px 0 0;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.chat-avatar{width:30px;height:30px;border-radius:50%;background:var(--primary);display:grid;place-items:center;font-size:13px}
+.chat-body{background:#ECE5DA;min-height:360px;padding:14px;display:flex;flex-direction:column;gap:10px;color:var(--ink)}
+.bubble{max-width:88%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.45;word-break:break-word}
+.bubble.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:3px}
+.bubble.me{background:#D9FDD3;align-self:flex-end;border-bottom-right-radius:3px}
+.bubble .kbd{display:inline-block;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:5px;padding:1px 6px;font-family:ui-monospace,monospace;font-size:11px;font-weight:600;margin:2px 0}
+.bubble .file{display:flex;gap:8px;align-items:center;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px;margin:6px 0;font-size:11.5px}
+.bubble .file .fi{width:30px;height:36px;border-radius:4px;background:#FEE2E2;color:#B91C1C;display:grid;place-items:center;font-weight:800;font-size:10px}
+.bubble .file .fi.docx{background:#DBEAFE;color:#1D4ED8}
+.bubble small{display:block;color:#64748B;font-size:10px;margin-top:4px}
+.chat-input{background:#1E293B;border-radius:0 0 14px 14px;padding:10px;font-size:11px;color:#94A3B8;text-align:center}
+.output-panel{background:var(--bg);border:2px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:16px}
+.output-label{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.status-pill{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:#CCFBF1;color:var(--primary-ink)}
+.status-pill.wait{background:#FEF3C7;color:#92400E}
+.output-panel .paper{min-height:320px;position:relative;transition:opacity .25s ease}
+.output-panel .paper .hl{background:#FEF3C7;border-radius:3px;padding:0 3px;box-shadow:0 0 0 2px #FDE68A}
+.step-caption{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--body)}
+.step-caption strong{color:var(--fg)}
+.toggle-row{display:flex;gap:8px;flex-wrap:wrap}
+.arrow-flow{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--primary-ink);text-transform:uppercase;letter-spacing:.08em}
+
+/* OPTIONS */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.opt{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+.opt.reco{border-color:var(--accent);background:#FFF7ED}
+.opt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.opt-num{width:34px;height:34px;border-radius:9px;background:var(--muted);color:var(--primary-ink);display:grid;place-items:center;font-weight:800;flex:none}
+.opt.reco .opt-num{background:var(--accent);color:#fff}
+.opt ul{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--body)}
+.opt li{display:flex;gap:8px;align-items:flex-start}
+.opt li svg{flex:none;margin-top:3px}
+.opt .foot{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted-ink)}
+
+/* NOTES */
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.note-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--body)}
+.note-card svg{flex:none}
+.note-card strong{display:block;color:var(--fg);margin-bottom:2px}
+footer{padding:26px 0 40px;font-size:12px;color:var(--muted-ink);text-align:center}
+
+@media(max-width:860px){
+  .hero-grid,.stage,.compare,.eq,.opts,.notes{grid-template-columns:1fr}
+  .vs,.eq-op{margin:0 auto;transform:rotate(90deg)}
+  .phone{max-width:100%}
+  .eq{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Visualisasi ide · bot cetak</span>
+      <h1>Biar PDF-nya<br><span style="color:var(--accent)">sesuai template</span>,<br>gini alurnya.</h1>
+      <p class="lead">Sekarang <span class="mono">/pdf</span> bikin PDF polos. Kalau nanti lu mau suratnya langsung pakai <strong>kop sekolah / format OSIS</strong>, cukup tambahkan satu lapisan: <strong>template</strong>.</p>
+      <p class="note" style="margin-top:14px">Geser ke bawah, atau tekan tombol <strong>Mainkan alur</strong> buat lihat langkah demi langkahnya.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="18" y="36" width="112" height="152" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="2"/>
+        <rect x="32" y="52" width="84" height="20" rx="3" fill="#134E4A"/>
+        <rect x="32" y="82" width="84" height="4" rx="2" fill="#CBD5E1"/>
+        <rect x="32" y="94" width="70" height="4" rx="2" fill="#CBD5E1"/>
+        <rect x="32" y="110" width="84" height="4" rx="2" fill="#E2E8F0"/>
+        <rect x="32" y="122" width="60" height="4" rx="2" fill="#E2E8F0"/>
+        <rect x="32" y="146" width="44" height="14" rx="4" fill="#FEF3C7" stroke="#F59E0B"/>
+        <text x="54" y="156" font-family="monospace" font-size="8" fill="#92400E">{{isi}}</text>
+        <text x="32" y="212" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#134E4A">Template</text>
+        <text x="32" y="228" font-family="Inter,sans-serif" font-size="9" fill="#475569">kop + format tetap</text>
+
+        <path d="M140 112 H176" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M168 104 L178 112 L168 120" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <rect x="186" y="36" width="104" height="152" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="2"/>
+        <rect x="200" y="54" width="76" height="8" rx="4" fill="#D9FDD3"/>
+        <rect x="200" y="70" width="60" height="8" rx="4" fill="#D9FDD3"/>
+        <rect x="200" y="86" width="72" height="8" rx="4" fill="#D9FDD3"/>
+        <rect x="200" y="106" width="76" height="4" rx="2" fill="#E2E8F0"/>
+        <rect x="200" y="118" width="50" height="4" rx="2" fill="#E2E8F0"/>
+        <text x="200" y="212" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#134E4A">Teks chat</text>
+        <text x="200" y="228" font-family="Inter,sans-serif" font-size="9" fill="#475569">isi yang lu ketik</text>
+
+        <path d="M300 112 H336" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M328 104 L338 112 L328 120" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <rect x="346" y="36" width="58" height="152" rx="6" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+        <rect x="356" y="50" width="38" height="12" rx="2" fill="#134E4A"/>
+        <rect x="356" y="70" width="38" height="3" rx="1.5" fill="#94A3B8"/>
+        <rect x="356" y="82" width="30" height="3" rx="1.5" fill="#94A3B8"/>
+        <rect x="356" y="96" width="38" height="4" rx="2" fill="#334155"/>
+        <rect x="356" y="106" width="34" height="4" rx="2" fill="#334155"/>
+        <rect x="356" y="116" width="38" height="4" rx="2" fill="#334155"/>
+        <rect x="356" y="126" width="26" height="4" rx="2" fill="#334155"/>
+        <text x="346" y="212" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#C2410C">PDF jadi</text>
+        <text x="346" y="228" font-family="Inter,sans-serif" font-size="9" fill="#475569">langsung cetak</text>
+
+        <rect x="18" y="254" width="386" height="30" rx="8" fill="#CCFBF1"/>
+        <text x="34" y="273" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#134E4A">Template tetap · isi diganti tiap kali · nggak perlu format ulang</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Bagian 1 · masalahnya</span>
+    <h2>Sekarang: isinya benar, tapi bentuknya polos</h2>
+    <p class="note">Lu kirim teks lewat <span class="mono">/pdf</span>, bot langsung bikin PDF rapi tapi <strong>tanpa kop surat, tanpa logo, tanpa format sekolah</strong>. Kalau mau dipakai resmi, tetap harus edit manual di laptop.</p>
+    <div class="compare">
+      <div class="panel plain">
+        <div class="panel-label">Yang terjadi sekarang</div>
+        <div class="paper plain">
+          <div class="plain-title"></div>
+          <div class="lines">
+            <div class="ln w90"></div><div class="ln w75"></div><div class="ln w60"></div>
+            <div class="ln w90"></div><div class="ln w75"></div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:12px">PDF polos · margin aman, tapi nggak ada identitas sekolah.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="panel want">
+        <div class="panel-label">Yang lu mau nanti</div>
+        <div class="paper">
+          <div class="kop">
+            <div class="logo">OS</div>
+            <div class="kop-txt"><strong>SMAN 3 PUTRA UTAMA</strong><small>Jl. Sekolah No. 3 · OSIS</small></div>
+          </div>
+          <div class="doc-title">UNDANGAN RAPAT OSIS</div>
+          <div class="body-lines">
+            <div class="ln w90"></div><div class="ln w75"></div><div class="ln w90"></div><div class="ln w60"></div>
+          </div>
+          <div class="sig">Hormat kami,<br>Ketua OSIS</div>
+        </div>
+        <p class="note" style="margin-top:12px">Kop + format dari template, isi tetap dari chat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Bagian 2 · konsep intinya</span>
+    <h2>Satu rumus aja: template + isi = PDF</h2>
+    <p class="note">Template itu seperti <strong>kertas berkop yang sudah dicetak kosong</strong>. Di dalamnya ada beberapa "slot" bertanda <span class="chip">{{judul}}</span> <span class="chip">{{tanggal}}</span> <span class="chip">{{isi}}</span>. Bot tinggal menempelkan teks dari chat ke slot-slot itu.</p>
+    <div class="eq">
+      <div class="eq-card template">
+        <div class="eq-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
+        <h3>Template</h3>
+        <small>File DOCX / HTML berisi kop, logo, font, margin, dan slot <span class="mono">{{...}}</span>. Upload sekali aja.</small>
+        <div class="placeholder-row"><span class="chip">{{judul}}</span><span class="chip">{{tanggal}}</span><span class="chip">{{isi}}</span></div>
+      </div>
+      <div class="eq-op">+</div>
+      <div class="eq-card">
+        <div class="eq-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Isi dari chat</h3>
+        <small>Teks yang diketik lewat <span class="mono">/pdf</span> — boleh pendek, boleh panjang terpecah beberapa bubble.</small>
+        <div class="placeholder-row"><span class="chip" style="background:#D9FDD3;color:#166534;border-color:#BBF7D0">/pdf Surat undangan…</span></div>
+      </div>
+      <div class="eq-op">→</div>
+      <div class="eq-card result">
+        <div class="eq-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
+        <h3>PDF sesuai template</h3>
+        <small>Kop tetap, isi terisi, langsung dikirim + tombol <span class="mono">🖨️ Cetak</span>.</small>
+        <div class="placeholder-row"><span class="chip" style="background:#FFEDD5;color:#9A3412;border-color:#FDBA74">siap cetak</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="alur">
+  <div class="wrap">
+    <div class="story-head">
+      <div>
+        <span class="eyebrow">Bagian 3 · coba alurnya</span>
+        <h2>4 langkah, sekali setup</h2>
+        <p class="note">Tekan <strong>Mainkan alur</strong> atau pilih langkahnya satu-satu. Bandingkan juga <strong>Tanpa template</strong> vs <strong>Pakai template</strong> di hasil PDF-nya.</p>
+      </div>
+      <div class="controls">
+        <button class="primary" id="play" type="button" aria-pressed="false">▶ Mainkan alur</button>
+        <button id="mode" type="button" aria-pressed="true" title="Ganti tampilan hasil PDF">✓ Pakai template</button>
+      </div>
+    </div>
+
+    <div class="step-tabs" role="tablist" aria-label="Langkah alur template">
+      <button type="button" data-step="0" aria-pressed="true">1 · Upload template</button>
+      <button type="button" data-step="1" aria-pressed="false">2 · Kirim teks</button>
+      <button type="button" data-step="2" aria-pressed="false">3 · Isi slot</button>
+      <button type="button" data-step="3" aria-pressed="false">4 · PDF jadi</button>
+    </div>
+
+    <div class="stage">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="chat-head"><div class="chat-avatar">C</div> Converter <span style="margin-left:auto;font-size:10px;color:#94A3B8">📄 Buat PDF</span></div>
+        <div class="chat-body" id="chat" aria-live="polite"></div>
+        <div class="chat-input">Ketik pesan…</div>
+      </div>
+
+      <div class="output-panel">
+        <div class="output-label">
+          <span class="arrow-flow">Hasil PDF <span id="arrow">→</span></span>
+          <span class="status-pill" id="pill">Menunggu template</span>
+        </div>
+        <div class="paper" id="paper"></div>
+        <div class="step-caption" id="caption"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Bagian 4 · 3 cara pelaksanaannya</span>
+    <h2>Mana yang paling enak dipakai?</h2>
+    <p class="note">Semuanya bisa dibuat di bot yang sama (tanpa bot baru). Bedanya cuma di seberapa sering lu perlu ngatur.</p>
+    <div class="opts">
+      <div class="opt">
+        <div class="opt-head"><div class="opt-num">1</div><h3>Upload + isi kolom</h3></div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span>Kirim <span class="mono">/template</span> + file DOCX/HTML</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span>Isi kolom <span class="chip">{{judul}}</span> <span class="chip">{{isi}}</span> tiap bikin surat</span></li>
+        </ul>
+        <div class="foot"><strong>Paling fleksibel</strong> · paling banyak ketikan kalau kolomnya banyak.</div>
+      </div>
+      <div class="opt">
+        <div class="opt-head"><div class="opt-num">2</div><h3>Preset tombol</h3></div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span>Pilih <span class="mono">[Polos] [Kop Surat] [Undangan]</span></span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span>Kirim isi → langsung jadi PDF</span></li>
+        </ul>
+        <div class="foot"><strong>Paling cepat</strong> · terbatas sama preset yang disediakan bot.</div>
+      </div>
+      <div class="opt reco">
+        <div class="opt-head"><div class="opt-num">3</div><h3>Hybrid <span class="badge">Saran gw</span></h3></div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Sekali</strong> upload template → jadi default chat lu</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span>Seterusnya <span class="mono">/pdf</span> otomatis pakai template itu</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span>Tombol <span class="mono">[Tanpa template]</span> kalau mau polos</span></li>
+        </ul>
+        <div class="foot"><strong>Paling enak harian</strong> · setup sekali, kirim teks saja setelahnya.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:none">
+  <div class="wrap">
+    <span class="eyebrow">Catatan praktis</span>
+    <h2>Biar nggak kejebak</h2>
+    <div class="notes">
+      <div class="note-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <div><strong>DOCX atau HTML paling mulus</strong>Pipeline bot udah pakai LibreOffice → PDF, jadi file DOCX/HTML bisa langsung diisi slotnya. PDF yang sudah jadi nggak aman diisi ulang.</div>
+      </div>
+      <div class="note-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <div><strong>File sekolah tetap di folder sekolah</strong>Template kop OSIS disimpan di <span class="mono">/home/trfth/sekolah&OSIS/dokumen/</span>, bot cuma nyimpan path-nya.</div>
+      </div>
+      <div class="note-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div><strong>Template per akun</strong>Template lu terpisah dari kakak. Kakak tetap cuma bisa cetak & bikin PDF, nggak bisa ganti template sekolah lu.</div>
+      </div>
+      <div class="note-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <div><strong>Tetap bisa langsung dicetak</strong>Hasil PDF-nya muncul bareng kartu preview + tombol 🖨️ Cetak. Jadi dari template → kertas, nggak perlu pindah aplikasi.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Visualisasi konsep · untuk bot @Apalahswmuadahadabot · halaman pratinjau, bukan produksi</footer>
+
+<script>
+(function(){
+  const CHAT = [
+    [
+      {t:'me',html:'<span class="kbd">/template</span> + lampiran<br><div class="file"><div class="fi docx">W</div><div><strong>kop-osis.docx</strong><small>kop sekolah · slot {{judul}} {{isi}}</small></div></div>'},
+      {t:'bot',html:'✅ Template tersimpan: <strong>Kop OSIS</strong><br>Slot: <span class="chip">{{judul}}</span> <span class="chip">{{tanggal}}</span> <span class="chip">{{isi}}</span><small>Sekarang /pdf otomatis pakai template ini.</small>'}
+    ],
+    [
+      {t:'me',html:'<span class="kbd">/pdf</span>Undangan rapat OSIS<br>Kepada: Seluruh pengurus<br>Senin, 21 Des 2026 · 15.00 · Ruang Guru'},
+      {t:'bot',html:'📝 Membuat PDF dari teks…'}
+    ],
+    [
+      {t:'bot',html:'⚙️ Mengisi slot template <strong>Kop OSIS</strong><br><span class="chip">{{judul}}</span> → Undangan rapat OSIS<br><span class="chip">{{tanggal}}</span> → 21 Desember 2026<br><span class="chip">{{isi}}</span> → isi surat dari chat'}
+    ],
+    [
+      {t:'bot',html:'<div class="file"><div class="fi">PDF</div><div><strong>surat-2112.pdf</strong><small>1 halaman · kop OSIS</small></div></div>🖨️ Legal · 1 copy · Hitam-putih · Standar<div style="margin-top:8px"><span class="kbd">🖨️ Cetak</span> <span class="kbd">⚙️ Setelan</span> <span class="kbd">❌ Batal</span></div>'}
+    ]
+  ];
+
+  const CAPTION = [
+    '<strong>Langkah 1 — Upload sekali.</strong> Kirim file kop surat (DOCX/HTML) lewat <span class="mono">/template</span>. Bot menyimpan bentuk kertas + slot yang bisa diisi.',
+    '<strong>Langkah 2 — Kirim teks seperti biasa.</strong> <span class="mono">/pdf</span> tetap dipakai; lu nggak perlu mengulang format atau mengetik kop tiap kali.',
+    '<strong>Langkah 3 — Bot menempelkan isi ke slot.</strong> Judul, tanggal, dan isi masuk ke tempatnya; kop, logo, font, dan margin nggak berubah.',
+    '<strong>Langkah 4 — PDF jadi + siap cetak.</strong> File PDF-nya dikirim, kartu preview muncul, dan tombol 🖨️ Cetak langsung jalan.'
+  ];
+
+  const PILL = ['Menunggu template','Teks masuk','Mengisi slot','PDF siap cetak'];
+  const PAPER = [
+    `<div class="kop"><div class="logo">OS</div><div class="kop-txt"><strong>SMAN 3 PUTRA UTAMA</strong><small>Jl. Sekolah No. 3 · OSIS</small></div></div>
+     <div class="doc-title" style="color:#94A3B8">TEMPLATE KOSONG</div>
+     <div style="font-size:11px;color:#475569;line-height:2">
+       Judul: <span class="chip">{{judul}}</span><br>
+       Tanggal: <span class="chip">{{tanggal}}</span><br><br>
+       <span class="chip">{{isi}}</span><br>
+       <span class="ln w90" style="display:block;margin-top:10px"></span>
+       <span class="ln w75" style="display:block;margin-top:7px"></span>
+     </div>
+     <div class="sig">Hormat kami,<br>Ketua OSIS</div>`,
+    `<div class="plain-title"></div>
+     <div style="font-size:11.5px;color:#334155;line-height:1.6">
+       <strong>Undangan rapat OSIS</strong><br>
+       Kepada: Seluruh pengurus<br>
+       Senin, 21 Des 2026 · 15.00 · Ruang Guru
+     </div>
+     <div style="margin-top:14px;font-size:11px;color:#92400E;background:#FEF3C7;border:1px dashed #F59E0B;border-radius:8px;padding:10px">
+       Teks dari chat masih polos — belum ada kop &amp; format sekolah.
+     </div>`,
+    `<div class="kop"><div class="logo">OS</div><div class="kop-txt"><strong>SMAN 3 PUTRA UTAMA</strong><small>Jl. Sekolah No. 3 · OSIS</small></div></div>
+     <div class="doc-title"><span class="hl">UNDANGAN RAPAT OSIS</span></div>
+     <div style="font-size:11.5px;color:#334155;line-height:1.65">
+       Kepada: Seluruh pengurus OSIS<br>
+       <span class="hl">Senin, 21 Desember 2026 · 15.00 WIB · Ruang Guru</span><br><br>
+       Dengan hormat, mengundang Bapak/Ibu untuk hadir dalam rapat koordinasi.
+     </div>
+     <div class="sig">Hormat kami,<br>Ketua OSIS</div>`,
+    `<div class="kop"><div class="logo">OS</div><div class="kop-txt"><strong>SMAN 3 PUTRA UTAMA</strong><small>Jl. Sekolah No. 3 · OSIS</small></div></div>
+     <div class="doc-title">UNDANGAN RAPAT OSIS</div>
+     <div style="font-size:11.5px;color:#334155;line-height:1.65">
+       Kepada: Seluruh pengurus OSIS<br>
+       Senin, 21 Desember 2026 · 15.00 WIB · Ruang Guru<br><br>
+       Dengan hormat, mengundang Bapak/Ibu untuk hadir dalam rapat koordinasi pada hari dan waktu tersebut di Ruang Guru. Mohon kehadirannya tepat waktu.<br><br>
+       Acara:<br>1. Pembukaan<br>2. Evaluasi program semester ganjil<br>3. Rencana kegiatan semester genap
+     </div>
+     <div class="sig">Hormat kami,<br><strong>Ketua OSIS</strong></div>`
+  ];
+
+  const PLAIN_RESULT = `<div class="plain-title"></div>
+     <div style="font-size:11.5px;color:#334155;line-height:1.65">
+       <strong>Undangan rapat OSIS</strong><br>
+       Kepada: Seluruh pengurus OSIS<br>
+       Senin, 21 Desember 2026 · 15.00 WIB · Ruang Guru<br><br>
+       Dengan hormat, mengundang Bapak/Ibu untuk hadir dalam rapat koordinasi pada hari dan waktu tersebut di Ruang Guru. Mohon kehadirannya tepat waktu.
+     </div>
+     <div style="margin-top:18px;font-size:11px;color:#92400E;background:#FEF3C7;border-radius:8px;padding:9px">
+       Tanpa template → kop sekolah nggak ikut.
+     </div>`;
+
+  let step = 0, useTemplate = true, timer = null;
+  const chatEl = document.getElementById('chat');
+  const paperEl = document.getElementById('paper');
+  const pillEl = document.getElementById('pill');
+  const capEl = document.getElementById('caption');
+  const playBtn = document.getElementById('play');
+  const modeBtn = document.getElementById('mode');
+  const tabs = Array.from(document.querySelectorAll('.step-tabs button'));
+
+  function render(){
+    chatEl.innerHTML = CHAT[step].map(b =>
+      `<div class="bubble ${b.t}">${b.html}</div>`).join('');
+    paperEl.innerHTML = (!useTemplate && step === 3) ? PLAIN_RESULT : PAPER[step];
+    pillEl.textContent = (!useTemplate && step === 3) ? 'PDF polos' : PILL[step];
+    pillEl.classList.toggle('wait', step < 3 || (!useTemplate && step === 3));
+    capEl.innerHTML = (!useTemplate && step === 3)
+      ? '<strong>Bedanya kelihatan:</strong> isi sama persis, tapi kalau tanpa template, kop sekolah &amp; tanda tangan nggak otomatis ikut. Itu yang dipentingin template.'
+      : CAPTION[step];
+    tabs.forEach((b,i) => b.setAttribute('aria-pressed', String(i === step)));
+  }
+
+  function stopPlay(){
+    if(timer){clearInterval(timer);timer=null;}
+    playBtn.setAttribute('aria-pressed','false');
+    playBtn.textContent = '▶ Mainkan alur';
+  }
+  function startPlay(){
+    if(timer) return stopPlay();
+    playBtn.setAttribute('aria-pressed','true');
+    playBtn.textContent = '⏸ Jeda';
+    timer = setInterval(() => {
+      if(step >= 3){ stopPlay(); return; }
+      step++; render();
+    }, 2600);
+  }
+
+  playBtn.addEventListener('click', () => {
+    if(timer) return stopPlay();
+    if(step === 3) step = 0;
+    startPlay(); render();
+  });
+  modeBtn.addEventListener('click', () => {
+    useTemplate = !useTemplate;
+    modeBtn.setAttribute('aria-pressed', String(useTemplate));
+    modeBtn.textContent = useTemplate ? '✓ Pakai template' : 'Tanpa template';
+    render();
+  });
+  tabs.forEach(b => b.addEventListener('click', () => { stopPlay(); step = +b.dataset.step; render(); }));
+  render();
+})();
+</script>
+</body>
+</html>
