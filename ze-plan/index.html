@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ze — Rencana & Riset Aplikasi Chat AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF9F5; --panel:#F0EEE6; --card:#FFFFFF; --ink:#141413; --ink-60:rgba(20,20,19,.62);
+  --ink-40:rgba(20,20,19,.42); --line:#E8E6DD; --line-soft:#EEECE4;
+  --accent:#D97757; --accent-deep:#C4633F; --accent-soft:#F5E8E1;
+  --ok:#5A7A5B; --radius:14px;
+  --sans:'Inter',system-ui,sans-serif; --serif:'Fraunces',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+a{color:var(--accent-deep)}
+
+/* ===== hero ===== */
+header.hero{padding:clamp(48px,8vw,84px) 0 8px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  border-radius:50%;background:var(--accent);color:#fff;font-family:var(--serif);font-size:22px;
+  font-weight:600;margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.08;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.sub{margin-top:14px;color:var(--ink-60);font-size:clamp(15px,2vw,17px);max-width:56ch}
+.meta{margin-top:10px;color:var(--ink-40);font-size:12.5px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:13px;color:var(--ink-60)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* ===== sections ===== */
+section{padding:clamp(40px,6vw,64px) 0;border-top:1px solid var(--line)}
+.kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);font-weight:600}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,3.4vw,2rem);margin:8px 0 6px;letter-spacing:-.01em}
+.lead{color:var(--ink-60);max-width:64ch}
+
+/* ===== riset cluster cards ===== */
+.grid{display:grid;gap:14px;margin-top:26px}
+@media(min-width:640px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:17px;margin-bottom:8px}
+.card ul{list-style:none}
+.card li{font-size:13.5px;color:var(--ink-60);padding:5px 0 5px 16px;position:relative;border-bottom:1px solid var(--line-soft)}
+.card li:last-child{border-bottom:none}
+.card li::before{content:'';position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75}
+.card li b{color:var(--ink);font-weight:500}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.05em;color:var(--ink-40);
+  border:1px solid var(--line);border-radius:99px;padding:2px 9px;margin-top:10px}
+
+/* ===== peta fitur ===== */
+.map{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.mrow{display:grid;grid-template-columns:1.25fr 1.6fr .55fr;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.mrow:last-child{border-bottom:none}
+.mrow.head{background:var(--panel);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40);font-weight:600}
+.mrow .f{font-weight:600;font-size:14px}
+.mrow .f small{display:block;font-weight:400;color:var(--ink-40);font-size:11.5px;margin-top:2px}
+.mrow .how{font-size:13px;color:var(--ink-60)}
+.chip{font-size:11px;font-weight:600;border-radius:99px;padding:3px 11px;text-align:center;white-space:nowrap;justify-self:start}
+.chip.p0{background:var(--accent);color:#fff}
+.chip.p1{background:var(--accent-soft);color:var(--accent-deep)}
+.chip.p2{background:#EDEBE3;color:var(--ink-60)}
+.chip.p3{background:transparent;border:1px dashed var(--line);color:var(--ink-40)}
+@media(max-width:700px){
+  .mrow{grid-template-columns:1fr;gap:6px}
+  .mrow.head{display:none}
+}
+
+/* ===== desain ===== */
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.sw{width:132px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.sw .c{height:64px}
+.sw .l{padding:9px 12px;font-size:11px;color:var(--ink-60)}
+.sw .l b{display:block;color:var(--ink);font-size:12px;font-weight:600;font-family:ui-monospace,monospace}
+.typerow{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:baseline}
+.typerow .demo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 22px}
+.demo .big{font-family:var(--serif);font-size:30px;font-weight:500}
+.demo .ui{font-size:14px;margin-top:6px;color:var(--ink-60)}
+.demo .note{font-size:10.5px;color:var(--ink-40);margin-top:8px;letter-spacing:.04em}
+
+/* ===== mockup chat ===== */
+.mockcap{display:flex;gap:10px;align-items:center;margin:26px 0 12px;flex-wrap:wrap}
+.mockcap span{font-size:13px;color:var(--ink-60)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--card)}
+.seg button{border:none;background:transparent;font:500 12px var(--sans);padding:6px 16px;color:var(--ink-60);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.mock{--mbg:#FAF9F5;--mside:#F0EEE6;--mcard:#FFFFFF;--mink:#141413;--m60:rgba(20,20,19,.6);--mline:#E8E6DD;--maccent:#D97757;
+  background:var(--mbg);color:var(--mink);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  display:grid;grid-template-columns:200px 1fr;font-size:12.5px}
+.mock.dark{--mbg:#1F1E1D;--mside:#262624;--mcard:#2B2A28;--mink:#F5F4EF;--m60:rgba(245,244,239,.62);--mline:#3D3D38;--maccent:#D97757}
+.mside{background:var(--mside);border-right:1px solid var(--mline);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+.mside .mtitle{font:600 11px var(--sans);color:var(--m60);text-transform:uppercase;letter-spacing:.1em;padding:4px 8px 8px}
+.mside .item{padding:7px 10px;border-radius:8px;color:var(--m60);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mside .item.on{background:var(--mcard);color:var(--mink);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.mside .new{margin-top:auto;border:1px dashed var(--mline);border-radius:8px;text-align:center;padding:7px;color:var(--m60);font-weight:500;font-size:11.5px}
+.mmain{display:flex;flex-direction:column;min-height:400px}
+.mhead{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--mline);font-size:11.5px;color:var(--m60)}
+.mhead .dot{width:8px;height:8px;border-radius:50%;background:var(--maccent)}
+.mhead .model{margin-left:auto;border:1px solid var(--mline);border-radius:99px;padding:2px 10px;font-size:10.5px}
+.mbody{flex:1;padding:20px 18px;display:flex;flex-direction:column;gap:16px}
+.msg{display:flex;gap:10px;max-width:92%}
+.msg .av{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:13px;font-weight:600;margin-top:2px}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg.user .bub{background:var(--maccent);color:#fff;border-radius:16px 16px 4px 16px}
+.msg.ze .av{background:var(--maccent);color:#fff}
+.msg.user .av{background:var(--mcard);border:1px solid var(--mline);color:var(--m60);font-size:10px;font-family:var(--sans)}
+.bub{border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:12.5px;line-height:1.6}
+.msg.ze .bub{background:transparent;padding:2px 0}
+.msg.ze .who{font-weight:600;font-size:11.5px;margin-bottom:4px}
+.bub .code{background:var(--mcard);border:1px solid var(--mline);border-radius:10px;padding:10px 12px;margin:8px 0;
+  font-family:ui-monospace,monospace;font-size:11px;color:var(--m60);white-space:pre;overflow-x:auto}
+.artifact{margin-top:8px;border:1px solid var(--mline);border-radius:10px;overflow:hidden;background:var(--mcard)}
+.artifact .ah{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--mline);font-size:10.5px;color:var(--m60)}
+.artifact .ah .btns{margin-left:auto;display:flex;gap:4px}
+.artifact .ah i{width:14px;height:14px;border:1px solid var(--mline);border-radius:4px;display:block}
+.artifact .prev{padding:14px;display:flex;gap:8px;align-items:flex-end;height:88px}
+.artifact .prev i{flex:1;background:var(--maccent);opacity:.2;border-radius:3px}
+.artifact .prev i:nth-child(2){opacity:.45}.artifact .prev i:nth-child(3){opacity:.7}
+.minput{border-top:1px solid var(--mline);padding:12px 14px;display:flex;gap:10px;align-items:center}
+.minput .field{flex:1;background:var(--mcard);border:1px solid var(--mline);border-radius:12px;padding:10px 14px;color:var(--m60);font-size:12px}
+.minput .plus{width:34px;height:34px;border-radius:50%;border:1px solid var(--mline);display:flex;align-items:center;justify-content:center;color:var(--m60);font-size:16px}
+.minput .send{width:34px;height:34px;border-radius:50%;background:var(--maccent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+@media(max-width:700px){.mock{grid-template-columns:1fr}.mside{display:none}}
+
+/* ===== arsitektur ===== */
+.arch{margin-top:26px;display:flex;flex-direction:column;gap:0;align-items:stretch}
+.abox{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:16px 20px}
+.abox h4{font-size:13px;font-weight:600;margin-bottom:6px}
+.abox p{font-size:12.5px;color:var(--ink-60)}
+.abox p code{font-family:ui-monospace,monospace;font-size:11px;background:var(--panel);padding:1px 6px;border-radius:5px}
+.arow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+@media(max-width:700px){.arow{grid-template-columns:1fr}}
+.alink{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;color:var(--ink-40);font-size:10.5px;text-align:center;padding:6px 0}
+.alink .arrow{font-size:18px;color:var(--accent)}
+.stack{display:grid;gap:10px}
+.small3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){.small3{grid-template-columns:1fr}}
+
+/* ===== roadmap ===== */
+.phases{display:grid;gap:14px;margin-top:26px}
+.phase{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:20px 22px;position:relative;overflow:hidden}
+.phase::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+.phase.p1::before{opacity:.55}.phase.p2::before{opacity:.3}.phase.p3::before{opacity:.15}
+.phase .ph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.phase .num{font-family:var(--serif);font-style:italic;color:var(--accent-deep);font-size:14px}
+.phase h3{font-family:var(--serif);font-weight:500;font-size:19px}
+.phase .est{margin-left:auto;font-size:11px;color:var(--ink-40);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.phase p{font-size:13px;color:var(--ink-60);margin:8px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:11.5px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px 11px;color:var(--ink-60)}
+
+/* ===== keputusan ===== */
+.decide{display:grid;gap:14px;margin-top:26px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.q .qn{font-family:var(--serif);font-style:italic;color:var(--accent-deep);margin-right:8px}
+.q h3{display:inline;font-size:15px;font-weight:600}
+.q p{font-size:13px;color:var(--ink-60);margin-top:8px}
+.q p b{color:var(--ink)}
+.q .rec{display:inline-block;margin-top:10px;font-size:11px;font-weight:600;color:var(--accent-deep);
+  background:var(--accent-soft);border-radius:99px;padding:3px 11px}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--ink-40);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="hero">
+  <div class="mark">Z</div>
+  <h1>Ze — asisten chat AI<br><em>bergaya Claude</em>, ditenagai OpenRouter.</h1>
+  <p class="sub">Halaman rencana & riset sebelum mulai bangun: fitur Claude apa saja yang ada sekarang, versi Ze-nya seperti apa, urutan pembangunannya, dan arah desainnya.</p>
+  <p class="meta">Disusun 31 Desember 2026 · riset: claude.com, help center, katalog OpenRouter (491 model, 37 di antaranya Claude)</p>
+  <div class="stats">
+    <div class="stat"><b>491</b> model di OpenRouter</div>
+    <div class="stat"><b>1M</b> token konteks (Claude 5.x)</div>
+    <div class="stat">Streaming <b>SSE</b> realtime</div>
+    <div class="stat">Web search bawaan <code>:online</code></div>
+  </div>
+</header>
+</div>
+
+<div class="wrap">
+<section id="riset">
+  <span class="kicker">Langkah 1 · Riset</span>
+  <h2>Fitur Claude per Desember 2026</h2>
+  <p class="lead">Inventaris lengkap fitur claude.ai hasil riset — dikelompokkan jadi 6 gugus. Ini daftar yang jadi acuan Ze.</p>
+  <div class="grid c2">
+    <div class="card">
+      <h3>1 · Obrolan inti</h3>
+      <ul>
+        <li><b>Streaming token</b> — jawaban muncul sedikit demi sedikit</li>
+        <li><b>Markdown + highlight kode</b>, tombol salin per blok</li>
+        <li><b>Edit pesan</b> lalu kirim ulang, riwayat versi jawaban</li>
+        <li><b>Tab percakapan paralel</b> + chat incognito</li>
+        <li><b>Model picker</b>: Haiku (cepat), Sonnet (default), Opus, Fable</li>
+        <li><b>Bagikan chat</b> lewat link publik</li>
+      </ul>
+      <span class="tag">inti, wajib ada di Ze</span>
+    </div>
+    <div class="card">
+      <h3>2 · Artifacts</h3>
+      <ul>
+        <li><b>Panel samping</b> — kode/HTML jadi hasil visual langsung</li>
+        <li>Web app interaktif, dokumen, diagram, React — live preview</li>
+        <li>Docs, Slides, Design, Sheets, Whiteboards (template jadi)</li>
+        <li><b>Install artifact sebagai app</b> (beta), 3D Builds (beta)</li>
+        <li>Revisi tanpa keluar dari artifact</li>
+      </ul>
+      <span class="tag">ciri khas paling kentara "vibe claude"</span>
+    </div>
+    <div class="card">
+      <h3>3 · Projects</h3>
+      <ul>
+        <li><b>Workspace per topik</b>: obrolan + file + instruksi sendiri</li>
+        <li>File knowledge otomatis jadi konteks tiap chat di dalamnya</li>
+        <li>Instruksi tetap (system prompt per project)</li>
+        <li>Antar-project saling berkirim pesan (beta Des 2026)</li>
+      </ul>
+      <span class="tag">konteks yang tidak hilang</span>
+    </div>
+    <div class="card">
+      <h3>4 · Personalisasi</h3>
+      <ul>
+        <li><b>Memory</b> — ingat hal-hal antar percakapan, topik bisa diedit/dimatikan</li>
+        <li><b>Styles</b> — gaya tulis: ringkas, formal, atau dari sampel tulisan sendiri</li>
+        <li><b>Skills</b> — kemampuan berbentuk file .md, dimuat saat relevan</li>
+        <li><b>Instruksi global</b> — preferensi untuk semua chat</li>
+      </ul>
+      <span class="tag">makin lama makin "tahu kamu"</span>
+    </div>
+    <div class="card">
+      <h3>5 · Alat & aksi</h3>
+      <ul>
+        <li><b>Web search</b> bawaan + <b>Research</b> (riset multi-langkah → laporan)</li>
+        <li><b>Upload file</b> — dokumen, gambar (vision)</li>
+        <li><b>Code execution</b> — sandbox JS/Python untuk hitung & analisis</li>
+        <li><b>Connectors / MCP</b> — Drive, Gmail, Slack, server MCP remote</li>
+        <li><b>Scheduled tasks</b> — tugas terjadwal jalan sendiri</li>
+      </ul>
+      <span class="tag">butuh infra tambahan, sebagian menyusul</span>
+    </div>
+    <div class="card">
+      <h3>6 · Lain-lain</h3>
+      <ul>
+        <li><b>Voice mode</b> — ngobrol pakai suara + live translation (beta)</li>
+        <li>Desktop, web, mobile, Apple Watch</li>
+        <li>Claude in Chrome, Microsoft 365, Cowork</li>
+        <li>Claude Code — produk terpisah (CLI coding), di luar lingkup Ze</li>
+      </ul>
+      <span class="tag">opsional</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="wrap">
+<section id="peta">
+  <span class="kicker">Langkah 2 · Peta fitur</span>
+  <h2>Fitur Claude → versi Ze</h2>
+  <p class="lead">Tiap fitur Claude dipetakan: jadi apa di Ze, lewat jalur teknis apa di OpenRouter, dan masuk fase berapa.</p>
+  <div class="map">
+    <div class="mrow head"><div>Fitur</div><div>Versi Ze & cara bikinnya</div><div>Fase</div></div>
+    <div class="mrow"><div class="f">Chat streaming<small>jawaban muncul real-time</small></div><div class="how">POST <code>/chat/completions</code> dengan <code>stream:true</code> → SSE, render token per token</div><span class="chip p0">P0</span></div>
+    <div class="mrow"><div class="f">Riwayat percakapan<small>ganti nama, hapus, pin</small></div><div class="how">IndexedDB di browser — semua chat tersimpan lokal, tidak lewat server</div><span class="chip p0">P0</span></div>
+    <div class="mrow"><div class="f">Model picker<small>Haiku · Sonnet · Opus · semua</small></div><div class="how">Ambil daftar dari <code>GET /models</code>; default sonnet-5.6, hemat haiku-5.5, bisa cari 491 model</div><span class="chip p0">P0</span></div>
+    <div class="mrow"><div class="f">API key<small>bawa key sendiri</small></div><div class="how">Key OpenRouter milik sendiri disimpan di localStorage, sekali isi dipakai terus</div><span class="chip p0">P0</span></div>
+    <div class="mrow"><div class="f">Markdown & kode<small>highlight + tombol salin</small></div><div class="how">Parser markdown + highlight.js, tombol salin per blok kode</div><span class="chip p0">P0</span></div>
+    <div class="mrow"><div class="f">Edit & kirim ulang<small>plus chat incognito</small></div><div class="how">Cabang percakapan dari pesan mana pun; mode incognito tidak disimpan</div><span class="chip p0">P0</span></div>
+    <div class="mrow"><div class="f">Tema terang / gelap<small>palet asli Claude</small></div><div class="how">Ivory #FAF9F5 / gelap hangat #1F1E1D, aksen coral #D97757</div><span class="chip p0">P0</span></div>
+    <div class="mrow"><div class="f">Artifacts<small>panel preview samping</small></div><div class="how">Deteksi blok kode HTML/SVG/JS → panel samping + <code>iframe sandbox</code>, tombol layar penuh & unduh</div><span class="chip p1">P1</span></div>
+    <div class="mrow"><div class="f">Projects<small>workspace + knowledge</small></div><div class="how">Grup chat dengan system prompt sendiri + file knowledge (otomatis jadi konteks)</div><span class="chip p1">P1</span></div>
+    <div class="mrow"><div class="f">Upload file<small>gambar + dokumen</small></div><div class="how">Gambar → content multimodal (vision). PDF/TXT → ekstrak teks → masuk konteks</div><span class="chip p1">P1</span></div>
+    <div class="mrow"><div class="f">Web search<small>jawaban dengan sumber</small></div><div class="how">OpenRouter web plugin — tambah <code>:online</code> di nama model, sumber ikut di respons</div><span class="chip p1">P1</span></div>
+    <div class="mrow"><div class="f">Styles<small>gaya jawaban</small></div><div class="how">Preset persona (ringkas, guru, formal, santai) + bikin gaya sendiri</div><span class="chip p1">P1</span></div>
+    <div class="mrow"><div class="f">Ekspor & bagikan chat<small>markdown / json</small></div><div class="how">Unduh percakapan jadi .md/.json; tautan bagikan menyusul (perlu hosting ringan)</div><span class="chip p1">P1</span></div>
+    <div class="mrow"><div class="f">Memory<small>ingat antar chat</small></div><div class="how">Ringkasan otomatis hal penting → panel memori yang bisa dilihat/edit/hapus</div><span class="chip p2">P2</span></div>
+    <div class="mrow"><div class="f">Skills<small>kemampuan .md</small></div><div class="how">File skill markdown, dimuat ke konteks saat topiknya relevan</div><span class="chip p2">P2</span></div>
+    <div class="mrow"><div class="f">Code execution<small>sandbox</small></div><div class="how">JS di iframe sandbox; Python via Pyodide (WASM) — untuk hitung & grafik</div><span class="chip p2">P2</span></div>
+    <div class="mrow"><div class="f">Voice mode<small>ngobrol pakai suara</small></div><div class="how">Web Speech API — mic ke teks + jawaban dibacakan (gratis, di browser)</div><span class="chip p2">P2</span></div>
+    <div class="mrow"><div class="f">Research mode<small>riset multi-langkah</small></div><div class="how">Loop: rencana → search → baca → rangkum → laporan bersumber</div><span class="chip p2">P2</span></div>
+    <div class="mrow"><div class="f">Counter token & biaya<small>transparan</small></div><div class="how">Baca field <code>usage</code> dari respons → tampilkan estimasi biaya per chat</div><span class="chip p2">P2</span></div>
+    <div class="mrow"><div class="f">Scheduled tasks & MCP<small>tugas terjadwal, konektor</small></div><div class="how">Butuh backend kecil (worker) — menyusul kalau Ze sudah stabil</div><span class="chip p3">P3</span></div>
+    <div class="mrow"><div class="f">App Android<small>APK</small></div><div class="how">Ze web dibungkus WebView / PWA install — setelah web-nya jadi & disetujui</div><span class="chip p3">P3</span></div>
+  </div>
+</section>
+</div>
+
+<div class="wrap">
+<section id="desain">
+  <span class="kicker">Langkah 3 · Desain</span>
+  <h2>Vibe Claude yang ditiru</h2>
+  <p class="lead">Bukan tampilan generik AI: kertas gading hangat, aksen terracotta, judul serif bookish, garis halus, tanpa gradien mencolok. Halaman rencana ini sendiri pakai bahasa visual itu.</p>
+
+  <div class="swatches">
+    <div class="sw"><div class="c" style="background:#FAF9F5;border-bottom:1px solid #E8E6DD"></div><div class="l"><b>#FAF9F5</b>ivory — latar terang</div></div>
+    <div class="sw"><div class="c" style="background:#F0EEE6"></div><div class="l"><b>#F0EEE6</b>oat — sidebar / panel</div></div>
+    <div class="sw"><div class="c" style="background:#D97757"></div><div class="l"><b>#D97757</b>coral — aksen & tombol kirim</div></div>
+    <div class="sw"><div class="c" style="background:#141413"></div><div class="l"><b>#141413</b>ink — teks</div></div>
+    <div class="sw"><div class="c" style="background:#1F1E1D"></div><div class="l"><b>#1F1E1D</b>charcoal — latar gelap</div></div>
+    <div class="sw"><div class="c" style="background:#262624"></div><div class="l"><b>#262624</b>graphite — panel gelap</div></div>
+  </div>
+
+  <div class="typerow">
+    <div class="demo"><div class="big" style="font-family:var(--serif)">Judul serif hangat</div><div class="ui" style="font-family:var(--sans)">Teks UI pakai sans yang tenang & lega.</div><div class="note">Fraunces (pengganti Copernicus) + Inter (pengganti Styrene) — keduanya gratis di Google Fonts</div></div>
+    <div class="demo"><div class="big" style="font-family:var(--serif);font-style:italic">Sudut 12–16px</div><div class="ui">Garis 1px halus, bayangan nyaris nol, jarak antar-elemen lega.</div><div class="note">bubble user = pill coral · jawaban Ze = teks rata dengan avatar bulat</div></div>
+  </div>
+
+  <div class="mockcap">
+    <span>Rupa Ze nanti — percakapan + artifact:</span>
+    <div class="seg"><button id="btnLight" class="on" onclick="setMock(false)">Terang</button><button id="btnDark" onclick="setMock(true)">Gelap</button></div>
+  </div>
+  <div class="mock" id="mock">
+    <div class="mside">
+      <div class="mtitle">Ze</div>
+      <div class="item on">Proposal OSIS — acara</div>
+      <div class="item">Belajar fisika bab 3</div>
+      <div class="item">Ide caption mading</div>
+      <div class="item">Rapikan laporan kasgo</div>
+      <div class="new">+ Obrolan baru</div>
+    </div>
+    <div class="mmain">
+      <div class="mhead"><span class="dot"></span> Proposal OSIS — acara <span class="model">sonnet-5.6 · 1M ctx</span></div>
+      <div class="mbody">
+        <div class="msg user"><div class="av">kamu</div><div class="bub">Ze, susun daftar acara pentas seni — tabel: nama, durasi, PIC. Lalu bikin draft rundown-nya.</div></div>
+        <div class="msg ze"><div class="av">Z</div><div class="bub">
+          <div class="who">Ze</div>
+          Siap. Ini daftar acaranya:
+          <div class="code">| Acara        | Durasi | PIC      |
+|--------------|--------|----------|
+| Pembukaan    | 15 mnt | Sekret   |
+| Band          | 25 mnt | Aldi     |
+| Tari Saman   | 20 mnt | Nadia    |
+| Drama        | 30 mnt | Fajar    |
+| Penutup      | 10 mnt | Ketua    |</div>
+          Rundan lengkap 90 menit aku jadikan dokumen di samping — bisa diedit atau diminta ubah:
+          <div class="artifact">
+            <div class="ah">◈ rundown-pentas-seni.md <span class="btns"><i></i><i></i><i></i></span></div>
+            <div class="prev"><i></i><i></i><i></i></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="minput"><div class="plus">+</div><div class="field">Tulis pesan untuk Ze…</div><div class="send">↑</div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="wrap">
+<section id="arsitektur">
+  <span class="kicker">Langkah 4 · Arsitektur</span>
+  <h2>Satu file HTML, tanpa server</h2>
+  <p class="lead">Ze tahap awal murni aplikasi web statis: browser bicara langsung ke OpenRouter (CORS-nya terbuka), semua data di perangkat sendiri. Tidak ada backend yang harus dijaga.</p>
+  <div class="arch">
+    <div class="arow">
+      <div class="abox">
+        <h4>Di browser (Ze)</h4>
+        <p>HTML+JS murni, tanpa build. Render chat, parse SSE, artifacts via <code>iframe sandbox</code>, voice via <code>Web Speech</code>, sandbox kode.</p>
+      </div>
+      <div class="alink"><span class="arrow">⇄</span>HTTPS · SSE stream<br>Authorization: Bearer key</div>
+      <div class="abox">
+        <h4>OpenRouter</h4>
+        <p>Satu pintu ke 491 model. Endpoint: <code>/chat/completions</code>, <code>/models</code>, web search <code>:online</code>, multimodal gambar, tool calling.</p>
+      </div>
+    </div>
+    <div class="small3" style="margin-top:10px">
+      <div class="abox"><h4>IndexedDB</h4><p>Percakapan, projects, artifacts — lokal, ekspor manual.</p></div>
+      <div class="abox"><h4>localStorage</h4><p>API key, tema, preferensi, styles. (Pemakaian pribadi: key tidak dibagikan.)</p></div>
+      <div class="abox"><h4>GitHub Pages</h4><p>Hosting gratis di <code>zanqy.github.io/ze</code> — repo sendiri begitu disetujui.</p></div>
+    </div>
+  </div>
+  <p style="margin-top:18px;font-size:13px;color:var(--ink-60)">Pilihan model lewat OpenRouter (harga per 1 juta token): <b>haiku-5.5</b> $0,10 / $0,50 — paling hemat · <b>sonnet-5.6</b> $2 / $10 — default, seimbang · <b>opus-5.6</b> $4 / $20 — paling pintar · <b>fable-5.2</b> $8 / $40. Semua konteks 1M token.</p>
+</section>
+</div>
+
+<div class="wrap">
+<section id="roadmap">
+  <span class="kicker">Langkah 5 · Urutan kerja</span>
+  <h2>Roadmap 4 fase</h2>
+  <div class="phases">
+    <div class="phase">
+      <div class="ph"><span class="num">Fase 0</span><h3>Chat yang enak dipakai</h3><span class="est">1 sesi build → langsung bisa dipakai</span></div>
+      <p>Fondasi: halaman chat streaming dengan riwayat, model picker, key sendiri, markdown, edit pesan, tema terang/gelap. Selesai fase ini Ze sudah berfungsi penuh sebagai chatbot.</p>
+      <div class="chips"><span>streaming SSE</span><span>riwayat chat</span><span>model picker</span><span>API key</span><span>markdown + kode</span><span>edit pesan</span><span>terang/gelap</span><span>incognito</span></div>
+    </div>
+    <div class="phase p1">
+      <div class="ph"><span class="num">Fase 1</span><h3>Rasa Claude</h3><span class="est">1–2 sesi</span></div>
+      <p>Fitur yang bikin Ze terasa seperti Claude: artifacts di panel samping, projects dengan knowledge, upload file, web search, styles, ekspor.</p>
+      <div class="chips"><span>artifacts</span><span>projects</span><span>upload gambar/PDF</span><span>web search :online</span><span>styles</span><span>ekspor .md</span></div>
+    </div>
+    <div class="phase p2">
+      <div class="ph"><span class="num">Fase 2</span><h3>Pintar & personal</h3><span class="est">2–3 sesi</span></div>
+      <p>Memory antar chat, skills, sandbox kode, voice, research mode, counter biaya. Setelah ini daftar fitur Claude inti sudah ter-cover semua.</p>
+      <div class="chips"><span>memory</span><span>skills</span><span>code execution</span><span>voice</span><span>research mode</span><span>counter biaya</span></div>
+    </div>
+    <div class="phase p3">
+      <div class="ph"><span class="num">Fase 3</span><h3>Menyusul (opsional)</h3><span class="est">kalau diminta</span></div>
+      <p>Scheduled tasks & MCP connectors (butuh backend kecil), bungkus jadi APK Android / PWA install di homescreen.</p>
+      <div class="chips"><span>scheduled tasks</span><span>MCP</span><span>APK Android</span><span>PWA install</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="wrap">
+<section id="keputusan">
+  <span class="kicker">Langkah 6 · Nunggu kamu</span>
+  <h2>3 keputusan sebelum mulai</h2>
+  <div class="decide">
+    <div class="q">
+      <h3><span class="qn">1.</span>Platform awal</h3>
+      <p>Rekomendasi: <b>web app dulu</b> — sekali bangun jalan di HP + laptop, preview-nya instan, iterasi desain cepat. Android APK menyusul tinggal dibungkus begitu versi web-nya sudah kamu setujui.</p>
+      <span class="rec">disarankan: web dulu</span>
+    </div>
+    <div class="q">
+      <h3><span class="qn">2.</span>Model default</h3>
+      <p><b>sonnet-5.6</b> ($2/$10 per 1M token) sebagai default — seimbang untuk tugas harian. Ganti model cukup satu klik di chat; haiku-5.5 buat hemat, opus-5.6 buat tugas berat.</p>
+      <span class="rec">disarankan: sonnet-5.6</span>
+    </div>
+    <div class="q">
+      <h3><span class="qn">3.</span>API key</h3>
+      <p>Ze pakai <b>key OpenRouter milikmu sendiri</b> — sekali isi di pengaturan, tersimpan lokal di perangkat. Tidak ada biaya lain selain pemakaian model.</p>
+      <span class="rec">disarankan: key sendiri, gratis daftar</span>
+    </div>
+  </div>
+  <p style="margin-top:22px;font-size:14px;color:var(--ink-60)">Kalau semua oke, bilang <b>"ok, go"</b> — aku mulai Fase 0.</p>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <span>Ze · rencana & riset · 31 Des 2026</span>
+  <span>sumber: claude.com/product · help center anthropic · openrouter.ai/api/v1/models</span>
+</div></footer>
+
+<script>
+function setMock(dark){
+  document.getElementById('mock').classList.toggle('dark',dark);
+  document.getElementById('btnLight').classList.toggle('on',!dark);
+  document.getElementById('btnDark').classList.toggle('on',dark);
+}
+</script>
+</body>
+</html>
